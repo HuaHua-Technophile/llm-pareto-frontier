@@ -374,7 +374,7 @@ onMounted(() => {
         <a href="https://github.com/HuaHua-Technophile/llm-pareto-frontier/blob/main/DATA.md"
           >selected and transformed</a
         ><br />
-        LLM Pareto Frontier / v2.0.0 ·
+        LLM Pareto Frontier / v2.0.1 ·
         <a v-if="!standalone" :href="props.base + 'llm-pareto-frontier.html'" download>{{
           t('下载离线版')
         }}</a>

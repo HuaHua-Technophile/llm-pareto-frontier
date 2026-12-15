@@ -4,9 +4,9 @@
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · **日本語** · [Русский](README.ru.md)
 
-[🚀 オンライン版](https://pareto.hua31.com/ja/?lang=ja) · [世界のモデル](https://pareto.hua31.com/ja/global.html?lang=ja) · [⬇ オフライン版 HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [出典](https://pareto.hua31.com/ja/?lang=ja#sources)
+[🚀 オンライン版](https://pareto.hua31.com/ja/?lang=ja) · [世界のモデル](https://pareto.hua31.com/ja/global.html?lang=ja) · [⬇ オフライン版 HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [出典](https://pareto.hua31.com/ja/?lang=ja#sources)
 
-**v2.0.0** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja)
+**v2.0.1** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja)
 
 [モデル](https://pareto.hua31.com/ja/models/) · [提供元](https://pareto.hua31.com/ja/providers/) · [ベンチマーク](https://pareto.hua31.com/ja/benchmarks/) · [比較](https://pareto.hua31.com/ja/compare/) · [計算方法](https://pareto.hua31.com/ja/methodology/) · [評価レポート](https://pareto.hua31.com/ja/reports/)
 
@@ -48,9 +48,9 @@
 - Bug Hunt Bench、Agents' Last Exam、AI BENCHY により、コーディング、エージェントおよび混合タスクの証拠が追加されます。 Vals AI は、1 つのパブリッシャーから 6 つの独立したタスク ビューを提供します。 [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - ソース権限では、Artificial Analysis Intelligence Index v5.0.2 の個別の比較について説明します。パブリック AA リファレンスには、カスタム ドメインの重みが入力されません。感度パネル内の 8 つの一致するモデルエフォート ラベルで 4 つの軸の組み合わせを比較します。 [DATA.md](DATA.md)
 
-## 🛠 v2.0.0 を再現します
+## 🛠 v2.0.1 を再現します
 
-Node.js 24 と pnpm 10.30.3 を使います。オフライン版にはリポジトリ内のデータ、アプリ、フォントが含まれます。
+Node.js 24 と pnpm 10.30.3 を使います。HTML にはデータとアプリが含まれます。端末のフォントを優先し、足りない場合は接続時に GitHub Pages から取得します。取得できない場合はシステムの代替フォントを使います。オフライン版から出力した SVG は閲覧端末のフォントで表示されます。
 
 ```sh
 pnpm install --frozen-lockfile

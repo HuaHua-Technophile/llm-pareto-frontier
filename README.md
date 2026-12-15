@@ -4,9 +4,9 @@
 
 🌐 [简体中文](README.zh-CN.md) · **English** · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 Live demo](https://pareto.hua31.com/en/?lang=en) · [Global models](https://pareto.hua31.com/en/global.html?lang=en) · [⬇ Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/en/?lang=en#sources)
+[🚀 Live demo](https://pareto.hua31.com/en/?lang=en) · [Global models](https://pareto.hua31.com/en/global.html?lang=en) · [⬇ Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/en/?lang=en#sources)
 
-**v2.0.0** · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en)
+**v2.0.1** · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en)
 
 [Models](https://pareto.hua31.com/en/models/) · [Providers](https://pareto.hua31.com/en/providers/) · [Benchmarks](https://pareto.hua31.com/en/benchmarks/) · [Compare](https://pareto.hua31.com/en/compare/) · [Methodology](https://pareto.hua31.com/en/methodology/) · [Reports](https://pareto.hua31.com/en/reports/)
 
@@ -48,9 +48,9 @@ Formal admission requires full selected coverage, verified measurements, at most
 - [Bug Hunt Bench](data/bughunt.md), [Agents' Last Exam](data/ale.md) and [AI BENCHY](data/reason.md) add coding, agent and mixed-task evidence. [Vals AI](data/vals.md) contributes six independent task views from one publisher.
 - [Source permissions](DATA.md) explain the separate Artificial Analysis Intelligence Index v5.0.2 comparison. The public AA reference does not enter custom domain weights. Compare four axis combinations on eight matched model-effort labels in the sensitivity panel.
 
-## 🛠 Reproduce v2.0.0
+## 🛠 Reproduce v2.0.1
 
-Use Node.js 24 and pnpm 10.30.3. The build bundles the checked-in snapshot, application code and fonts for offline use.
+Use Node.js 24 and pnpm 10.30.3. The single HTML bundles the data and application. It tries installed fonts, then optional web fonts from GitHub Pages when connected, then system alternatives. Offline SVG exports use fonts available on the viewing device.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -62,4 +62,4 @@ pnpm build
 
 Open `dist/llm-pareto-frontier.html` directly. The site builds separate GPT and global HTML pages. The single offline file uses local hash navigation. Tests include an independent recalculation of calibration, weights, costs, dominance and budget choices. The report writes `docs/audit.json`. For a new data cut, follow the [collection and review steps](CONTRIBUTING.md) using Python 3.10 or later. Live sources can change after publication.
 
-[Contribute](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Release notes](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/tag/v2.0.0)
+[Contribute](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Release notes](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/tag/v2.0.1)

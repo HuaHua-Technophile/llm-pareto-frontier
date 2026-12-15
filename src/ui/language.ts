@@ -1,3 +1,4 @@
+import dictionaries from './dictionaries'
 import { createI18n } from 'vue-i18n'
 export const languages = {
   'zh-CN': '简体中文',
@@ -8,10 +9,6 @@ export const languages = {
   ja: '日本語',
   ru: 'Русский',
 }
-const dictionaries = import.meta.glob('../locales/*.json', { eager: true, import: 'default' }) as Record<
-  string,
-  Record<string, string>
->
 const messages: Record<string, any> = { 'zh-CN': {} }
 for (const [path, dict] of Object.entries(dictionaries)) {
   const code = path.split('/').pop()!.split('.')[0]

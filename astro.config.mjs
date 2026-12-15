@@ -48,6 +48,6 @@ export default defineConfig({
   build: { format: 'preserve' },
   integrations: [vue(), metadata],
   cacheDir: cache,
-  vite: { cacheDir: join(cache, 'vite') },
+  vite: { build: { assetsInlineLimit: 0 }, cacheDir: join(cache, 'vite') },
   devToolbar: { enabled: false },
 })

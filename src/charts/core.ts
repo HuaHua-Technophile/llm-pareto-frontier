@@ -22,7 +22,8 @@ use([
   TitleComponent,
   LabelLayout,
 ])
-export const font = "'JetBrains Mono', 'MiSans', system-ui, sans-serif"
+export const font =
+  import.meta.env.VITE_COMPACT_FILE || "'JetBrains Mono', 'MiSans', system-ui, sans-serif"
 function theme(el: HTMLElement) {
   const style = getComputedStyle(el)
   const read = (key: string) => style.getPropertyValue('--' + key).trim()

@@ -31,6 +31,8 @@ async function dataUrl(src: string, base: string) {
   })
 }
 async function embedFonts(svg: string) {
+  // A compact file must never read local font binaries or fetch them for export.
+  if (import.meta.env.VITE_COMPACT_FILE) return new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
   const xml = new DOMParser().parseFromString(svg, 'image/svg+xml')
   const root = xml.documentElement
   if (root.localName !== 'svg') throw new Error('SVG')
@@ -94,10 +96,11 @@ export async function download(
     devicePixelRatio: 1,
   })
   try {
-    await document.fonts.load(
-      '12px ' + font,
-      JSON.stringify([props.view.eligible.map((p) => p.id), opt.title, opt.xAxis]),
-    )
+    if (!import.meta.env.VITE_COMPACT_FILE)
+      await document.fonts.load(
+        '12px ' + font,
+        JSON.stringify([props.view.eligible.map((p) => p.id), opt.title, opt.xAxis]),
+      )
     chart.setOption(opt)
     const file =
       format === 'svg'

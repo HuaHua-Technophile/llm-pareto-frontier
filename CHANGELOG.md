@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 · 2026-12-16
+
+- Reduced the offline HTML by excluding font files, sharing translation keys and compressing the embedded payload. The browser decompresses the application locally.
+- Prefer installed fonts. Missing families can load from GitHub Pages while connected. Similar system fonts keep charts usable without a connection. Offline SVG files retain the fallback list. Web exports still embed font files.
+
 ## 2.0.0 · 2026-12-15
 
 - Added static model, provider and benchmark pages, comparisons, methodology and a source sensitivity report in seven languages. The canonical host is https://pareto.hua31.com/. The GitHub Pages mirror keeps the original project path.
