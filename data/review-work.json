@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Artificial Analysis Intelligence Index",
+    "url": "https://artificialanalysis.ai/leaderboards/models/",
+    "access": "原页",
+    "ability": "v5.0.2 汇总九项评测。核对四款 GPT 的 max、Sol 其余四档及四个国际配置，保留原指数。",
+    "cost": "Cost per Task 是加权均费。Sol medium 显示精度为 $0.41，时间为推理估算。",
+    "decision": "按 AA 引用指南署名对照，计算独立前沿与四组合，不将总指数摊进六个领域。",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Vals Index",
+    "url": "https://www.vals.ai/benchmarks/vals_index",
+    "access": "原页",
+    "ability": "按美国 GDP 加权，涵盖八项工作测试。Sol 的 65.00% 是指数成绩，不能当作金融代理得分。",
+    "cost": "Sol 的 $3.172 是指数每测试成本，不能替代单项费用。",
+    "decision": "优先使用可核实的五个分项，避免与总指数、Terminal-Bench 重复。",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Finance Agent Bench",
+    "url": "https://www.vals.ai/benchmarks/fabv2-1",
+    "access": "原页",
+    "ability": "Finance Agent v2.1 私有测试集 449 题，Sol max 在分项的准确度为 58.91%。",
+    "cost": "原榜每测试 $2.0623，Sol 计量 449 项，未披露全部失败开销。",
+    "decision": "纳入专业办公单榜。无同版 Sol medium，保留美元。",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Excel Modeling Benchmark",
+    "url": "https://www.vals.ai/benchmarks/emb-v1-1",
+    "access": "原页",
+    "ability": "EMB v1.1 测试集 51 题，采用 Luna 量表评分。Sol max 得分 74.29%。",
+    "cost": "Sol 每测试 $0.8408，102 个计量单元不能当作 102 道独立题。",
+    "decision": "纳入专业办公单榜，重复轮次留空，不同评委版本分开。",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Legal Research Bench",
+    "url": "https://www.vals.ai/benchmarks/legal_research",
+    "access": "原页",
+    "ability": "v2 覆盖 208 道美国法律研究样本。Sol max 的 43.27% 可用于单项能力比较。",
+    "cost": "Sol 仅计量 203 项，页面 $3.7067 仅作旁注。",
+    "decision": "保留八项能力观测，计量不全的五项不画费用坐标。",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Tax Agent Bench",
+    "url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+    "access": "原页",
+    "ability": "193 道美国税务题。使用 overall，未叠加 weighted pass。",
+    "cost": "Sol max 仅计量 190 项。Astra max 计量 193 项，每测试 $13.1514。",
+    "decision": "保留八项能力观测，计量不全的四项不画费用坐标。",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Code Migration",
+    "url": "https://www.vals.ai/benchmarks/code-migration-v1-1",
+    "access": "原页",
+    "ability": "v1.1 按 30 个 CLI 仓库和 10 个 COBOL 仓库等权。已核实 Astra、Luna 的 max。",
+    "cost": "130 个执行单元，费用采用原榜 Cost / Test，未将 130 当作独立仓库数。",
+    "decision": "纳入编程单榜。无 Sol medium，不把发布方附加的代码质量分再计一次。",
+    "date": "2026-12-15"
+  }
+]

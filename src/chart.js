@@ -35,14 +35,14 @@ function plot(i) {
   const pts = state.only ? front : eligible
   if (!pts.length) {
     el.innerHTML =
-      '<p style="padding:60px 5%">暂无可比坐标。请确认本榜领域已勾选。综合缺跨机构共同配置时，请切到 VB v4、LiveBench Coding 或 Terminal-Bench 4.1 查看单榜。缺 Sol medium 时可选原榜美元。正式集要求完整覆盖与多源验证。</p>'
+      '<p style="padding:60px 5%">暂无可比坐标。请检查所选领域和多源限制。综合缺跨机构共同配置时，请切到 VB v4、LiveBench Coding 或 Terminal-Bench 4.1 查看单榜。缺 Sol medium 时可选原榜美元。正式集要求完整覆盖与多源验证。</p>'
     return
   }
   const W = Math.min(1600, el.clientWidth),
     H = Math.max(355, Math.min(780, W * 0.62)),
     L = 53,
     R = W - 20,
-    T = 34,
+    T = v.aa ? 57 : 34,
     B = H - 52
   const f = state.log ? Math.log : (x) => x,
     inv = state.log ? Math.exp : (x) => x
@@ -115,12 +115,19 @@ function plot(i) {
     (B - T) +
     '"/></clipPath></defs>'
   svg +=
-    tx(L, 17, c.bench === '综合' ? '能力指数 ↑' : '任务分 ↑') +
-    tx(R, 17, '↖ 理想区域', 'end') +
+    (v.aa
+      ? tx(6, 17, aaTitle) + tx(6, 37, aaDate + ' · ' + (i ? '全球选样' : 'GPT 选样') + ' · D')
+      : tx(L, 17, c.bench === '综合' ? '能力指数 ↑' : '任务分 ↑') + tx(R, 17, '↖ 理想区域', 'end')) +
     tx(
       (R + L) / 2,
       H - 6,
-      (usd ? '每题 API 等价费用 · USD' : '任务成本 · Sol medium = 1×') + (state.log ? '  / log' : ''),
+      (v.aa
+        ? usd
+          ? 'Cost per Task (USD)'
+          : 'Cost per Task / Sol medium'
+        : usd
+          ? '任务均费 · USD'
+          : '任务成本 · Sol medium = 1×') + (state.log ? '  / log' : ''),
       'middle',
     )
   const nt = Math.max(3, Math.floor(W / 104))

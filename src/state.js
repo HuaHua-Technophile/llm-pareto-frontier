@@ -19,7 +19,10 @@ export const dimensions = ['ability', 'cost', 'ao', 'co', 'ab', 'cb']
 export function initial(rows) {
   const all = (k) =>
     Object.fromEntries(
-      unique([...rows.map((r) => r[k]), ...(k === 'org' ? ['AA'] : [])]).map((x) => [x, 100]),
+      unique([
+        ...rows.map((r) => r[k]),
+        ...(k === 'org' ? ['AA'] : ['Artificial Analysis Intelligence Index v5.0.2']),
+      ]).map((x) => [x, 100]),
     )
   const card = (bench, usd) => ({
     bench,
@@ -55,6 +58,7 @@ export function initial(rows) {
       cb: all('bench'),
       estimates: true,
       strict: false,
+      multi: true,
     },
   }
 }
@@ -93,7 +97,10 @@ export function restore(raw, rows) {
       throw Error('图表配置无效')
   if (!Object.values(s.remember).every(number)) throw Error('缓存数值无效')
   if (s.linked) d.w.cost = { ...d.w.ability }
-  return { ...s, w: { ...d.w, estimates: s.w.estimates, strict: s.w.strict } }
+  return {
+    ...s,
+    w: { ...d.w, estimates: s.w.estimates, strict: s.w.strict, multi: s.w.multi !== false },
+  }
 }
 export function makeView(rows, s, i, evaluate, analyze) {
   const c = s.cards[i],
@@ -125,7 +132,10 @@ export function makeView(rows, s, i, evaluate, analyze) {
           grade: usable && p.score != null ? 'D' : 'N/A',
           estimated: r.estimated,
           formal: false,
-          reasons: ['单榜美元为单源估算，仅供探索', ...p.reasons.filter((x) => !x.includes('参照'))],
+          reasons: [
+            r.estimated ? '单榜美元为单源估算，仅供探索' : '单榜美元仅作单源对照',
+            ...p.reasons.filter((x) => !x.includes('参照')),
+          ],
         }
       }
       return p
@@ -139,6 +149,7 @@ export function makeView(rows, s, i, evaluate, analyze) {
     .filter(
       (p) =>
         p.cost > 0 &&
+        (single || !w.multi || (Object.keys(p.aOrg).length >= 2 && Object.keys(p.cOrg).length >= 2)) &&
         Number.isFinite(p.score) &&
         (s.mode === '探索' || p.formal || (s.mode === '扩展' && p.grade === 'C')),
     )

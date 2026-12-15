@@ -47,7 +47,10 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     config=Path(tmp)/"config.json"
     evt.value.save_as(config)
     page.get_by_text("仅 AA",exact=True).click()
-    assert js("views.every(v=>!v.eligible.length)")
+    assert js("views.map(v=>v.eligible.length)")==[8,12]
+    assert js("views.every(v=>v.aa&&v.usd)")
+    page.get_by_text("排除 AA",exact=True).click()
+    assert js("views.every(v=>!v.aa)")
     with page.expect_file_chooser() as fc:
         page.get_by_text("导入设置",exact=True).click()
     fc.value.set_files(config)
@@ -70,6 +73,21 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     page.wait_for_selector("#sensitivity table")
     page.click("#raw summary")
     page.wait_for_selector("#rawdata td")
+    page.goto(url.split("#")[0]+"#sources")
+    page.reload(timeout=60000)
+    assert page.locator("#review tbody tr").count()==50
+    page.fill("#review-query","ProgramBench")
+    assert page.locator("#review tbody tr:visible").count()>0
+    page.goto(url.split("#")[0]+"#aa")
+    page.reload(timeout=60000)
+    assert js("views.map(v=>v.eligible.length)")==[8,12]
+    assert page.locator("#aa-note tbody tr").count()==12
+    assert "Artificial Analysis Intelligence Index v5.0.2" in page.locator("#plot0 svg").text_content()
+    with page.expect_download() as png:
+        page.get_by_text("↓ PNG",exact=True).first.click()
+    assert png.value.path().stat().st_size>1000
+    page.select_option('#c1 [aria-label="任务基准"]',label="Legal Research Bench v2")
+    assert js("views[1].eligible.length===3 && views[1].points.length===8")
     assert not errors,errors
     if not online:
         assert not any(s.startswith("http") for s in requests)

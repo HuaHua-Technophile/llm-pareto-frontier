@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+
 import { evaluate, analyze } from '../src/engine.js'
 import { initial, restore, toggle, makeView } from '../src/state.js'
-const rows = ['core', 'global'].flatMap((k) => JSON.parse(readFileSync('data/' + k + '.json')))
+import { records as rows } from '../catalog.js'
 const view = (s, i = 0) => makeView(rows, s, i, evaluate, analyze)
 test('weights round trip, restore, invalid settings and empty axis', () => {
   const s = initial(rows)

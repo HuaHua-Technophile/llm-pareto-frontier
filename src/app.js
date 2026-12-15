@@ -38,7 +38,13 @@ try {
   const config = location.hash.startsWith('#s=')
     ? decodeURIComponent(location.hash.slice(3))
     : localStorage.getItem(storage)
-  if (config) state = restore(config, rows)
+  if (location.hash === '#aa') {
+    state = initial(rows)
+    state.cards.forEach((c) => {
+      c.bench = aaTitle
+      c.usd = true
+    })
+  } else if (config) state = restore(config, rows)
 } catch {
   warning = '未识别保存的配置，已载入公开默认值。'
 }
@@ -52,10 +58,14 @@ function save(name, data) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
 function downloadData(format) {
+  if (views.some((v, i) => v.aa && (state.tab === 2 || state.tab === i))) {
+    alert('AA 引用图可导出署名 PNG。导出 CSV 或 JSON 前请切换到其他任务。')
+    return
+  }
   if (rows.some((r) => r.org === 'AA') && !confirm('含授权数据衍生结果。仅限本地使用，请勿公开传播。'))
     return
   const result = views.flatMap((v, i) =>
-    state.tab === 2 || state.tab === i
+    !v.aa && (state.tab === 2 || state.tab === i)
       ? v.eligible.map((p, j) => ({
           ...p,
           chart: i ? '全球' : 'GPT',
@@ -107,12 +117,20 @@ function change(i, k, x) {
   }
   render()
 }
+function showAA() {
+  state.cards.forEach((c) => {
+    c.bench = aaTitle
+    c.usd = true
+    for (const k of ['vendor', 'model', 'region', 'effort', 'grade']) c[k] = ''
+  })
+  render()
+}
 function toolbar() {
   $('#tabs').innerHTML = ['GPT 系列', '全球模型', '并排对照']
     .map((t, i) => btn(t, "set('tab'," + i + ')', state.tab === i))
     .join('')
   $('#toolbar').innerHTML =
-    '<button class="primary" onclick="openWeights()">☷　调整权重</button><select aria-label="预设" onchange="preset(this.value)">' +
+    '<button class="primary" onclick="openWeights()">☷　调整权重</button><button onclick="showAA()">AA 对照</button><button onclick="toggleReview()">来源审阅</button><select aria-label="预设" onchange="preset(this.value)">' +
     opts([...Object.keys(presets), '自定义'], state.preset) +
     '</select><select aria-label="证据集" onchange="set(\'mode\',this.value)">' +
     opts(['探索', '扩展', '正式'], state.mode) +
@@ -139,6 +157,9 @@ function toolbar() {
     '<label><input type="checkbox" ' +
     (state.w.estimates ? 'checked' : '') +
     ' onchange="state.w.estimates=this.checked;render()">含折算费用</label>' +
+    '<label title="只影响综合探索。能力与费用各至少两家来源"><input type="checkbox" ' +
+    (state.w.multi ? 'checked' : '') +
+    ' onchange="state.w.multi=this.checked;render()">综合限多源</label>' +
     ['CSV', 'JSON'].map((k) => btn('↓ ' + k, "downloadData('" + k + "')")).join('')
 }
 function drawCard(i) {
@@ -177,7 +198,7 @@ function drawCard(i) {
     i +
     ",'bench',this.value)\">" +
     opts(
-      ['综合', ...unique(rows.filter((r) => i || r.vendor === 'OpenAI').map((r) => r.bench))],
+      ['综合', aaTitle, ...unique(rows.filter((r) => i || r.vendor === 'OpenAI').map((r) => r.bench))],
       c.bench,
     ) +
     '</select>' +
@@ -228,14 +249,17 @@ function drawCard(i) {
     '<p>' +
     front.length +
     ' 个前沿点　·　' +
-    (c.bench === '综合'
-      ? '跨环境探索，缺项按可用领域重算。覆盖不同，排名仅供参考。'
-      : esc(subset[0]?.org) +
-        '　·　' +
-        esc(subset[0]?.n) +
-        ' 题　·　' +
-        (v.usd ? '原榜均费' : '同任务费用比')) +
-    '</p>'
+    (v.aa
+      ? '<a href="' + aaSource + '">Artificial Analysis ↗</a> · 2026-12-15 · 9 项评测，固定配比。'
+      : c.bench === '综合'
+        ? '跨环境探索，按已有领域计算。勾选综合限多源时，两个轴各需至少两家机构。覆盖率见排名表。'
+        : esc(subset[0]?.org) +
+          '　·　' +
+          esc(subset[0]?.n) +
+          ' 题　·　' +
+          (v.usd ? '原榜均费' : '同任务费用比')) +
+    '</p>' +
+    capabilities(v)
   plot(i)
 }
 function full(i) {
@@ -398,7 +422,9 @@ function analysis(v, i) {
   return (
     block(
       'rank' + i,
-      (i ? '全球' : 'GPT') + ' · 排名、边际收益与更优替代',
+      (v.aa ? aaTitle + ' · ' + aaDate + ' · ' : '') +
+        (i ? '全球' : 'GPT') +
+        ' · 排名、边际收益与更优替代',
       '<p>边际收益按相对前一个更便宜前沿点的分差除以成本增量计算。选择名称加入对比。</p>' +
         table(
           [
@@ -510,10 +536,10 @@ function matrix() {
   )
 }
 function sensitivityHTML() {
-  const s = sensitivity(rows, state.w, 1)
+  const s = sensitivity(rows, state.w, 1, aaPoints(state.w))
   const list = [s.baseline, ...s.removed, ...s.combinations, ...s.endpoints, ...s.perturbations]
   return (
-    '<p>以综合探索 1× 为固定审计预算，不套用候选筛选。ρ、τ 与 Jaccard 仅用共同样本，缺数据记 —。移除行以机构名标记。</p>' +
+    '<p>以综合探索 1× 为固定审计预算，不套用候选筛选。ρ、τ 与 Jaccard 仅用共同样本，缺数据记 —。移除行以机构名标记。四组合对照使用 Artificial Analysis Intelligence Index v5.0.2（2026-12-15）。覆盖按两套配置并集统计，排名和推荐限双方均有坐标的同名同档配置。不同运行环境仅作敏感性分析。</p>' +
     table(
       [
         '方案',
@@ -532,7 +558,7 @@ function sensitivityHTML() {
       ],
       list.map((x) => [
         esc(x.name),
-        x.n,
+        x.available == null ? x.n : x.available + ' / ' + x.total,
         pct(x.coverage),
         x.common,
         ...[x.spearman, x.kendall, x.costSpearman, x.costKendall, x.jaccard].map((n) => fmt(n, 3)),
@@ -632,7 +658,7 @@ function more() {
     block(
       'raw',
       '原始统计与来源 · ' + rows.length + ' 条 + ' + extra.length + ' 条隔离记录',
-      '<p>仅发布统计结果。费用细项未列出的均未知，版本、评测方与工具见表。字节跳动缺少本批可比数据。</p><div id="rawdata"></div>',
+      '<p>仅发布统计结果。费用细项未列出的均未知，版本、评测方与工具见表。</p><div id="rawdata"></div>',
     ) +
     block(
       'special',
@@ -659,11 +685,33 @@ function render() {
   document.body.className = state.theme
   $('#theme').value = state.theme
   toolbar()
-  views = state.cards.map((_, i) => makeView(rows, state, i, evaluate, analyze))
+  views = state.cards.map((c, i) =>
+    c.bench === aaTitle ? aaView(state, i, analyze) : makeView(rows, state, i, evaluate, analyze),
+  )
   zooms.fill(null)
   views.forEach((_, i) => ($('#c' + i).hidden = state.tab !== 2 && state.tab !== i))
   views.forEach((_, i) => drawCard(i))
   drawSelection()
+  const aaVisible = views.some((v, i) => v.aa && (state.tab === 2 || state.tab === i))
+  $('#aa-note').hidden = !aaVisible
+  if (aaVisible)
+    $('#aa-note').innerHTML =
+      '<b>' +
+      aaTitle +
+      ' · ' +
+      aaDate +
+      '</b>　<a href="' +
+      aaSource +
+      '">原榜 ↗</a>　<a href="https://artificialanalysis.ai/models/comparisons/">9 项评测说明 ↗</a><p>选取四款 GPT 的 max、Sol 其他四档和四款其他厂商模型作对照。原指数不能拆成自定义领域分。费用是 AA 任务组合的加权均费，时间是推理估算，均非完整账单或墙钟时间。下方四组合审计以 Sol medium 为 1×。如无点，请检查 AA 机构、题库、折算费用及探索开关。</p>' +
+      table(
+        ['模型及原生档位', aaTitle, 'Cost per Task (USD)', 'Time per Task (Minutes)'],
+        aaRef.map((p) => [
+          '<a href="' + p.url + '">' + esc(p.id) + ' ↗</a>',
+          p.score,
+          '$' + fmt(p.usd),
+          fmt(p.minutes, 1),
+        ]),
+      )
   const ev = more(),
     empty = dimensions.filter((g) => !Object.values(state.w[g]).some(Boolean))
   $('#status').innerHTML =
@@ -671,9 +719,19 @@ function render() {
     (empty.length ? '<b class="warn">存在全零权重，相关计算暂停。</b> ' : '') +
     '综合正式 ' +
     ev.points.filter((p) => p.formal).length +
-    ' · 探索 ' +
+    ' · 可绘制 ' +
     ev.points.filter((p) => p.score != null && p.cost > 0).length +
-    '　|　当前公开数据未满足覆盖与来源上限。◆ API 折算　<span class="good">━ 前沿 / 双圈拐点</span>　<span class="warn">虚线预算 / 金圈最优</span>　·　拖动平移，Ctrl + 滚轮缩放，点击对比。' +
+    (state.w.multi
+      ? ' · 双轴多源 ' +
+        ev.points.filter(
+          (p) =>
+            p.score != null &&
+            p.cost > 0 &&
+            Object.keys(p.aOrg).length >= 2 &&
+            Object.keys(p.cOrg).length >= 2,
+        ).length
+      : ' · 含单源') +
+    '　|　当前公开数据未满足覆盖与来源上限。◆ API 折算　● 账单或余额差　<span class="good">━ 前沿 / 双圈拐点</span>　<span class="warn">虚线预算 / 金圈最优</span>　·　拖动平移，Ctrl + 滚轮缩放，点击对比。' +
     (state.errors && !views.some((v) => v.subset.some((r) => r.se || r.ci95HalfWidth))
       ? ' 无可绘制的同口径区间。'
       : '')

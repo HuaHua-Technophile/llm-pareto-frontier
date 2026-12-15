@@ -109,16 +109,17 @@ test('independent effective caps after missing evidence and repeated question ba
     for (const factor of [1, 1.5, 4]) {
       const ao = { ...orgs, lab1: factor }
       const config = { ao, co: orgs, ab: banks, cb: banks, ability: { code: 1 }, cost: { code: 1 } }
-      const { points } = evaluate(
+      const { points, calibration } = evaluate(
         rows.filter((r) => !(missing && r.id === 'fixture11' && r.org === 'lab0')),
         config,
       )
+      for (const series of calibration) assert.equal(series.anchors, missing ? 11 : 12)
       for (const p of points) {
         const priced = rows.filter(
           (r) => r.id === p.id && !(missing && p.id === 'fixture11' && r.org === 'lab0'),
         )
-        // Lab 0 misses a common anchor. Its entire scale is unavailable for ability.
-        const group = priced.filter((r) => !missing || r.org !== 'lab0')
+        // Keep all five labs on the 11 common anchors. Only fixture11 loses lab 0.
+        const group = priced
         const total = sum(group.map((r) => ao[r.org]))
         const share = (rs) => sum(rs.map((r) => ao[r.org])) / total
         const labMax = Math.max(...Object.values(Object.groupBy(group, (r) => r.org)).map(share))

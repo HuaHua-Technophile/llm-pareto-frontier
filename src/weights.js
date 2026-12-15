@@ -17,13 +17,13 @@ function preset(name) {
     const tasks = {
       综合均衡: ['Radar 4', 'LiveBench Coding'],
       编程开发: ['VB v4', 'LiveBench Coding'],
-      Agent: ['LiveBench Agentic', 'Terminal-Bench 4.1'],
+      Agent: ['ALE 1.1', 'Terminal-Bench 4.1'],
       数理研究: ['LiveBench Reasoning', 'LiveBench Reasoning'],
-      商业办公: ['LiveBench Research', 'LiveBench Data Analysis'],
+      商业办公: ['Finance Agent v2.1', 'EMB v1.1'],
     }
     state.cards.forEach((c, i) => {
       c.bench = tasks[name][i]
-      c.usd = c.bench.startsWith('LiveBench') || c.bench.startsWith('Terminal')
+      c.usd = !rows.some((r) => r.bench === c.bench && r.id === 'GPT-6.2 Sol · medium' && r.usd > 0)
     })
     state.w.ability = vector(presets[name])
     if (state.linked) state.w.cost = { ...state.w.ability }
@@ -73,6 +73,11 @@ function bulk(g, type) {
 function orgs(type) {
   for (const g of ['ao', 'co'])
     for (const k in state.w[g]) toggle(state, g, k, type === 2 || (k === 'AA') === !!type)
+  if (type === 1) showAA()
+  if (type === 0)
+    state.cards.forEach((c, i) => {
+      if (c.bench === aaTitle) Object.assign(c, defaults().cards[i])
+    })
   edited('ao')
 }
 function disableOrg(j) {
@@ -95,7 +100,7 @@ function weightPanel() {
     Object.keys(state.w.ao)
       .map((k, j) => btn('− ' + k, 'disableOrg(' + j + ')'))
       .join('') +
-    '</div><p>AA 数据需自行授权。开关同时作用于能力和成本，单榜图只使用所选任务。切到综合查看跨榜权重。</p><div class="row"><label><input type="checkbox" id="linkCost" ' +
+    '</div><p>公开版已引用 AA 指数对照。额外导入需自行授权。开关同时作用于能力和成本，单榜图只使用所选任务。切到综合查看跨榜权重。</p><div class="row"><label><input type="checkbox" id="linkCost" ' +
     (state.linked ? 'checked' : '') +
     ' onchange="state.linked=this.checked;edited(\'ability\')">成本随能力联动</label><label><input type="checkbox" ' +
     (state.w.strict ? 'checked' : '') +
@@ -208,3 +213,8 @@ $('#share').onclick = () => {
 window.onresize = () => views.forEach((_, i) => plot(i))
 document.onfullscreenchange = window.onresize
 render()
+if (location.hash === '#sources') toggleReview()
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#sources' && $('#review').hidden) toggleReview()
+  if (location.hash === '#aa') showAA()
+})

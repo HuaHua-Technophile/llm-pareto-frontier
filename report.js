@@ -1,9 +1,8 @@
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { aaTitle, aaDate, aaPoints } from './src/aa.js'
 import { sensitivity, evaluate } from './src/engine.js'
 
-const records = ['core', 'global'].flatMap((name) =>
-  JSON.parse(readFileSync(new URL('./data/' + name + '.json', import.meta.url))),
-)
+import { records } from './catalog.js'
 const enabled = (key) => Object.fromEntries(records.map((r) => [r[key], 100]))
 const ability = { code: 30, agent: 30, office: 15, general: 10, math: 10, vision: 5 }
 const w = {
@@ -14,8 +13,17 @@ const w = {
   ab: enabled('bench'),
   cb: enabled('bench'),
   estimates: true,
+  multi: true,
 }
-const result = sensitivity(records, w, 1)
+w.ao.AA = w.co.AA = 100
+w.ab[aaTitle] = w.cb[aaTitle] = 100
+const result = sensitivity(records, w, 1, aaPoints(w))
+result.externalReference = {
+  title: aaTitle,
+  date: aaDate,
+  commonOnly: true,
+  costBasis: 'Cost per Task · Sol medium = 1×',
+}
 const { calibration, points } = evaluate(
   records.filter((r) => r.effort !== 'ultra' || r.fullCost),
   w,

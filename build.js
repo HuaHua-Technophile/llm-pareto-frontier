@@ -1,8 +1,9 @@
 import { readFileSync as read, writeFileSync as write, mkdirSync, copyFileSync } from 'node:fs'
 const root = 'https://huahua-technophile.github.io/llm-pareto-frontier/'
 const load = (f) => read(f, 'utf8').replaceAll('\r\n', '\n')
-const data = ['core', 'global', 'core-extra'].map((f) => JSON.parse(load('data/' + f + '.json')))
-const code = ['engine', 'state', 'chart', 'app', 'weights']
+import { records, excluded, reviews } from './catalog.js'
+const data = [records, [], excluded, reviews]
+const code = ['engine', 'aa', 'state', 'chart', 'review', 'app', 'weights']
   .map((f) => load('src/' + f + '.js').replace(/^export /gm, ''))
   .join('\n')
 const html = load('src/page.html')

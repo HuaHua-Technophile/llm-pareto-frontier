@@ -79,58 +79,76 @@ export const { evaluate, analyze, sensitivity } = (() => {
       }
       return { k, values, meta }
     })
-    // Select a single pair of anchors without privileging any publisher.
-    let ids = [],
-      pair = []
-    for (const a of sets)
-      for (const b of sets) {
-        if (a.meta.org === b.meta.org || !a.meta.quality || !b.meta.quality) continue
-        const common = [...a.values.keys()].filter((id) => b.values.has(id))
-        if (common.length < 5 || common.length <= ids.length) continue
-        const x = common.map((id) => a.values.get(id)),
-          y = common.map((id) => b.values.get(id))
-        if (unique(x).length < 4 || unique(y).length < 4) continue
-        if (correlation(x, y).spearman >= 0.4) {
-          ids = common
-          pair = [a, b]
-        }
-      }
     const maps = new Map()
-    for (const s of sets) {
-      const { meta, values } = s
-      if (sets.length === 1 && meta.quality) {
-        meta.mode = '原分'
-        maps.set(s.k, values)
-        continue
+    if (sets.length === 1 && sets[0].meta.quality) {
+      maps.set(sets[0].k, sets[0].values)
+      sets[0].meta.mode = '原分'
+    }
+    // Consider every distinct intersection, so one broad pair cannot preempt other labs.
+    const cohorts = new Map()
+    for (const set of sets.filter((s) => s.meta.quality)) {
+      const ids = [...set.values.keys()].sort()
+      for (const shared of [
+        ids,
+        ...[...cohorts.values()].map((a) => a.filter((id) => set.values.has(id))),
+      ]) {
+        if (shared.length >= 5) cohorts.set(JSON.stringify(shared), shared)
       }
-      const shared = ids.filter((id) => values.has(id))
-      meta.anchors = shared.length
-      if (!ids.length || shared.length !== ids.length) continue
-      const a = ids.map((id) => values.get(id))
-      if (unique(a).length < 4) continue
-      const others = pair.filter((t) => s !== t)
-      const err = ids.map((id, i) => {
-        const loo = ids.filter((k) => k !== id)
-        const y = mean(
-          others.map((t) =>
+    }
+    let chosen = null,
+      merit = -1
+    for (const ids of cohorts.values()) {
+      const candidates = sets.filter((s) => s.meta.quality && ids.every((id) => s.values.has(id)))
+      if (unique(candidates.map((s) => s.meta.org)).length < 2) continue
+      const ranked = candidates
+        .map((s) => {
+          const sample = ids.map((id) => s.values.get(id))
+          const loo = sample.map((v, i) =>
             percentile(
-              t.values.get(id),
-              loo.map((k) => t.values.get(k)),
+              v,
+              sample.filter((_, j) => i !== j),
             ),
-          ),
-        )
-        return Math.abs(
-          percentile(
-            a[i],
-            loo.map((k) => values.get(k)),
-          ) - y,
-        )
-      })
-      meta.mae = mean(err)
-      if (meta.mae > 25) continue
-      meta.mode = '共同样本百分位'
-      meta.reference = ids
-      maps.set(s.k, new Map([...values].map(([id, v]) => [id, percentile(v, a)])))
+          )
+          return { s, sample, loo }
+        })
+        .filter((r) => unique(r.sample).length >= 4)
+      for (const [i, left] of ranked.entries())
+        for (const right of ranked.slice(i + 1)) {
+          if (
+            left.s.meta.org === right.s.meta.org ||
+            !(correlation(left.sample, right.sample).spearman >= 0.4)
+          )
+            continue
+          const metrics = ranked.map((r) => {
+            const peers = [left, right].filter((t) => t !== r)
+            const mae = mean(r.loo.map((v, i) => Math.abs(v - mean(peers.map((t) => t.loo[i])))))
+            return { ...r, mae }
+          })
+          const admitted = metrics.filter((r) => r.mae <= 25)
+          if (![left, right].every((t) => admitted.some((r) => r.s === t.s))) continue
+          const labs = unique(admitted.map((r) => r.s.meta.org)).length
+          // Prefer cohorts passing the formal sample floor, then more labs, then more anchors.
+          const score = (ids.length >= 8 ? 1e9 : 0) + labs * 1e5 + ids.length
+          if (score > merit) {
+            merit = score
+            chosen = { ids, metrics, pair: [left.s.meta.bench, right.s.meta.bench] }
+          }
+        }
+    }
+    if (chosen) {
+      const { ids, metrics, pair } = chosen
+      for (const s of sets) {
+        const { values, meta } = s
+        meta.anchors = ids.filter((id) => values.has(id)).length
+        const r = metrics.find((r) => r.s === s)
+        if (!r) continue
+        meta.mae = r.mae
+        if (r.mae > 25) continue
+        meta.mode = '共同样本百分位'
+        meta.reference = ids
+        meta.pair = pair
+        maps.set(s.k, new Map([...values].map(([id, v]) => [id, percentile(v, r.sample)])))
+      }
     }
     return {
       maps,
@@ -258,7 +276,9 @@ export const { evaluate, analyze, sensitivity } = (() => {
         reasons.push('证据未通过高可信核验')
       if (effort === 'ultra' && c.items.some((i) => !i.r.fullCost))
         reasons.push('子代理等费用未完整核验')
-      const estimated = c.items.some((i) => i.r.estimated)
+      const estimated = c.items.some(
+        (i) => i.r.estimated || cost.some((r) => r.id === engRef && key(r) === key(i.r) && r.estimated),
+      )
       const enough = [...a.items, ...c.items].every((i) => i.r.n >= 30)
       if (!enough) reasons.push('样本不足 30')
       const grade =
@@ -359,14 +379,18 @@ export const { evaluate, analyze, sensitivity } = (() => {
         : null,
     }
   }
-  function sensitivity(records, w, budget = Infinity) {
+  function sensitivity(records, w, budget = Infinity, reference = null) {
     records = records.map(canonical).filter((r) => r.effort !== 'ultra' || r.fullCost === true)
+    const candidate = (p) =>
+      usable(p) && (!w.multi || (Object.keys(p.aOrg).length >= 2 && Object.keys(p.cOrg).length >= 2))
     const original = evaluate(records, w).points,
-      base = original.filter(usable)
+      base = original.filter(candidate)
     const total = original.length
     const orgs = unique([...records.map((r) => r.org), 'AA'])
     function summary(name, rows) {
-      const points = rows.filter(usable).sort((a, b) => b.score - a.score || a.cost - b.cost)
+      const points = rows
+        .filter((p) => (p.mixedAxis ? usable(p) : candidate(p)))
+        .sort((a, b) => b.score - a.score || a.cost - b.cost)
       const { front, knees, best } = analyze(points, budget)
       return {
         name,
@@ -382,7 +406,7 @@ export const { evaluate, analyze, sensitivity } = (() => {
       }
     }
     function concentration(field) {
-      const list = original.filter((p) => Object.keys(p[field]).length)
+      const list = base.filter((p) => Object.keys(p[field]).length)
       return orgs.map((org) => {
         const vals = list.map((p) => p[field][org] || 0)
         return {
@@ -403,17 +427,40 @@ export const { evaluate, analyze, sensitivity } = (() => {
       ),
     )
     const combinations = []
-    for (const a of [true, false])
-      for (const c of [true, false]) {
-        const opts = { ...w, ao: a ? { AA: 100 } : w.ao, co: c ? { AA: 100 } : w.co }
-        combinations.push(
-          summary((a ? 'AA' : '综合') + ' × ' + (c ? 'AA' : '综合'), evaluate(records, opts).points),
-        )
-      }
+    if (reference) {
+      // Cross the two independent axes only on exact configuration labels.
+      const poolSize = unique([...original, ...reference].map((p) => p.id)).length
+      const matched = new Map(reference.filter(usable).map((p) => [p.id, p]))
+      const common = base.filter((p) => matched.has(p.id))
+      for (const a of [true, false])
+        for (const c of [true, false]) {
+          const mixed = common.map((p) => ({
+            id: p.id,
+            mixedAxis: true,
+            score: a ? matched.get(p.id).score : p.score,
+            cost: c ? matched.get(p.id).cost : p.cost,
+            formal: !a && !c && p.formal,
+          }))
+          const count = a === c ? (a ? matched.size : base.length) : common.length
+          combinations.push({
+            ...summary((a ? 'AA' : '综合') + ' × ' + (c ? 'AA' : '综合'), mixed),
+            available: count,
+            total: poolSize,
+            coverage: poolSize ? count / poolSize : null,
+          })
+        }
+    } else
+      for (const a of [true, false])
+        for (const c of [true, false]) {
+          const opts = { ...w, ao: a ? { AA: 100 } : w.ao, co: c ? { AA: 100 } : w.co }
+          combinations.push(
+            summary((a ? 'AA' : '综合') + ' × ' + (c ? 'AA' : '综合'), evaluate(records, opts).points),
+          )
+        }
     const perturbations = []
     for (const field of ['ability', 'cost', 'ab', 'cb'])
       for (const [k, v] of Object.entries(w[field]))
-        if (pos(v)) {
+        if (pos(v) && (!['ab','cb'].includes(field) || records.some(r=>r.bench===k))) {
           for (const factor of [0.8, 1.2]) {
             const opts = { ...w, [field]: { ...w[field], [k]: v * factor } }
             perturbations.push(
@@ -439,10 +486,10 @@ export const { evaluate, analyze, sensitivity } = (() => {
       concentration: {
         ability: concentration('aOrg'),
         cost: concentration('cOrg'),
-        aEffective: mean(original.map((p) => p.aEffective).filter(pos)),
-        cEffective: mean(original.map((p) => p.cEffective).filter(pos)),
-        aHHI: mean(original.map((p) => p.aHHI).filter(pos)),
-        cHHI: mean(original.map((p) => p.cHHI).filter(pos)),
+        aEffective: mean(base.map((p) => p.aEffective).filter(pos)),
+        cEffective: mean(base.map((p) => p.cEffective).filter(pos)),
+        aHHI: mean(base.map((p) => p.aHHI).filter(pos)),
+        cHHI: mean(base.map((p) => p.cHHI).filter(pos)),
       },
     }
   }
