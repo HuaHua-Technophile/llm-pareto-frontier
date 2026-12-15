@@ -201,7 +201,7 @@ function loadFile(aa) {
       render()
       weightPanel()
     } catch (e) {
-      alert('导入失败 · ' + e.message)
+      alert(translate('导入失败 · ' + e.message))
     }
   }
   input.click()
@@ -209,7 +209,7 @@ function loadFile(aa) {
 $('#theme').onchange = (e) => set('theme', e.target.value)
 $('#share').onclick = () => {
   const t = $('#link textarea')
-  t.value = webRoot + (pageId ? 'global.html' : '') + '#s=' + encodeURIComponent(JSON.stringify(state))
+  t.value = webRoot + (pageId ? 'global.html' : '') + languageQuery() + '#s=' + encodeURIComponent(JSON.stringify(state))
   $('#link').showModal()
   t.select()
 }

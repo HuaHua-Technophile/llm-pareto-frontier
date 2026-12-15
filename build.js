@@ -3,7 +3,8 @@ const root = 'https://huahua-technophile.github.io/llm-pareto-frontier/'
 const load = (f) => read(f, 'utf8').replaceAll('\r\n', '\n')
 import { records, excluded, reviews } from './catalog.js'
 const data = [records, [], excluded, reviews]
-const code = ['engine', 'aa', 'state', 'chart', 'review', 'app', 'weights']
+const translations = Object.fromEntries(['en', 'es', 'pt', 'fr', 'ja', 'ru'].map(lang => [lang, JSON.parse(load('src/locales/' + lang + '.json'))]))
+const code = ['i18n', 'engine', 'aa', 'state', 'chart', 'review', 'app', 'weights']
   .map((f) => load('src/' + f + '.js').replace(/^export /gm, ''))
   .join('\n')
 const page = (index) =>
@@ -15,7 +16,7 @@ const page = (index) =>
     .replace('%STYLE%', () => load('src/style.css'))
     .replace(
       '%JS%',
-      () => 'const datasets=' + JSON.stringify(data).replaceAll('<', '\\u003c') + ';\n' + code,
+      () => 'const translations=' + JSON.stringify(translations).replaceAll('<', '\\u003c') + ';\nconst datasets=' + JSON.stringify(data).replaceAll('<', '\\u003c') + ';\n' + code,
     )
 mkdirSync('dist', { recursive: true })
 const html = page(0)

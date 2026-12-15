@@ -1,18 +1,24 @@
+![LLM Pareto Frontier](docs/banner.svg)
+
 # 大模型性价比前沿
 
-[English](README.md) · **简体中文** · [在线使用](https://huahua-technophile.github.io/llm-pareto-frontier/) · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
+🌐 **简体中文** · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
+
+[🚀 在线使用](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN) · [全球模型](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=zh-CN) · [⬇ 下载离线版](https://huahua-technophile.github.io/llm-pareto-frontier/llm-pareto-frontier.html) · [数据来源](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN#sources)
+
+**v1.2.0** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
 
 写代码、跑 Agent 或做调研时，预算能买到怎样的表现？选一组任务，看看哪些模型在同样花费下得分更高。点选模型就能查到它用了哪个档位、做了多少题。来源链接旁列出了费用涵盖的项目。
 
 ![GPT 系列综合前沿](docs/preview.png)
 
-2026 年 12 月 15 日采集。**正式前沿为空。** 111 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。[GPT 系列](https://huahua-technophile.github.io/llm-pareto-frontier/) 和 [全球模型](https://huahua-technophile.github.io/llm-pareto-frontier/global.html) 分页展示，首次打开都选「综合」，横轴用费用倍数。当前满足多源条件的配置都来自 OpenAI。全球页可一键查看含单源的其他厂商。
+2026 年 12 月 15 日采集。**正式前沿为空。** 111 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。[GPT 系列](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN) 和 [全球模型](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=zh-CN) 分页展示，首次打开都选「综合」，横轴用费用倍数。当前满足多源条件的配置都来自 OpenAI。全球页可一键查看含单源的其他厂商。
 
-[查看 AA 对照](https://huahua-technophile.github.io/llm-pareto-frontier/#aa) · [逐项审阅 50 个来源和评测](https://huahua-technophile.github.io/llm-pareto-frontier/#sources)
+[查看 AA 对照](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN#aa) · [逐项审阅 50 个来源和评测](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN#sources)
 
 AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence Index v5.0.2。每个配置都能查到原指数和任务均费。与综合结果匹配的八个配置均为 GPT。只看这八个配置时，1× 预算下四种组合都选 Sol medium。换用 AA 的成本或能力，前沿上的其他配置会变。
 
-## 按自己的工作分配权重
+## 🎯 按自己的工作分配权重
 
 以编程占七成、Agent 占三成为例，在顶部选择「编程开发」。打开「调整权重」，可以看到编程为 70、Agent 为 30。取消勾选后该项归零，再勾选会恢复原值。要单独设置费用组合，取消成本联动。机构和题库也能按能力、成本分别开关。
 
@@ -20,7 +26,7 @@ AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence In
 
 例如预算为 1×，默认综合探索选择 GPT-6.2 Sol medium。预算基准来自各任务中这个配置的平均花费。换题库、覆盖范围或计费条件，选择就会变化。分享链接包含设置，不包含本地授权数据。
 
-## 怎么读数据
+## 📊 怎么读数据
 
 - [Codex Radar 与 VulcanBench](data/core.md) 与 [Bug Hunt Bench](data/bughunt.md)、[Agents’ Last Exam](data/ale.md) 和 [AI BENCHY](data/reason.md) 共用 10 个配置校准。任务环境不同，五榜留一误差为 13.33 至 23.33 个百分位。Sol 五档在 VulcanBench 都通过 23 项任务和 231 项隐藏检查，能力轴只保留代码质量。ultra 的四题对照没有完整子代理费用。
 - [LiveBench 与 Terminal-Bench](data/global.md) 缺同条件 Sol medium，保留单榜美元。[Vals AI](data/vals.md) 的六个分项可分别查看。计量不全的九条记录保留成绩，暂停费用对比。字节跳动缺少可比记录。未标费用细项均为未知。
@@ -32,7 +38,7 @@ AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence In
 
 一个配置花费不高于另一配置，得分不低于对方，且至少一项更优，就支配对方。完全重合的点全部保留。拐点取归一化对数成本和得分平面上高于端点连线最远的点。详见[计算方法](METHOD.md)和[逐机构剔除与扰动复算](docs/audit.json)。
 
-## 本地复现
+## 🛠 本地复现
 
 使用 Node.js 24 和 pnpm 10.30.3，在仓库根目录执行以下命令。
 

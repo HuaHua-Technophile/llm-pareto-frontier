@@ -1,27 +1,33 @@
+![LLM Pareto Frontier](docs/banner.svg)
+
 # LLM Pareto Frontier
 
-**English** · [简体中文](README.zh-CN.md) · [Live demo](https://huahua-technophile.github.io/llm-pareto-frontier/) · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
+🌐 [简体中文](README.zh-CN.md) · **English** · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-Which model and reasoning effort fit your workload and budget? This interactive AI model comparison plots LLM benchmark scores against cost per task. Compare GPT settings on one chart and international models on another. The interface is in Simplified Chinese.
+[🚀 Live demo](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en) · [Global models](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=en) · [⬇ Download offline HTML](https://huahua-technophile.github.io/llm-pareto-frontier/llm-pareto-frontier.html) · [Sources](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en#sources)
+
+**v1.2.0** · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
+
+Which model and reasoning effort fit your workload and budget? This interactive AI model comparison plots LLM benchmark scores against cost per task. Compare GPT settings on one chart and international models on another. The site and offline file support seven languages.
 
 ![GPT composite comparison in the Chinese interface](docs/preview.png)
 
-**15 December 2026 snapshot.** No configuration qualifies for the formal frontier. The [GPT](https://huahua-technophile.github.io/llm-pareto-frontier/) and [global](https://huahua-technophile.github.io/llm-pareto-frontier/global.html) pages both start with the composite benchmark and relative cost. Each page shows one chart. The multi-source filter initially retains only GPT configurations in this snapshot. Use the global page’s single-source option to see other providers. The offline page runs locally in a modern browser.
+**15 December 2026 snapshot.** No configuration qualifies for the formal frontier. The [GPT](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en) and [global](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=en) pages both start with the composite benchmark and relative cost. Each page shows one chart. The multi-source filter initially retains only GPT configurations in this snapshot. Use the global page’s single-source option to see other providers. The offline page runs locally in a modern browser.
 
-## New in v1.1
+## ✨ New in v1.1
 
-[Artificial Analysis comparison](https://huahua-technophile.github.io/llm-pareto-frontier/#aa) · [50 source reviews](https://huahua-technophile.github.io/llm-pareto-frontier/#sources)
+[Artificial Analysis comparison](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en#aa) · [50 source reviews](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en#sources)
 
-The app includes 380 observations across 19 task suites, 25 quarantined results and a separate comparison of 12 published Artificial Analysis configurations. Of 111 ordinary configurations, 56 have exploratory coordinates. By default 20 qualify for the multi-source view. Uncheck 综合限多源 to inspect the rest. Single-source results can exaggerate apparent value when other tasks are missing.
+The app includes 380 observations across 19 task suites, 25 quarantined results and a separate comparison of 12 published Artificial Analysis configurations. Of 111 ordinary configurations, 56 have exploratory coordinates. By default 20 qualify for the multi-source view. Uncheck **Multiple sources only** to inspect the rest. Single-source results can exaggerate apparent value when other tasks are missing.
 
-## Try a decision
+## 🎯 Try a decision
 
 1. Select Radar 4 with a 1× budget. The reference is GPT-6.2 Sol medium on those four tasks. Switch to VB v4 to inspect coding performance against its own reference.
-2. In the top toolbar select **编程开发**. This requests 70% coding and 30% agent work. A model with only coding evidence covers 70% of the request. Any score based on that subset is exploratory.
-3. Choose **综合** in either chart for cross-suite evidence. For the 70/30 preset, Sol and Terra have both software engineering and agent evidence. The cost mix may follow ability or use independent inputs. Disable a source to refit calibration. Clear an axis to suspend it. Ordinary model filters affect the candidate set only.
-4. Check the task count, effective shares and missing evidence before accepting a budget result. Save your weights or use **分享配置** to reproduce the view with the same snapshot.
+2. In the top toolbar select **Coding**. This requests 70% coding and 30% agent work. A model with only coding evidence covers 70% of the request. Any score based on that subset is exploratory.
+3. Choose **Composite** in either chart for cross-suite evidence. For the 70/30 preset, Sol and Terra have both software engineering and agent evidence. The cost mix may follow ability or use independent inputs. Disable a source to refit calibration. Clear an axis to suspend it. Ordinary model filters affect the candidate set only.
+4. Check the task count, effective shares and missing evidence before accepting a budget result. Save your weights or use **Share settings** to reproduce the view with the same snapshot.
 
-## What the axes measure
+## 📊 What the axes measure
 
 Single benchmarks retain their native 0–100 scores. For eligible cross-evaluator comparisons we map scores to midrank percentiles on a shared configuration set. Within each domain, evaluator and benchmark weights determine the domain score. The capability index is the weighted mean of domain scores. It cannot predict a success rate.
 
@@ -31,14 +37,14 @@ A point dominates another if it costs no more and scores at least as high, with 
 
 Formal admission requires full selected coverage, verified measurements, at most 25% capability weight per evaluator, at most 10% per question bank and two independent cost sources, among other [quality gates](METHOD.md). Read the [sensitivity audit](docs/audit.json) for source exclusions, concentration, budget choices and rank comparisons.
 
-## Data and limits
+## 📚 Data and limits
 
 - [Coding and visual tasks](data/core.md) cover VulcanBench Frontier v4 code quality and Codex Radar's four-task round. The current combined comparison uses 10 common settings across five independent boards. Each task keeps its own run environment. Unknown subagent charges limit ultra to a small separate comparison.
 - [Global evidence](data/global.md) covers seven LiveBench suites and Terminal-Bench 4.1. Both lack the medium reference. ByteDance lacks matching cost and quality data in this release.
 - [Bug Hunt Bench](data/bughunt.md), [Agents' Last Exam](data/ale.md) and [AI BENCHY](data/reason.md) add coding, agent and mixed-task evidence. [Vals AI](data/vals.md) contributes six independent task views from one publisher.
 - [Source permissions](DATA.md) explain the separate Artificial Analysis Intelligence Index v5.0.2 comparison. The public AA reference does not enter custom domain weights. Compare four axis combinations on eight matched model-effort labels in the sensitivity panel.
 
-## Reproduce v1.2.0
+## 🛠 Reproduce v1.2.0
 
 Use Node.js 24 and pnpm 10.30.3 in a checkout of this release. The build reads checked-in data and has no runtime dependencies.
 

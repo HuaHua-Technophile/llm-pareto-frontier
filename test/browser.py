@@ -120,4 +120,15 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     if not online:
         assert not any(s.startswith("http") for s in requests)
     print("Presets, toggles, zero weights, filters, share, refresh, imports, exports, audit OK")
+    snapshot = js("JSON.stringify(state)")
+    for lang in ['en', 'es', 'pt', 'fr', 'ja', 'ru', 'zh-CN']:
+        page.select_option('#language', lang)
+        assert js('document.documentElement.lang') == lang
+        assert js('JSON.stringify(state)') == snapshot
+        assert js("document.querySelector('#toolbar select').value === state.preset")
+        assert js("views[1].eligible.length === 3")
+        if lang not in ('ja', 'zh-CN'):
+            assert not js("/[一-龥]/.test(document.querySelector('main').innerText)")
+    assert not errors, errors
+    print("All seven languages preserved the active model comparison")
     browser.close()

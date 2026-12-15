@@ -10,7 +10,7 @@ const fmt = (v, n = 2) => (Number.isFinite(v) ? v.toFixed(n) : '—'),
 const money = (v, p) => (v.usd ? '$' + fmt(p.cost, 3) : fmt(p.cost, 3) + '×')
 const names = (ps) => ps.map((p) => esc(p.id)).join('、') || '—'
 const opts = (values, value) =>
-  values.map((k) => '<option ' + (value === k ? 'selected' : '') + '>' + esc(k) + '</option>').join('')
+  values.map((k) => '<option value="' + esc(k) + '" ' + (value === k ? 'selected' : '') + '>' + esc(k) + '</option>').join('')
 const btn = (label, action, on = false) =>
   '<button class="action ' + (on ? 'on' : '') + '" onclick="' + action + '">' + esc(label) + '</button>'
 const source = (r) =>
@@ -56,7 +56,7 @@ try {
     state = restore(config, rows)
     if (location.hash.startsWith('#s=') && state.tab === 1 && pageId === 0) {
       if (standalone) pageId = 1
-      else location.replace('./global.html' + location.hash)
+      else location.replace('./global.html' + languageQuery() + location.hash)
     }
   }
 } catch {
@@ -73,10 +73,10 @@ function save(name, data) {
 }
 function downloadData(format) {
   if (views.some((v, i) => v.aa && state.tab === i)) {
-    alert('AA 引用图可导出署名 PNG。导出 CSV 或 JSON 前请切换到其他任务。')
+    alert(translate('AA 引用图可导出署名 PNG。导出 CSV 或 JSON 前请切换到其他任务。'))
     return
   }
-  if (rows.some((r) => r.org === 'AA') && !confirm('含授权数据衍生结果。仅限本地使用，请勿公开传播。'))
+  if (rows.some((r) => r.org === 'AA') && !confirm(translate('含授权数据衍生结果。仅限本地使用，请勿公开传播。')))
     return
   const result = views.flatMap((v, i) =>
     !v.aa && state.tab === i
@@ -143,7 +143,7 @@ function toolbar() {
     .map(
       (t, i) =>
         '<a href="' +
-        (standalone ? (i ? '#global' : '#gpt') : routes[i]) +
+        (standalone ? (i ? '#global' : '#gpt') : routes[i] + languageQuery()) +
         '" ' +
         (pageId === i ? 'aria-current="page"' : '') +
         '>' +

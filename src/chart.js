@@ -343,7 +343,7 @@ function exportChart(i) {
     g.fillStyle = css('ink')
     g.font = 'bold 14px sans-serif'
     g.fillText(
-      (i ? '全球' : 'GPT') + '  /  ' + views[i].c.bench + '  ·  ' + state.mode + '  /  2026-12-15',
+      translate((i ? '全球' : 'GPT') + '  /  ' + views[i].c.bench + '  ·  ' + state.mode + '  /  2026-12-15'),
       12,
       22,
     )

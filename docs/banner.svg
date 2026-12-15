@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="title">
+  <title id="title">LLM Pareto Frontier</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#081c2a"/><stop offset="1" stop-color="#0d4345"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="40" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V40" stroke="#8ce7d8" stroke-opacity=".2" fill="none"/>
+    </pattern>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#32e5b8" stop-opacity=".27"/><stop offset="1" stop-color="#32e5b8" stop-opacity="0"/>
+    </linearGradient>
+    <circle id="dot" r="6" fill="#b7ffeb" stroke="#073a3d" stroke-width="3"/>
+  </defs>
+  <rect width="1200" height="260" rx="22" fill="url(#bg)"/>
+  <g font-family="Verdana,Arial,sans-serif">
+    <text x="60" y="72" font-size="17" letter-spacing="5" fill="#65e3c2">MODEL ECONOMICS</text>
+    <text x="56" y="148" font-size="56" font-weight="700" fill="#f4fffc">LLM Pareto Frontier</text>
+    <text x="60" y="202" font-size="21" fill="#b1cecf">Benchmarks　 /　 Reasoning effort　 /　 Cost per task</text>
+  </g>
+  <rect x="720" y="24" width="432" height="211" fill="url(#grid)"/>
+  <path d="M758 198 811 130 882 84 980 55 1123 40V236H758Z" fill="url(#area)"/>
+  <path d="M758 198 811 130 882 84 980 55 1123 40" stroke="#65f1c7" stroke-width="4" fill="none"/>
+  <g fill="#81b6bb" opacity=".7">
+    <circle cx="818" cy="184" r="5"/><circle cx="863" cy="158" r="6"/><circle cx="926" cy="116" r="5"/>
+    <circle cx="965" cy="148" r="4"/><circle cx="1048" cy="97" r="7"/><circle cx="1081" cy="173" r="5"/>
+    <circle cx="1016" cy="200" r="4"/><circle cx="1109" cy="108" r="4"/><circle cx="896" cy="207" r="5"/>
+  </g>
+  <use href="#dot" x="758" y="198"/><use href="#dot" x="811" y="130"/>
+  <use href="#dot" x="980" y="55"/><use href="#dot" x="1123" y="40"/>
+  <circle cx="882" cy="84" r="16" stroke="#ffca69" stroke-width="2" fill="#133d40"/>
+  <circle cx="882" cy="84" r="8" fill="#ffca69"/>
+</svg>

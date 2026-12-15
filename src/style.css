@@ -451,3 +451,7 @@ footer {
     gap: 4px;
   }
 }
+
+header nav, .intro > *, .split > *, .row > *, select { max-width: 100%; min-width: 0; }
+.metrics > *, .intro, summary, button, .weight { overflow-wrap: anywhere; }
+#language { font-weight: 600; }
