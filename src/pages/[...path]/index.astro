@@ -1,0 +1,8 @@
+---
+import Directory from '../../layouts/Directory.astro'
+import { pathList } from '../../platform/catalog'
+export const getStaticPaths = () => pathList()
+const { lang, section, item, route } = Astro.props
+---
+
+<Directory {lang} {section} {item} {route} />

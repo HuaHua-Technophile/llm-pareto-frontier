@@ -4,17 +4,21 @@
 
 🌐 **简体中文** · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 在线使用](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN) · [全球模型](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=zh-CN) · [⬇ 下载离线版](https://huahua-technophile.github.io/llm-pareto-frontier/llm-pareto-frontier.html) · [数据来源](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN#sources)
+[🚀 在线使用](https://pareto.hua31.com/?lang=zh-CN) · [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) · [⬇ 下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [数据来源](https://pareto.hua31.com/?lang=zh-CN#sources)
 
-**v1.2.0** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
+**v2.0.0** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN)
+
+[模型库](https://pareto.hua31.com/models/) · [厂商](https://pareto.hua31.com/providers/) · [评测基准](https://pareto.hua31.com/benchmarks/) · [模型对比](https://pareto.hua31.com/compare/) · [计算方法](https://pareto.hua31.com/methodology/) · [评测报告](https://pareto.hua31.com/reports/)
+
+在排名里搜索模型，点选多个配置对比。手机上可用双指缩放图表。评测报告固定用 1× 预算，调整图表预算只影响当前分析。
 
 写代码、跑 Agent 或做调研时，预算能买到怎样的表现？选一组任务，看看哪些模型在同样花费下得分更高。点选模型就能查到它用了哪个档位、做了多少题。来源链接旁列出了费用涵盖的项目。
 
 ![GPT 系列综合前沿](docs/preview.png)
 
-2026 年 12 月 15 日采集。**正式前沿为空。** 111 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。[GPT 系列](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN) 和 [全球模型](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=zh-CN) 分页展示，首次打开都选「综合」，横轴用费用倍数。当前满足多源条件的配置都来自 OpenAI。全球页可一键查看含单源的其他厂商。
+2026 年 12 月 15 日采集。**正式前沿为空。** 111 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。[GPT 系列](https://pareto.hua31.com/?lang=zh-CN) 和 [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) 分页展示，首次打开都选「综合」，横轴用费用倍数。当前满足多源条件的配置都来自 OpenAI。全球页可一键查看含单源的其他厂商。
 
-[查看 AA 对照](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN#aa) · [逐项审阅 50 个来源和评测](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN#sources)
+[查看 AA 对照](https://pareto.hua31.com/?lang=zh-CN#aa) · [逐项审阅 50 个来源和评测](https://pareto.hua31.com/?lang=zh-CN#sources)
 
 AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence Index v5.0.2。每个配置都能查到原指数和任务均费。与综合结果匹配的八个配置均为 GPT。只看这八个配置时，1× 预算下四种组合都选 Sol medium。换用 AA 的成本或能力，前沿上的其他配置会变。
 
@@ -45,8 +49,9 @@ AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence In
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
+pnpm check
 pnpm report
+pnpm build
 ```
 
 双击 dist/llm-pareto-frontier.html 即可离线运行。站点首页和离线文件来自同一次构建。pnpm report 生成 docs/audit.json。采集脚本使用 Python 3.10 或更高版本，原始链接会更新，复现实验请使用对应版本的 JSON 快照。

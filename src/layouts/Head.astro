@@ -1,0 +1,61 @@
+---
+import { languages, origin, locale, prefix, type Language } from '../platform/copy'
+import '../fonts.css'
+interface Props {
+  lang: Language
+  route: string
+  title: string
+  description: string
+  kind: string
+  parent?: { name: string; url: string }
+}
+const { lang, route, title, description, kind, parent } = Astro.props
+const canonical = origin + prefix(lang) + route
+const crumbs = [
+  { name: 'LLM Pareto Frontier', url: origin + prefix(lang) },
+  ...(parent ? [parent] : []),
+  ...(route ? [{ name: title, url: canonical }] : []),
+]
+const data = {
+  '@context': 'https://schema.org',
+  '@type': kind,
+  name: title,
+  url: canonical,
+  inLanguage: locale(lang),
+  description,
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(({ name, url }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: url,
+    })),
+  },
+}
+const name = title + ' · LLM Pareto Frontier'
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link
+  rel="icon"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230e7665'/%3E%3Cpath d='M6 32L14 14L33 7' stroke='white' fill='none' stroke-width='4'/%3E%3C/svg%3E"
+/>
+<title>{name}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{(Object.keys(languages) as Language[]).map((l) => (
+  <link rel="alternate" hreflang={locale(l)} href={origin + prefix(l) + route} />
+))}
+<link rel="alternate" hreflang="x-default" href={origin + route} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={name} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={origin + 'preview.png'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={name} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={origin + 'preview.png'} />
+<script type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')}></script>

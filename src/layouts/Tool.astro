@@ -1,0 +1,131 @@
+---
+import App from '../ui/App.vue'
+import Head from './Head.astro'
+import { copy, locale, prefix, sections, type Language } from '../platform/copy'
+interface Props {
+  lang: Language
+  page: 0 | 1
+}
+const { lang, page } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const route = page ? 'global.html' : ''
+const t = copy(lang)
+const title = page ? t.global : t.gpt
+---
+
+<!doctype html>
+<html lang={locale(lang)}>
+  <head>
+    <Head {lang} {route} {title} description={title + ' · ' + t.prose[0]} kind="WebPage" />
+  </head>
+  <body style="margin:0">
+    <div style="min-height:100vh">
+      <App client:only="vue" {lang} {page} {base}>
+        <section slot="fallback">
+          <h1>{title} · LLM Pareto Frontier</h1>
+          <p>{t.prose[0]}</p>
+        </section>
+      </App>
+    </div>
+    <footer id="platform-footer" data-base={base}>
+      <nav>
+        <a href={base + prefix(lang)}>{t.gpt}</a>
+        <a href={base + prefix(lang) + 'global.html'}>{t.global}</a>
+        {sections.map((key) => (
+          <a href={base + prefix(lang) + key + '/'}>{t[key]}</a>
+        ))}
+      </nav>
+      <p>{t.prose[2]}</p>
+    </footer>
+    <script>
+      import { copy, origin, locale, prefix, languages, sections, type Language } from '../platform/copy'
+      const root = document.documentElement
+      const footer = document.querySelector<HTMLElement>('#platform-footer')!
+      const all = Object.keys(languages) as Language[]
+      const updateFooter = (state?: { page: number; lang: string }) => {
+        const lang = all.find((l) => locale(l) === (state?.lang ?? root.lang)) ?? 'zh'
+        const current = copy(lang)
+        const href = footer.dataset.base! + prefix(lang)
+        const links = [
+          ['', current.gpt],
+          ['global.html', current.global],
+          ...sections.map((key) => [key + '/', current[key]]),
+        ]
+        footer.querySelectorAll('a').forEach((a, i) => {
+          const [path, label] = links[i]
+          a.href = href + path
+          a.textContent = label
+        })
+        footer.querySelector('p')!.textContent = current.prose[2]
+        const route = (state ? state.page === 1 : location.pathname.endsWith('global.html'))
+          ? 'global.html'
+          : ''
+        const canonical = origin + prefix(lang) + route
+        document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href = canonical
+        document.querySelectorAll<HTMLLinkElement>('link[hreflang]').forEach((link) => {
+          const target = all.find((l) => locale(l) === link.hreflang) ?? 'zh'
+          link.href = origin + prefix(target) + route
+        })
+        const title = route ? current.global : current.gpt
+        const description = title + ' · ' + current.prose[0]
+        document
+          .querySelectorAll<HTMLMetaElement>(
+            'meta[name=description],meta[property="og:description"],meta[name="twitter:description"]',
+          )
+          .forEach((meta) => (meta.content = description))
+        document
+          .querySelectorAll<HTMLMetaElement>('meta[property="og:title"],meta[name="twitter:title"]')
+          .forEach((meta) => (meta.content = title + ' · LLM Pareto Frontier'))
+        document.querySelector<HTMLMetaElement>('meta[property="og:url"]')!.content = canonical
+        const script = document.querySelector<HTMLScriptElement>('script[type="application/ld+json"]')!
+        const schema = JSON.parse(script.textContent!)
+        Object.assign(schema, { url: canonical, name: title, inLanguage: locale(lang), description })
+        schema.breadcrumb.itemListElement = [
+          { '@type': 'ListItem', position: 1, name: 'LLM Pareto Frontier', item: origin + prefix(lang) },
+        ]
+        if (route)
+          schema.breadcrumb.itemListElement.push({
+            '@type': 'ListItem',
+            position: 2,
+            name: title,
+            item: canonical,
+          })
+        script.textContent = JSON.stringify(schema)
+      }
+      window.addEventListener('frontier-route', (e) => updateFooter((e as CustomEvent).detail))
+      new MutationObserver(() => updateFooter()).observe(root, {
+        attributes: true,
+        attributeFilter: ['lang'],
+      })
+      updateFooter()
+    </script>
+  </body>
+</html>
+<style>
+  footer,
+  section {
+    padding: 1.5rem 3vw;
+    font:
+      14px/1.7 'JetBrains Mono',
+      MiSans,
+      monospace;
+    color: inherit;
+  }
+  footer nav {
+    display: flex;
+    gap: 0.5rem 1.2rem;
+    flex-wrap: wrap;
+  }
+  footer a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+  footer p {
+    opacity: 0.8;
+  }
+  @media (max-width: 760px) {
+    footer {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+  }
+</style>

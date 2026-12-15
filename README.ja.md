@@ -4,7 +4,13 @@
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · **日本語** · [Русский](README.ru.md)
 
-[🚀 オンライン版](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja) · [世界のモデル](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=ja) · [⬇ オフライン版 HTML](https://huahua-technophile.github.io/llm-pareto-frontier/llm-pareto-frontier.html) · [出典](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja#sources)
+[🚀 オンライン版](https://pareto.hua31.com/ja/?lang=ja) · [世界のモデル](https://pareto.hua31.com/ja/global.html?lang=ja) · [⬇ オフライン版 HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [出典](https://pareto.hua31.com/ja/?lang=ja#sources)
+
+**v2.0.0** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja)
+
+[モデル](https://pareto.hua31.com/ja/models/) · [提供元](https://pareto.hua31.com/ja/providers/) · [ベンチマーク](https://pareto.hua31.com/ja/benchmarks/) · [比較](https://pareto.hua31.com/ja/compare/) · [計算方法](https://pareto.hua31.com/ja/methodology/) · [評価レポート](https://pareto.hua31.com/ja/reports/)
+
+ランキングからモデルを検索し、複数の設定を選んで比較できます。スマートフォンでは指2本でグラフを拡大できます。公開レポートの予算は1倍で固定しており、グラフの予算変更は手元の分析にだけ反映されます。
 
 どのモデルと推論レベルがあなたのワークロードと予算に適合しますか?このインタラクティブな AI モデルの比較では、LLM ベンチマーク スコアをタスクあたりのコストに対してプロットします。あるチャートで GPT 設定を比較し、別のチャートで国際モデルを比較します。 Web サイトとオフライン ファイルは 7 つの言語をサポートしています。
 
@@ -14,7 +20,7 @@
 
 ## ✨ v1.1 の新機能
 
-[Artificial Analysis](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja#aa) · [50 件のソースレビュー](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja#sources)
+[Artificial Analysis](https://pareto.hua31.com/ja/?lang=ja#aa) · [50 件のソースレビュー](https://pareto.hua31.com/ja/?lang=ja#sources)
 
 このアプリには、19 のタスク スイートにわたる 380 の観察結果、25 の隔離された結果、および 12 の公開されたArtificial Analysis構成の個別の比較が含まれています。 111 の通常の構成のうち、56 に探索座標があります。デフォルトでは、20 がマルチソース ビューの対象となります。マルチソース フィルターのチェックを外して残りを検査します。他のタスクが欠けている場合、単一ソースの結果は見かけの価値を誇張する可能性があります。
 
@@ -42,15 +48,16 @@
 - Bug Hunt Bench、Agents' Last Exam、AI BENCHY により、コーディング、エージェントおよび混合タスクの証拠が追加されます。 Vals AI は、1 つのパブリッシャーから 6 つの独立したタスク ビューを提供します。 [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - ソース権限では、Artificial Analysis Intelligence Index v5.0.2 の個別の比較について説明します。パブリック AA リファレンスには、カスタム ドメインの重みが入力されません。感度パネル内の 8 つの一致するモデルエフォート ラベルで 4 つの軸の組み合わせを比較します。 [DATA.md](DATA.md)
 
-## 🛠 v1.2.0 を再現します
+## 🛠 v2.0.0 を再現します
 
-このリリースのチェックアウトでは、Node.js 24 および pnpm 10.30.3 を使用します。ビルドはチェックインされたデータを読み取り、実行時の依存関係はありません。
+Node.js 24 と pnpm 10.30.3 を使います。オフライン版にはリポジトリ内のデータ、アプリ、フォントが含まれます。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
+pnpm check
 pnpm report
+pnpm build
 ```
 
 `dist/llm-pareto-frontier.html`を直接開きます。このサイトは、別個の GPT ページとグローバル HTML ページを構築します。単一のオフライン ファイルはローカル ハッシュ ナビゲーションを使用します。テストには、キャリブレーション、重み付け、コスト、優位性、および予算の選択の独立した再計算が含まれます。レポートには「docs/audit.json」が書き込まれます。新しいデータカットの場合は、Python 3.10 以降を使用して収集および確認の手順に従います。ライブ ソースは公開後に変更される可能性があります。 [CONTRIBUTING.md](CONTRIBUTING.md)

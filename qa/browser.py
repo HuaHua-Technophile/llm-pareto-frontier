@@ -1,0 +1,457 @@
+"""uv run --with playwright python qa/browser.py [https://host/base/]"""
+
+from pathlib import Path
+import sys
+import json
+from urllib.parse import unquote
+import tempfile
+from playwright.sync_api import sync_playwright
+
+LANGS = ["zh-CN", "en", "es", "pt", "fr", "ja", "ru"]
+THEMES = ["light", "dark", "oled", "system"]
+WIDTHS = [
+    (360, 800),
+    (390, 844),
+    (768, 1024),
+    (1440, 900),
+    (1920, 1080),
+    (2560, 1440),
+    (3840, 2160),
+]
+OUT = Path(tempfile.mkdtemp(prefix="pareto-check-"))
+URL = (
+    sys.argv[1]
+    if len(sys.argv) > 1
+    else Path("dist/llm-pareto-frontier.html").resolve().as_uri()
+)
+OFFLINE = URL.startswith("file:")
+
+
+# Playwright's string-based waiting helper uses eval for repeated checks.
+# Evaluate each predicate via CDP without bypassing the offline CSP.
+def wait_until_true(page, expression):
+    for _ in range(120):
+        if page.evaluate(expression):
+            return
+        page.wait_for_timeout(100)
+    raise AssertionError(expression)
+
+
+def monitor(page):
+    failures = []
+    page.on("pageerror", lambda e: failures.append(str(e)))
+    page.on("console", lambda m: failures.append(m.text) if m.type == "error" else None)
+    page.on("requestfailed", lambda r: failures.append((r.url[:200], r.failure)))
+    page.on(
+        "response",
+        lambda r: failures.append((r.url[:200], r.status)) if r.status >= 400 else None,
+    )
+    if OFFLINE:
+        page.context.set_offline(True)
+        page.on(
+            "request",
+            lambda r: (
+                failures.append(r.url[:200])
+                if r.url.startswith(("http", "ws"))
+                else None
+            ),
+        )
+    page.set_default_timeout(12000)
+    return failures
+
+
+def open_chart(page):
+    page.goto(URL, timeout=60000)
+    page.wait_for_selector(".plot svg")
+    page.evaluate("document.fonts.ready")
+    wait_until_true(page, "Number(document.querySelector('.plot').dataset.gridY)>0")
+
+
+def fonts(page):
+    session = page.context.new_cdp_session(page)
+    session.send("DOM.enable")
+    session.send("CSS.enable")
+    doc = session.send("DOM.getDocument")["root"]["nodeId"]
+    nodes = session.send(
+        "DOM.querySelectorAll", dict(nodeId=doc, selector=".plot svg text")
+    )["nodeIds"]
+    rendered = [
+        font
+        for node in nodes
+        for font in session.send("CSS.getPlatformFontsForNode", dict(nodeId=node))[
+            "fonts"
+        ]
+    ]
+    print("Chart fonts", set(f["familyName"] for f in rendered))
+    assert any(
+        f["familyName"].startswith("JetBrains Mono") and f["isCustomFont"]
+        for f in rendered
+    )
+    assert any(
+        f["familyName"].startswith("MiSans") and f["isCustomFont"] for f in rendered
+    )
+    session.detach()
+
+
+def matrix(browser):
+    page = browser.new_page(viewport=dict(width=1440, height=900))
+    failures = monitor(page)
+    open_chart(page)
+    page.wait_for_timeout(450)
+    print(
+        "Timing",
+        page.evaluate("""({
+      fcp: performance.getEntriesByName('first-contentful-paint')[0].startTime,
+      navigation:performance.getEntriesByType('navigation')[0].loadEventEnd,
+      requests:performance.getEntriesByType('resource').length
+    })"""),
+    )
+    fonts(page)
+    for i, (w, h) in enumerate(WIDTHS):
+        page.set_viewport_size(dict(width=w, height=h))
+        page.wait_for_timeout(300)
+        grids = []
+        for j, lang in enumerate(LANGS):
+            page.select_option("#language", lang)
+            page.select_option("#theme", THEMES[(i + j) % 4])
+            page.wait_for_timeout(230)
+            result = page.evaluate("""() => {
+              const p=document.querySelector('.plot'),r=p.getBoundingClientRect()
+              return {left:r.x,right:r.right,height:r.height,y:r.y+Number(p.dataset.gridY),
+                width:Math.max(document.body.scrollWidth,document.documentElement.scrollWidth),
+                lang:document.documentElement.lang,theme:document.querySelector('#theme').value,
+                count:views[state.tab].eligible.length}
+            }""")
+            if j == 0 or w == 390:
+                page.screenshot(path=str(OUT / f"{w}-{lang}.png"))
+            assert (
+                result["count"] == 20
+                and result["lang"] == lang
+                and result["theme"] == THEMES[(i + j) % 4]
+            ), result
+            assert (
+                result["width"] <= w and 0 <= result["left"] < result["right"] <= w + 1
+            ), result
+            assert 0 < result["y"] < 400 and result["height"] >= 240, result
+            grids.append(round(result["y"]))
+            assert not failures, failures
+        print(w, grids, flush=True)
+    page.close()
+
+
+def touch(browser):
+    page = browser.new_page(
+        viewport=dict(width=390, height=844),
+        has_touch=True,
+        is_mobile=True,
+        device_scale_factor=2,
+        reduced_motion="reduce",
+    )
+    failures = monitor(page)
+    open_chart(page)
+    page.wait_for_timeout(500)
+    assert "Ctrl" not in page.locator("body").inner_text()
+    session = page.context.new_cdp_session(page)
+    box = page.locator(".plot").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+
+    def pinch(kind, gap):
+        session.send(
+            "Input.dispatchTouchEvent",
+            dict(
+                type=kind,
+                touchPoints=[
+                    dict(x=x + i * gap, y=y + i * gap, id=i + 2) for i in (-1, 1)
+                ]
+                if gap
+                else [],
+            ),
+        )
+
+    def points():
+        return page.evaluate(
+            """[...document.querySelectorAll('[data-point]')].map(e=>[e.dataset.x,e.dataset.y])"""
+        )
+
+    before = points()
+    pinch("touchStart", 20)
+    for delta in range(25, 90, 5):
+        pinch("touchMove", delta)
+        page.wait_for_timeout(18)
+    pinch("touchEnd", 0)
+    page.wait_for_timeout(350)
+    assert before and before != points(), "Touch zoom did not move points"
+    page.locator("[data-action=reset]").tap()
+    page.wait_for_timeout(450)
+    assert before == points()
+    px, py = map(float, before[0])
+    page.touchscreen.tap(box["x"] + px, box["y"] + py)
+    page.wait_for_timeout(300)
+    first = page.locator("button[data-point]").first
+    if page.locator(".choices").count():
+        point = first.get_attribute("data-point")
+        page.locator(f'.choices button[data-id="{point}"]').tap()
+    assert first.get_attribute("aria-pressed") == "true"
+    assert page.locator("#selection table tbody tr").count() == 1
+    page.screenshot(path=str(OUT / "touch.png"))
+    page.locator("#rank > summary").tap()
+    page.wait_for_selector("#rank table")
+    table = page.locator("#rank table")
+    original = table.locator("tbody td").first.bounding_box()["x"]
+    assert 390 < table.bounding_box()["width"] <= 1800
+    page.locator("#rank .scroll").evaluate("el=>el.scrollLeft=500")
+    assert page.locator("#rank .scroll").evaluate("el=>el.scrollLeft") > 0
+    assert abs(table.locator("tbody td").first.bounding_box()["x"] - original) < 1
+    page.locator("#rank .scroll").evaluate("el=>el.scrollLeft=0")
+    table.locator("tbody tr:first-child button[aria-expanded]").tap()
+    assert table.locator("tr.expanded dd").count() > 1
+    page.locator("#rank .columns > summary").tap()
+    count = table.locator("thead th").count()
+    page.locator("#rank .columns .el-checkbox").first.tap()
+    assert table.locator("thead th").count() == count - 1
+    assert not failures, failures
+    page.close()
+
+
+def interactions(browser):
+    page = browser.new_page(viewport=dict(width=1440, height=900))
+    failures = monitor(page)
+    open_chart(page)
+    page.wait_for_timeout(600)
+
+    def positions():
+        return page.evaluate(
+            """[...document.querySelectorAll('button[data-point]')].map(e=>[+e.dataset.x,+e.dataset.y])"""
+        )
+
+    def action(name):
+        page.locator(f'[data-action="{name}"]').click()
+        page.wait_for_timeout(300)
+
+    def xy(x, y):
+        box = page.locator(".plot").bounding_box()
+        return box["x"] + x, box["y"] + y
+
+    initial = positions()
+    assert len(initial) == 20
+    first = page.locator("button[data-point]").first
+    first.focus()
+    first.press("Enter")
+    assert first.get_attribute("aria-pressed") == "true"
+    first.press("Space")
+    assert first.get_attribute("aria-pressed") == "false"
+    action("zoom-in")
+    assert initial != positions()
+    action("reset")
+    assert initial == positions()
+    box = page.locator(".plot").bounding_box()
+    x, y = xy(box["width"] / 2, box["height"] / 2)
+    page.mouse.move(x, y)
+    page.keyboard.down("Control")
+    page.mouse.wheel(0, -130)
+    page.keyboard.up("Control")
+    page.wait_for_timeout(300)
+    zoomed = positions()
+    assert initial != zoomed
+    # Leave room for an 80px drag without hitting the axis boundary.
+    action("zoom-in")
+    zoomed = positions()
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 80, y + 40, steps=12)
+    page.mouse.up()
+    page.wait_for_timeout(300)
+    assert zoomed != positions()
+    assert abs(positions()[0][0] - zoomed[0][0] - 80) < 2
+    action("reset")
+    action("full")
+    assert page.locator(".frontier-chart").bounding_box()["width"] >= 1438
+    action("full")
+    action("brush")
+    px, py = positions()[0]
+    page.mouse.move(*xy(px - 8, py - 8))
+    page.mouse.down()
+    page.mouse.move(*xy(px + 8, py + 8), steps=10)
+    page.mouse.up()
+    page.wait_for_timeout(300)
+    assert first.get_attribute("aria-pressed") == "true"
+    page.click("#tabs a:nth-child(2)")
+    page.wait_for_selector("#plot1 svg")
+    fixture = [
+        dict(
+            model="QA " + name,
+            effort="high",
+            id=f"QA {name} · high",
+            org="AA",
+            vendor="Synthetic",
+            region="QA",
+            bench="AA synthetic",
+            domain="code",
+            n=10,
+            score=70 if name == "three" else 50,
+            usd=2 if name == "three" else 1,
+            repeats=1,
+            url="https://artificialanalysis.ai/",
+        )
+        for name in ("one", "two", "three")
+    ]
+    page.click("#weights-open")
+    with page.expect_file_chooser() as fc:
+        page.get_by_text("导入授权 AA", exact=True).click()
+    fc.value.set_files(
+        dict(
+            name="synthetic.json",
+            mimeType="application/json",
+            buffer=json.dumps(fixture).encode(),
+        )
+    )
+    wait_until_true(page, "state.w.ab['AA synthetic']===100")
+    page.locator(".el-drawer__close-btn:visible").click()
+    page.wait_for_selector(".el-drawer:visible", state="hidden")
+    page.locator('.el-select:has([aria-label="任务基准"]):visible').first.click()
+    page.locator(".el-select-dropdown__item:visible").get_by_text(
+        "AA synthetic", exact=True
+    ).click()
+    page.wait_for_selector("button[data-point]", state="attached")
+    page.wait_for_timeout(400)
+    _, a, b = positions()
+    assert a == b
+    page.mouse.click(*xy(*a))
+    choices = page.locator(".choices button[data-id]")
+    assert choices.count() == 2
+    for item in fixture[:2]:
+        page.locator(f'.choices button[data-id="{item["id"]}"]').click()
+        assert (
+            page.locator(f'button[data-point="{item["id"]}"]').get_attribute(
+                "aria-pressed"
+            )
+            == "true"
+        )
+    page.click("#share")
+    link = unquote(page.locator("textarea").input_value())
+    stored = page.evaluate("JSON.stringify(localStorage)")
+    for private in ("AA synthetic", "QA one", "QA two", "QA three", "Synthetic"):
+        assert private not in link and private not in stored, private
+    assert json.loads(link.split("#s=")[1])["selected"] == []
+    assert not failures, failures
+    print(
+        "Mouse zoom, pan, brush, keyboard, fullscreen and coincident imported points OK",
+        flush=True,
+    )
+    page.close()
+
+
+def appearance(browser):
+    page = browser.new_page(viewport=dict(width=1440, height=900))
+    failures = monitor(page)
+    open_chart(page)
+    page.select_option("#theme", "system")
+    for mode in ["dark", "light"]:
+        page.emulate_media(color_scheme=mode)
+        wait_until_true(
+            page, f"document.body.className==='{mode}' && state.theme==='{mode}'"
+        )
+    page.click("#filters")
+    colors = page.locator(".el-drawer input[type=color]")
+    for i, value in enumerate(["#7c3aed", "#e8eeff"]):
+        colors.nth(i).evaluate(
+            """(el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}""",
+            value,
+        )
+    page.locator(".el-drawer__close-btn:visible").click()
+    for iteration in range(2):
+        wait_until_true(
+            page,
+            "getComputedStyle(document.body).getPropertyValue('--accent').trim()==='#7c3aed'",
+        )
+        wait_until_true(
+            page,
+            "getComputedStyle(document.body).getPropertyValue('--custom').trim()==='#e8eeff'",
+        )
+        wait_until_true(page, "document.querySelector('#theme').value==='system'")
+        if not iteration:
+            page.wait_for_timeout(900)
+            page.reload(timeout=60000)
+            page.wait_for_selector(".plot svg")
+    assert not failures, failures
+    page.close()
+
+
+def optics(browser, fallback=False):
+    page = browser.new_page(viewport=dict(width=1440, height=900))
+    failures = monitor(page)
+    open_chart(page)
+    page.wait_for_timeout(650)
+    if fallback:
+        assert page.evaluate(
+            "document.documentElement.dataset.optics==='frost' && !document.querySelector('.hh-lens')"
+        )
+        page.close()
+        return
+    wait_until_true(page, "document.documentElement.dataset.optics==='liquid'")
+
+    def check(name):
+        page.wait_for_timeout(450)
+        geometry = page.evaluate("""()=>{
+          const rects=selector=>[...document.querySelectorAll(selector)].filter(e=>e.offsetWidth).map(e=>{
+            const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})
+          return {a:rects('.lens'),b:rects('.hh-lens'),mode:document.documentElement.dataset.optics,
+           canvases:document.querySelectorAll('canvas').length}
+        }""")
+        assert geometry["mode"] == "liquid", geometry
+        assert geometry["a"] and len(geometry["a"]) == len(geometry["b"]), geometry
+        delta = max(
+            abs(x - y)
+            for a, b in zip(geometry["a"], geometry["b"])
+            for x, y in zip(a, b)
+        )
+        assert delta < 1.1, (name, geometry)
+        page.screenshot(path=str(OUT / (name + ".png")))
+        print(name, geometry["canvases"], delta, flush=True)
+        return geometry["canvases"]
+
+    count = check("glass")
+    for i, scroll in enumerate([280, 1400, 0]):
+        page.evaluate(f"scrollTo(0,{scroll})")
+        assert check("scroll" + str(i)) == count
+    page.evaluate("document.documentElement.style.zoom='125%'")
+    page.evaluate("window.dispatchEvent(new Event('resize'))")
+    check("zoom")
+    page.evaluate("document.documentElement.style.zoom=''")
+    page.set_viewport_size(dict(width=390, height=844))
+    check("portrait")
+    page.set_viewport_size(dict(width=844, height=390))
+    check("landscape")
+    page.set_viewport_size(dict(width=1440, height=900))
+    for t in ["dark", "oled", "light"]:
+        page.select_option("#theme", t)
+        assert check("glass" + t) == count
+    page.emulate_media(reduced_motion="reduce")
+    wait_until_true(
+        page,
+        "document.documentElement.dataset.optics==='frost' && !document.querySelector('.hh-lens')",
+    )
+    page.emulate_media(reduced_motion="no-preference")
+    wait_until_true(page, "document.documentElement.dataset.optics==='liquid'")
+    assert check("resume") == count
+    assert not failures, failures
+    page.close()
+
+
+if __name__ == "__main__":
+    print(URL, OUT, flush=True)
+    with sync_playwright() as pw:
+        chrome = pw.chromium.launch(channel="chrome")
+        matrix(chrome)
+        appearance(chrome)
+        interactions(chrome)
+        touch(chrome)
+        chrome.close()
+        accelerated = pw.chromium.launch(
+            channel="chrome", args=["--enable-unsafe-swiftshader"]
+        )
+        optics(accelerated)
+        accelerated.close()
+        fallback = pw.chromium.launch(channel="chrome", args=["--disable-webgl"])
+        optics(fallback, True)
+        fallback.close()

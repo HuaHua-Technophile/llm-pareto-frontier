@@ -4,7 +4,13 @@
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · **Русский**
 
-[🚀 Открыть сайт](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru) · [Модели мира](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=ru) · [⬇ Автономный HTML](https://huahua-technophile.github.io/llm-pareto-frontier/llm-pareto-frontier.html) · [Источники](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru#sources)
+[🚀 Открыть сайт](https://pareto.hua31.com/ru/?lang=ru) · [Модели мира](https://pareto.hua31.com/ru/global.html?lang=ru) · [⬇ Автономный HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [Источники](https://pareto.hua31.com/ru/?lang=ru#sources)
+
+**v2.0.0** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru)
+
+[Модели](https://pareto.hua31.com/ru/models/) · [Поставщики](https://pareto.hua31.com/ru/providers/) · [Тесты](https://pareto.hua31.com/ru/benchmarks/) · [Сравнение](https://pareto.hua31.com/ru/compare/) · [Методика](https://pareto.hua31.com/ru/methodology/) · [Отчёты](https://pareto.hua31.com/ru/reports/)
+
+Найдите модель в рейтинге и выберите несколько конфигураций для сравнения. На телефоне меняйте масштаб двумя пальцами. В отчёте бюджет зафиксирован на уровне 1×. Изменения на графике влияют только на ваш анализ.
 
 Какая модель и рассуждения соответствуют вашей рабочей нагрузке и бюджету? В этом интерактивном сравнении моделей искусственного интеллекта результаты тестов LLM сравниваются с затратами на выполнение задачи. Сравните настройки GPT на одной диаграмме и международные модели на другой. Веб-сайт и офлайн-файл поддерживают семь языков.
 
@@ -14,7 +20,7 @@
 
 ## ✨ Новое в версии 1.1
 
-[Artificial Analysis](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru#aa) · [50 отзывов об источниках](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru#sources)
+[Artificial Analysis](https://pareto.hua31.com/ru/?lang=ru#aa) · [50 отзывов об источниках](https://pareto.hua31.com/ru/?lang=ru#sources)
 
 Приложение включает в себя 380 наблюдений по 19 наборам задач, 25 результатов, помещенных в карантин, и отдельное сравнение 12 опубликованных конфигураций Artificial Analysis. Из 111 обычных конфигураций 56 имеют исследовательские координаты. По умолчанию 20 подходят для просмотра с несколькими источниками. Снимите флажок с фильтра нескольких источников, чтобы проверить остальные. Результаты из одного источника могут преувеличивать очевидную ценность, когда другие задачи отсутствуют.
 
@@ -42,15 +48,16 @@
 - Bug Hunt Bench, Agents' Last Exam и AI BENCHY добавляют доказательства кодирования, агентов и смешанных задач. Vals AI предоставляет шесть независимых представлений задач от одного издателя. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - Разрешения источника объясняют отдельное сравнение индекса Artificial Analysis интеллекта v5.0.2. В общедоступной ссылке AA не указаны веса пользовательского домена. Сравните четыре комбинации осей на восьми совпадающих метках модели и усилий на панели чувствительности. [DATA.md](DATA.md)
 
-## 🛠 Воспроизвести v1.2.0
+## 🛠 Воспроизвести v2.0.0
 
-Используйте Node.js 24 и pnpm 10.30.3 при проверке этого выпуска. Сборка считывает зарегистрированные данные и не имеет зависимостей во время выполнения.
+Используйте Node.js 24 и pnpm 10.30.3. Сборка включает данные из репозитория, приложение и шрифты для автономной работы.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
+pnpm check
 pnpm report
+pnpm build
 ```
 
 Откройте `dist/llm-pareto-frontier.html` напрямую. Сайт создает отдельные страницы GPT и глобальные HTML-страницы. В отдельном автономном файле используется локальная хэш-навигация. Тесты включают в себя независимый перерасчет калибровки, весов, стоимости, доминирования и выбора бюджета. В отчете пишется `docs/audit.json`. Для нового разреза данных выполните действия по сбору и проверке с использованием Python 3.10 или более поздней версии. Живые источники могут измениться после публикации. [CONTRIBUTING.md](CONTRIBUTING.md)

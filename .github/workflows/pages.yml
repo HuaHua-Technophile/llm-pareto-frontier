@@ -21,7 +21,10 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm check
       - run: pnpm build
+        env:
+          SITE_BASE: /llm-pareto-frontier/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

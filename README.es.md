@@ -4,7 +4,13 @@
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · **Español** · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 Demo en línea](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=es) · [Modelos globales](https://huahua-technophile.github.io/llm-pareto-frontier/global.html?lang=es) · [⬇ HTML sin conexión](https://huahua-technophile.github.io/llm-pareto-frontier/llm-pareto-frontier.html) · [Fuentes](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=es#sources)
+[🚀 Demo en línea](https://pareto.hua31.com/es/?lang=es) · [Modelos globales](https://pareto.hua31.com/es/global.html?lang=es) · [⬇ HTML sin conexión](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [Fuentes](https://pareto.hua31.com/es/?lang=es#sources)
+
+**v2.0.0** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.0/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=es)
+
+[Modelos](https://pareto.hua31.com/es/models/) · [Proveedores](https://pareto.hua31.com/es/providers/) · [Pruebas](https://pareto.hua31.com/es/benchmarks/) · [Comparar](https://pareto.hua31.com/es/compare/) · [Metodología](https://pareto.hua31.com/es/methodology/) · [Informes](https://pareto.hua31.com/es/reports/)
+
+Busca modelos en la clasificación y selecciona varias configuraciones. En el móvil, usa dos dedos para ampliar el gráfico. El informe usa un presupuesto fijo de 1×. Los cambios de presupuesto solo afectan a tu análisis.
 
 ¿Qué modelo y esfuerzo de razonamiento se ajustan a su carga de trabajo y presupuesto? Esta comparación interactiva de modelos de IA traza las puntuaciones de referencia de LLM frente al costo por tarea. Compare la configuración de GPT en un gráfico y los modelos internacionales en otro. El sitio web y el archivo sin conexión admiten siete idiomas.
 
@@ -14,7 +20,7 @@ Instantánea del 15 de diciembre de 2026. Ninguna configuración califica para l
 
 ## ✨ Nuevo en v1.1
 
-[Artificial Analysis](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=es#aa) · [50 reseñas de fuentes](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=es#sources)
+[Artificial Analysis](https://pareto.hua31.com/es/?lang=es#aa) · [50 reseñas de fuentes](https://pareto.hua31.com/es/?lang=es#sources)
 
 La aplicación incluye 380 observaciones en 19 conjuntos de tareas, 25 resultados en cuarentena y una comparación separada de 12 configuraciones de Artificial Analysis publicadas. De 111 configuraciones ordinarias, 56 tienen coordenadas exploratorias. De forma predeterminada, 20 califican para la vista de fuentes múltiples. Desmarque el filtro de múltiples fuentes para inspeccionar el resto. Los resultados de una única fuente pueden exagerar el valor aparente cuando faltan otras tareas.
 
@@ -42,15 +48,16 @@ La admisión formal requiere una cobertura completa seleccionada, mediciones ver
 - Bug Hunt Bench, Agents' Last Exam y AI BENCHY agregan evidencia de codificación, agentes y tareas mixtas. Vals AI aporta seis vistas de tareas independientes de un editor. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - Los permisos de fuente explican la comparación separada del Índice de Inteligencia de Artificial Analysis v5.0.2. La referencia pública AA no ingresa pesos de dominio personalizados. Compare cuatro combinaciones de ejes en ocho etiquetas de esfuerzo de modelo coincidentes en el panel de sensibilidad. [DATA.md](DATA.md)
 
-## 🛠 Reproducir v1.2.0
+## 🛠 Reproducir v2.0.0
 
-Utilice Node.js 24 y pnpm 10.30.3 al finalizar esta versión. La compilación lee datos registrados y no tiene dependencias de tiempo de ejecución.
+Usa Node.js 24 y pnpm 10.30.3. La compilación incluye los datos del repositorio, la aplicación y las fuentes para trabajar sin conexión.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
+pnpm check
 pnpm report
+pnpm build
 ```
 
 Abra `dist/llm-pareto-frontier.html` directamente. El sitio crea páginas GPT y HTML globales separadas. El único archivo sin conexión utiliza navegación hash local. Las pruebas incluyen un recálculo independiente de calibración, pesos, costos, dominancia y opciones de presupuesto. El informe escribe `docs/audit.json`. Para un nuevo corte de datos, siga los pasos de recopilación y revisión usando Python 3.10 o posterior. Las fuentes en vivo pueden cambiar después de la publicación. [CONTRIBUTING.md](CONTRIBUTING.md)

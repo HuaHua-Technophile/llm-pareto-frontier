@@ -1,0 +1,422 @@
+---
+import Head from './Head.astro'
+import {
+  languages,
+  origin,
+  prefix,
+  locale,
+  copy,
+  sections,
+  repo,
+  type Language,
+  type Section,
+} from '../platform/copy'
+import {
+  rows,
+  snapshot,
+  unique,
+  model,
+  selectors,
+  slug,
+  names,
+  audit,
+  fields,
+  translate,
+  type Group,
+  type Row,
+} from '../platform/catalog'
+import '../platform/directory.css'
+interface Props {
+  lang: Language
+  route: string
+  section: Section
+  item?: string
+}
+const { lang, route, section, item } = Astro.props
+const t = copy(lang)
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const root = base + prefix(lang)
+const link = (key: Group, value: string) => root + key + '/' + slug(value) + '/'
+const title = item ? item + ' · ' + t[section] : t[section]
+const parent = item ? { name: t[section], url: origin + prefix(lang) + section + '/' } : undefined
+const group = section as Group
+const list = item ? rows.filter((r) => selectors[group](r) === item) : rows
+const bench = section === 'benchmarks'
+const showSources = !!item && section !== 'providers'
+const collection = section in selectors
+const indexGroup = section === 'providers' && item ? 'models' : group
+const configs = (data: Row[]) => unique(data.map((r) => r.id)).length
+const count = (label: string, n: number) => label + ' ' + n
+const summary = [
+  count(t.configs, configs(list)),
+  count(t.benchmarks, names('benchmarks', list).length),
+  count(t.sourceCount, unique(list.map((r) => r.org)).length),
+]
+const { baseline, points, budget } = audit
+const intro = collection
+  ? t.prose[1]
+  : section === 'reports'
+    ? t.prose[5]
+    : section === 'methodology'
+      ? t.prose[3]
+      : t.prose[2]
+const description = [title, snapshot, ...(collection ? summary : []), intro].join(' · ')
+const fmt = (v: number | null, scale = 1, suffix = '') =>
+  v == null ? '—' : (v * scale).toLocaleString(locale(lang), { maximumFractionDigits: 3 }) + suffix
+const tr = (key: string) => translate(lang, key)
+const selected =
+  section === 'compare'
+    ? baseline.ranking.map((id) => points.find((p) => p.id === id)!)
+    : points.filter((p) => list.some((r) => r.id === p.id))
+const flags = (id: string) =>
+  [
+    baseline.front.includes(id) && t.front,
+    baseline.knees.includes(id) && t.knee,
+    baseline.best.includes(id) && t.best,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+const kind = collection && !item ? 'CollectionPage' : 'WebPage'
+---
+
+<!doctype html>
+<html lang={locale(lang)}>
+  <head>
+    <Head {lang} {route} {title} {description} {kind} {parent} />
+    <script is:inline>
+      try {
+        const accent = localStorage.getItem('frontier.accent')
+        if (accent && /^#[a-f0-9]{6}$/i.test(accent))
+          document.documentElement.style.setProperty('--accent', accent)
+        const saved = localStorage.getItem('frontier.theme')
+        if (['light', 'dark', 'oled'].includes(saved)) document.documentElement.dataset.theme = saved
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="bar">
+        <a class="logo" href={root}>
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="m3 20 5-10 6-5 7-2" />
+            <circle cx="8" cy="10" r="2" />
+            <circle cx="14" cy="5" r="2" />
+          </svg>
+          LLM Pareto Frontier
+        </a>
+        <a href={root}>{t.gpt}</a>
+        <a href={root + 'global.html'}>{t.global}</a>
+        {sections.map((key) => (
+          <a aria-current={section === key ? 'page' : undefined} href={root + key + '/'}>
+            {t[key]}
+          </a>
+        ))}
+        <details class="lang">
+          <summary>{languages[lang]}</summary>
+          <div>
+            {(Object.keys(languages) as Language[]).map((l) => (
+              <a href={base + prefix(l) + route} lang={locale(l)}>
+                {languages[l]}
+              </a>
+            ))}
+          </div>
+        </details>
+      </nav>
+    </header>
+    <main>
+      <div class="crumb">
+        <a href={root}>LLM Pareto Frontier</a> /{' '}
+        {item && (
+          <>
+            <a href={root + section + '/'}>{t[section]}</a> /{' '}
+          </>
+        )}
+        {item || title}
+      </div>
+      <h1>{item || title}</h1>
+      <div class="stats">
+        <span>
+          {t.updated} · {snapshot}
+        </span>
+        {collection ? (
+          summary.map((s) => <span>{s}</span>)
+        ) : (
+          <>
+            <span>
+              {t.eligible} {baseline.n} / {baseline.total}
+            </span>
+            <span>
+              {t.formal} {baseline.formal}
+            </span>
+          </>
+        )}
+      </div>
+      <p>{intro}</p>
+      {collection && !showSources && (
+        <div class="scroll" tabindex="0" role="region" aria-label={title}>
+          <table class="index">
+            <thead>
+              <tr>
+                <th>{t[indexGroup]}</th>
+                <th>{bench ? t.sourceCount : indexGroup === 'models' ? t.providers : t.models}</th>
+                <th>{t.configs}</th>
+                <th>{bench ? t.domain : t.benchmarks}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {names(indexGroup, list).map((name) => {
+                const related = list.filter((row) => selectors[indexGroup](row) === name)
+                return (
+                  <tr>
+                    <th>
+                      <a href={link(indexGroup, name)}>{name}</a>
+                    </th>
+                    <td>
+                      {bench
+                        ? unique(related.map((r) => r.org)).join(', ')
+                        : indexGroup === 'models'
+                          ? names('providers', related).map((v) => (
+                              <a href={link('providers', v)}>{v}</a>
+                            ))
+                          : names('models', related).length}
+                    </td>
+                    <td>{configs(related)}</td>
+                    <td>
+                      {bench ? (
+                        unique(related.map((r) => tr(fields[r.domain]))).join(', ')
+                      ) : (
+                        <details class="tests">
+                          <summary>{names('benchmarks', related).length}</summary>
+                          {names('benchmarks', related).map((b) => (
+                            <a class="tag" href={link('benchmarks', b)}>
+                              {b}
+                            </a>
+                          ))}
+                        </details>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {(section === 'compare' || (item && section === 'models')) && (
+        <>
+          <h2>{t.default} · GPT-6.2 Sol medium = 1×</h2>
+          {item && <p>{t.prose[2]}</p>}
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+            <table>
+              <thead>
+                <tr>
+                  <th>{t.models}</th>
+                  <th>{t.score}</th>
+                  <th>{t.cost}</th>
+                  <th>
+                    {t.coverage}
+                    <br />
+                    {t.score} / {t.cost}
+                  </th>
+                  <th>{t.grade}</th>
+                  <th>
+                    {t.front} · {budget}×
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {selected.map((p) => (
+                  <tr>
+                    <th>{item ? p.id : <a href={link('models', model(p))}>{p.id}</a>}</th>
+                    <td>{fmt(p.score)}</td>
+                    <td>
+                      {fmt(p.cost, 1, '×')}
+                      {p.estimated && p.cost != null ? ' *' : ''}
+                    </td>
+                    <td>
+                      {fmt(p.aCoverage, 100, '%')} / {fmt(p.cCoverage, 100, '%')}
+                    </td>
+                    <td>{p.grade}</td>
+                    <td>{flags(p.id) || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            * {t.estimates} · <a href={root + 'methodology/'}>{t.methodology}</a>
+          </p>
+        </>
+      )}
+      {showSources && (
+        <>
+          <h2>{t.source}</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+            <table>
+              <thead>
+                <tr>
+                  <th>{t.models}</th>
+                  <th>{t.providers}</th>
+                  <th>{t.benchmarks}</th>
+                  <th>{t.domain}</th>
+                  <th>{t.sample}</th>
+                  {!bench && (
+                    <th>
+                      {t.scope}
+                      <br />
+                      0–100
+                    </th>
+                  )}
+                  <th>{t.source}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((r) => (
+                  <tr>
+                    <th>{bench ? <a href={link('models', model(r))}>{r.id}</a> : r.id}</th>
+                    <td>
+                      <a href={link('providers', r.vendor)}>{r.vendor}</a>
+                    </td>
+                    <td>{bench ? r.version : <a href={link('benchmarks', r.bench)}>{r.bench}</a>}</td>
+                    <td>{tr(fields[r.domain])}</td>
+                    <td>{r.n ?? '—'}</td>
+                    {!bench && <td>{fmt(r.score)}</td>}
+                    <td>
+                      <a href={r.url} rel="external">
+                        {r.org} ↗
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h2>{t.notes}</h2>
+          {unique(list.map((r) => r.notes)).map((note) => (
+            <p>
+              <strong>
+                {names(
+                  'benchmarks',
+                  list.filter((r) => r.notes === note),
+                ).join(' · ')}
+              </strong>{' '}
+              · {tr(note)}
+            </p>
+          ))}
+        </>
+      )}
+      {section === 'methodology' && (
+        <>
+          <h2>{t.default}</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+            <table>
+              <thead>
+                <tr>
+                  <th>{t.domain}</th>
+                  <th>{t.score}</th>
+                  <th>{t.cost}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(Object.keys(audit.w.ability) as (keyof typeof audit.w.ability)[]).map((key) => (
+                  <tr>
+                    <th>{tr(fields[key])}</th>
+                    <td>{audit.w.ability[key]}%</td>
+                    <td>{audit.w.cost[key]}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>{t.prose[2]}</p>
+          <h2>
+            {t.front} · {t.knee}
+          </h2>
+          <p>{t.prose[4]}</p>
+          <a href={repo + 'METHOD.md'}>METHOD.md ↗</a>
+        </>
+      )}
+      {section === 'reports' && (
+        <>
+          <h2>
+            {t.default} · {budget}×
+          </h2>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+            <table>
+              <thead>
+                <tr>
+                  <th>{t.removed}</th>
+                  <th>{t.eligible}</th>
+                  <th>{t.best}</th>
+                  <th>{t.knee}</th>
+                  <th>Jaccard</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[baseline, ...audit.removed.filter((r) => r.name !== 'AA')].map((r) => (
+                  <tr>
+                    <th>{r === baseline ? '∅' : r.name}</th>
+                    <td>{r.n}</td>
+                    <td>{r.best.join(', ') || '—'}</td>
+                    <td>{r.knees.join(', ') || '—'}</td>
+                    <td>{fmt(r.jaccard)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h2>{t.front}</h2>
+          <ol>
+            {baseline.front.map((id) => (
+              <li>
+                <a href={link('models', model(points.find((p) => p.id === id)!))}>{id}</a>
+              </li>
+            ))}
+          </ol>
+          <p>{t.prose[2]}</p>
+          <a href={repo + 'docs/audit.json'}>audit.json ↗</a>
+        </>
+      )}
+      <footer>
+        <h2>{t.related}</h2>
+        <nav>
+          {sections
+            .filter((key) => key !== section || item)
+            .map((key) => (
+              <a href={root + key + '/'}>{t[key]}</a>
+            ))}
+          <a href={repo + 'DATA.md'}>{t.read} ↗</a>
+        </nav>
+        <p>
+          <a href="https://livebench.ai/">LiveBench 2.0 · Abacus.AI</a> /{' '}
+          <a href="https://agents-last-exam.org/leaderboard">ALE 1.1 · UC Berkeley RDI</a> ·{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{' '}
+          <a href={repo + 'data/global.md'}>global.md</a> · <a href={repo + 'data/ale.md'}>ale.md</a>
+        </p>
+        <p>
+          JetBrains Mono / <a href="https://hyperos.mi.com/font/download">MiSans by Xiaomi</a> ·{' '}
+          <a href={import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'licenses.txt'}>Licenses</a>
+        </p>
+      </footer>
+    </main>
+    <script>
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
+        link.addEventListener('click', () => {
+          try {
+            localStorage.setItem('frontier.lang', link.lang)
+          } catch {
+            /* browser storage is optional */
+          }
+        })
+      }
+    </script>
+  </body>
+</html>

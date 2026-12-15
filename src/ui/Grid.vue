@@ -1,0 +1,109 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { tableFeatures, useTable, columnVisibilityFeature } from '@tanstack/vue-table'
+import { ElCheckbox } from 'element-plus'
+import { translate as t } from './language'
+import { useSession, pinia } from './session'
+const props = defineProps<{ titles: string[]; data: any[][]; choose?: boolean }>()
+const store = useSession(pinia)
+const features = tableFeatures({ columnVisibilityFeature })
+const columns = props.titles.map((header, i) => ({
+  header,
+  id: String(i),
+  accessorFn: (r: any[]) => r[i],
+}))
+const data = computed(() => props.data)
+const table = useTable({ features, columns, data })
+// Translation and recalculation replace row arrays. Retain only stable keys,
+// including a separate occurrence for repeated model IDs in the evidence tables.
+function primary(row: any[]) {
+  const first = row[0]
+  return Array.isArray(first) ? (first[0]?.name ?? first[0]?.id ?? first[0]?.url) : first
+}
+const keys = computed(() => {
+  const counts = new Map<string, number>()
+  return data.value.map((row) => {
+    const id = String(primary(row))
+    const index = counts.get(id) ?? 0
+    counts.set(id, index + 1)
+    return JSON.stringify([id, index])
+  })
+})
+const expanded = ref(new Set<string>())
+watch(keys, (next) => {
+  if (!expanded.value.size) return
+  const current = new Set(next)
+  for (const key of expanded.value) if (!current.has(key)) expanded.value.delete(key)
+})
+const toggle = (key: string) => {
+  if (!expanded.value.delete(key)) expanded.value.add(key)
+}
+const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c.id)))
+</script>
+<template>
+  <details class="columns">
+    <summary>{{ t('显示列') }}</summary>
+    <ElCheckbox
+      v-for="col in table.getAllLeafColumns().slice(1)"
+      :key="col.id"
+      :model-value="col.getIsVisible()"
+      @change="(v) => col.toggleVisibility(!!v)"
+      >{{ t(titles[Number(col.id)]) }}</ElCheckbox
+    >
+  </details>
+  <div class="scroll" tabindex="0">
+    <table :style="{ minWidth: Math.max(300, 170 + (visible.length - 1) * 117) + 'px' }">
+      <thead>
+        <tr>
+          <th v-for="i in visible" :key="i">{{ t(titles[i]) }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <template v-for="row in table.getRowModel().rows" :key="row.id">
+          <tr :class="{ chosen: choose && store.selected.has(row.original[0]) }">
+            <td v-for="i in visible" :key="i">
+              <button
+                v-if="i === 0"
+                :aria-expanded="expanded.has(keys[row.index])"
+                :aria-label="t('详情') + ' ' + primary(row.original)"
+                @click="toggle(keys[row.index])"
+              >
+                {{ expanded.has(keys[row.index]) ? '−' : '+' }}
+              </button>
+              <button v-if="!i && choose" @click="store.pick(row.original[0])">
+                {{ row.original[0] }}
+              </button>
+              <template v-else-if="Array.isArray(row.original[i])"
+                ><div v-for="r in row.original[i]" :key="r.url + r.bench">
+                  <a :href="r.url" target="_blank" rel="noopener noreferrer"
+                    >{{ t(r.name || r.org) }} ↗</a
+                  >
+                  {{ r.info }}
+                </div></template
+              >
+              <template v-else>{{ t(String(row.original[i] ?? '—')) }}</template>
+            </td>
+          </tr>
+          <tr v-if="expanded.has(keys[row.index])" class="expanded">
+            <td :colspan="visible.length">
+              <dl>
+                <template v-for="(title, i) in titles" :key="i"
+                  ><dt>{{ t(title) }}</dt>
+                  <dd>
+                    {{
+                      Array.isArray(row.original[i])
+                        ? row.original[i]
+                            .map((r: any) => [r.name || r.org, r.url, r.info].join(' '))
+                            .join(' · ')
+                        : t(String(row.original[i] ?? '—'))
+                    }}
+                  </dd></template
+                >
+              </dl>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</template>

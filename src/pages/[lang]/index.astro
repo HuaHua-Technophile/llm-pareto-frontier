@@ -1,0 +1,11 @@
+---
+import Tool from '../../layouts/Tool.astro'
+import { languages, type Language } from '../../platform/copy'
+export function getStaticPaths() {
+  return (Object.keys(languages) as Language[])
+    .filter((lang) => lang !== 'zh')
+    .map((lang) => ({ params: { lang }, props: { lang } }))
+}
+---
+
+<Tool lang={Astro.props.lang} page={0} />
