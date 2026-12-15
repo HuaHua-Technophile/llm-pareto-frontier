@@ -1,12 +1,12 @@
 # 大模型性价比前沿
 
-[English](README.md) · **简体中文** · [在线使用](https://huahua-technophile.github.io/llm-pareto-frontier/) · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.1.0/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.1.0/SHA256SUMS)
+[English](README.md) · **简体中文** · [在线使用](https://huahua-technophile.github.io/llm-pareto-frontier/) · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
 
 写代码、跑 Agent 或做调研时，预算能买到怎样的表现？选一组任务，看看哪些模型在同样花费下得分更高。点选模型就能查到它用了哪个档位、做了多少题。来源链接旁列出了费用涵盖的项目。
 
-![GPT 与全球模型的两张独立任务图](docs/preview.png)
+![GPT 系列综合前沿](docs/preview.png)
 
-2026 年 12 月 15 日采集。**正式前沿为空。** 111 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。两张图默认展示不同任务，左图用费用倍数，右图用每题美元。要跨图比较，请先选相同任务和单位。
+2026 年 12 月 15 日采集。**正式前沿为空。** 111 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。[GPT 系列](https://huahua-technophile.github.io/llm-pareto-frontier/) 和 [全球模型](https://huahua-technophile.github.io/llm-pareto-frontier/global.html) 分页展示，首次打开都选「综合」，横轴用费用倍数。当前满足多源条件的配置都来自 OpenAI。全球页可一键查看含单源的其他厂商。
 
 [查看 AA 对照](https://huahua-technophile.github.io/llm-pareto-frontier/#aa) · [逐项审阅 50 个来源和评测](https://huahua-technophile.github.io/llm-pareto-frontier/#sources)
 

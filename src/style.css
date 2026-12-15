@@ -172,9 +172,33 @@ details,
   color: var(--soft);
   margin: 10px 0;
 }
+#tabs {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  gap: 2px;
+}
+#tabs a {
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--soft);
+  font-weight: 600;
+}
+#tabs a[aria-current] {
+  color: var(--card);
+  background: var(--accent);
+}
+.world-note {
+  padding: 8px 12px;
+  margin: 6px 0;
+  color: var(--ink);
+  background: var(--tint);
+  border-radius: 8px;
+}
 #cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 530px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 article {

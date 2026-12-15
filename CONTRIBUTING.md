@@ -4,7 +4,7 @@ Please open a focused pull request with the original source URL, the collection 
 
 ## Reproduce before editing
 
-Follow the [build and test instructions](README.md#reproduce-v110) on the release checkout. Keep review files in your system temporary directory. Use a separate checkout when refreshing the two core files because their collector writes directly to `data/`.
+Follow the [build and test instructions](README.md#reproduce-v120) on the release checkout. Keep review files in your system temporary directory. Use a separate checkout when refreshing the two core files because their collector writes directly to `data/`.
 
 ## Review a new snapshot
 

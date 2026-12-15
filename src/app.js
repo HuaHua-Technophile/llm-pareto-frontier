@@ -33,18 +33,32 @@ let rows = datasets[0].concat(datasets[1]),
   views = [],
   selected = new Set(),
   warning = ''
-const storage = 'frontier.v1'
+const storage = 'frontier.v2'
+const standalone =
+  location.protocol === 'file:' || location.pathname.endsWith('/llm-pareto-frontier.html')
+const pageIndex = () =>
+  standalone ? Number(location.hash === '#global') : Number(document.documentElement.dataset.page)
+const webRoot = 'https://huahua-technophile.github.io/llm-pareto-frontier/'
+const routes = ['./', './global.html']
+let pageId = pageIndex()
 try {
   const config = location.hash.startsWith('#s=')
     ? decodeURIComponent(location.hash.slice(3))
     : localStorage.getItem(storage)
+  if (!config && !location.hash && localStorage.getItem('frontier.v1')) {
+    const old = restore(localStorage.getItem('frontier.v1'), rows)
+    state = { ...old, cards: initial(rows).cards }
+  }
   if (location.hash === '#aa') {
     state = initial(rows)
-    state.cards.forEach((c) => {
-      c.bench = aaTitle
-      c.usd = true
-    })
-  } else if (config) state = restore(config, rows)
+    Object.assign(state.cards[pageId], { bench: aaTitle, usd: true })
+  } else if (config) {
+    state = restore(config, rows)
+    if (location.hash.startsWith('#s=') && state.tab === 1 && pageId === 0) {
+      if (standalone) pageId = 1
+      else location.replace('./global.html' + location.hash)
+    }
+  }
 } catch {
   warning = '未识别保存的配置，已载入公开默认值。'
 }
@@ -58,14 +72,14 @@ function save(name, data) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
 function downloadData(format) {
-  if (views.some((v, i) => v.aa && (state.tab === 2 || state.tab === i))) {
+  if (views.some((v, i) => v.aa && state.tab === i)) {
     alert('AA 引用图可导出署名 PNG。导出 CSV 或 JSON 前请切换到其他任务。')
     return
   }
   if (rows.some((r) => r.org === 'AA') && !confirm('含授权数据衍生结果。仅限本地使用，请勿公开传播。'))
     return
   const result = views.flatMap((v, i) =>
-    !v.aa && (state.tab === 2 || state.tab === i)
+    !v.aa && state.tab === i
       ? v.eligible.map((p, j) => ({
           ...p,
           chart: i ? '全球' : 'GPT',
@@ -118,16 +132,24 @@ function change(i, k, x) {
   render()
 }
 function showAA() {
-  state.cards.forEach((c) => {
-    c.bench = aaTitle
-    c.usd = true
-    for (const k of ['vendor', 'model', 'region', 'effort', 'grade']) c[k] = ''
-  })
+  const c = state.cards[pageId]
+  c.bench = aaTitle
+  c.usd = true
+  for (const k of ['vendor', 'model', 'region', 'effort', 'grade']) c[k] = ''
   render()
 }
 function toolbar() {
-  $('#tabs').innerHTML = ['GPT 系列', '全球模型', '并排对照']
-    .map((t, i) => btn(t, "set('tab'," + i + ')', state.tab === i))
+  $('#tabs').innerHTML = ['GPT 系列', '全球模型']
+    .map(
+      (t, i) =>
+        '<a href="' +
+        (standalone ? (i ? '#global' : '#gpt') : routes[i]) +
+        '" ' +
+        (pageId === i ? 'aria-current="page"' : '') +
+        '>' +
+        t +
+        '</a>',
+    )
     .join('')
   $('#toolbar').innerHTML =
     '<button class="primary" onclick="openWeights()">☷　调整权重</button><button onclick="showAA()">AA 对照</button><button onclick="toggleReview()">来源审阅</button><select aria-label="预设" onchange="preset(this.value)">' +
@@ -166,8 +188,7 @@ function drawCard(i) {
   const v = views[i],
     { c, front, eligible, best, knees, subset } = v,
     container = $('#c' + i)
-  container.hidden = state.tab !== 2 && state.tab !== i
-  if (container.hidden) return
+  if (!container) return
   const filters = container.querySelector('details')?.open
   const select = (k, label, values) =>
     '<select aria-label="' +
@@ -326,9 +347,7 @@ function success(r) {
 }
 function drawSelection() {
   const ps = views.flatMap((v, i) =>
-    state.tab === 2 || state.tab === i
-      ? v.eligible.filter((p) => selected.has(p.id)).map((p) => [v, p])
-      : [],
+    state.tab === i ? v.eligible.filter((p) => selected.has(p.id)).map((p) => [v, p]) : [],
   )
   const el = $('#selection')
   el.innerHTML = selected.size
@@ -607,7 +626,7 @@ function more() {
   })
   $('#more').innerHTML =
     (state.ultra ? ultraBlock() : '') +
-    views.map((v, i) => (state.tab === 2 || state.tab === i ? analysis(v, i) : '')).join('') +
+    views.map((v, i) => (state.tab === i ? analysis(v, i) : '')).join('') +
     block(
       'radar',
       '能力雷达与每题费用分布',
@@ -684,15 +703,20 @@ function render() {
   hideTip()
   document.body.className = state.theme
   $('#theme').value = state.theme
+  state.tab = pageId
+  document.title =
+    (pageId ? '全球模型' : 'GPT 系列') + ' · LLM Pareto Frontier · 模型性价比与思考强度对比'
+  $('#cards article').id = 'c' + pageId
   toolbar()
-  views = state.cards.map((c, i) =>
-    c.bench === aaTitle ? aaView(state, i, analyze) : makeView(rows, state, i, evaluate, analyze),
-  )
+  views = []
+  views[pageId] =
+    state.cards[pageId].bench === aaTitle
+      ? aaView(state, pageId, analyze)
+      : makeView(rows, state, pageId, evaluate, analyze)
   zooms.fill(null)
-  views.forEach((_, i) => ($('#c' + i).hidden = state.tab !== 2 && state.tab !== i))
-  views.forEach((_, i) => drawCard(i))
+  drawCard(pageId)
   drawSelection()
-  const aaVisible = views.some((v, i) => v.aa && (state.tab === 2 || state.tab === i))
+  const aaVisible = views.some((v, i) => v.aa && state.tab === i)
   $('#aa-note').hidden = !aaVisible
   if (aaVisible)
     $('#aa-note').innerHTML =
@@ -731,6 +755,15 @@ function render() {
             Object.keys(p.cOrg).length >= 2,
         ).length
       : ' · 含单源') +
+    (pageId === 1 &&
+    state.cards[1].bench === '综合' &&
+    state.w.multi &&
+    views[1].eligible.length &&
+    views[1].eligible.every((p) => p.vendor === 'OpenAI')
+      ? '<div class="world-note">本批同时具备多源成绩和费用的配置都来自 OpenAI。' +
+        btn('查看含单源的全球模型', 'state.w.multi=false;render()') +
+        '</div>'
+      : '') +
     '　|　当前公开数据未满足覆盖与来源上限。◆ API 折算　● 账单或余额差　<span class="good">━ 前沿 / 双圈拐点</span>　<span class="warn">虚线预算 / 金圈最优</span>　·　拖动平移，Ctrl + 滚轮缩放，点击对比。' +
     (state.errors && !views.some((v) => v.subset.some((r) => r.se || r.ci95HalfWidth))
       ? ' 无可绘制的同口径区间。'

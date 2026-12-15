@@ -39,7 +39,7 @@ function plot(i) {
     return
   }
   const W = Math.min(1600, el.clientWidth),
-    H = Math.max(355, Math.min(780, W * 0.62)),
+    H = Math.max(355, Math.min(780, W * 0.57, innerHeight * 0.51)),
     L = 53,
     R = W - 20,
     T = v.aa ? 57 : 34,
@@ -137,7 +137,10 @@ function plot(i) {
     if (value >= 0) svg += line(X(a), B, X(a), T) + tx(X(a), B + 20, +value.toPrecision(3), 'middle')
   }
   for (let j = 0; j <= 5; j++) {
-    const a = y0 + ((y1 - y0) * j) / 5
+    const minScore = Math.max(0, y0),
+      maxScore = Math.min(100, y1)
+    if (maxScore <= minScore) break
+    const a = minScore + ((maxScore - minScore) * j) / 5
     svg += line(L, Y(a), R, Y(a)) + tx(L - 9, Y(a) + 4, fmt(a, 1), 'end')
   }
   svg += '<g clip-path="url(#mask' + i + ')">'

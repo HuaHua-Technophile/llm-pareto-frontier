@@ -1,12 +1,12 @@
 # LLM Pareto Frontier
 
-**English** · [简体中文](README.zh-CN.md) · [Live demo](https://huahua-technophile.github.io/llm-pareto-frontier/) · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.1.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.1.0/SHA256SUMS)
+**English** · [简体中文](README.zh-CN.md) · [Live demo](https://huahua-technophile.github.io/llm-pareto-frontier/) · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v1.2.0/SHA256SUMS)
 
 Which model and reasoning effort fit your workload and budget? This interactive AI model comparison plots LLM benchmark scores against cost per task. Compare GPT settings on one chart and international models on another. The interface is in Simplified Chinese.
 
-![Two independent task comparisons in the Chinese interface](docs/preview.png)
+![GPT composite comparison in the Chinese interface](docs/preview.png)
 
-**15 December 2026 snapshot.** No configuration qualifies for the formal frontier. The default charts show separate exploratory workloads, with different units. Choose the same benchmark and unit on both sides before comparing positions. Published costs are estimates. The offline page runs locally in a modern browser.
+**15 December 2026 snapshot.** No configuration qualifies for the formal frontier. The [GPT](https://huahua-technophile.github.io/llm-pareto-frontier/) and [global](https://huahua-technophile.github.io/llm-pareto-frontier/global.html) pages both start with the composite benchmark and relative cost. Each page shows one chart. The multi-source filter initially retains only GPT configurations in this snapshot. Use the global page’s single-source option to see other providers. The offline page runs locally in a modern browser.
 
 ## New in v1.1
 
@@ -16,7 +16,7 @@ The app includes 380 observations across 19 task suites, 25 quarantined results 
 
 ## Try a decision
 
-1. Start on Radar 4 with a 1× budget. The reference is GPT-6.2 Sol medium on those four tasks. Switch to VB v4 to inspect coding performance against its own reference.
+1. Select Radar 4 with a 1× budget. The reference is GPT-6.2 Sol medium on those four tasks. Switch to VB v4 to inspect coding performance against its own reference.
 2. In the top toolbar select **编程开发**. This requests 70% coding and 30% agent work. A model with only coding evidence covers 70% of the request. Any score based on that subset is exploratory.
 3. Choose **综合** in either chart for cross-suite evidence. For the 70/30 preset, Sol and Terra have both software engineering and agent evidence. The cost mix may follow ability or use independent inputs. Disable a source to refit calibration. Clear an axis to suspend it. Ordinary model filters affect the candidate set only.
 4. Check the task count, effective shares and missing evidence before accepting a budget result. Save your weights or use **分享配置** to reproduce the view with the same snapshot.
@@ -38,7 +38,7 @@ Formal admission requires full selected coverage, verified measurements, at most
 - [Bug Hunt Bench](data/bughunt.md), [Agents' Last Exam](data/ale.md) and [AI BENCHY](data/reason.md) add coding, agent and mixed-task evidence. [Vals AI](data/vals.md) contributes six independent task views from one publisher.
 - [Source permissions](DATA.md) explain the separate Artificial Analysis Intelligence Index v5.0.2 comparison. The public AA reference does not enter custom domain weights. Compare four axis combinations on eight matched model-effort labels in the sensitivity panel.
 
-## Reproduce v1.1.0
+## Reproduce v1.2.0
 
 Use Node.js 24 and pnpm 10.30.3 in a checkout of this release. The build reads checked-in data and has no runtime dependencies.
 
@@ -49,6 +49,6 @@ pnpm build
 pnpm report
 ```
 
-Open `dist/llm-pareto-frontier.html` directly. The site uses the same bytes in `dist/index.html`. Tests include an independent recalculation of calibration, weights, costs, dominance and budget choices. The report writes `docs/audit.json`. For a new data cut, follow the [collection and review steps](CONTRIBUTING.md) using Python 3.10 or later. Live sources can change after publication.
+Open `dist/llm-pareto-frontier.html` directly. The site builds separate GPT and global HTML pages. The single offline file uses local hash navigation. Tests include an independent recalculation of calibration, weights, costs, dominance and budget choices. The report writes `docs/audit.json`. For a new data cut, follow the [collection and review steps](CONTRIBUTING.md) using Python 3.10 or later. Live sources can change after publication.
 
-[Contribute](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Release notes](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/tag/v1.1.0)
+[Contribute](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Release notes](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/tag/v1.2.0)

@@ -15,7 +15,7 @@ function preset(name) {
   state.preset = name
   if (name !== '自定义') {
     const tasks = {
-      综合均衡: ['Radar 4', 'LiveBench Coding'],
+      综合均衡: ['综合', '综合'],
       编程开发: ['VB v4', 'LiveBench Coding'],
       Agent: ['ALE 1.1', 'Terminal-Bench 4.1'],
       数理研究: ['LiveBench Reasoning', 'LiveBench Reasoning'],
@@ -23,7 +23,9 @@ function preset(name) {
     }
     state.cards.forEach((c, i) => {
       c.bench = tasks[name][i]
-      c.usd = !rows.some((r) => r.bench === c.bench && r.id === 'GPT-6.2 Sol · medium' && r.usd > 0)
+      c.usd =
+        c.bench !== '综合' &&
+        !rows.some((r) => r.bench === c.bench && r.id === 'GPT-6.2 Sol · medium' && r.usd > 0)
     })
     state.w.ability = vector(presets[name])
     if (state.linked) state.w.cost = { ...state.w.ability }
@@ -73,7 +75,10 @@ function bulk(g, type) {
 function orgs(type) {
   for (const g of ['ao', 'co'])
     for (const k in state.w[g]) toggle(state, g, k, type === 2 || (k === 'AA') === !!type)
-  if (type === 1) showAA()
+  if (type === 1) {
+    for (const c of state.cards) Object.assign(c, { bench: aaTitle, usd: true })
+    showAA()
+  }
   if (type === 0)
     state.cards.forEach((c, i) => {
       if (c.bench === aaTitle) Object.assign(c, defaults().cards[i])
@@ -204,9 +209,7 @@ function loadFile(aa) {
 $('#theme').onchange = (e) => set('theme', e.target.value)
 $('#share').onclick = () => {
   const t = $('#link textarea')
-  t.value =
-    'https://huahua-technophile.github.io/llm-pareto-frontier/#s=' +
-    encodeURIComponent(JSON.stringify(state))
+  t.value = webRoot + (pageId ? 'global.html' : '') + '#s=' + encodeURIComponent(JSON.stringify(state))
   $('#link').showModal()
   t.select()
 }
@@ -215,6 +218,12 @@ document.onfullscreenchange = window.onresize
 render()
 if (location.hash === '#sources') toggleReview()
 window.addEventListener('hashchange', () => {
+  if (standalone && ['#global', '#gpt', ''].includes(location.hash)) {
+    pageId = pageIndex()
+    selected.clear()
+    render()
+    window.scrollTo(0, 0)
+  }
   if (location.hash === '#sources' && $('#review').hidden) toggleReview()
   if (location.hash === '#aa') showAA()
 })

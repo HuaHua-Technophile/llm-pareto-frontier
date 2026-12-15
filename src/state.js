@@ -37,7 +37,7 @@ export function initial(rows) {
   return {
     v: 1,
     theme: 'light',
-    tab: 2,
+    tab: 0,
     preset: '综合均衡',
     linked: true,
     mode: '探索',
@@ -48,7 +48,7 @@ export function initial(rows) {
     ultra: false,
     errors: false,
     remember: {},
-    cards: [card('Radar 4', false), card('LiveBench Coding', true)],
+    cards: [card('综合', false), card('综合', false)],
     w: {
       ability: vector(presets.综合均衡),
       cost: vector(presets.综合均衡),
@@ -99,6 +99,7 @@ export function restore(raw, rows) {
   if (s.linked) d.w.cost = { ...d.w.ability }
   return {
     ...s,
+    tab: s.tab === 1 ? 1 : 0,
     w: { ...d.w, estimates: s.w.estimates, strict: s.w.strict, multi: s.w.multi !== false },
   }
 }

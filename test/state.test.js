@@ -7,6 +7,7 @@ import { records as rows } from '../catalog.js'
 const view = (s, i = 0) => makeView(rows, s, i, evaluate, analyze)
 test('weights round trip, restore, invalid settings and empty axis', () => {
   const s = initial(rows)
+  s.cards[0].bench = 'Radar 4'
   s.w.ab['Radar 4'] = 37
   toggle(s, 'ab', 'Radar 4', false)
   assert.equal(view(s).eligible.length, 0)
@@ -33,6 +34,7 @@ test('filtering preserves the scores, not the candidate set', () => {
 })
 test('raw USD is a separate exploratory axis and respects exclusions', () => {
   const s = initial(rows)
+  Object.assign(s.cards[1], { bench: 'LiveBench Coding', usd: true })
   assert.equal(view(s, 1).eligible.length, 29)
   assert.equal(view(s, 1).eligible[0].cCoverage, 0.3)
   s.cards[1].usd = false
