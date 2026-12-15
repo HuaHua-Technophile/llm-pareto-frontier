@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Pareto Frontier · 全球大模型性价比与思考强度对比</title>
+<meta name="description" content="按编程、智能体和办公任务对比大模型能力、单任务成本与思考强度。可调整权重、查看原始证据、筛选预算内的帕累托前沿。">
+<link rel="canonical" href="%ROOT%"><meta property="og:url" content="%ROOT%"><meta property="og:title" content="LLM Pareto Frontier · 大模型性价比"><meta property="og:type" content="website"><meta property="og:description" content="Compare reasoning effort and cost per task with auditable LLM benchmarks."><meta property="og:image" content="%ROOT%preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230e7665'/%3E%3Cpath d='M6 32L14 14L33 7' stroke='white' fill='none' stroke-width='4'/%3E%3C/svg%3E">
+<style>%STYLE%</style></head><body>
+<header><b><i>↗</i> Frontier <small>/ LLM</small></b><nav><select id="theme" aria-label="主题"><option value="light">明亮</option><option value="dark">深色</option><option value="oled">OLED</option></select><button id="share">分享配置</button><a href="https://github.com/HuaHua-Technophile/llm-pareto-frontier">GitHub ↗</a></nav></header>
+<main><section class="intro"><div><small>MODEL ECONOMICS　 /　 2026.12.15</small><h1>大模型性价比前沿</h1><p>比较相同任务的能力与单次成本。越靠左上，花费越少、得分越高。</p></div><div class="row" id="tabs"></div></section>
+<div class="bar row" id="toolbar"></div>
+<div id="status" aria-live="polite"></div>
+<div id="cards"><article id="c0"></article><article id="c1"></article></div>
+<div id="selection"></div><div id="more"></div>
+<details><summary>方法与边界 · Pareto frontier</summary>
+<p>正式能力要求选中领域全部覆盖。每个实际评测机构最多占 25%，每个题库最多占 10%。综合成本至少需要两个独立来源。单榜用原始百分制，跨榜用共同配置的中秩百分位。能力指数不能当作成功率。</p>
+<p>同榜费用比 R = 每题费用 ÷ GPT-6.2 Sol medium 同榜每题费用。综合倍数 = exp(Σw ln R / Σw)，只用正值。美元模式仅显示单榜原始均费，图中估算为 API 等价费用，完整账单未知。每次成功成本 = 全部尝试费用 ÷ 成功次数。</p>
+<p>若有另一点费用更低或相等、得分更高或相等，且至少一项严格更优，该点被支配。同价同分全部保留。Sweet Spot 取对数费用和得分分别归一后高于首尾弦线最远的点，端点、权重和候选集合都会改变它。没有正距离时留空。</p>
+<p>默认展示两组独立任务，跨图请先选相同基准和单位。小样本 ultra 单独核查。AA 受再发布条款限制，公开快照未收录。未标档位的记录独立保留。<a href="https://github.com/HuaHua-Technophile/llm-pareto-frontier/blob/main/METHOD.md">校准、等级和验证细节 ↗</a></p></details>
+<footer>Results by <a href="https://livebench.ai/">LiveBench</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · selected and transformed<br>LLM Pareto Frontier　 /　 v1.0.0　 ·　 <a href="./llm-pareto-frontier.html" download>下载离线版</a>　 <a href="https://github.com/HuaHua-Technophile/llm-pareto-frontier/blob/main/README.zh-CN.md">项目说明 ↗</a></footer>
+</main><dialog id="panel"><button class="close" onclick="this.parentElement.close()">关闭 ×</button><h2>研究权重</h2><div id="tools"></div><div id="weights"></div></dialog><dialog id="link"><button class="close" onclick="this.parentElement.close()">关闭 ×</button><p>复制链接即可恢复当前设置。私有数据需另行载入。</p><textarea readonly aria-label="分享链接"></textarea></dialog><div id="tip"></div><script>%JS%</script></body></html>

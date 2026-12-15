@@ -1,0 +1,450 @@
+export const { evaluate, analyze, sensitivity } = (() => {
+  // Stateless computations. A configuration key always denotes one observation context.
+  const sum = (a) => a.reduce((s, x) => s + x, 0)
+  const mean = (a) => (a.length ? sum(a) / a.length : null)
+  const unique = (a) => [...new Set(a)]
+  const pos = (v) => Number.isFinite(v) && v > 0
+  function group(rows, key) {
+    const m = new Map()
+    for (const row of rows) {
+      const k = key(row)
+      if (!m.has(k)) m.set(k, [])
+      m.get(k).push(row)
+    }
+    return m
+  }
+  function rank(values) {
+    return values.map((v) => 0.5 + sum(values.map((x) => (x < v ? 1 : x === v ? 0.5 : 0))))
+  }
+  function correlation(x, y) {
+    if (x.length < 2) return { spearman: null, kendall: null }
+    const center = (a) => a.map((v) => v - (a.length + 1) / 2)
+    const rx = center(rank(x)),
+      ry = center(rank(y))
+    const dot = (a, b) => sum(a.map((v, i) => v * b[i]))
+    const d = Math.sqrt(dot(rx, rx) * dot(ry, ry))
+    let pairs = 0,
+      nx = 0,
+      ny = 0
+    for (let i = 0; i < x.length; i++)
+      for (let j = 0; j < i; j++) {
+        const a = Math.sign(x[i] - x[j]),
+          b = Math.sign(y[i] - y[j])
+        pairs += a * b
+        nx += a * a
+        ny += b * b
+      }
+    return { spearman: d ? dot(rx, ry) / d : null, kendall: nx * ny ? pairs / Math.sqrt(nx * ny) : null }
+  }
+
+  const engRef = 'GPT-6.2 Sol · medium'
+  const key = (r) => JSON.stringify([r.org, r.bench])
+  const valid = (r) => Number.isFinite(r.score) && r.score >= 0 && r.score <= 100
+  const active = (m, k) => (Object.hasOwn(m, k) && pos(m[k]) ? m[k] : 0)
+  const unit = (arr) => {
+    const max = Math.max(0, ...arr)
+    if (!max) return arr.map(() => 0)
+    const scaled = arr.map((x) => x / max)
+    const total = sum(scaled)
+    return scaled.map((x) => x / total)
+  }
+  const percentile = (v, a) => 100 * mean(a.map((x) => (x < v ? 1 : x === v ? 0.5 : 0)))
+  function calibrate(rows) {
+    const sets = [...group(rows, key)].map(([k, rs]) => {
+      const values = new Map(rs.map((r) => [r.id, r.score]))
+      const a = [...values.values()]
+      const { org, bench } = rs[0]
+      const ceiling = mean(a.map((x) => +(x >= 98))),
+        floor = mean(a.map((x) => +(x <= 2)))
+      const spread = Math.max(...a) - Math.min(...a)
+      const gaps = [...group(rs, (r) => r.model).values()]
+        .filter((g) => g.length >= 2)
+        .map((g) => Math.max(...g.map((r) => r.score)) - Math.min(...g.map((r) => r.score)))
+      const noise = mean(rs.map((r) => r.se).filter(pos))
+      const weak = gaps.length && mean(gaps) < (noise === null ? 2 : 2 * noise)
+      const quality = (!spread ? 0 : Math.max(0.1, 1 - Math.max(ceiling, floor))) * (weak ? 0.5 : 1)
+      const meta = {
+        org,
+        bench,
+        n: a.length,
+        anchors: 0,
+        mae: null,
+        mode: '仅单榜',
+        ceiling,
+        floor,
+        spread,
+        effortRange: mean(gaps),
+        noise,
+        quality,
+      }
+      return { k, values, meta }
+    })
+    // Select a single pair of anchors without privileging any publisher.
+    let ids = [],
+      pair = []
+    for (const a of sets)
+      for (const b of sets) {
+        if (a.meta.org === b.meta.org || !a.meta.quality || !b.meta.quality) continue
+        const common = [...a.values.keys()].filter((id) => b.values.has(id))
+        if (common.length < 5 || common.length <= ids.length) continue
+        const x = common.map((id) => a.values.get(id)),
+          y = common.map((id) => b.values.get(id))
+        if (unique(x).length < 4 || unique(y).length < 4) continue
+        if (correlation(x, y).spearman >= 0.4) {
+          ids = common
+          pair = [a, b]
+        }
+      }
+    const maps = new Map()
+    for (const s of sets) {
+      const { meta, values } = s
+      if (sets.length === 1 && meta.quality) {
+        meta.mode = '原分'
+        maps.set(s.k, values)
+        continue
+      }
+      const shared = ids.filter((id) => values.has(id))
+      meta.anchors = shared.length
+      if (!ids.length || shared.length !== ids.length) continue
+      const a = ids.map((id) => values.get(id))
+      if (unique(a).length < 4) continue
+      const others = pair.filter((t) => s !== t)
+      const err = ids.map((id, i) => {
+        const loo = ids.filter((k) => k !== id)
+        const y = mean(
+          others.map((t) =>
+            percentile(
+              t.values.get(id),
+              loo.map((k) => t.values.get(k)),
+            ),
+          ),
+        )
+        return Math.abs(
+          percentile(
+            a[i],
+            loo.map((k) => values.get(k)),
+          ) - y,
+        )
+      })
+      meta.mae = mean(err)
+      if (meta.mae > 25) continue
+      meta.mode = '共同样本百分位'
+      meta.reference = ids
+      maps.set(s.k, new Map([...values].map(([id, v]) => [id, percentile(v, a)])))
+    }
+    return {
+      maps,
+      calibration: sets.map((s) => s.meta),
+      quality: new Map(sets.map((s) => [s.k, s.meta.quality])),
+    }
+  }
+  function totals(items, field) {
+    return Object.fromEntries(
+      [...group(items, (i) => i.r[field])].map(([k, g]) => [k, sum(g.map((i) => i.p))]),
+    )
+  }
+  function pool(rows, domains, orgs, benches, quality) {
+    const byDomain = group(rows, (r) => r.domain)
+    const wanted = Object.keys(domains).filter((d) => active(domains, d))
+    const present = wanted.filter((d) => byDomain.has(d))
+    const coverage = sum(unit(wanted.map((d) => domains[d])).filter((_, i) => byDomain.has(wanted[i])))
+    const dw = unit(present.map((d) => domains[d]))
+    const items = []
+    present.forEach((d, i) => {
+      const groups = [...group(byDomain.get(d), (r) => r.org)]
+      const ow = unit(groups.map(([org]) => orgs[org]))
+      groups.forEach(([, g], j) => {
+        const input = unit(g.map((r) => benches[r.bench]))
+        const bw = unit(g.map((r, i) => input[i] * quality(r)))
+        g.forEach((r, k) => items.push({ r, p: dw[i] * ow[j] * bw[k] }))
+      })
+    })
+    const org = totals(items, 'org'),
+      bench = totals(items, 'bench')
+    const hhi = items.length ? sum(Object.values(org).map((p) => p * p)) : null
+    return { items, org, bench, hhi, coverage, missing: wanted.filter((d) => !byDomain.has(d)), wanted }
+  }
+  function evidence(r) {
+    return (
+      Math.min(1, Math.sqrt((r.n || 1) / 100)) *
+      (r.repeats >= 2 ? 1 : 0.8) *
+      (pos(r.se) ? 1 / (1 + r.se / 10) : 0.8) *
+      (r.contaminated ? 0.25 : 1) *
+      (r.stale ? 0.5 : 1)
+    )
+  }
+  function ratioCost(r) {
+    if (r.excluded || r.excludesFailures || !pos(r.success) || r.success > r.n * r.repeats) return null
+    const total =
+      r.totalUsd ?? (pos(r.usd) && pos(r.n) && pos(r.repeats) ? r.usd * r.n * r.repeats : null)
+    return pos(total) ? total / r.success : null
+  }
+  function canonical(r) {
+    if (!r.originOrg && !r.originBench) return r
+    return { ...r, org: r.originOrg || r.org, bench: r.originBench || r.bench }
+  }
+  function evaluate(records, w) {
+    const uniqueRows = [
+      ...new Map(records.map(canonical).map((r) => [JSON.stringify([r.id, key(r)]), r])).values(),
+    ]
+    const allowed = uniqueRows.filter(
+      (r) => !r.excluded && (!w.strict || (r.verified === true && !r.estimated)),
+    )
+    const ability = allowed.filter(
+      (r) => active(w.ability, r.domain) && active(w.ao, r.org) && active(w.ab, r.bench) && valid(r),
+    )
+    const cost = allowed.filter(
+      (r) =>
+        active(w.cost, r.domain) &&
+        active(w.co, r.org) &&
+        active(w.cb, r.bench) &&
+        pos(r.usd) &&
+        (w.estimates || !r.estimated),
+    )
+    const refs = new Map(cost.filter((r) => r.id === engRef).map((r) => [key(r), r.usd]))
+    const { maps, quality, calibration } = calibrate(ability)
+    const aq = (r) => quality.get(key(r)) * evidence(r)
+    const aRows = group(
+      ability.filter((r) => maps.has(key(r))),
+      (r) => r.id,
+    )
+    const cRows = group(
+      cost.filter((r) => refs.has(key(r))),
+      (r) => r.id,
+    )
+    const points = [...group(uniqueRows, (r) => r.id)].map(([id, all]) => {
+      const { model, vendor, region, effort } = all[0]
+      const a = pool(aRows.get(id) || [], w.ability, w.ao, w.ab, aq)
+      const c = pool(cRows.get(id) || [], w.cost, w.co, w.cb, evidence)
+      const domains = {}
+      const value = (i) => maps.get(key(i.r)).get(id)
+      for (const [d, g] of group(a.items, (i) => i.r.domain)) {
+        domains[d] = sum(g.map((i) => value(i) * i.p)) / sum(g.map((i) => i.p))
+      }
+      const score = a.items.length ? sum(a.items.map((i) => value(i) * i.p)) : null
+      const multiple =
+        c.items.length === 1
+          ? c.items[0].r.usd / refs.get(key(c.items[0].r))
+          : c.items.length
+            ? Math.exp(sum(c.items.map((i) => i.p * (Math.log(i.r.usd) - Math.log(refs.get(key(i.r)))))))
+            : null
+      const reasons = []
+      if (
+        a.items.some(
+          (i) => calibration.find((s) => s.org === i.r.org && s.bench === i.r.bench).anchors < 8,
+        )
+      )
+        reasons.push('校准共同样本不足 8')
+      if (
+        c.items.some(
+          (i) =>
+            i.r.estimated &&
+            (!(i.r.holdoutN >= 10) || !(i.r.mape >= 0 && i.r.mape <= 0.2) || !Number.isFinite(i.r.mape)),
+        )
+      )
+        reasons.push('费用估算缺合格留出验证')
+      if (!a.wanted.length) reasons.push('能力权重为零')
+      if (!c.wanted.length) reasons.push('成本权重为零')
+      if (a.missing.length) reasons.push('能力缺测或未校准 ' + a.missing.join(', '))
+      if (c.missing.length) reasons.push('费用缺测或缺同榜参照 ' + c.missing.join(', '))
+      if (Math.max(...Object.values(a.org)) > 0.25 + 1e-12) reasons.push('评测机构超过 25%')
+      const family = totals(
+        a.items.map((i) => ({ ...i, r: { family: i.r.family || i.r.bench } })),
+        'family',
+      )
+      if (Math.max(...Object.values(family)) > 0.1 + 1e-12) reasons.push('题库超过 10%')
+      if (Object.keys(c.org).length < 2) reasons.push('成本来源不足两家')
+      if (a.items.some((i) => i.r.verified !== true) || c.items.some((i) => i.r.verified !== true))
+        reasons.push('证据未通过高可信核验')
+      if (effort === 'ultra' && c.items.some((i) => !i.r.fullCost))
+        reasons.push('子代理等费用未完整核验')
+      const estimated = c.items.some((i) => i.r.estimated)
+      const enough = [...a.items, ...c.items].every((i) => i.r.n >= 30)
+      if (!enough) reasons.push('样本不足 30')
+      const grade =
+        score === null || !pos(multiple)
+          ? 'N/A'
+          : reasons.length
+            ? 'D'
+            : estimated
+              ? 'C'
+              : [...a.items, ...c.items].every((i) => i.r.n >= 100 && i.r.repeats >= 2) &&
+                  Object.keys(c.org).length >= 3
+                ? 'A'
+                : 'B'
+      const formal = grade === 'A' || grade === 'B'
+      if (grade === 'C') reasons.push('仅经验证估算')
+      const successCost = Object.fromEntries(all.map((r) => [r.bench, ratioCost(r)]))
+      return {
+        id,
+        model,
+        vendor,
+        region,
+        effort,
+        score,
+        cost: pos(multiple) ? multiple : null,
+        grade,
+        formal,
+        estimated,
+        reasons,
+        domains,
+        successCost,
+        family,
+        aw: a.bench,
+        cw: c.bench,
+        aOrg: a.org,
+        cOrg: c.org,
+        aHHI: a.hhi,
+        cHHI: c.hhi,
+        aEffective: a.hhi ? 1 / a.hhi : null,
+        cEffective: c.hhi ? 1 / c.hhi : null,
+        aCoverage: a.coverage,
+        cCoverage: c.coverage,
+      }
+    })
+    return { points, calibration }
+  }
+
+  function usable(p) {
+    return Number.isFinite(p.score) && pos(p.cost)
+  }
+  function analyze(points, budget = Infinity) {
+    const rows = points.filter(usable).sort((a, b) => a.cost - b.cost || b.score - a.score)
+    const front = []
+    let top = -Infinity,
+      last = null
+    for (const p of rows) {
+      if (p.score > top || (p.score === top && last === p.cost)) {
+        front.push(p)
+        top = p.score
+        last = p.cost
+      }
+    }
+    const feasible = front.filter((p) => p.cost <= budget)
+    const best = feasible.filter((p) => p.score === feasible.at(-1).score)
+    let knees = []
+    if (front.length >= 3 && front[0].score < front.at(-1).score) {
+      const a = front[0],
+        b = front.at(-1)
+      const d = front.map(
+        (p) =>
+          (p.score - a.score) / (b.score - a.score) -
+          (Math.log(p.cost) - Math.log(a.cost)) / (Math.log(b.cost) - Math.log(a.cost)),
+      )
+      const peak = Math.max(...d)
+      if (peak > 1e-10) knees = front.filter((_, i) => peak - d[i] < 1e-10)
+    }
+    return { front, knees, best }
+  }
+  const ids = (rows) => rows.map((p) => p.id)
+  function compare(base, rows, budget) {
+    const other = new Map(rows.map((p) => [p.id, p]))
+    const common = base.filter((p) => other.has(p.id))
+    const paired = common.map((p) => other.get(p.id))
+    const corr = (field) =>
+      correlation(
+        common.map((p) => p[field]),
+        paired.map((p) => p[field]),
+      )
+    const cost = corr('cost')
+    const a = ids(analyze(common, budget).front),
+      b = ids(analyze(paired, budget).front)
+    return {
+      common: common.length,
+      ...corr('score'),
+      costSpearman: cost.spearman,
+      costKendall: cost.kendall,
+      jaccard: common.length
+        ? a.filter((id) => b.includes(id)).length / unique(a.concat(b)).length
+        : null,
+    }
+  }
+  function sensitivity(records, w, budget = Infinity) {
+    records = records.map(canonical).filter((r) => r.effort !== 'ultra' || r.fullCost === true)
+    const original = evaluate(records, w).points,
+      base = original.filter(usable)
+    const total = original.length
+    const orgs = unique([...records.map((r) => r.org), 'AA'])
+    function summary(name, rows) {
+      const points = rows.filter(usable).sort((a, b) => b.score - a.score || a.cost - b.cost)
+      const { front, knees, best } = analyze(points, budget)
+      return {
+        name,
+        n: points.length,
+        total,
+        coverage: total ? points.length / total : null,
+        formal: points.filter((p) => p.formal).length,
+        ranking: ids(points),
+        front: ids(front),
+        knees: ids(knees),
+        best: ids(best),
+        ...compare(base, points, budget),
+      }
+    }
+    function concentration(field) {
+      const list = original.filter((p) => Object.keys(p[field]).length)
+      return orgs.map((org) => {
+        const vals = list.map((p) => p[field][org] || 0)
+        return {
+          org,
+          min: vals.length ? Math.min(...vals) : null,
+          avg: mean(vals),
+          max: vals.length ? Math.max(...vals) : null,
+        }
+      })
+    }
+    const removed = unique([...orgs, 'AA']).map((org) =>
+      summary(
+        org,
+        evaluate(
+          records.filter((r) => r.org !== org),
+          w,
+        ).points,
+      ),
+    )
+    const combinations = []
+    for (const a of [true, false])
+      for (const c of [true, false]) {
+        const opts = { ...w, ao: a ? { AA: 100 } : w.ao, co: c ? { AA: 100 } : w.co }
+        combinations.push(
+          summary((a ? 'AA' : '综合') + ' × ' + (c ? 'AA' : '综合'), evaluate(records, opts).points),
+        )
+      }
+    const perturbations = []
+    for (const field of ['ability', 'cost', 'ab', 'cb'])
+      for (const [k, v] of Object.entries(w[field]))
+        if (pos(v)) {
+          for (const factor of [0.8, 1.2]) {
+            const opts = { ...w, [field]: { ...w[field], [k]: v * factor } }
+            perturbations.push(
+              summary(field + ' · ' + k + ' × ' + factor, evaluate(records, opts).points),
+            )
+          }
+        }
+    const ends = analyze(base, budget).front
+    const endpoints = ends.length
+      ? [ends[0], ends.at(-1)].map((p) =>
+          summary(
+            '去端点 ' + p.id,
+            base.filter((x) => x.cost !== p.cost),
+          ),
+        )
+      : []
+    return {
+      baseline: summary('基准', base),
+      removed,
+      combinations,
+      perturbations,
+      endpoints,
+      concentration: {
+        ability: concentration('aOrg'),
+        cost: concentration('cOrg'),
+        aEffective: mean(original.map((p) => p.aEffective).filter(pos)),
+        cEffective: mean(original.map((p) => p.cEffective).filter(pos)),
+        aHHI: mean(original.map((p) => p.aHHI).filter(pos)),
+        cHHI: mean(original.map((p) => p.cHHI).filter(pos)),
+      },
+    }
+  }
+  return { evaluate, analyze, sensitivity }
+})()
