@@ -69,14 +69,13 @@ try {
     const ys = []
     for (const lang of ['zh-CN', 'en', 'es', 'pt', 'fr', 'ja', 'ru']) {
       await page.selectOption('#language', lang)
-      for (const theme of ['light', 'dark', 'oled', 'system'].slice(0, width <= 760 ? 3 : 4)) {
+      for (const theme of ['light', 'dark', 'oled']) {
         const group = page.locator('.hh-choice')
         const cycle = group.locator('.hh-cycle')
         if (await cycle.isVisible()) {
           for (let i = 0; i < 4 && (await group.getAttribute('data-choice')) !== theme; i++)
             await cycle.click()
-        } else if (theme === 'system') await group.locator('.hh-auto').click()
-        else await group.locator('label').nth(['light', 'dark', 'oled'].indexOf(theme)).click()
+        } else await group.locator('label').nth(['light', 'dark', 'oled'].indexOf(theme)).click()
         const snapshot = await page.evaluate(async () => {
           await document.fonts.ready
           await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
@@ -96,7 +95,7 @@ try {
           }
         })
         assert.equal(snapshot.lang, lang)
-        assert.equal(snapshot.theme, theme === 'system' ? 'light' : theme)
+        assert.equal(snapshot.theme, theme)
         assert.equal(snapshot.width, width)
         assert.equal(snapshot.selected, 'true')
         assert.ok(
@@ -118,9 +117,9 @@ try {
     }
     console.log(width, ys.join('/'))
   }
-  assert.equal(seen.length, 182)
+  assert.equal(seen.length, 147)
   assert.deepEqual(problems, [])
-  console.log('182 combinations passed')
+  console.log('147 combinations passed')
 } finally {
   await browser.close()
 }

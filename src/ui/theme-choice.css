@@ -95,7 +95,7 @@ body .hh-choice .el-segmented__item.is-selected {
   color: var(--glyph);
   opacity: 1;
 }
-body .hh-choice button:is(.hh-auto, .hh-cycle) {
+body .hh-choice button.hh-cycle {
   display: grid;
   place-items: center;
   min-height: 0;
@@ -106,27 +106,6 @@ body .hh-choice button:is(.hh-auto, .hh-cycle) {
   margin: 0;
   cursor: pointer;
   border: none;
-}
-body .hh-choice button.hh-auto {
-  color: inherit;
-  background: transparent;
-  border-radius: 11px;
-  opacity: 0.64;
-  position: relative;
-}
-body .hh-choice button.hh-auto[aria-pressed='true'] {
-  opacity: 1;
-  background: light-dark(#23487510, #c1ddff18);
-}
-.hh-choice .hh-auto[aria-pressed='true']:after {
-  content: '';
-  position: absolute;
-  right: 5px;
-  top: 5px;
-  background: light-dark(#08776c, #70ead6);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
 }
 body .hh-choice svg {
   display: block;
@@ -145,7 +124,7 @@ body .hh-choice button:focus-visible {
   outline-offset: 1px;
 }
 @media (hover: hover) {
-  body .hh-choice :is(.el-segmented__item, button.hh-auto):hover {
+  body .hh-choice .el-segmented__item:hover {
     opacity: 1;
   }
   .hh-choice :is(label, button):hover svg {

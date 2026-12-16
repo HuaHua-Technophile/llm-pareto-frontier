@@ -19,8 +19,6 @@ def choose_theme(page, mode):
             if group.get_attribute("data-choice") == mode:
                 break
             button.click()
-    elif mode == "system":
-        group.locator(".hh-auto").click()
     else:
         group.locator("label").nth(["light", "dark", "oled"].index(mode)).click()
     assert group.get_attribute("data-choice") == mode

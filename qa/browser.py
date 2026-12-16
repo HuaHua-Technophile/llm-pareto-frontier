@@ -8,7 +8,7 @@ import tempfile
 from playwright.sync_api import sync_playwright
 
 LANGS = ["zh-CN", "en", "es", "pt", "fr", "ja", "ru"]
-THEMES = ["light", "dark", "oled", "system"]
+THEMES = ["light", "dark", "oled"]
 WIDTHS = [
     (360, 800),
     (390, 844),
@@ -37,8 +37,6 @@ def choose_theme(page, mode):
             if group.get_attribute("data-choice") == mode:
                 break
             button.click()
-    elif mode == "system":
-        group.locator(".hh-auto").click()
     else:
         group.locator("label").nth(["light", "dark", "oled"].index(mode)).click()
     assert group.get_attribute("data-choice") == mode
@@ -126,7 +124,7 @@ def matrix(browser):
         grids = []
         for j, lang in enumerate(LANGS):
             page.select_option("#language", lang)
-            choose_theme(page, THEMES[(i + j) % (3 if w <= 760 else 4)])
+            choose_theme(page, THEMES[(i + j) % len(THEMES)])
             page.wait_for_timeout(230)
             result = page.evaluate("""() => {
               const p=document.querySelector('.plot'),r=p.getBoundingClientRect()
@@ -140,7 +138,7 @@ def matrix(browser):
             assert (
                 result["count"] == 20
                 and result["lang"] == lang
-                and result["theme"] == THEMES[(i + j) % (3 if w <= 760 else 4)]
+                and result["theme"] == THEMES[(i + j) % len(THEMES)]
             ), result
             assert (
                 result["width"] <= w and 0 <= result["left"] < result["right"] <= w + 1
@@ -358,11 +356,11 @@ def appearance(browser):
     page = browser.new_page(viewport=dict(width=1440, height=900))
     failures = monitor(page)
     open_chart(page)
-    choose_theme(page, "system")
+    choose_theme(page, "light")
     for mode in ["dark", "light"]:
         page.emulate_media(color_scheme=mode)
         wait_until_true(
-            page, f"document.body.className==='{mode}' && state.theme==='{mode}'"
+            page, "document.body.className==='light' && state.theme==='light'"
         )
     page.click("#filters")
     colors = page.locator(".el-drawer input[type=color]")
@@ -381,7 +379,7 @@ def appearance(browser):
             page,
             "getComputedStyle(document.body).getPropertyValue('--custom').trim()==='#e8eeff'",
         )
-        wait_until_true(page, "document.querySelector('.hh-choice').dataset.choice==='system'")
+        wait_until_true(page, "document.querySelector('.hh-choice').dataset.choice==='light'")
         if not iteration:
             page.wait_for_timeout(900)
             page.reload(timeout=60000)
@@ -478,10 +476,10 @@ def optics(browser, fallback=False):
     for t in ["dark", "oled", "light"]:
         choose_theme(page, t)
         assert check("glass" + t) == count
-    choose_theme(page, "system")
+    choose_theme(page, "light")
     for mode in ["dark", "light"]:
         page.emulate_media(color_scheme=mode)
-        wait_until_true(page, f"document.documentElement.dataset.mode==='{mode}'")
+        wait_until_true(page, "document.documentElement.dataset.mode==='light'")
         assert check("system" + mode) == count
     page.emulate_media(reduced_motion="reduce")
     check_fallback()
