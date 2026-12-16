@@ -218,7 +218,7 @@ async function submit() {
   --el-text-color-placeholder: var(--el-text-color-secondary);
   --el-color-primary: var(--accent);
   --el-dialog-border-radius: 18px;
-  --el-dialog-padding-primary: clamp(16px, 5vw, 26px);
+  --el-dialog-padding-primary: clamp(12px, 2vw, 16px);
   max-height: 92dvh;
   overflow: auto;
   border: 1px solid var(--border);
@@ -229,19 +229,19 @@ async function submit() {
   font-weight: 700;
 }
 .feedback-dialog .el-dialog__header {
-  padding-bottom: 4px;
+  padding-bottom: 2px;
 }
 .feedback-dialog .project {
   color: var(--accent);
   font-size: 13px;
 }
 .feedback-dialog p {
-  margin: 14px 0;
+  margin: 6px 0 10px;
   line-height: 1.65;
 }
 .feedback-dialog textarea.el-textarea__inner {
   font: 16px/1.55 var(--font);
-  padding: 12px 14px 34px;
+  padding: 10px 12px 30px;
   height: clamp(168px, 37dvh, 360px);
   min-height: 96px !important;
   max-height: max(180px, 65dvh);
@@ -269,13 +269,13 @@ async function submit() {
   opacity: 0.55;
 }
 .feedback-dialog [role='status']:not(:empty) {
-  margin-top: 14px;
+  margin-top: 8px;
 }
 .feedback-dialog .receipt {
   display: flex;
   align-items: center;
   font-size: 16px;
-  padding: 18px 0;
+  padding: 12px 0;
 }
 .feedback-dialog .el-dialog__footer {
   display: flex;
