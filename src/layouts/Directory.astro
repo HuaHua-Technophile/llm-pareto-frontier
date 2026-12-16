@@ -1,4 +1,5 @@
 ---
+import { feedbackLabel } from '../platform/feedback'
 import Head from './Head.astro'
 import {
   languages,
@@ -398,6 +399,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       )}
       <footer>
         <h2>{t.related}</h2>
+        <a href={'https://hua31.com/feedback/pareto?lang=' + lang}>{feedbackLabel(lang)}</a>
         <nav>
           {sections
             .filter((key) => key !== section || item)
