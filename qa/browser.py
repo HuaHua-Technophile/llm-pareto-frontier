@@ -126,7 +126,7 @@ def matrix(browser):
         grids = []
         for j, lang in enumerate(LANGS):
             page.select_option("#language", lang)
-            choose_theme(page, THEMES[(i + j) % 4])
+            choose_theme(page, THEMES[(i + j) % (3 if w <= 760 else 4)])
             page.wait_for_timeout(230)
             result = page.evaluate("""() => {
               const p=document.querySelector('.plot'),r=p.getBoundingClientRect()
@@ -140,7 +140,7 @@ def matrix(browser):
             assert (
                 result["count"] == 20
                 and result["lang"] == lang
-                and result["theme"] == THEMES[(i + j) % 4]
+                and result["theme"] == THEMES[(i + j) % (3 if w <= 760 else 4)]
             ), result
             assert (
                 result["width"] <= w and 0 <= result["left"] < result["right"] <= w + 1

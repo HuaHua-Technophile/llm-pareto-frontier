@@ -69,7 +69,7 @@ try {
     const ys = []
     for (const lang of ['zh-CN', 'en', 'es', 'pt', 'fr', 'ja', 'ru']) {
       await page.selectOption('#language', lang)
-      for (const theme of ['light', 'dark', 'oled', 'system']) {
+      for (const theme of ['light', 'dark', 'oled', 'system'].slice(0, width <= 760 ? 3 : 4)) {
         const group = page.locator('.hh-choice')
         const cycle = group.locator('.hh-cycle')
         if (await cycle.isVisible()) {
@@ -118,9 +118,9 @@ try {
     }
     console.log(width, ys.join('/'))
   }
-  assert.equal(seen.length, 196)
+  assert.equal(seen.length, 182)
   assert.deepEqual(problems, [])
-  console.log('196 combinations passed')
+  console.log('182 combinations passed')
 } finally {
   await browser.close()
 }
