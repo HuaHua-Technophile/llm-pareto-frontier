@@ -1,3 +1,4 @@
+@import './optics.css';
 @import '../fonts.css';
 * {
   box-sizing: border-box;
@@ -42,30 +43,6 @@ body
   :is(button, select, input, textarea, code, table, .el-button, .el-checkbox__label, .el-input__inner) {
   font-family: var(--font);
 }
-.hh-sky,
-.hh-optics {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-.hh-sky {
-  z-index: -3;
-}
-.hh-optics {
-  z-index: -2;
-}
-.hh-sky canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.hh-lens {
-  display: block;
-  position: absolute;
-  pointer-events: none;
-}
 .desk {
   padding: var(--gap) clamp(12px, 1.6vw, 56px);
   margin: auto;
@@ -76,12 +53,6 @@ body
 }
 .desk a:hover {
   text-decoration: underline;
-}
-.lens {
-  border-radius: var(--radius);
-}
-html:not([data-optics='liquid']) .lens {
-  background: color-mix(in srgb, var(--panel) 85%, transparent);
 }
 .desk header,
 .desk nav,
@@ -127,7 +98,7 @@ html:not([data-optics='liquid']) .lens {
 }
 .desk #tabs {
   gap: 2px;
-  background: color-mix(in srgb, var(--panel) 40%, transparent);
+  background: var(--bg);
   border-radius: 10px;
   padding: 3px;
 }
@@ -226,7 +197,7 @@ html:not([data-optics='liquid']) .lens {
 #toolbar .el-select__wrapper,
 #toolbar .el-input__wrapper {
   box-shadow: none;
-  background: color-mix(in srgb, var(--panel) 83%, transparent);
+  background: var(--panel);
 }
 .budget {
   gap: 6px;
@@ -266,15 +237,12 @@ html:not([data-optics='liquid']) .lens {
 }
 .graph,
 #ranking,
-.context,
-.status,
+.overview-note,
 #review,
 #selection,
 #aa-note,
 #more,
 main > details {
-  background: var(--panel);
-  border-radius: var(--radius);
   min-width: 0;
   padding: 14px 18px;
 }
@@ -360,14 +328,9 @@ main footer,
 }
 .status {
   justify-content: space-between;
-  border-radius: 14px 14px 0 0;
-  margin-top: var(--gap);
-  padding-bottom: 6px;
+  padding-bottom: 10px;
 }
-.context {
-  padding-top: 4px;
-  border-radius: 0 0 14px 14px;
-}
+.overview-note,
 #review,
 #selection,
 #aa-note,
@@ -481,7 +444,6 @@ main footer {
   margin-block: 20px;
   line-height: 2;
   text-align: center;
-  background: var(--panel);
   border-radius: 12px;
   padding: 10px;
 }
@@ -643,7 +605,7 @@ main footer {
     padding: 6px;
     z-index: 20;
     border-radius: 14px;
-    box-shadow: 0 3px 20px #16263726;
+    border: 1px solid var(--line);
   }
   .desk button.quick {
     display: inline-flex;
@@ -664,8 +626,7 @@ main footer {
   #review,
   #more,
   main > details,
-  .status,
-  .context,
+  .overview-note,
   #aa-note {
     padding: 10px;
   }

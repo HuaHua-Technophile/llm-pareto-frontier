@@ -236,7 +236,7 @@ onMounted(() => {
           </div>
         </div>
         <div class="work">
-          <section class="graph">
+          <section class="graph lens">
             <div>
               <FrontierChart
                 :view="v"
@@ -258,7 +258,7 @@ onMounted(() => {
               </div>
             </div>
           </section>
-          <aside id="ranking">
+          <aside id="ranking" class="lens">
             <div class="ranktop">
               <button v-if="selected.size" class="compare-link" @click="go('selection')">
                 {{ t('对比') }} · {{ selected.size }}
@@ -298,68 +298,70 @@ onMounted(() => {
             </div>
           </aside>
         </div>
-        <div class="status" id="status" aria-live="polite">
-          <div>
-            <b>{{ t(s.mode) }}</b> · {{ t('综合正式') }}
-            {{ ev.points.filter((p: any) => p.formal).length }} · {{ t('可绘制') }} {{ axes.length }} ·
-            {{
-              s.w.multi
-                ? t('双轴多源') +
-                  ' ' +
-                  axes.filter(
-                    (p: any) => Object.keys(p.aOrg).length >= 2 && Object.keys(p.cOrg).length >= 2,
-                  ).length
-                : t('含单源')
-            }}
-            · {{ t('当前公开数据未满足覆盖与来源上限。') }}
+        <div class="overview-note lens">
+          <div class="status" id="status" aria-live="polite">
+            <div>
+              <b>{{ t(s.mode) }}</b> · {{ t('综合正式') }}
+              {{ ev.points.filter((p: any) => p.formal).length }} · {{ t('可绘制') }} {{ axes.length }} ·
+              {{
+                s.w.multi
+                  ? t('双轴多源') +
+                    ' ' +
+                    axes.filter(
+                      (p: any) => Object.keys(p.aOrg).length >= 2 && Object.keys(p.cOrg).length >= 2,
+                    ).length
+                  : t('含单源')
+              }}
+              · {{ t('当前公开数据未满足覆盖与来源上限。') }}
+            </div>
+            <div class="row">
+              <button @click="store.task(aaTitle)">{{ t('AA 对照') }}</button><button @click="sources">
+                {{ t('来源审阅') }}</button
+              ><button
+                v-for="kind in ['CSV', 'JSON']"
+                :key="kind"
+                @click="downloadData(kind, store.views, s, rows, extra, t)"
+              >
+                {{ kind }}
+              </button>
+            </div>
           </div>
-          <div class="row">
-            <button @click="store.task(aaTitle)">{{ t('AA 对照') }}</button><button @click="sources">
-              {{ t('来源审阅') }}</button
-            ><button
-              v-for="kind in ['CSV', 'JSON']"
-              :key="kind"
-              @click="downloadData(kind, store.views, s, rows, extra, t)"
+          <p v-if="warning">{{ t(warning) }}</p>
+          <p v-if="dimensions.some((g) => !Object.values(s.w[g]).some(Boolean))">
+            {{ t('存在全零权重，相关计算暂停。') }}
+          </p>
+          <div class="context">
+            <span>◆ API {{ t('折算') }}&#x3000;● {{ t('账单或余额差') }}&#x3000;·&#x3000;</span>
+            <template v-if="v.aa"
+              ><a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a></template
             >
-              {{ kind }}
-            </button>
-          </div>
-        </div>
-        <p v-if="warning">{{ t(warning) }}</p>
-        <p v-if="dimensions.some((g) => !Object.values(s.w[g]).some(Boolean))">
-          {{ t('存在全零权重，相关计算暂停。') }}
-        </p>
-        <div class="context">
-          <span>◆ API {{ t('折算') }}&#x3000;● {{ t('账单或余额差') }}&#x3000;·&#x3000;</span>
-          <template v-if="v.aa"
-            ><a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a></template
-          >
-          <template v-else-if="c.bench === '综合'">{{
-            t('跨环境探索，按已有领域计算。勾选综合限多源时，两个轴各需至少两家机构。覆盖率见排名表。')
-          }}</template>
-          <template v-else
-            >{{ v.subset[0]?.org }} · {{ v.subset[0]?.n }} {{ t('题') }} ·
-            {{ t(v.usd ? '原榜均费' : '同任务费用比') }}</template
-          >
-          <span v-if="s.errors && !v.subset.some((r: any) => r.se || r.ci95HalfWidth)">{{
-            t('无可绘制的同口径区间。')
-          }}</span>
-          <div
-            v-if="
-              current &&
-              c.bench === '综合' &&
-              s.w.multi &&
-              v.eligible.length &&
-              v.eligible.every((p: any) => p.vendor === 'OpenAI')
-            "
-          >
-            {{ t('本批同时具备多源成绩和费用的配置都来自 OpenAI。')
-            }}<button @click="s.w.multi = false">{{ t('查看含单源的全球模型') }}</button>
+            <template v-else-if="c.bench === '综合'">{{
+              t('跨环境探索，按已有领域计算。勾选综合限多源时，两个轴各需至少两家机构。覆盖率见排名表。')
+            }}</template>
+            <template v-else
+              >{{ v.subset[0]?.org }} · {{ v.subset[0]?.n }} {{ t('题') }} ·
+              {{ t(v.usd ? '原榜均费' : '同任务费用比') }}</template
+            >
+            <span v-if="s.errors && !v.subset.some((r: any) => r.se || r.ci95HalfWidth)">{{
+              t('无可绘制的同口径区间。')
+            }}</span>
+            <div
+              v-if="
+                current &&
+                c.bench === '综合' &&
+                s.w.multi &&
+                v.eligible.length &&
+                v.eligible.every((p: any) => p.vendor === 'OpenAI')
+              "
+            >
+              {{ t('本批同时具备多源成绩和费用的配置都来自 OpenAI。')
+              }}<button @click="s.w.multi = false">{{ t('查看含单源的全球模型') }}</button>
+            </div>
           </div>
         </div>
       </article>
       <Analysis :review="review" @close="review = false" />
-      <details>
+      <details class="lens">
         <summary>{{ t('方法与边界') }} · Pareto frontier</summary>
         <p>{{ t('比较相同任务的能力与单次成本。越靠左上，花费越少、得分越高。') }}</p>
         <p v-for="note in notes" :key="note">{{ t(note) }}</p>
@@ -367,7 +369,7 @@ onMounted(() => {
           t('校准、等级和验证细节 ↗')
         }}</a>
       </details>
-      <footer>
+      <footer class="lens">
         Results by <a href="https://agents-last-exam.org/leaderboard">UC Berkeley RDI</a> and
         <a href="https://livebench.ai/">LiveBench</a> (sponsored by Abacus.AI) ·
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·

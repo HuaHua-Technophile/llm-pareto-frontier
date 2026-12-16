@@ -1,3 +1,4 @@
+@import '../ui/optics.css';
 html {
   color-scheme: light dark;
   --bg: light-dark(#f8f9fc, #11141b);
@@ -22,14 +23,16 @@ html[data-theme='oled'] {
   box-sizing: border-box;
 }
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font: clamp(14px, 0.63vw, 19px)/1.65 var(--font);
 }
 header {
+  position: relative;
+  z-index: 2;
   border-bottom: 1px solid var(--edge);
-  background: var(--surface);
 }
 .bar,
 main {
@@ -127,8 +130,7 @@ p {
 .scroll {
   overflow: auto;
   border: 1px solid var(--edge);
-  border-radius: 0.68em;
-  background: var(--surface);
+  --radius: 0.68em;
 }
 table {
   border-collapse: separate;

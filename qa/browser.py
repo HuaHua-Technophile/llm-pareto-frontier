@@ -378,32 +378,71 @@ def appearance(browser):
 def optics(browser, fallback=False):
     page = browser.new_page(viewport=dict(width=1440, height=900))
     failures = monitor(page)
+    if fallback:
+        # Chrome can expose a software WebGPU adapter even without WebGL.
+        page.add_init_script("Object.defineProperty(navigator, 'gpu', {value:undefined})")
     open_chart(page)
     page.wait_for_timeout(650)
-    if fallback:
-        assert page.evaluate(
-            "document.documentElement.dataset.optics==='frost' && !document.querySelector('.hh-lens')"
+
+    def check_fallback():
+        wait_until_true(
+            page,
+            "document.documentElement.dataset.optics==='frost' && !document.querySelector('.hh-lens, .hh-optics canvas')",
         )
+        assert page.locator(".plot svg").first.is_visible()
+        assert page.locator(".lens").evaluate_all(
+            """els => els.length > 0 && els.every(e =>
+              getComputedStyle(e).backdropFilter === 'none')"""
+        )
+        assert not failures, failures
+
+    if fallback:
+        check_fallback()
         page.close()
         return
     wait_until_true(page, "document.documentElement.dataset.optics==='liquid'")
+    fonts(page)
 
     def check(name):
         page.wait_for_timeout(450)
-        geometry = page.evaluate("""()=>{
-          const rects=selector=>[...document.querySelectorAll(selector)].filter(e=>e.offsetWidth).map(e=>{
-            const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})
-          return {a:rects('.lens'),b:rects('.hh-lens'),mode:document.documentElement.dataset.optics,
-           canvases:document.querySelectorAll('canvas').length}
-        }""")
-        assert geometry["mode"] == "liquid", geometry
-        assert geometry["a"] and len(geometry["a"]) == len(geometry["b"]), geometry
-        delta = max(
-            abs(x - y)
-            for a, b in zip(geometry["a"], geometry["b"])
-            for x, y in zip(a, b)
-        )
-        assert delta < 1.1, (name, geometry)
+        # A theme or resize can replace the renderer between two calls.
+        # Read the texture, tint and panel geometry in one animation state.
+        for _ in range(60):
+            geometry = page.evaluate("""()=>{
+              const visible = selector => [...document.querySelectorAll(selector)].filter(e=>e.offsetWidth)
+              const rects = els => els.map(e=>{
+                const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})
+              const panels=visible('.lens'), proxies=visible('.hh-lens')
+              const renderer=window.__liquidGLRenderer__
+              const canvas=renderer?.canvas
+              const chart=proxies[panels.indexOf(document.querySelector('.graph'))]
+              return {a:rects(panels), b:rects(proxies), mode:document.documentElement.dataset.mode,
+               ready:!!(document.documentElement.dataset.optics==='liquid' && renderer?.hasTexture &&
+                canvas.isConnected && canvas.width && canvas.height && getComputedStyle(canvas).opacity==='1'),
+               tints:renderer?.lenses.map(l=>l.options.tint),
+               chart:renderer?.lenses.find(l=>l.el===chart)?.options.tilt,
+               filter:canvas && getComputedStyle(canvas).filter,
+               oldFilters:panels.some(e=>getComputedStyle(e).backdropFilter!=='none'),
+               canvases:document.querySelectorAll('canvas').length}
+            }""")
+            light = geometry["mode"] == "light"
+            tint = [1, 1, 1, 0.32] if light else [0, 0, 0, 0.32]
+            if geometry["ready"] and geometry["a"] and len(geometry["a"]) == len(geometry["b"]):
+                delta = max(
+                    abs(x - y)
+                    for a, b in zip(geometry["a"], geometry["b"])
+                    for x, y in zip(a, b)
+                )
+                if delta < 1.1 and geometry.get("tints") == [tint] * len(geometry["a"]):
+                    break
+            page.wait_for_timeout(100)
+        else:
+            raise AssertionError((name, geometry))
+        assert geometry["ready"] and not geometry["oldFilters"], geometry
+        assert geometry["chart"] is False, geometry
+        assert geometry["mode"] in ("light", "dark", "oled"), geometry
+        expected_filter = "invert(1) brightness(0.68) invert(1)" if light else "none"
+        assert geometry["filter"] == expected_filter, geometry
         page.screenshot(path=str(OUT / (name + ".png")))
         print(name, geometry["canvases"], delta, flush=True)
         return geometry["canvases"]
@@ -424,11 +463,13 @@ def optics(browser, fallback=False):
     for t in ["dark", "oled", "light"]:
         page.select_option("#theme", t)
         assert check("glass" + t) == count
+    page.select_option("#theme", "system")
+    for mode in ["dark", "light"]:
+        page.emulate_media(color_scheme=mode)
+        wait_until_true(page, f"document.documentElement.dataset.mode==='{mode}'")
+        assert check("system" + mode) == count
     page.emulate_media(reduced_motion="reduce")
-    wait_until_true(
-        page,
-        "document.documentElement.dataset.optics==='frost' && !document.querySelector('.hh-lens')",
-    )
+    check_fallback()
     page.emulate_media(reduced_motion="no-preference")
     wait_until_true(page, "document.documentElement.dataset.optics==='liquid'")
     assert check("resume") == count
@@ -450,6 +491,6 @@ if __name__ == "__main__":
         )
         optics(accelerated)
         accelerated.close()
-        fallback = pw.chromium.launch(channel="chrome", args=["--disable-webgl"])
+        fallback = pw.chromium.launch(channel="chrome", args=["--disable-webgl", "--disable-webgpu"])
         optics(fallback, True)
         fallback.close()

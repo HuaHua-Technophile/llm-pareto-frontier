@@ -1,0 +1,45 @@
+.hh-sky,
+.hh-optics {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.hh-sky {
+  z-index: -3;
+}
+.hh-optics {
+  z-index: -2;
+}
+.hh-sky canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hh-lens {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+.lens {
+  border-radius: var(--radius, 0);
+  transform: var(--lens-transform, none);
+}
+html:not([data-optics='liquid']) .lens {
+  background: var(--panel, var(--surface));
+}
+/* liquidGL multiplies tint, so white is a no-op. Mix the rendered pixels
+   with 32% white in light mode, preserving alpha and untouched chart data. */
+html[data-optics='liquid'] .hh-optics[data-tone='light'] canvas {
+  filter: invert(1) brightness(0.68) invert(1);
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .hh-sky,
+  .hh-optics {
+    display: none;
+  }
+  .lens {
+    background: var(--panel, var(--surface));
+  }
+}

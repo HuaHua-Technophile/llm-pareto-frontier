@@ -94,7 +94,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
     </script>
   </head>
   <body>
-    <header>
+    <header class="lens">
       <nav class="bar">
         <a class="logo" href={root}>
           <svg
@@ -161,7 +161,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       </div>
       <p>{intro}</p>
       {collection && !showSources && (
-        <div class="scroll" tabindex="0" role="region" aria-label={title}>
+        <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
           <table class="index">
             <thead>
               <tr>
@@ -214,7 +214,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         <>
           <h2>{t.default} · GPT-6.2 Sol medium = 1×</h2>
           {item && <p>{t.prose[2]}</p>}
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -259,7 +259,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       {showSources && (
         <>
           <h2>{t.source}</h2>
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -316,7 +316,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       {section === 'methodology' && (
         <>
           <h2>{t.default}</h2>
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -349,7 +349,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
           <h2>
             {t.default} · {budget}×
           </h2>
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -408,6 +408,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       </footer>
     </main>
     <script>
+      void import('../ui/glass')
       for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
         link.addEventListener('click', () => {
           try {
