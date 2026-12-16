@@ -40,11 +40,59 @@ export const artNames: readonly (readonly [string, string])[] = [
   ['霓虹海港', 'Neon Harbor'],
   ['竹林', 'Bamboo Grove'],
   ['月下云海', 'Moonlit Clouds'],
+  ['雪峰松林', 'Alpine Pines'],
+  ['深海水母', 'Jellyfish'],
+  ['青海波纹', 'Seigaiha'],
+  ['热气球', 'Balloons'],
 ]
 
 export const artCount = artNames.length
 
-export function drawArtwork(canvas: HTMLCanvasElement, index: number, dark: boolean): void {
+// Light and dark controls share a palette with the background's secondary hue.
+export const artColors = [
+  ['#1557ad', '#98c4ff', '#6860cc'],
+  ['#00658c', '#81d4ff', '#00a5b1'],
+  ['#206538', '#94e7a2', '#88a12c'],
+  ['#00685c', '#68e2ce', '#248baa'],
+  ['#8c5200', '#ffd080', '#dc8924'],
+  ['#ab401c', '#ffb291', '#e57541'],
+  ['#a51e54', '#ffabcb', '#ec6081'],
+  ['#812590', '#e5acff', '#ab58d8'],
+  ['#4932ad', '#bfafff', '#4a6bda'],
+  ['#36455a', '#d0daeb', '#727b85'],
+] as const
+
+export function drawArtwork(canvas: HTMLCanvasElement, index: number, dark: boolean, theme = -1) {
+  const ctx = canvas.getContext('2d')
+  if (!ctx || !canvas.width || !canvas.height) return
+  const { width, height } = canvas
+  ctx.save()
+  ctx.resetTransform()
+  ctx.globalAlpha = 1
+  ctx.globalCompositeOperation = 'source-over'
+  paintBase(canvas, index, dark)
+  const palette = artColors[theme]
+  if (palette) {
+    // Preserve local luminance, so highlights, linework and depth survive
+    // recolouring. The same pass is used for the menu and the long canvas.
+    const wash = ctx.createLinearGradient(0, 0, width, height * 0.4)
+    wash.addColorStop(0, palette[2])
+    wash.addColorStop(0.45, palette[0])
+    wash.addColorStop(0.78, palette[2])
+    wash.addColorStop(1, palette[0])
+    ctx.globalCompositeOperation = 'color'
+    ctx.globalAlpha = 0.69
+    ctx.fillStyle = wash
+    ctx.fillRect(0, 0, width, height)
+  }
+  ctx.globalCompositeOperation = 'source-over'
+  ctx.globalAlpha = 0.1
+  ctx.fillStyle = dark ? '#000' : '#fff'
+  ctx.fillRect(0, 0, width, height)
+  ctx.restore()
+}
+
+function paintBase(canvas: HTMLCanvasElement, index: number, dark: boolean): void {
   const ctx = canvas.getContext('2d')
   if (!ctx || !canvas.width || !canvas.height) return
   const style = ((Math.trunc(index) % artCount) + artCount) % artCount
@@ -327,7 +375,214 @@ function paintScene(c: CanvasRenderingContext2D, style: number, dark: boolean, w
       )
     }
   }
-  if (style === 4) {
+  if (style === 16) {
+    // Folded snow faces above a succession of pine ridges.
+    wash(tone('#8dc9ec', '#182945'), tone('#fae4ce', '#404267'), tone('#95c7cd', '#0b1a33'))
+    const skyLine = min(h * 0.63, max(360, h * 0.27))
+    const snow = tone('#fffafa', '#a4c6ed')
+    moon(724, skyLine * 0.38, 72 * unit, '#ffd79e')
+    if (dark) stars(skyLine)
+    for (let z = 0; z < 3; z++) {
+      const ridge = skyLine * (0.93 + 0.11 * z)
+      for (let j = -1; j < 4; j++) {
+        const x = 105 + j * 350 + z * 68,
+          top = ridge - min(380, skyLine) * between(0.38, 0.84)
+        const depth = ridge - top
+        c.save()
+        c.translate(x, top)
+        c.scale(depth / 230, depth / 230)
+        c.beginPath()
+        c.moveTo(-282, 230)
+        for (const [x, y] of [
+          [-146, 105],
+          [-120, 101],
+          [-75, 55],
+          [-56, 52],
+          [0, 0],
+          [49, 59],
+          [65, 55],
+          [134, 132],
+          [161, 142],
+          [244, 230],
+        ])
+          c.lineTo(x, y)
+        c.closePath()
+        fill(gradient(0, 220, tone('#82a4cc', '#384478'), tone('#eaf1ed', '#172541')), 1)
+        c.clip()
+        c.beginPath()
+        c.moveTo(0, 0)
+        c.lineTo(22, 70)
+        c.lineTo(-5, 98)
+        c.lineTo(61, 210)
+        c.lineTo(-290, 236)
+        c.lineTo(-120, 0)
+        fill(tone('#30638e', '#060e23'), 0.46)
+        for (let k = 0; k < 16; k++) {
+          const side = k % 2 ? 1 : -1,
+            start = between(0, 78)
+          c.beginPath()
+          c.moveTo(side * start, -9)
+          c.lineTo(side * (start + between(5, 69)), between(78, 162))
+          c.lineTo(side * (start + 44), 60)
+          c.lineTo(side * (start + 73), -15)
+          fill(snow, side > 0 ? 0.68 : 0.27)
+        }
+        c.restore()
+      }
+    }
+    const rows = max(2, Math.ceil((h - skyLine) / 190))
+    for (let k = 0; k < rows; k++) {
+      const y = skyLine * 1.04 + (k * (h - skyLine)) / rows
+      const edge = (x: number) => y + 48 * sin(0.006 * x + k * 2) + 15 * cos(0.011 * x - k)
+      const pine = tone('#32688a', '#07192a')
+      c.beginPath()
+      for (let x = 0; x <= w; x += 5) c.lineTo(x, edge(x))
+      c.lineTo(w, h)
+      c.lineTo(0, h)
+      fill(gradient(y - 70, y + 185, pine, tone('#c6dadd', '#324a65')), 0.94)
+      for (let x = 0; x < w; x += between(8, 23)) {
+        const size = between(15, 60) * (1 + (0.65 * k) / rows),
+          base = edge(x) + 10
+        for (let j = 0; j < 3; j++) {
+          const span = size * (0.095 + 0.039 * j)
+          c.beginPath()
+          c.moveTo(x, base - size * (1 - j * 0.23))
+          c.lineTo(x - span, base - size * (0.48 - j * 0.25))
+          c.lineTo(x + span, base - size * (0.48 - j * 0.25))
+          fill(pine, 0.88)
+        }
+      }
+    }
+  } else if (style === 17) {
+    // Translucent jellyfish. Draw the filaments behind the fluted bell.
+    wash(tone('#95e5ee', '#12495b'), tone('#8dbbdf', '#0d2147'), tone('#d9caee', '#241443'))
+    for (let i = 0; i < 190 * area; i++) {
+      const r = between(0.7, 4),
+        x = rand() * w,
+        y = rand() * h
+      ellipse(x, y, r, r, '#e9ffff', between(0.12, 0.55))
+    }
+    for (let i = 0; i < Math.max(3, Math.ceil(h / 290)); i++) {
+      const x = (i % 2 ? 0.75 : 0.24) * w + between(-75, 75)
+      const y = min(h * 0.37, 235) + i * 275
+      const size = (i % 3 === 0 ? 1.19 : between(0.5, 0.91)) * unit
+      const neon = i % 2 ? '#89ffff' : '#ffd0ef'
+      mist(x, y, size * 235, neon, 0.26)
+      c.save()
+      c.translate(x, y)
+      c.rotate(i % 2 ? 0.34 : -0.28)
+      c.scale(size, size)
+      for (let j = -7; j <= 7; j++) {
+        c.beginPath()
+        const length = between(180, 382)
+        for (let t = 0; t <= 1; t += 0.014)
+          c.lineTo(
+            j * 13 * (1 - t * 0.58) + sin(t * 10 + j * 0.37) * 26 * t + sin(t * 26 + j) * 6,
+            t * length,
+          )
+        stroke(gradient(0, length, neon, neon + '00'), 0.72, j % 3 ? 2 : 7)
+      }
+      c.beginPath()
+      c.moveTo(-138, 0)
+      c.bezierCurveTo(-145, -193, 145, -193, 138, 0)
+      for (let j = 0; j < 12; j++) c.quadraticCurveTo(126 - j * 23, 30, 115 - j * 23, 0)
+      fill(gradient(-148, 18, '#ffffff', neon, tone('#806bc6', '#473a9c')), 0.65)
+      stroke('#efffff', 0.84, 3)
+      for (let j = -5; j <= 5; j++) {
+        c.beginPath()
+        c.moveTo(0, -142)
+        c.bezierCurveTo(j * 19, -120, j * 26, -42, j * 23, 0)
+        stroke(neon, 0.64, 2.4)
+      }
+      ellipse(-40, -103, 37, 10, '#ffffff', 0.5, -0.41)
+      c.restore()
+    }
+  } else if (style === 18) {
+    // Overlapping seigaiha fans with a gilt rim and a woven underprint.
+    wash(tone('#daeff0', '#162543'), tone('#adbcd5', '#1c4565'), tone('#ffefc8', '#0e202e'))
+    const radius = 128
+    for (let row = -1; row < h / 64 + 3; row++) {
+      for (let j = -1; j < 5; j++) {
+        const x = (2 * j + (row & 1)) * radius,
+          y = row * 64
+        const body = rand() < 0.2 ? tone('#85beb6', '#27546a') : tone('#96add0', '#213653')
+        c.beginPath()
+        c.arc(x, y, radius, PI, tau)
+        fill(gradient(y - radius, y, body, tone('#ebf4ee', '#0c192d')), 0.9)
+        for (let band = 0; band < 8; band++) {
+          c.beginPath()
+          c.arc(x, y, radius - 3 - band * 15, PI, tau)
+          stroke(
+            band === 0 ? '#ffcf80' : tone('#ffffff', '#b9e2ed'),
+            band === 0 ? 0.85 : 0.46,
+            band === 0 ? 4 : 2.5,
+          )
+        }
+      }
+    }
+    for (let i = 0; i < area * 460; i++)
+      line(rand() * w, rand() * h, between(2, 14), 0, '#ffebc0', 0.48, 1.2)
+  } else if (style === 19) {
+    wash(tone('#a2cbed', '#202144'), tone('#ffddd6', '#58415b'), tone('#fae8bf', '#18354a'))
+    if (dark) stars(h)
+    for (let i = 0; i < 4 * area; i++) {
+      const x = rand() * w,
+        y = rand() * h
+      for (let j = 0; j < 9; j++)
+        ellipse(
+          x + between(-130, 130),
+          y + between(-20, 20),
+          between(54, 136),
+          between(12, 29),
+          '#fff6ea',
+          dark ? 0.06 : 0.21,
+        )
+    }
+    const ridge = h * 0.78
+    for (let i = 0; i < 5; i++) {
+      c.beginPath()
+      for (let x = 0; x <= w; x += 4)
+        c.lineTo(
+          x,
+          ridge +
+            (h - ridge) * i * 0.23 +
+            unit * (56 * sin(x * 0.006 + i) + 24 * cos(x * 0.015 + i * 2)),
+        )
+      c.lineTo(w, h + 90)
+      c.lineTo(0, h + 90)
+      fill(tone('#589486', '#12233a'), 0.22 + i * 0.12)
+    }
+    for (let i = 0; i < max(3, Math.ceil(h / 335)); i++) {
+      const x = [640, 204, 882, 392][i % 4] + between(-54, 54),
+        y = i === 0 ? min(204, h * 0.3) : i * 302 + 68
+      const size = (i % 3 === 0 ? 1 : between(0.31, 0.69)) * unit
+      c.save()
+      c.translate(x, y)
+      c.scale(size, size)
+      line(-21, 104, 7, 41, '#594255', 0.7, 2)
+      line(21, 104, -7, 41, '#594255', 0.7, 2)
+      c.globalAlpha = 0.96
+      c.fillStyle = tone('#925943', '#432531')
+      c.fillRect(-15, 143, 30, 22)
+      c.fillStyle = '#ffd29d'
+      c.fillRect(-17, 143, 34, 4)
+      for (let j = 6; j > 0; j--) {
+        const r = j * 17
+        c.beginPath()
+        c.moveTo(0, -115)
+        c.bezierCurveTo(-r * 1.5, -115, -r * 1.11, 31, -r * 0.23, 112)
+        c.lineTo(r * 0.23, 112)
+        c.bezierCurveTo(r * 1.11, 31, r * 1.5, -115, 0, -115)
+        fill(
+          j % 2
+            ? gradient(-105, 112, '#ffedb5', '#fffcdd', '#e4ac70')
+            : gradient(-105, 112, '#ffa484', i % 2 ? '#508dad' : '#e05464', '#a73958'),
+          dark ? 0.71 : 0.99,
+        )
+      }
+      c.restore()
+    }
+  } else if (style === 4) {
     wash(tone('#a5bfde', '#111c44'), tone('#bee9e5', '#104055'), tone('#eeeafb', '#202654'))
     stars(horizon)
     for (let i = 0; i < 3; i++) {

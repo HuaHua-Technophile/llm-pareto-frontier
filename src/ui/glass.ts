@@ -64,7 +64,12 @@ function paint() {
     }
   } else {
     const index = Number(root.dataset.artwork || 0)
-    drawArtwork(sky, Number.isInteger(index) && index >= 0 && index < artCount ? index : 0, night())
+    drawArtwork(
+      sky,
+      Number.isInteger(index) && index >= 0 && index < artCount ? index : 0,
+      night(),
+      Number(root.dataset.artColor),
+    )
   }
   positionArtwork()
 }
@@ -272,7 +277,7 @@ window.addEventListener('resize', renew)
 document.addEventListener('visibilitychange', () => (document.hidden ? clear() : renew()))
 new MutationObserver(renew).observe(root, {
   attributes: true,
-  attributeFilter: ['data-mode', 'data-theme', 'data-background', 'data-artwork'],
+  attributeFilter: ['data-mode', 'data-theme', 'data-background', 'data-artwork', 'data-art-color'],
 })
 for (const media of [dark, reduce, opaque, contrast]) media.addEventListener('change', renew)
 refresh()

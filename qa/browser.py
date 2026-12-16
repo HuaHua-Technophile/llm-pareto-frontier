@@ -157,14 +157,14 @@ def palette(browser):
     errors = monitor(page)
     open_chart(page)
     page.locator(".art-trigger").click()
-    assert page.locator(".art-gallery canvas").count() == 16
+    assert page.locator(".art-gallery canvas").count() == 20
     assert page.locator(".art-swatches button").count() == 10
     page.locator(".art-swatches button").nth(5).click()
-    page.locator(".art-gallery button").nth(15).click()
+    page.locator(".art-gallery button").nth(19).click()
     page.keyboard.press("Escape")
     page.reload()
     page.wait_for_selector(".art-trigger")
-    wait_until_true(page, "document.documentElement.dataset.artwork==='15'")
+    wait_until_true(page, "document.documentElement.dataset.artwork==='19'")
     wait_until_true(page, "getComputedStyle(document.body).getPropertyValue('--accent').trim()==='#ab401c'")
     choose_theme(page, "oled")
     wait_until_true(page, """(() => {
@@ -176,7 +176,7 @@ def palette(browser):
     page.keyboard.press("Escape")
     choose_theme(page, "dark")
     page.locator(".art-trigger").click()
-    assert page.locator(".art-gallery button").nth(15).get_attribute("aria-pressed") == "true"
+    assert page.locator(".art-gallery button").nth(19).get_attribute("aria-pressed") == "true"
     page.locator(".art-reset").click()
     wait_until_true(page, "document.documentElement.dataset.artwork==='0'")
     page.locator(".art-close").click()

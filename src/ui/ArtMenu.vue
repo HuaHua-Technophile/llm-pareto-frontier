@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
-import { artNames, drawArtwork } from './artwork'
+import { artNames, drawArtwork, artColors as colors } from './artwork'
 
 const root = document.documentElement
 const words = {
@@ -61,18 +61,6 @@ const words = {
     'Синий Голубой Хвойный Бирюзовый Янтарь Коралл Роза Виноград Индиго Графит',
   ],
 }
-const colors = [
-  ['#1557ad', '#98c4ff'],
-  ['#00658c', '#81d4ff'],
-  ['#206538', '#94e7a2'],
-  ['#00685c', '#68e2ce'],
-  ['#8c5200', '#ffd080'],
-  ['#ab401c', '#ffb291'],
-  ['#a51e54', '#ffabcb'],
-  ['#812590', '#e5acff'],
-  ['#4932ad', '#bfafff'],
-  ['#36455a', '#d0daeb'],
-]
 const storage = (k: string, max: number, fallback: number) => {
   try {
     const v = localStorage.getItem(k)
@@ -94,19 +82,19 @@ const active = ref(storage('journal-art', artNames.length, 0))
 const accent = ref(storage('art-accent', colors.length, -1))
 const lang = ref(root.lang)
 const otherNames: Record<string, string[]> = {
-  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海'.split(
+  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球'.split(
     '|',
   ),
-  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes'.split(
+  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos'.split(
     '|',
   ),
-  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens'.split(
+  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões'.split(
     '|',
   ),
-  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages'.split(
+  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières'.split(
     '|',
   ),
-  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака'.split(
+  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты'.split(
     '|',
   ),
 }
@@ -118,6 +106,7 @@ const opened = ref(false)
 const popup = ref<HTMLDialogElement>()
 const trigger = ref<HTMLButtonElement>()
 function update() {
+  if (root.dataset.artColor !== String(accent.value)) root.dataset.artColor = String(accent.value)
   lang.value = root.lang
   const scheme = getComputedStyle(document.body).colorScheme
   dim.value = scheme === 'dark' || (scheme !== 'light' && system.matches)
@@ -151,10 +140,11 @@ function forgetColor() {
 window.addEventListener('custom-accent', forgetColor)
 function previews() {
   if (oled.value) return
+  const variant = String(dim.value) + ':' + accent.value
   popup.value?.querySelectorAll('canvas').forEach((c, i) => {
-    if (c.dataset.dark === String(dim.value)) return
-    drawArtwork(c, i, dim.value)
-    c.dataset.dark = String(dim.value)
+    if (c.dataset.variant === variant) return
+    drawArtwork(c, i, dim.value, accent.value)
+    c.dataset.variant = variant
   })
 }
 function position() {
