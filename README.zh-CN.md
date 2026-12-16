@@ -4,9 +4,9 @@
 
 🌐 **简体中文** · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 在线使用](https://pareto.hua31.com/?lang=zh-CN) · [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) · [⬇ 下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/llm-pareto-frontier.html) · [数据来源](https://pareto.hua31.com/?lang=zh-CN#sources)
+[🚀 在线使用](https://pareto.hua31.com/?lang=zh-CN) · [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) · [⬇ 下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [数据来源](https://pareto.hua31.com/?lang=zh-CN#sources)
 
-**v2.0.2** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN)
+**v2.0.3** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN)
 
 [模型库](https://pareto.hua31.com/models/) · [厂商](https://pareto.hua31.com/providers/) · [评测基准](https://pareto.hua31.com/benchmarks/) · [模型对比](https://pareto.hua31.com/compare/) · [计算方法](https://pareto.hua31.com/methodology/) · [评测报告](https://pareto.hua31.com/reports/)
 

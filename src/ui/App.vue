@@ -28,7 +28,8 @@ import {
   Columns3,
 } from '@lucide/vue'
 import { useSession, pinia, filterNames, standalone, publicState } from './session'
-import { feedbackLabel } from '../platform/feedback'
+import Feedback from './Feedback.vue'
+import { version } from '../../package.json'
 import { language, languages, translate as t } from './language'
 import { extra } from './data'
 import { presets, dimensions, unique } from '../state.js'
@@ -414,14 +415,14 @@ onMounted(() => {
         }}</a>
       </details>
       <footer>
-        <a :href="'https://hua31.com/feedback/pareto?lang=' + language">{{ feedbackLabel(language) }}</a>
+        <Feedback :lang="language" />
         · Results by <a href="https://agents-last-exam.org/leaderboard">UC Berkeley RDI</a> and
         <a href="https://livebench.ai/">LiveBench</a> (sponsored by Abacus.AI) ·
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
         <a href="https://github.com/HuaHua-Technophile/llm-pareto-frontier/blob/main/DATA.md"
           >selected and transformed</a
         ><br />
-        LLM Pareto Frontier / v2.0.2 ·
+        LLM Pareto Frontier / v{{ version }} ·
         <a v-if="!standalone" :href="props.base + 'llm-pareto-frontier.html'" download>{{
           t('下载离线版')
         }}</a>

@@ -1,0 +1,94 @@
+import { chromium } from '@playwright/test'
+import assert from 'node:assert/strict'
+import { pathToFileURL } from 'node:url'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { readFileSync } from 'node:fs'
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version
+const root = process.argv[2] || 'http://127.0.0.1:18595/'
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  page.setDefaultTimeout(15000)
+  const errors = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  const calls = []
+  let code = 201
+  await page.route('https://pc.hua31.com/api/feedback', async (route) => {
+    const req = route.request()
+    if (req.method() === 'POST') {
+      assert(!req.headers().referer && !req.headers().cookie)
+      calls.push(req.postDataJSON())
+    }
+    await route.fulfill({
+      status: code,
+      json: { ok: code === 201 },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    })
+  })
+  const langs = ['zh-CN', 'en', 'es', 'fr', 'pt', 'ru', 'ja']
+  const labels = new Set()
+  for (const [i, lang] of [...langs, 'zh-CN', 'zh-CN'].entries()) {
+    const offline = i === 8
+    const url = offline
+      ? pathToFileURL('dist/llm-pareto-frontier.html').href
+      : root + (lang === 'zh-CN' ? '' : lang + '/') + (i % 2 ? 'models/' : '') + '?lang=' + lang
+    const mode = ['light', 'dark', 'oled'][i % 3]
+    if (i === 0)
+      await page.addInitScript(() =>
+        localStorage.setItem('frontier.theme', new URL(location.href).searchParams.get('qaTheme')),
+      )
+    await page.setViewportSize({ width: i % 2 === 0 ? 360 : 1280, height: 720 })
+    await page.goto(url + (offline ? '?' : '&') + 'qaTheme=' + mode)
+    const button = page.locator('.feedback-link')
+    labels.add(await button.innerText())
+    const before = page.url(),
+      initial = calls.length
+    await button.click()
+    const dialog = page.locator('.feedback-dialog')
+    const input = dialog.locator('textarea')
+    const send = dialog.locator('.el-button--primary')
+    await input.waitFor()
+    await page.waitForTimeout(320)
+    assert.equal(before, page.url())
+    assert.equal(initial, calls.length)
+    assert.equal(await dialog.locator('input,textarea').count(), 1)
+    assert.equal(await send.isDisabled(), true)
+    assert(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth))
+    console.log(
+      lang,
+      await dialog.evaluate((d) => [
+        getComputedStyle(d).backgroundColor,
+        getComputedStyle(d.querySelector('textarea')).color,
+      ]),
+    )
+    assert.equal(
+      await dialog.evaluate((d) => getComputedStyle(d).backgroundColor),
+      {
+        light: 'rgb(255, 255, 255)',
+        dark: i % 2 ? 'rgb(24, 28, 37)' : 'rgb(16, 25, 35)',
+        oled: 'rgb(0, 0, 0)',
+      }[mode],
+    )
+    await dialog.screenshot({ path: join(tmpdir(), 'pareto-dialog-' + i + '.png') })
+    const content = 'Feedback ' + lang
+    await input.fill('  ' + content + '  ')
+    for (code of offline ? [422, 429, 503, 201] : [i % 2 ? 409 : 201]) {
+      await send.click()
+      await page.waitForFunction(() =>
+        document.querySelector('.feedback-dialog [role=status]').textContent.trim(),
+      )
+      assert.deepEqual(calls.at(-1), { content, project: 'pareto', version })
+      if ([409, 201].includes(code)) await dialog.locator('.receipt').waitFor()
+      else assert.equal((await input.inputValue()).trim(), content)
+    }
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+  }
+  assert.deepEqual(errors, [])
+  assert.equal(labels.size, 7)
+  assert.equal(calls.length, 12)
+  console.log('PASS', labels, calls.length)
+} finally {
+  await browser.close()
+}

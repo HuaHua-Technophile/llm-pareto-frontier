@@ -97,7 +97,7 @@ const compressed = gzipSync(JSON.stringify([js.code, css, credits]), { level: 9 
 // The payload and CRC are identical across platforms, but this byte affects SHA-256.
 compressed[9] = 10
 const packed = compressed.toString('base64')
-const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'none'; img-src blob: data:; worker-src blob:; connect-src 'none'"><title>LLM Pareto Frontier</title><link rel="icon" href="data:,"></head><body><div id="app" style="min-height:100vh"></div>
+const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'none'; img-src blob: data:; worker-src blob:; connect-src https://pc.hua31.com/api/feedback"><title>LLM Pareto Frontier</title><link rel="icon" href="data:,"></head><body><div id="app" style="min-height:100vh"></div>
 <details style="padding:16px"><summary>Licenses</summary><pre style="font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <script>
 (async()=>{

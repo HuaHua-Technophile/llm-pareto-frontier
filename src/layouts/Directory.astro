@@ -1,5 +1,4 @@
 ---
-import { feedbackLabel } from '../platform/feedback'
 import Head from './Head.astro'
 import {
   languages,
@@ -399,7 +398,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       )}
       <footer>
         <h2>{t.related}</h2>
-        <a href={'https://hua31.com/feedback/pareto?lang=' + lang}>{feedbackLabel(lang)}</a>
+        <span id="directory-feedback" data-lang={lang}></span>
         <nav>
           {sections
             .filter((key) => key !== section || item)
@@ -424,6 +423,9 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       import { createApp, h, ref } from 'vue'
       import ThemeChoice from '../ui/ThemeChoice.vue'
       import '../ui/theme-choice.css'
+      import Feedback from '../ui/Feedback.vue'
+      const feedback = document.getElementById('directory-feedback')!
+      createApp(Feedback, { lang: feedback.dataset.lang! }).mount(feedback)
       const host = document.getElementById('directory-theme')!
       const selected = ref(document.documentElement.dataset.theme || 'system')
       createApp({

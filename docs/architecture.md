@@ -32,6 +32,8 @@ node qa/release.mjs
 
 Run `node qa/offline-fonts.mjs` on the Windows acceptance machine to verify zero font downloads with installed and missing fonts. The release matrix spans 7 widths, 7 languages and 4 themes. Chrome emulation covers touch and device rotation. It cannot establish physical device performance. Local runs capture paint timing and layout shifts. Real-user Core Web Vitals require field data.
 
+Run `node qa/feedback.mjs https://pareto.hua31.com/` to inspect the chart, directory and offline feedback dialogs. This check intercepts all submissions. Offline analysis requires no network. Only pressing Send posts the message, project identifier and package version to `https://pc.hua31.com/api/feedback`. No credentials, referring URL or chart configuration are attached. Closing the dialog retains unsent text in memory until navigation.
+
 ## Rollback
 
 Retain the previous immutable site directory until the new release has been verified. Atomically replace the site's live symlink with one pointing at that directory to roll back the primary host. Rebuild Pages from the previous Git revision to restore the mirror. The v1.2.0 release preserves the former offline artifact. No server configuration or service restart is involved.
