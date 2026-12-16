@@ -13,6 +13,8 @@ const prefix = (lang) => (lang === 'zh-CN' ? '' : lang + '/')
 const urls = readdirSync(dir, { recursive: true })
   .map((name) => name.replaceAll('\\', '/'))
   .filter((name) => name.endsWith('.html') && name !== 'llm-pareto-frontier.html')
+const nativeTheme = /<head>\s*<meta charset="utf-8"\s*\/?>\s*<meta name="darkreader-lock"\s*\/?>/i
+assert.match(read('llm-pareto-frontier.html'), nativeTheme, 'offline theme lock')
 const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 assert.deepEqual(locs.sort(), urls.map((url) => site + url.replace(/index\.html$/, '')).sort())
 assert.ok(read('robots.txt').includes(site + 'sitemap.xml'))
@@ -41,6 +43,7 @@ for (const l of locales) {
 const checked = new Set()
 for (const url of urls) {
   const html = read(url)
+  assert.match(html, nativeTheme, url)
   const route = url.replace(/index\.html$/, '')
   const lang = html.match(/<html lang="([^"]+)"/)?.[1]
   assert.ok(locales.includes(lang), url)
