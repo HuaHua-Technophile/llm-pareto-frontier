@@ -25,10 +25,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    clamp(14px, 0.63vw, 19px)/1.65 'JetBrains Mono',
-    MiSans,
-    monospace;
+  font: clamp(14px, 0.63vw, 19px)/1.65 var(--font);
 }
 header {
   border-bottom: 1px solid var(--edge);

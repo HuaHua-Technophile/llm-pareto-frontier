@@ -1,8 +1,8 @@
+@import '../fonts.css';
 * {
   box-sizing: border-box;
 }
 :root {
-  --font: 'JetBrains Mono', 'MiSans', system-ui, sans-serif;
   --gap: clamp(10px, 1vw, 24px);
   --radius: 16px;
   --text: #162637;

@@ -4,9 +4,9 @@
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · **Français** · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 Démo en ligne](https://pareto.hua31.com/fr/?lang=fr) · [Modèles du monde entier](https://pareto.hua31.com/fr/global.html?lang=fr) · [⬇ HTML hors ligne](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/fr/?lang=fr#sources)
+[🚀 Démo en ligne](https://pareto.hua31.com/fr/?lang=fr) · [Modèles du monde entier](https://pareto.hua31.com/fr/global.html?lang=fr) · [⬇ HTML hors ligne](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/fr/?lang=fr#sources)
 
-**v2.0.1** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=fr)
+**v2.0.2** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=fr)
 
 [Modèles](https://pareto.hua31.com/fr/models/) · [Fournisseurs](https://pareto.hua31.com/fr/providers/) · [Tests](https://pareto.hua31.com/fr/benchmarks/) · [Comparer](https://pareto.hua31.com/fr/compare/) · [Méthodologie](https://pareto.hua31.com/fr/methodology/) · [Rapports](https://pareto.hua31.com/fr/reports/)
 
@@ -48,9 +48,9 @@ L'admission formelle nécessite une couverture complète sélectionnée, des mes
 - Bug Hunt Bench, Agents' Last Exam et AI BENCHY ajoutent des preuves de codage, d'agent et de tâches mixtes. Vals AI propose six vues de tâches indépendantes d'un seul éditeur. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - Les autorisations source expliquent la comparaison distincte de l'Artificial Analysis Intelligence Index v5.0.2. La référence AA publique ne saisit pas de pondérations de domaine personnalisées. Comparez les combinaisons de quatre axes sur huit étiquettes modèle-effort correspondantes dans le panneau de sensibilité. [DATA.md](DATA.md)
 
-## 🛠 Reproduire v2.0.1
+## 🛠 Reproduire v2.0.2
 
-Utilisez Node.js 24 et pnpm 10.30.3. Le fichier HTML contient les données et l’application. Il utilise les polices installées, puis celles de GitHub Pages si la connexion le permet, puis les polices de remplacement du système. Les SVG exportés hors ligne utilisent les polices disponibles sur l’appareil de lecture.
+Utilisez Node.js 24 et pnpm 10.30.3. Le fichier HTML contient les données et l’application. Le site, la version hors ligne et les SVG exportés utilisent uniquement les polices installées sur l’appareil de lecture.
 
 ```sh
 pnpm install --frozen-lockfile

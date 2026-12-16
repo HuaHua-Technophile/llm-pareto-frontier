@@ -4,9 +4,9 @@
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · **Русский**
 
-[🚀 Открыть сайт](https://pareto.hua31.com/ru/?lang=ru) · [Модели мира](https://pareto.hua31.com/ru/global.html?lang=ru) · [⬇ Автономный HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [Источники](https://pareto.hua31.com/ru/?lang=ru#sources)
+[🚀 Открыть сайт](https://pareto.hua31.com/ru/?lang=ru) · [Модели мира](https://pareto.hua31.com/ru/global.html?lang=ru) · [⬇ Автономный HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/llm-pareto-frontier.html) · [Источники](https://pareto.hua31.com/ru/?lang=ru#sources)
 
-**v2.0.1** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.1/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru)
+**v2.0.2** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.2/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru)
 
 [Модели](https://pareto.hua31.com/ru/models/) · [Поставщики](https://pareto.hua31.com/ru/providers/) · [Тесты](https://pareto.hua31.com/ru/benchmarks/) · [Сравнение](https://pareto.hua31.com/ru/compare/) · [Методика](https://pareto.hua31.com/ru/methodology/) · [Отчёты](https://pareto.hua31.com/ru/reports/)
 
@@ -48,9 +48,9 @@
 - Bug Hunt Bench, Agents' Last Exam и AI BENCHY добавляют доказательства кодирования, агентов и смешанных задач. Vals AI предоставляет шесть независимых представлений задач от одного издателя. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - Разрешения источника объясняют отдельное сравнение индекса Artificial Analysis интеллекта v5.0.2. В общедоступной ссылке AA не указаны веса пользовательского домена. Сравните четыре комбинации осей на восьми совпадающих метках модели и усилий на панели чувствительности. [DATA.md](DATA.md)
 
-## 🛠 Воспроизвести v2.0.1
+## 🛠 Воспроизвести v2.0.2
 
-Используйте Node.js 24 и pnpm 10.30.3. HTML содержит данные и приложение. Сначала используются установленные шрифты, затем при наличии сети загружаются шрифты с GitHub Pages. Если они недоступны, используются похожие системные шрифты. При просмотре SVG из автономной версии используются шрифты устройства.
+Используйте Node.js 24 и pnpm 10.30.3. HTML содержит данные и приложение. Сайт, автономная версия и экспортированные SVG используют только шрифты устройства просмотра.
 
 ```sh
 pnpm install --frozen-lockfile

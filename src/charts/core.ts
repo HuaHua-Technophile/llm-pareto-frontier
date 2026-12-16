@@ -23,7 +23,7 @@ use([
   LabelLayout,
 ])
 export const font =
-  import.meta.env.VITE_COMPACT_FILE || "'JetBrains Mono', 'MiSans', system-ui, sans-serif"
+  "'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, Monaco, 'DejaVu Sans Mono', 'Liberation Mono', 'Roboto Mono', 'Droid Sans Mono', 'Courier New', 'MiSans', 'MiSans VF', 'Source Han Sans SC', '思源黑体', 'Noto Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif"
 function theme(el: HTMLElement) {
   const style = getComputedStyle(el)
   const read = (key: string) => style.getPropertyValue('--' + key).trim()
@@ -73,7 +73,6 @@ export function usePlot(
         attributeFilter: ['class', 'style', 'lang', 'data-theme'],
       })
     }
-    document.fonts.addEventListener('loadingdone', refresh)
     stop = watchEffect(
       () => {
         void rev.value
@@ -97,7 +96,6 @@ export function usePlot(
     stop?.()
     mutations?.disconnect()
     observer?.disconnect()
-    document.fonts.removeEventListener('loadingdone', refresh)
     instance?.dispose()
     instance = undefined
   })

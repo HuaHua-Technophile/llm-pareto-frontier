@@ -83,12 +83,11 @@ def fonts(page):
         ]
     ]
     print("Chart fonts", {(f["familyName"], f["isCustomFont"]) for f in rendered})
-    # This acceptance machine has both families installed. A disconnected file
-    # must use those OS faces; the hosted site must load its own web fonts.
+    # Both builds must render with installed fonts.
     for family in ("JetBrains Mono", "MiSans"):
         faces = [f for f in rendered if f["familyName"].startswith(family)]
         assert faces and all(f["glyphCount"] > 0 for f in faces), (family, rendered)
-        assert all(f["isCustomFont"] is (not OFFLINE) for f in faces), (family, faces)
+        assert all(f["isCustomFont"] is False for f in faces), (family, faces)
     session.detach()
 
 

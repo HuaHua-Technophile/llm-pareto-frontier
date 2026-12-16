@@ -11,12 +11,12 @@ const html = readFileSync(original, 'utf8')
 assert.ok(Buffer.byteLength(html) < 1024 * 1024)
 const encoded = html.match(/const data='([^']+)'/)[1]
 const data = gunzipSync(Buffer.from(encoded, 'base64')).toString()
-assert.ok(!data.includes('data:font/'))
+assert.doesNotMatch(data, /data:font\/|@font-face|\.woff2?/i)
 // Simulate a machine without either primary family, leaving URLs and fallback families intact.
 const absent = data
   .replaceAll('JetBrains Mono', 'TestMissingMono')
   .replaceAll('MiSans', 'TestMissingSans')
-  .replaceAll('/TestMissingSansVF.', '/MiSansVF.')
+
 const mock = join(mkdtempSync(join(tmpdir(), 'pf-fonts-')), 'llm-pareto-frontier.html')
 writeFileSync(
   mock,
@@ -53,20 +53,11 @@ try {
       for (const f of (await client.send('CSS.getPlatformFontsForNode', { nodeId })).fonts)
         fonts.set(f.familyName, f.isCustomFont)
     console.log(mode, requests.length, fonts)
-    assert.ok(
-      requests.every((url) =>
-        /^https:\/\/huahua-technophile\.github\.io\/llm-pareto-frontier\/_astro\/[\w.-]+\.woff2$/.test(
-          url,
-        ),
-      ),
-    )
-    if (mode === 'installed' || mode === 'offline') assert.equal(requests.length, 0)
-    else assert.ok(requests.length > 0)
-    if (mode === 'installed' || mode === 'online') {
+    assert.equal(requests.length, 0)
+    assert.ok([...fonts.values()].every((custom) => !custom))
+    if (mode === 'installed') {
       for (const key of ['JetBrains Mono', 'MiSans'])
-        assert.ok(
-          [...fonts].some(([font, custom]) => font.startsWith(key) && custom === (mode === 'online')),
-        )
+        assert.ok([...fonts].some(([font, custom]) => font.startsWith(key) && !custom))
     } else {
       assert.ok([...fonts.keys()].some((k) => /Cascadia|Consolas|Menlo/.test(k)))
       assert.ok([...fonts.keys()].some((k) => /Source Han|Noto Sans|YaHei|PingFang/.test(k)))
@@ -82,7 +73,7 @@ try {
         assert.ok(!bytes.includes('woff2'))
       } else assert.equal(bytes.readUInt32BE(0), 0x89504e47)
     }
-    if (mode === 'installed' || mode === 'offline') assert.equal(requests.length, 0)
+    assert.equal(requests.length, 0)
     assert.deepEqual(errors, [])
     await page.close()
   }
