@@ -1,0 +1,97 @@
+.hh-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  vertical-align: middle;
+  font:
+    600 13px/1.2 'JetBrains Mono',
+    MiSans,
+    system-ui,
+    sans-serif;
+  color: inherit;
+}
+.hh-choice .el-segmented {
+  display: inline-flex;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border-radius: 24px;
+  padding: 3px;
+  height: 34px;
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+}
+.hh-choice .el-segmented__group {
+  display: flex;
+  position: relative;
+  align-items: stretch;
+}
+.hh-choice .el-segmented__item-selected {
+  display: none;
+}
+.hh-choice .el-segmented__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0 9px;
+  min-width: 31px;
+  margin: 0;
+  border-radius: 22px;
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+}
+.hh-choice .el-segmented__item-input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+}
+.hh-choice .el-segmented__item:focus-within {
+  outline: 2px solid currentColor;
+}
+.hh-choice .el-segmented__item:not(:has(:focus-visible)) {
+  outline: none;
+}
+body .hh-choice button:is(.hh-auto, .hh-cycle) {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  width: auto;
+  height: 34px;
+  min-height: 0;
+  padding: 0 5px;
+  background: transparent;
+  border: 0;
+  border-radius: 22px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+body .hh-choice .el-segmented__item.is-selected,
+body .hh-choice button.hh-auto[aria-pressed='true'],
+body .hh-choice button.hh-cycle {
+  background: light-dark(#fff0f1, #46262f);
+  color: light-dark(#c10a25, #ffadb7);
+  box-shadow:
+    inset 0 0 0 1px #ff768769,
+    0 1px 3px #0001;
+}
+body .hh-choice button.hh-cycle {
+  display: none;
+}
+@media (max-width: 760px) {
+  body .hh-choice .el-segmented,
+  body .hh-choice button.hh-auto {
+    display: none;
+  }
+  body .hh-choice button.hh-cycle {
+    display: grid;
+    font-size: 12px;
+    width: 40px;
+  }
+}

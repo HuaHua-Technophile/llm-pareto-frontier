@@ -119,6 +119,16 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
             {t[key]}
           </a>
         ))}
+        <div
+          id="directory-theme"
+          data-labels={JSON.stringify([
+            lang === 'zh' ? '明' : tr('明亮'),
+            lang === 'zh' ? '暗' : tr('深色'),
+            'OLED',
+            tr('跟随系统'),
+            tr('主题'),
+          ])}
+        ></div>
         <details class="lang">
           <summary>{languages[lang]}</summary>
           <div>
@@ -408,6 +418,28 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       </footer>
     </main>
     <script>
+      import { createApp, h, ref } from 'vue'
+      import ThemeChoice from '../ui/ThemeChoice.vue'
+      import '../ui/theme-choice.css'
+      const host = document.getElementById('directory-theme')!
+      const selected = ref(document.documentElement.dataset.theme || 'system')
+      createApp({
+        render: () =>
+          h(ThemeChoice, {
+            modelValue: selected.value,
+            labels: JSON.parse(host.dataset.labels!),
+            'onUpdate:modelValue': (mode: string) => {
+              selected.value = mode
+              if (mode === 'system') delete document.documentElement.dataset.theme
+              else document.documentElement.dataset.theme = mode
+              try {
+                localStorage.setItem('frontier.theme', mode)
+              } catch {
+                /* private browsing */
+              }
+            },
+          }),
+      }).mount(host)
       void import('../ui/glass')
       for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
         link.addEventListener('click', () => {

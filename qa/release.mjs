@@ -70,7 +70,13 @@ try {
     for (const lang of ['zh-CN', 'en', 'es', 'pt', 'fr', 'ja', 'ru']) {
       await page.selectOption('#language', lang)
       for (const theme of ['light', 'dark', 'oled', 'system']) {
-        await page.selectOption('#theme', theme)
+        const group = page.locator('.hh-choice')
+        const cycle = group.locator('.hh-cycle')
+        if (await cycle.isVisible()) {
+          for (let i = 0; i < 4 && (await group.getAttribute('data-choice')) !== theme; i++)
+            await cycle.click()
+        } else if (theme === 'system') await group.locator('.hh-auto').click()
+        else await group.locator('label').nth(['light', 'dark', 'oled'].indexOf(theme)).click()
         const snapshot = await page.evaluate(async () => {
           await document.fonts.ready
           await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))

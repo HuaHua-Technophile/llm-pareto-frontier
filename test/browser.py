@@ -11,6 +11,21 @@ from xml.etree import ElementTree
 
 # Playwright's string-based waiting helper uses eval for repeated checks.
 # Evaluate each predicate via CDP without bypassing the offline CSP.
+def choose_theme(page, mode):
+    group = page.locator(".hh-choice")
+    button = group.locator(".hh-cycle")
+    if button.is_visible():
+        for _ in range(4):
+            if group.get_attribute("data-choice") == mode:
+                break
+            button.click()
+    elif mode == "system":
+        group.locator(".hh-auto").click()
+    else:
+        group.locator("label").nth(["light", "dark", "oled"].index(mode)).click()
+    assert group.get_attribute("data-choice") == mode
+
+
 def wait_until_true(page, expression):
     for _ in range(120):
         if page.evaluate(expression):
@@ -80,11 +95,11 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     check_screen(0)
     for w, h, t in [(390, 844, "dark"), (1440, 960, "light"), (3840, 2160, "oled")]:
         page.set_viewport_size(dict(width=w, height=h))
-        page.select_option("#theme", t)
+        choose_theme(page, t)
         page.wait_for_timeout(400)
         assert js("document.body.scrollWidth<=innerWidth")
         assert (
-            js('document.querySelector("#theme").value')
+            js('document.querySelector(".hh-choice").dataset.choice')
             == js("state.theme")
             == js("document.body.className")
             == t

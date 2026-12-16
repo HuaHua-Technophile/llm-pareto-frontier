@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ThemeChoice from './ThemeChoice.vue'
+import './theme-choice.css'
 import { computed, ref, onMounted, watch, watchEffect, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
 import { ElSelect, ElOption, ElInputNumber, ElDrawer, ElDialog, ElCheckbox, ElInput } from 'element-plus'
@@ -7,7 +9,6 @@ import {
   Settings2,
   Share2,
   Globe,
-  SunMoon,
   Search,
   ChartNoAxesCombined,
   BookOpen,
@@ -156,17 +157,16 @@ onMounted(() => {
             <option v-for="(name, key) in languages" :key="key" :value="key">{{ name }}</option>
           </select></label
         >
-        <label class="native icon" :title="t('主题')"
-          ><SunMoon :size="17" /><select v-model="store.theme" id="theme" :aria-label="t('主题')">
-            <option
-              v-for="(label, key) in { system: '跟随系统', light: '明亮', dark: '深色', oled: 'OLED' }"
-              :key="key"
-              :value="key"
-            >
-              {{ t(label) }}
-            </option>
-          </select></label
-        >
+        <ThemeChoice
+          v-model="store.theme"
+          :labels="[
+            language === 'zh-CN' ? '明' : t('明亮'),
+            language === 'zh-CN' ? '暗' : t('深色'),
+            'OLED',
+            t('跟随系统'),
+            t('主题'),
+          ]"
+        />
         <button id="share" :aria-label="t('分享配置')" :title="t('分享配置')" @click="share = true">
           <Share2 :size="16" />
         </button>

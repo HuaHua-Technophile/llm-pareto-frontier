@@ -29,6 +29,21 @@ OFFLINE = URL.startswith("file:")
 
 # Playwright's string-based waiting helper uses eval for repeated checks.
 # Evaluate each predicate via CDP without bypassing the offline CSP.
+def choose_theme(page, mode):
+    group = page.locator(".hh-choice")
+    button = group.locator(".hh-cycle")
+    if button.is_visible():
+        for _ in range(4):
+            if group.get_attribute("data-choice") == mode:
+                break
+            button.click()
+    elif mode == "system":
+        group.locator(".hh-auto").click()
+    else:
+        group.locator("label").nth(["light", "dark", "oled"].index(mode)).click()
+    assert group.get_attribute("data-choice") == mode
+
+
 def wait_until_true(page, expression):
     for _ in range(120):
         if page.evaluate(expression):
@@ -111,13 +126,13 @@ def matrix(browser):
         grids = []
         for j, lang in enumerate(LANGS):
             page.select_option("#language", lang)
-            page.select_option("#theme", THEMES[(i + j) % 4])
+            choose_theme(page, THEMES[(i + j) % 4])
             page.wait_for_timeout(230)
             result = page.evaluate("""() => {
               const p=document.querySelector('.plot'),r=p.getBoundingClientRect()
               return {left:r.x,right:r.right,height:r.height,y:r.y+Number(p.dataset.gridY),
                 width:Math.max(document.body.scrollWidth,document.documentElement.scrollWidth),
-                lang:document.documentElement.lang,theme:document.querySelector('#theme').value,
+                lang:document.documentElement.lang,theme:document.querySelector('.hh-choice').dataset.choice,
                 count:views[state.tab].eligible.length}
             }""")
             if j == 0 or w == 390:
@@ -343,7 +358,7 @@ def appearance(browser):
     page = browser.new_page(viewport=dict(width=1440, height=900))
     failures = monitor(page)
     open_chart(page)
-    page.select_option("#theme", "system")
+    choose_theme(page, "system")
     for mode in ["dark", "light"]:
         page.emulate_media(color_scheme=mode)
         wait_until_true(
@@ -366,7 +381,7 @@ def appearance(browser):
             page,
             "getComputedStyle(document.body).getPropertyValue('--custom').trim()==='#e8eeff'",
         )
-        wait_until_true(page, "document.querySelector('#theme').value==='system'")
+        wait_until_true(page, "document.querySelector('.hh-choice').dataset.choice==='system'")
         if not iteration:
             page.wait_for_timeout(900)
             page.reload(timeout=60000)
@@ -461,9 +476,9 @@ def optics(browser, fallback=False):
     check("landscape")
     page.set_viewport_size(dict(width=1440, height=900))
     for t in ["dark", "oled", "light"]:
-        page.select_option("#theme", t)
+        choose_theme(page, t)
         assert check("glass" + t) == count
-    page.select_option("#theme", "system")
+    choose_theme(page, "system")
     for mode in ["dark", "light"]:
         page.emulate_media(color_scheme=mode)
         wait_until_true(page, f"document.documentElement.dataset.mode==='{mode}'")
