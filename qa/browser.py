@@ -508,6 +508,20 @@ def optics(browser, fallback=False):
 
     initial = position()
     assert abs(initial["bar"] - 4) < 1, initial
+    # A notch over the bar should produce intermediate frames and move the
+    # background with the content, while the page and the bar stay fixed.
+    page.evaluate("""() => {
+      const m = document.querySelector("main.lens")
+      window.wheelFrames = []
+      m.addEventListener("scroll", () => window.wheelFrames.push(m.scrollTop))
+    }""")
+    page.mouse.move(35, initial["bar"] + 20)
+    page.mouse.wheel(0, 120)
+    wait_until_true(page, "document.querySelector('main.lens').scrollTop===120")
+    assert page.evaluate("wheelFrames.some(y=>y>0 && y<120)")
+    assert position()["sky"] < 0
+    page.mouse.move(0, 0)
+    page.wait_for_timeout(600)
     for i, scroll in enumerate([280, 1400, 0]):
         page.locator("main.lens").evaluate("(el,y)=>el.scrollTo(0,y)", scroll)
         assert check("scroll" + str(i)) == count

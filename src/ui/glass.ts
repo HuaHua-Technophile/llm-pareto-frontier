@@ -1,3 +1,4 @@
+import { forwardWheel } from './forward-wheel'
 // The tool and static reference pages share the same decorative layer.
 // @ts-expect-error liquid-gl 3.0.0 ships a browser ES module without declarations.
 import liquidGL from 'liquid-gl'
@@ -239,17 +240,7 @@ new MutationObserver((records) => {
   }
   positionArtwork()
 }).observe(reader, { childList: true })
-document.addEventListener(
-  'wheel',
-  (event) => {
-    if (event.ctrlKey || event.shiftKey || event.defaultPrevented || !(event.target instanceof Element))
-      return
-    if (!event.target.closest('header.lens') || event.target.closest('select,input,[role=menu]')) return
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? reader.clientHeight : 1
-    reader.scrollTop += event.deltaY * unit
-  },
-  { passive: true },
-)
+forwardWheel(() => reader, 'header.lens,.desk', reduce, positionArtwork)
 document.addEventListener('keydown', (event) => {
   if (
     event.target !== document.body ||
