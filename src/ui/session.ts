@@ -68,6 +68,12 @@ export const useSession = defineStore('research', () => {
   const theme = ref('system'),
     accent = ref(validColor(read('accent') || '')),
     background = ref(validColor(read('background') || ''))
+  const paletteColor = ref('')
+  const activeAccent = computed(() => accent.value || paletteColor.value)
+  function customAccent(value: string) {
+    window.dispatchEvent(new Event('custom-accent'))
+    accent.value = value
+  }
   const page = computed<number>(() => state.value.tab),
     card = computed<any>(() => state.value.cards[page.value])
   const view = computed<any>(() =>
@@ -151,6 +157,15 @@ export const useSession = defineStore('research', () => {
     warning.value = ''
   }
   function init(props: { page: number; lang: string; base: string }) {
+    window.addEventListener('palette-updated', () => {
+      paletteColor.value = document.documentElement.style.getPropertyValue('--art-accent')
+    })
+    window.addEventListener('art-color', () => {
+      accent.value = ''
+    })
+    window.addEventListener('art-background', () => {
+      background.value = ''
+    })
     const hash = location.hash
     state.value.tab = standalone ? Number(hash === '#global') : props.page
     const code =
@@ -178,7 +193,10 @@ export const useSession = defineStore('research', () => {
       document.body.className = mode
       root.classList.toggle('dark', mode !== 'light')
       root.dataset.mode = mode
-      root.style.setProperty('--accent', accent.value || (mode === 'light' ? '#007665' : '#5de0be'))
+      root.style.setProperty(
+        '--accent',
+        activeAccent.value || (mode === 'light' ? '#007665' : '#5de0be'),
+      )
       root.style.setProperty('--custom', background.value)
       root.dataset.background = background.value
       write('theme', theme.value)
@@ -214,6 +232,8 @@ export const useSession = defineStore('research', () => {
     warning,
     theme,
     accent,
+    activeAccent,
+    customAccent,
     background,
     init,
     pick,

@@ -43,9 +43,29 @@ body
   :is(button, select, input, textarea, code, table, .el-button, .el-checkbox__label, .el-input__inner) {
   font-family: var(--font);
 }
-.desk {
-  padding: var(--gap) clamp(12px, 1.6vw, 56px);
-  margin: auto;
+.desk > main {
+  padding: 0 clamp(6px, 1vw, 18px) var(--gap);
+}
+.desk > header {
+  position: relative;
+  z-index: 2;
+}
+.work > #ranking {
+  border-inline-start: 1px solid var(--line);
+}
+@media (max-width: 1050px) {
+  .work > #ranking {
+    border-inline-start: none;
+    border-top: 1px solid var(--line);
+  }
+}
+.overview-note,
+#review,
+#selection,
+#more,
+#aa-note,
+main > details {
+  border-top: 1px solid var(--line);
 }
 .desk a {
   color: var(--accent);
@@ -57,7 +77,6 @@ body
 .desk header,
 .desk nav,
 .actions,
-.native,
 .row,
 .budget,
 .inline-opts,
@@ -120,34 +139,9 @@ body
   gap: 15px;
   font-size: 13px;
 }
-.native {
-  gap: 5px;
-  position: relative;
-  cursor: pointer;
-}
-.native select {
-  font-size: 13px;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  color: inherit;
-}
-.native option {
-  background: var(--panel);
-}
-.native.icon select {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-}
-.native:focus-within,
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-.native.icon {
-  padding: 8px;
 }
 .desk button:not([class^='el-']),
 .el-drawer button:not([class^='el-']) {
@@ -428,18 +422,6 @@ dl {
 dd {
   margin: 0;
 }
-#review-query,
-textarea {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  color: inherit;
-  padding: 8px;
-}
-textarea {
-  width: 100%;
-  height: 140px;
-}
 main footer {
   margin-block: 20px;
   line-height: 2;
@@ -539,7 +521,10 @@ main footer {
 }
 @media (max-width: 760px) {
   .desk {
-    padding: 8px 8px 72px;
+    padding-bottom: calc(var(--dock-height, 46px) + max(10px, env(safe-area-inset-bottom)) + 6px);
+  }
+  .desk > main {
+    padding: 0 0 var(--gap);
   }
   .desk header {
     padding: 6px 9px;
@@ -553,14 +538,6 @@ main footer {
   .desk h1 svg {
     width: 21px;
   }
-  .native select {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    width: 100%;
-  }
-  .native,
-  .native.icon,
   .desk #share {
     padding: 7px;
   }
@@ -696,8 +673,6 @@ main footer {
     padding-inline: 4px;
   }
   .actions .library,
-  .native,
-  .native.icon,
   .desk #share {
     padding: 5px;
   }

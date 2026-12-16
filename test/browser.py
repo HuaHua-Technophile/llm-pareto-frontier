@@ -14,7 +14,8 @@ from xml.etree import ElementTree
 def choose_theme(page, mode):
     group = page.locator(".hh-choice")
     button = group.locator(".hh-cycle")
-    if button.is_visible():
+    if page.evaluate("matchMedia('(max-width:760px)').matches"):
+        button.wait_for(state="visible")
         for _ in range(4):
             if group.get_attribute("data-choice") == mode:
                 break
@@ -213,7 +214,8 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     )
     snapshot = js("JSON.stringify(state)")
     for lang in ["en", "es", "pt", "fr", "ja", "ru", "zh-CN"]:
-        page.select_option("#language", lang)
+        page.locator(".language-select").click()
+        page.locator(f'.language-menu [data-language="{lang}"]:visible').click()
         assert js("document.documentElement.lang") == lang
         assert js("JSON.stringify(state)") == snapshot
         assert js("state.preset") == json.loads(snapshot)["preset"]

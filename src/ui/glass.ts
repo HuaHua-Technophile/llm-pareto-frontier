@@ -1,6 +1,9 @@
 // The tool and static reference pages share the same decorative layer.
 // @ts-expect-error liquid-gl 3.0.0 ships a browser ES module without declarations.
 import liquidGL from 'liquid-gl'
+import { artCount, drawArtwork } from './artwork'
+import { createApp } from 'vue'
+import ArtMenu from './ArtMenu.vue'
 
 // Only a decorative bitmap and empty, inert geometry are sent to the renderer.
 type Lens = {
@@ -14,6 +17,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const opaque = matchMedia('(prefers-reduced-transparency: reduce)')
 const contrast = matchMedia('(forced-colors: active)')
 const root = document.documentElement
+const menu = document.getElementById('art-menu')
+if (menu) createApp(ArtMenu).mount(menu)
 const surface = document.createElement('div')
 const sky = document.createElement('canvas')
 surface.className = 'hh-sky'
@@ -26,48 +31,41 @@ function night() {
   return scheme === 'dark' || (scheme !== 'light' && dark.matches)
 }
 
+const reader = document.querySelector<HTMLElement>('main.lens')!
+let travel = 0
+let resolution = 2
+function oled() {
+  return root.dataset.mode === 'oled' || root.dataset.theme === 'oled'
+}
+// Moving the snapshot target moves the texture coordinates used by liquidGL.
+// No readback or per-scroll GPU texture upload is required.
+function positionArtwork() {
+  const range = reader.scrollHeight - reader.clientHeight
+  const progress = range > 0 ? Math.min(1, Math.max(0, reader.scrollTop / range)) : 0
+  surface.style.top = -progress * travel + 'px'
+}
 function paint() {
-  const ctx = sky.getContext('2d')
-  if (!ctx) return
-  const ratio = Math.min(1.4, devicePixelRatio, 2100 / Math.max(innerWidth, innerHeight))
-  const w = (sky.width = Math.max(1, Math.round(innerWidth * ratio)))
-  const h = (sky.height = Math.max(1, Math.round(innerHeight * ratio)))
-  const dim = night()
-  const bg = getComputedStyle(document.body).getPropertyValue('--custom').trim()
-  if (bg || root.dataset.mode === 'oled' || root.dataset.theme === 'oled') {
-    ctx.fillStyle = bg || '#000'
-    ctx.fillRect(0, 0, w, h)
-    return
+  const bg = oled() ? '#000' : getComputedStyle(document.body).getPropertyValue('--custom').trim()
+  const scale = surface.currentCSSZoom || 1
+  const width = surface.clientWidth || innerWidth
+  const viewport = Math.ceil(innerHeight / scale)
+  travel = bg || reduce.matches ? 0 : viewport * 2
+  const height = viewport + travel
+  surface.style.height = height + 'px'
+  resolution = Math.min(2, 7680 / width, 7680 / height, Math.sqrt(6_000_000 / (width * height)))
+  sky.width = Math.max(1, Math.round(width * resolution))
+  sky.height = Math.max(1, Math.round(height * resolution))
+  if (bg) {
+    const ctx = sky.getContext('2d')
+    if (ctx) {
+      ctx.fillStyle = bg
+      ctx.fillRect(0, 0, sky.width, sky.height)
+    }
+  } else {
+    const index = Number(root.dataset.artwork || 0)
+    drawArtwork(sky, Number.isInteger(index) && index >= 0 && index < artCount ? index : 0, night())
   }
-  const palette = dim
-    ? ['#101931', '#30405a', '#192d44', '#548999', '#9684a3', '#829eb9', '#365693']
-    : ['#e9f2fc', '#bfd9f0', '#f7ece2', '#69b7c0', '#f4a589', '#fffef6', '#789ddd']
-  const base = ctx.createLinearGradient(0, 0, w, h)
-  base.addColorStop(0, palette[0])
-  base.addColorStop(0.48, palette[1])
-  base.addColorStop(1, palette[2])
-  ctx.fillStyle = base
-  ctx.fillRect(0, 0, w, h)
-  // Translucent bands share a contour. The lens refracts its fine light edges.
-  for (let i = 0; i < 5; i++) {
-    const y = [0.3, 0.16, 0.56, 0.67, 0.84][i]
-    const g = ctx.createLinearGradient(0, h * y, w, 0)
-    g.addColorStop(0, palette[[3, 5, 6, 5, 3][i]])
-    g.addColorStop(0.6, palette[5])
-    g.addColorStop(1, palette[[4, 5, 4, 6, 5][i]])
-    ctx.globalAlpha = [0.35, 0.32, 0.3, 0.24, 0.4][i] * (dim ? 0.42 : 1)
-    ctx.fillStyle = g
-    ctx.beginPath()
-    ctx.moveTo(-w * 0.1, h * (y + 0.25))
-    ctx.bezierCurveTo(w * 0.27, h * (y - 0.36), w * 0.64, h * (y + 0.26), w * 1.1, h * (y - 0.35))
-    ctx.bezierCurveTo(w * 0.88, h * (y + 0.22), w * 0.48, h * (y - 0.11), -w * 0.1, h * (y + 0.65))
-    ctx.closePath()
-    ctx.fill()
-    ctx.lineWidth = Math.max(1, ratio)
-    ctx.strokeStyle = palette[5]
-    ctx.stroke()
-  }
-  ctx.globalAlpha = 1
+  positionArtwork()
 }
 
 // One renderer and one background texture serve all materials. Never snapshot
@@ -92,34 +90,8 @@ const frost = {
 }
 const presets = {
   bar: { ...frost, tiltFactor: 0.5 },
-  frost,
+  // Keep the chart hit area, keyboard anchors, and mobile dock fixed.
   stationary: { ...frost, tilt: false },
-  // A tall table can exceed the snapshot by many viewports. Keep its centre
-  // at 1:1 scale and constrain the bevel to avoid clamped edge samples.
-  long: { ...frost, tilt: false, magnify: 1, bevelWidth: 0.012, bevelDepth: 0.008, refraction: 0.002 },
-  multiple: {
-    refraction: 0.007,
-    bevelDepth: 0.084,
-    bevelWidth: 0.108,
-    frost: 4.2,
-    shadow: false,
-    tilt: true,
-    tiltFactor: 5,
-    tiltEase: 1000,
-    magnify: 1.3,
-    interaction: 'fluid',
-    interactionStrength: 0.5,
-    interactionRadius: 0.64,
-    interactionViscosity: 0.5,
-  },
-}
-const mobile = matchMedia('(max-width: 760px)')
-function profile(panel: HTMLElement, bounds: DOMRect): keyof typeof presets {
-  // Keep chart hit testing, fixed mobile controls and long documents stable.
-  if (bounds.height > innerHeight) return 'long'
-  if (panel.matches('.graph, .scroll') || (mobile.matches && panel.id === 'toolbar')) return 'stationary'
-  if (panel.matches('header,#toolbar')) return 'bar'
-  return bounds.width <= 560 && bounds.height <= 360 ? 'multiple' : 'frost'
 }
 
 const lenses = new Map<HTMLElement, Lens>()
@@ -158,9 +130,6 @@ function align() {
     radius: getComputedStyle(panel).borderTopLeftRadius,
   }))
   for (const { panel, proxy, rect, radius } of geometry) {
-    const preset = profile(panel, rect)
-    if (!lenses.size) proxy.dataset.preset = preset
-    else if (proxy.dataset.preset !== preset) renew()
     if (proxy.style.transform) panel.style.setProperty('--lens-transform', proxy.style.transform)
     Object.assign(proxy.style, {
       left: rect.x / scale + 'px',
@@ -188,6 +157,7 @@ function refresh() {
   for (const panel of document.querySelectorAll<HTMLElement>('.lens')) {
     const proxy = document.createElement('span')
     proxy.className = 'hh-lens'
+    proxy.dataset.preset = panel === reader ? 'stationary' : 'bar'
     panels.set(proxy, panel)
     resize.observe(panel)
     stage.append(proxy)
@@ -205,9 +175,9 @@ function refresh() {
         target,
         snapshot: '.hh-sky',
         zIndex: 1,
-        resolution: 2,
+        resolution,
         aberration: 0,
-        specular: true,
+        specular: !oled(),
         reveal: 'none',
         draggable: false,
         helper: false,
@@ -251,35 +221,59 @@ function refresh() {
   }
 }
 
-// Vue adds and removes sections when switching tasks. Avoid rebuilding
-// the renderer on chart animations, list updates, and inline SVG changes.
-function containsLens(node: Node) {
-  return node instanceof HTMLElement && (node.matches('.lens') || node.querySelector('.lens'))
+// The mobile dock is fixed to the viewport. Reserve its actual height
+// even when translated button labels or the selected count wrap.
+const dock = reader.querySelector<HTMLElement>('.tool-actions')
+if (dock) {
+  const sizeDock = () => root.style.setProperty('--dock-height', dock.offsetHeight + 'px')
+  new ResizeObserver(sizeDock).observe(dock)
+  sizeDock()
 }
-const desk = document.querySelector('.desk')
-if (desk)
-  new MutationObserver((records) => {
-    for (const record of records) {
-      if (
-        Array.from(record.addedNodes).some(containsLens) ||
-        Array.from(record.removedNodes).some(containsLens)
-      ) {
-        renew()
-        return
-      }
-    }
-  }).observe(desk, { childList: true, subtree: true })
-// Window scrolling is already coalesced by the browser. Update proxies
-// before liquidGL's next render instead of waiting for an additional frame.
+reader.addEventListener('scroll', positionArtwork, { passive: true })
+const extent = new ResizeObserver(positionArtwork)
+for (const child of reader.children) extent.observe(child)
+new MutationObserver((records) => {
+  for (const record of records) {
+    for (const node of record.removedNodes) if (node instanceof Element) extent.unobserve(node)
+    for (const node of record.addedNodes) if (node instanceof Element) extent.observe(node)
+  }
+  positionArtwork()
+}).observe(reader, { childList: true })
 document.addEventListener(
-  'scroll',
-  () => {
-    if (frame) cancelAnimationFrame(frame)
-    align()
+  'wheel',
+  (event) => {
+    if (event.ctrlKey || event.shiftKey || event.defaultPrevented || !(event.target instanceof Element))
+      return
+    if (!event.target.closest('header.lens') || event.target.closest('select,input,[role=menu]')) return
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? reader.clientHeight : 1
+    reader.scrollTop += event.deltaY * unit
   },
   { passive: true },
 )
-document.addEventListener('scrollend', schedule, { passive: true, capture: true })
+document.addEventListener('keydown', (event) => {
+  if (
+    event.target !== document.body ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.metaKey ||
+    event.defaultPrevented
+  )
+    return
+  const page = reader.clientHeight * 0.9
+  const steps: Record<string, number> = {
+    PageUp: -page,
+    PageDown: page,
+    ' ': event.shiftKey ? -page : page,
+    Home: -reader.scrollHeight,
+    End: reader.scrollHeight,
+    ArrowDown: 40,
+    ArrowUp: -40,
+  }
+  if (Object.hasOwn(steps, event.key)) {
+    event.preventDefault()
+    reader.scrollTop += steps[event.key]
+  }
+})
 window.addEventListener('pageshow', schedule)
 document.fonts.ready.then(schedule)
 document.addEventListener('animationend', schedule)
@@ -287,7 +281,7 @@ window.addEventListener('resize', renew)
 document.addEventListener('visibilitychange', () => (document.hidden ? clear() : renew()))
 new MutationObserver(renew).observe(root, {
   attributes: true,
-  attributeFilter: ['data-mode', 'data-theme', 'data-background'],
+  attributeFilter: ['data-mode', 'data-theme', 'data-background', 'data-artwork'],
 })
 for (const media of [dark, reduce, opaque, contrast]) media.addEventListener('change', renew)
 refresh()

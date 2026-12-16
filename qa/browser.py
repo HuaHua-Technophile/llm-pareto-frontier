@@ -32,7 +32,8 @@ OFFLINE = URL.startswith("file:")
 def choose_theme(page, mode):
     group = page.locator(".hh-choice")
     button = group.locator(".hh-cycle")
-    if button.is_visible():
+    if page.evaluate("matchMedia('(max-width:760px)').matches"):
+        button.wait_for(state="visible")
         for _ in range(4):
             if group.get_attribute("data-choice") == mode:
                 break
@@ -112,7 +113,7 @@ def matrix(browser):
     print(
         "Timing",
         page.evaluate("""({
-      fcp: performance.getEntriesByName('first-contentful-paint')[0].startTime,
+      fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
       navigation:performance.getEntriesByType('navigation')[0].loadEventEnd,
       requests:performance.getEntriesByType('resource').length
     })"""),
@@ -123,7 +124,8 @@ def matrix(browser):
         page.wait_for_timeout(300)
         grids = []
         for j, lang in enumerate(LANGS):
-            page.select_option("#language", lang)
+            page.locator(".language-select").click()
+            page.locator(f'.language-menu [data-language="{lang}"]:visible').click()
             choose_theme(page, THEMES[(i + j) % len(THEMES)])
             page.wait_for_timeout(230)
             result = page.evaluate("""() => {
@@ -147,6 +149,39 @@ def matrix(browser):
             grids.append(round(result["y"]))
             assert not failures, failures
         print(w, grids, flush=True)
+    page.close()
+
+
+def palette(browser):
+    page = browser.new_page(viewport=dict(width=390, height=844), color_scheme="light")
+    errors = monitor(page)
+    open_chart(page)
+    page.locator(".art-trigger").click()
+    assert page.locator(".art-gallery canvas").count() == 16
+    assert page.locator(".art-swatches button").count() == 10
+    page.locator(".art-swatches button").nth(5).click()
+    page.locator(".art-gallery button").nth(15).click()
+    page.keyboard.press("Escape")
+    page.reload()
+    page.wait_for_selector(".art-trigger")
+    wait_until_true(page, "document.documentElement.dataset.artwork==='15'")
+    wait_until_true(page, "getComputedStyle(document.body).getPropertyValue('--accent').trim()==='#ab401c'")
+    choose_theme(page, "oled")
+    wait_until_true(page, """(() => {
+      const canvas = document.querySelector('.hh-sky canvas')
+      return canvas.height > 0 && canvas.getContext('2d').getImageData(0,0,1,1).data.join() === '0,0,0,255'
+    })()""")
+    page.locator(".art-trigger").click()
+    assert page.locator(".art-gallery").count() == 0
+    page.keyboard.press("Escape")
+    choose_theme(page, "dark")
+    page.locator(".art-trigger").click()
+    assert page.locator(".art-gallery button").nth(15).get_attribute("aria-pressed") == "true"
+    page.locator(".art-reset").click()
+    wait_until_true(page, "document.documentElement.dataset.artwork==='0'")
+    page.locator(".art-close").click()
+    assert not errors, errors
+    print("Palette, reload, OLED, restored background and reset OK", flush=True)
     page.close()
 
 
@@ -363,12 +398,13 @@ def appearance(browser):
             page, "document.body.className==='light' && state.theme==='light'"
         )
     page.click("#filters")
-    colors = page.locator(".el-drawer input[type=color]")
+    colors = page.locator(".el-drawer .el-color-picker")
     for i, value in enumerate(["#7c3aed", "#e8eeff"]):
-        colors.nth(i).evaluate(
-            """(el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}""",
-            value,
-        )
+        colors.nth(i).click()
+        menu = page.locator(".color-options:visible")
+        menu.locator("input").fill(value)
+        menu.locator(".el-color-footer__btn").click()
+        menu.wait_for(state="hidden")
     page.locator(".el-drawer__close-btn:visible").click()
     for iteration in range(2):
         wait_until_true(
@@ -428,7 +464,7 @@ def optics(browser, fallback=False):
               const panels=visible('.lens'), proxies=visible('.hh-lens')
               const renderer=window.__liquidGLRenderer__
               const canvas=renderer?.canvas
-              const chart=proxies[panels.indexOf(document.querySelector('.graph'))]
+              const chart=proxies[panels.indexOf(document.querySelector('main.lens'))]
               return {a:rects(panels), b:rects(proxies), mode:document.documentElement.dataset.mode,
                ready:!!(document.documentElement.dataset.optics==='liquid' && renderer?.hasTexture &&
                 canvas.isConnected && canvas.width && canvas.height && getComputedStyle(canvas).opacity==='1'),
@@ -461,15 +497,32 @@ def optics(browser, fallback=False):
         return geometry["canvases"]
 
     count = check("glass")
+    def position():
+        return page.evaluate("""() => {
+          const main=document.querySelector('main.lens')
+          const bar=document.querySelector('header.lens')
+          return {top:main.getBoundingClientRect().top, bar:bar.getBoundingClientRect().top,
+                  y:main.scrollTop, sky:document.querySelector('.hh-sky').getBoundingClientRect().top,
+                  windowY:scrollY}
+        }""")
+
+    initial = position()
+    assert abs(initial["bar"] - 4) < 1, initial
     for i, scroll in enumerate([280, 1400, 0]):
-        page.evaluate(f"scrollTo(0,{scroll})")
+        page.locator("main.lens").evaluate("(el,y)=>el.scrollTo(0,y)", scroll)
         assert check("scroll" + str(i)) == count
+        current = position()
+        assert current["top"] == initial["top"] and current["bar"] == initial["bar"]
+        assert current["windowY"] == 0 and (current["y"] > 0) == bool(scroll)
+        assert (current["sky"] < 0) == bool(scroll), current
     page.evaluate("document.documentElement.style.zoom='125%'")
     page.evaluate("window.dispatchEvent(new Event('resize'))")
     check("zoom")
     page.evaluate("document.documentElement.style.zoom=''")
     page.set_viewport_size(dict(width=390, height=844))
     check("portrait")
+    assert page.evaluate("""()=>document.querySelector('.tool-actions').getBoundingClientRect().top >=
+        document.querySelector('main.lens').getBoundingClientRect().bottom""")
     page.set_viewport_size(dict(width=844, height=390))
     check("landscape")
     page.set_viewport_size(dict(width=1440, height=900))
@@ -495,6 +548,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel="chrome")
         matrix(chrome)
+        palette(chrome)
         appearance(chrome)
         interactions(chrome)
         touch(chrome)

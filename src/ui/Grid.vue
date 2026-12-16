@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { tableFeatures, useTable, columnVisibilityFeature } from '@tanstack/vue-table'
-import { ElCheckbox } from 'element-plus'
+import { ElButton, ElCheckbox } from 'element-plus'
 import { translate as t } from './language'
 import { useSession, pinia } from './session'
 const props = defineProps<{ titles: string[]; data: any[][]; choose?: boolean }>()
@@ -62,17 +62,18 @@ const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c
         <template v-for="row in table.getRowModel().rows" :key="row.id">
           <tr :class="{ chosen: choose && store.selected.has(row.original[0]) }">
             <td v-for="i in visible" :key="i">
-              <button
+              <ElButton
+                link
                 v-if="i === 0"
                 :aria-expanded="expanded.has(keys[row.index])"
                 :aria-label="t('详情') + ' ' + primary(row.original)"
                 @click="toggle(keys[row.index])"
               >
                 {{ expanded.has(keys[row.index]) ? '−' : '+' }}
-              </button>
-              <button v-if="!i && choose" @click="store.pick(row.original[0])">
+              </ElButton>
+              <ElButton link v-if="!i && choose" @click="store.pick(row.original[0])">
                 {{ row.original[0] }}
-              </button>
+              </ElButton>
               <template v-else-if="Array.isArray(row.original[i])"
                 ><div v-for="r in row.original[i]" :key="r.url + r.bench">
                   <a :href="r.url" target="_blank" rel="noopener noreferrer"

@@ -1,0 +1,194 @@
+/* Element Plus controls share the site's palette, including teleported surfaces. */
+body {
+  --control-fill: color-mix(in srgb, var(--panel) 44%, transparent);
+  --control-edge: color-mix(in srgb, var(--text) 18%, transparent);
+  --popup-fill: color-mix(in srgb, var(--panel) 92%, transparent);
+  --el-fill-color-blank: var(--control-fill);
+  --el-border-color: var(--control-edge);
+  --el-border-color-light: var(--control-edge);
+  --el-text-color-primary: var(--text);
+  --el-text-color-placeholder: var(--muted);
+  --el-fill-color-light: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.desk #tabs,
+.desk .el-button:not(.is-link),
+.el-drawer .row .el-button,
+.fields .el-button,
+.desk #toolbar :is(.el-select__wrapper, .el-input__wrapper),
+body .el-input__wrapper,
+body .el-select__wrapper,
+body .el-textarea__inner,
+.el-drawer .el-color-picker__trigger {
+  background: var(--control-fill);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+}
+body .el-input__wrapper.is-focus,
+body .el-select__wrapper.is-focused,
+.desk #toolbar :is(.el-input__wrapper.is-focus, .el-select__wrapper.is-focused),
+.desk #review-query:focus,
+body .el-textarea__inner:focus {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.desk .el-button:not(.is-link),
+.el-drawer .el-button {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 10px;
+  white-space: normal;
+  border: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.35;
+}
+body .el-button + .el-button {
+  margin-left: 0;
+}
+.desk .el-button:not(.is-disabled):hover,
+.el-drawer .el-button:not(.is-disabled):hover {
+  background: color-mix(in srgb, var(--accent) 16%, var(--control-fill));
+  color: var(--accent);
+}
+.desk .el-button > span,
+.el-drawer .el-button > span {
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.desk td .el-button {
+  white-space: normal;
+  height: auto;
+}
+.desk #weights-open.el-button {
+  background: var(--text);
+  color: var(--panel);
+}
+.desk #share.el-button {
+  width: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+.desk #toolbar .budget .el-button {
+  padding: 0 6px;
+}
+.desk #review-query {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.desk .language-select {
+  width: 134px;
+  flex: none;
+}
+.language-menu [data-language] {
+  display: block;
+}
+body .el-select__popper.el-popper,
+body .color-options.el-popper,
+body .el-drawer,
+body .el-dialog {
+  background: var(--popup-fill);
+  color: var(--text);
+  border: 1px solid var(--control-edge);
+  border-radius: 16px;
+}
+body .el-select__popper .el-popper__arrow::before,
+body .color-options .el-popper__arrow::before {
+  background: var(--panel);
+}
+body .el-drawer.rtl {
+  border-radius: 18px 0 0 18px;
+}
+body .el-dialog .el-textarea__inner {
+  font-family: var(--font);
+}
+body .el-overlay {
+  background-color: rgba(8, 17, 30, 0.33);
+}
+body .el-select-dropdown__item.is-hovering {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.el-drawer .fields .el-color-picker__trigger {
+  width: 100%;
+  padding: 5px;
+}
+.el-drawer .el-color-picker__color,
+.el-drawer .el-color-picker__color-inner {
+  border-radius: 5px;
+}
+.el-drawer .weight .el-slider__runway {
+  background: var(--control-edge);
+}
+.desk .tool-actions {
+  background: transparent;
+}
+@media (max-width: 1300px) {
+  .desk .actions {
+    gap: 6px;
+  }
+  .desk .language-select {
+    width: 34px;
+  }
+  .language-select .el-select__wrapper {
+    padding: 0;
+    justify-content: center;
+  }
+  .language-select .el-select__selection {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .language-select .el-select__suffix {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .desk .tool-actions .el-button > span {
+    display: inline-flex;
+  }
+  .desk .tool-actions .el-button > span > span {
+    display: none;
+  }
+  .desk header {
+    flex-wrap: wrap;
+  }
+  .desk .actions {
+    gap: 2px;
+  }
+}
+@media (max-width: 760px) {
+  .desk .tool-actions {
+    background: var(--popup-fill);
+  }
+  .desk .tool-actions .el-button > span > span {
+    display: inline;
+  }
+  .desk .tool-actions .el-button:not(.is-link) {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .desk .tool-actions #weights-open {
+    padding-inline: 7px;
+  }
+  .desk .budget .el-button > span {
+    display: inline-flex;
+  }
+  .desk .actions {
+    gap: 0;
+  }
+  .desk #share.el-button,
+  .desk .language-select {
+    width: 30px;
+  }
+}
+@media (max-width: 440px) {
+  .desk .tool-actions .el-button > span > span {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body {
+    --popup-fill: var(--panel);
+    --control-fill: var(--panel);
+  }
+}

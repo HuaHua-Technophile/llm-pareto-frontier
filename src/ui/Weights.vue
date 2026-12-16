@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { ElCheckbox, ElSlider, ElInputNumber, ElMessage } from 'element-plus'
+import { ElButton, ElCheckbox, ElSlider, ElInputNumber, ElMessage } from 'element-plus'
 import { initial, toggle, fields } from '../state.js'
 import { aaTitle } from '../aa.js'
 import { save } from './io.js'
@@ -71,19 +71,21 @@ function upload(aa: boolean) {
 <template>
   <div id="panel">
     <div class="row">
-      <button v-for="(text, i) in ['排除 AA', '仅 AA', '全机构']" :key="text" @click="orgs(i)">
+      <ElButton v-for="(text, i) in ['排除 AA', '仅 AA', '全机构']" :key="text" @click="orgs(i)">
         {{ t(text) }}
-      </button>
-      <button @click="save('weights.json', JSON.stringify(publicState(state, store.selected), null, 2))">
+      </ElButton>
+      <ElButton
+        @click="save('weights.json', JSON.stringify(publicState(state, store.selected), null, 2))"
+      >
         {{ t('导出设置') }}
-      </button>
-      <button @click="upload(false)">{{ t('导入设置') }}</button><button @click="upload(true)">
-        {{ t('导入授权 AA') }}</button
-      ><button @click="store.reset">{{ t('全部重置') }}</button>
+      </ElButton>
+      <ElButton @click="upload(false)">{{ t('导入设置') }}</ElButton><ElButton @click="upload(true)">
+        {{ t('导入授权 AA') }}</ElButton
+      ><ElButton @click="store.reset">{{ t('全部重置') }}</ElButton>
     </div>
     <p>{{ t('同时关闭两个轴的机构记录') }}</p>
     <div class="row">
-      <button v-for="k in Object.keys(state.w.ao)" :key="k" @click="orgs(-1, k)">− {{ k }}</button>
+      <ElButton v-for="k in Object.keys(state.w.ao)" :key="k" @click="orgs(-1, k)">− {{ k }}</ElButton>
     </div>
     <p>
       {{
@@ -104,9 +106,9 @@ function upload(aa: boolean) {
     <details v-for="(label, g) in groups" :key="g" :open="g === 'ability' || g === 'cost'">
       <summary>{{ t(label) }}</summary>
       <div class="row">
-        <button v-for="(text, i) in ['清空', '全选', '恢复默认']" :key="i" @click="bulk(g, i)">
+        <ElButton v-for="(text, i) in ['清空', '全选', '恢复默认']" :key="i" @click="bulk(g, i)">
           {{ t(text) }}
-        </button>
+        </ElButton>
       </div>
       <div v-for="(k, i) in Object.keys(state.w[g])" :id="'w' + g + i" :key="k" class="weight">
         <ElCheckbox :model-value="state.w[g][k] > 0" @change="(v) => edit(g, k, !!v)">{{

@@ -68,7 +68,8 @@ try {
     await page.setViewportSize({ width, height })
     const ys = []
     for (const lang of ['zh-CN', 'en', 'es', 'pt', 'fr', 'ja', 'ru']) {
-      await page.selectOption('#language', lang)
+      await page.locator('.language-select').click()
+      await page.locator(`.language-menu [data-language="${lang}"]:visible`).click()
       for (const theme of ['light', 'dark', 'oled']) {
         const group = page.locator('.hh-choice')
         const cycle = group.locator('.hh-cycle')

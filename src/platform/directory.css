@@ -23,6 +23,7 @@ html[data-theme='oled'] {
   box-sizing: border-box;
 }
 body {
+  --radius: 16px;
   isolation: isolate;
   margin: 0;
   background: var(--bg);
@@ -32,10 +33,8 @@ body {
 header {
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid var(--edge);
 }
-.bar,
-main {
+.bar {
   width: 92%;
   margin: auto;
 }
@@ -95,8 +94,7 @@ a:hover {
   text-decoration: underline;
 }
 main {
-  padding-block: 1.7em 3em;
-  max-width: 128em;
+  padding: 1.7em max(4%, calc((100% - 128em) / 2)) 3em;
 }
 h1,
 h2 {
@@ -130,7 +128,7 @@ p {
 .scroll {
   overflow: auto;
   border: 1px solid var(--edge);
-  --radius: 0.68em;
+  border-radius: 0.68em;
 }
 table {
   border-collapse: separate;

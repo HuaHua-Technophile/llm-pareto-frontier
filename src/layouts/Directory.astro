@@ -129,6 +129,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
             tr('主题'),
           ])}
         ></div>
+        <span id="art-menu"></span>
         <details class="lang">
           <summary>{languages[lang]}</summary>
           <div>
@@ -141,7 +142,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         </details>
       </nav>
     </header>
-    <main>
+    <main class="lens" tabindex="0">
       <div class="crumb">
         <a href={root}>LLM Pareto Frontier</a> /{' '}
         {item && (
@@ -171,7 +172,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       </div>
       <p>{intro}</p>
       {collection && !showSources && (
-        <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
+        <div class="scroll" tabindex="0" role="region" aria-label={title}>
           <table class="index">
             <thead>
               <tr>
@@ -224,7 +225,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         <>
           <h2>{t.default} · GPT-6.2 Sol medium = 1×</h2>
           {item && <p>{t.prose[2]}</p>}
-          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -269,7 +270,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       {showSources && (
         <>
           <h2>{t.source}</h2>
-          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -326,7 +327,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       {section === 'methodology' && (
         <>
           <h2>{t.default}</h2>
-          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -359,7 +360,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
           <h2>
             {t.default} · {budget}×
           </h2>
-          <div class="scroll lens" tabindex="0" role="region" aria-label={title}>
+          <div class="scroll" tabindex="0" role="region" aria-label={title}>
             <table>
               <thead>
                 <tr>
@@ -440,6 +441,28 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
             },
           }),
       }).mount(host)
+      const root = document.documentElement
+      function applyColor() {
+        const color = root.style.getPropertyValue('--art-accent')
+        if (color) root.style.setProperty('--accent', color)
+      }
+      window.addEventListener('palette-updated', applyColor)
+      window.addEventListener('art-color', () => {
+        root.style.removeProperty('--accent')
+        applyColor()
+        try {
+          localStorage.removeItem('frontier.accent')
+        } catch {
+          /* optional */
+        }
+      })
+      window.addEventListener('art-background', () => {
+        try {
+          localStorage.removeItem('frontier.background')
+        } catch {
+          /* optional */
+        }
+      })
       void import('../ui/glass')
       for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
         link.addEventListener('click', () => {

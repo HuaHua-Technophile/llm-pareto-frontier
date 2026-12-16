@@ -1,9 +1,20 @@
 <script setup lang="ts">
 import ThemeChoice from './ThemeChoice.vue'
 import './theme-choice.css'
-import { computed, ref, onMounted, watch, watchEffect, nextTick } from 'vue'
+import { computed, provide, ref, onMounted, watch, watchEffect, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
-import { ElSelect, ElOption, ElInputNumber, ElDrawer, ElDialog, ElCheckbox, ElInput } from 'element-plus'
+import {
+  ElButton,
+  ElColorPicker,
+  localeContextKey,
+  ElSelect,
+  ElOption,
+  ElInputNumber,
+  ElDrawer,
+  ElDialog,
+  ElCheckbox,
+  ElInput,
+} from 'element-plus'
 import {
   SlidersHorizontal,
   Settings2,
@@ -29,10 +40,28 @@ import { notes } from './notes'
 
 import './styles'
 import './workspace.css'
+import './controls.css'
+import zh from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
+import es from 'element-plus/es/locale/lang/es'
+import pt from 'element-plus/es/locale/lang/pt'
+import fr from 'element-plus/es/locale/lang/fr'
+import ja from 'element-plus/es/locale/lang/ja'
+import ru from 'element-plus/es/locale/lang/ru'
+
+const locales: Record<string, typeof en> = { 'zh-CN': zh, en, es, pt, fr, ja, ru }
+provide(
+  localeContextKey,
+  computed(() => locales[language.value] ?? en),
+)
 
 const props = defineProps<{ lang: string; page: number; base: string }>()
 const store = useSession(pinia)
 store.init(props)
+function resetColors() {
+  store.customAccent('')
+  store.background = ''
+}
 const { state: s, view: v, page: current, card: c, selected, ev, rows, warning } = storeToRefs(store)
 const prefix = computed(() => (language.value === 'zh-CN' ? '' : language.value + '/'))
 const route = (i: number) => props.base + prefix.value + (i ? 'global.html' : '')
@@ -93,7 +122,7 @@ function switchPage(event: MouseEvent, i: number) {
   search.value = ''
   review.value = false
   history.pushState(null, '', href(i))
-  window.scrollTo(0, 0)
+  document.querySelector('.desk > main')?.scrollTo(0, 0)
 }
 watch(language, () => {
   if (!standalone) history.replaceState(null, '', route(current.value) + location.hash)
@@ -109,6 +138,10 @@ function syncRoute() {
 }
 watch([current, language], syncRoute, { flush: 'post' })
 onMounted(() => {
+  // Both the online Astro footer and offline license disclosure are
+  // siblings of the Vue root until hydration. Keep them in reading order.
+  const supplement = document.querySelector(standalone ? 'body > details' : '#platform-footer')
+  if (supplement) document.querySelector('.desk > main')?.append(supplement)
   syncRoute()
   if (!standalone && current.value !== props.page)
     history.replaceState(null, '', route(current.value) + location.hash)
@@ -152,11 +185,18 @@ onMounted(() => {
           :href="props.base + prefix + 'models/'"
           ><BookOpen :size="16" /><span>{{ t('模型库') }}</span></a
         >
-        <label class="native"
-          ><Globe :size="16" /><select id="language" v-model="language" :aria-label="t('语言')">
-            <option v-for="(name, key) in languages" :key="key" :value="key">{{ name }}</option>
-          </select></label
+        <ElSelect
+          id="language"
+          v-model="language"
+          class="language-select"
+          popper-class="language-menu"
+          :aria-label="t('语言')"
         >
+          <template #prefix><Globe :size="16" aria-hidden="true" /></template>
+          <ElOption v-for="(name, key) in languages" :key="key" :value="key" :label="name">
+            <span :lang="key" :data-language="key">{{ name }}</span>
+          </ElOption>
+        </ElSelect>
         <ThemeChoice
           v-model="store.theme"
           :labels="[
@@ -167,14 +207,15 @@ onMounted(() => {
             t('主题'),
           ]"
         />
-        <button id="share" :aria-label="t('分享配置')" :title="t('分享配置')" @click="share = true">
+        <span id="art-menu"></span>
+        <ElButton id="share" :aria-label="t('分享配置')" :title="t('分享配置')" @click="share = true">
           <Share2 :size="16" />
-        </button>
+        </ElButton>
       </div>
     </header>
-    <main>
+    <main class="lens" tabindex="0">
       <article :id="'c' + current">
-        <div id="toolbar" class="lens">
+        <div id="toolbar">
           <ElSelect
             filterable
             :aria-label="t('任务基准')"
@@ -206,41 +247,41 @@ onMounted(() => {
               :max="1e9"
               controls-position="right"
               @update:model-value="c.budget = $event ?? 0"
-            /><button
+            /><ElButton
               :aria-label="t('成本单位')"
               :title="t('成本单位')"
               :disabled="c.bench === '综合'"
               @click="c.usd = !c.usd"
             >
               {{ v.usd ? '$' : '×' }}
-            </button></label
+            </ElButton></label
           >
           <div class="inline-opts">
             <ElCheckbox v-model="s.w.multi">{{ t('综合限多源') }}</ElCheckbox>
             <ElCheckbox v-model="s.log">{{ t('对数轴') }}</ElCheckbox>
           </div>
           <div class="tool-actions">
-            <button id="filters" @click="filters = true" :aria-label="t('筛选')">
+            <ElButton id="filters" @click="filters = true" :aria-label="t('筛选')">
               <SlidersHorizontal :size="16" /><span>{{ t('筛选') }}</span
               >{{ active.length || '' }}
-            </button>
-            <button id="weights-open" @click="weights = true" :aria-label="t('调整权重')">
+            </ElButton>
+            <ElButton id="weights-open" @click="weights = true" :aria-label="t('调整权重')">
               <Settings2 :size="16" /><span>{{ t('调整权重') }}</span>
-            </button>
-            <button class="quick" @click="go('ranking')" :aria-label="t('排名')">
+            </ElButton>
+            <ElButton class="quick" @click="go('ranking')" :aria-label="t('排名')">
               <Columns3 :size="17" />
-            </button>
-            <button class="quick" @click="go('selection')" :aria-label="t('对比')">
+            </ElButton>
+            <ElButton class="quick" @click="go('selection')" :aria-label="t('对比')">
               <ArrowDown :size="17" />{{ selected.size }}
-            </button>
+            </ElButton>
           </div>
         </div>
         <div class="work">
-          <section class="graph lens">
+          <section class="graph">
             <div>
               <FrontierChart
                 :view="v"
-                :state="{ ...s, accent: store.accent }"
+                :state="{ ...s, accent: store.activeAccent }"
                 :global="!!current"
                 :t="t"
                 :selected="selected"
@@ -258,11 +299,11 @@ onMounted(() => {
               </div>
             </div>
           </section>
-          <aside id="ranking" class="lens">
+          <aside id="ranking">
             <div class="ranktop">
-              <button v-if="selected.size" class="compare-link" @click="go('selection')">
+              <ElButton v-if="selected.size" class="compare-link" @click="go('selection')">
                 {{ t('对比') }} · {{ selected.size }}
-              </button>
+              </ElButton>
               <strong v-else>{{ t('排名') }} · {{ v.eligible.length }}</strong
               ><small>{{ v.front.length }} {{ t('个前沿点') }}</small>
             </div>
@@ -298,7 +339,7 @@ onMounted(() => {
             </div>
           </aside>
         </div>
-        <div class="overview-note lens">
+        <div class="overview-note">
           <div class="status" id="status" aria-live="polite">
             <div>
               <b>{{ t(s.mode) }}</b> · {{ t('综合正式') }}
@@ -315,15 +356,17 @@ onMounted(() => {
               · {{ t('当前公开数据未满足覆盖与来源上限。') }}
             </div>
             <div class="row">
-              <button @click="store.task(aaTitle)">{{ t('AA 对照') }}</button><button @click="sources">
-                {{ t('来源审阅') }}</button
-              ><button
+              <ElButton @click="store.task(aaTitle)">{{ t('AA 对照') }}</ElButton><ElButton
+                @click="sources"
+              >
+                {{ t('来源审阅') }}</ElButton
+              ><ElButton
                 v-for="kind in ['CSV', 'JSON']"
                 :key="kind"
                 @click="downloadData(kind, store.views, s, rows, extra, t)"
               >
                 {{ kind }}
-              </button>
+              </ElButton>
             </div>
           </div>
           <p v-if="warning">{{ t(warning) }}</p>
@@ -355,13 +398,13 @@ onMounted(() => {
               "
             >
               {{ t('本批同时具备多源成绩和费用的配置都来自 OpenAI。')
-              }}<button @click="s.w.multi = false">{{ t('查看含单源的全球模型') }}</button>
+              }}<ElButton @click="s.w.multi = false">{{ t('查看含单源的全球模型') }}</ElButton>
             </div>
           </div>
         </div>
       </article>
       <Analysis :review="review" @close="review = false" />
-      <details class="lens">
+      <details>
         <summary>{{ t('方法与边界') }} · Pareto frontier</summary>
         <p>{{ t('比较相同任务的能力与单次成本。越靠左上，花费越少、得分越高。') }}</p>
         <p v-for="note in notes" :key="note">{{ t(note) }}</p>
@@ -369,7 +412,7 @@ onMounted(() => {
           t('校准、等级和验证细节 ↗')
         }}</a>
       </details>
-      <footer class="lens">
+      <footer>
         Results by <a href="https://agents-last-exam.org/leaderboard">UC Berkeley RDI</a> and
         <a href="https://livebench.ai/">LiveBench</a> (sponsored by Abacus.AI) ·
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
@@ -416,7 +459,7 @@ onMounted(() => {
             @update:model-value="c[k] = $event || ''"
             ><ElOption v-for="x in options(String(k))" :key="x" :value="x" :label="t(x)" /></ElSelect
         ></label>
-        <button @click="store.clear">{{ t('清除筛选') }}</button>
+        <ElButton @click="store.clear">{{ t('清除筛选') }}</ElButton>
       </div>
       <div class="checks">
         <ElCheckbox v-for="(name, k) in controls" :key="k" v-model="s[k]">{{ t(name) }}</ElCheckbox>
@@ -428,30 +471,36 @@ onMounted(() => {
       <div class="fields">
         <label
           >{{ t('主题色')
-          }}<input
-            type="color"
-            :value="store.accent || (s.theme === 'light' ? '#007665' : '#5de0be')"
-            @input="store.accent = ($event.target as HTMLInputElement).value" /></label
+          }}<ElColorPicker
+            color-format="hex"
+            :aria-label="t('主题色')"
+            popper-class="color-options"
+            :model-value="store.activeAccent || (s.theme === 'light' ? '#007665' : '#5de0be')"
+            @update:model-value="store.customAccent($event?.toLowerCase() || '')" /></label
         ><label
           >{{ t('页面背景')
-          }}<input
-            type="color"
-            :value="store.background || (s.theme === 'light' ? '#edf3f8' : '#000000')"
-            @input="store.background = ($event.target as HTMLInputElement).value" /></label
-        ><button @click="store.accent = store.background = ''">{{ t('恢复默认') }}</button>
+          }}<ElColorPicker
+            color-format="hex"
+            :aria-label="t('页面背景')"
+            popper-class="color-options"
+            :model-value="store.background || (s.theme === 'light' ? '#edf3f8' : '#000000')"
+            @update:model-value="store.background = $event?.toLowerCase() || ''" /></label
+        ><ElButton @click="resetColors">{{ t('恢复默认') }}</ElButton>
       </div>
     </ElDrawer>
     <ElDrawer v-model="weights" :title="t('研究权重')" size="min(680px,100vw)" destroy-on-close
       ><Weights
     /></ElDrawer>
-    <ElDialog v-model="share" :title="t('分享配置')" width="min(540px,94vw)"
+    <ElDialog append-to-body v-model="share" :title="t('分享配置')" width="min(540px,94vw)"
       ><p>{{ t('复制链接即可恢复当前设置。私有数据需另行载入。') }}</p>
-      <textarea
+      <ElInput
+        type="textarea"
+        :rows="6"
         readonly
         :aria-label="t('分享链接')"
-        :value="link"
+        :model-value="link"
         @focus="($event.target as HTMLTextAreaElement).select()"
-      ></textarea>
+      />
     </ElDialog>
   </div>
 </template>

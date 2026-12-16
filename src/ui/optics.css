@@ -43,3 +43,34 @@ html[data-optics='liquid'] .hh-optics[data-tone='light'] canvas {
     background: var(--panel, var(--surface));
   }
 }
+
+/* The same two fixed surfaces frame both the app and static directory. */
+html:has(main.lens) {
+  overflow: hidden;
+}
+.desk,
+body:has(> main.lens) {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(6px, 1vw, 14px);
+  padding: calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right))
+    calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));
+}
+main.lens {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding: 1em;
+}
+main.lens:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+html:is([data-theme='oled'], [data-mode='oled']) body {
+  background: #000;
+}

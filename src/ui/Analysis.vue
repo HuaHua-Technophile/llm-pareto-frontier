@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, defineAsyncComponent } from 'vue'
+import { ElButton, ElInput } from 'element-plus'
 import { storeToRefs } from 'pinia'
 import { aaTitle, aaRef, aaDate, aaPoints, aaSource } from '../aa.js'
 import { fields, unique } from '../state.js'
@@ -194,8 +195,8 @@ const sources = computed(() =>
 )
 </script>
 <template>
-  <section v-if="review" id="review" class="lens">
-    <button @click="$emit('close')">{{ t('关闭') }} ×</button>
+  <section v-if="review" id="review">
+    <ElButton @click="$emit('close')">{{ t('关闭') }} ×</ElButton>
     <h2>{{ t('来源审阅') }} · {{ reviews.length }}</h2>
     <p>
       {{
@@ -206,14 +207,20 @@ const sources = computed(() =>
     </p>
     <label
       >{{ t('查找来源') }}
-      <input id="review-query" v-model="query" type="search" :placeholder="t('例如 Agent')"
+      <ElInput
+        clearable
+        :aria-label="t('查找来源')"
+        id="review-query"
+        v-model="query"
+        type="search"
+        :placeholder="t('例如 Agent')"
     /></label>
     <Grid
       :titles="['项目与原始链接', '访问情况', '能力证据', '费用证据', '采用方式与缺口', '采集日']"
       :data="sources"
     />
   </section>
-  <section v-if="v.aa" id="aa-note" class="lens">
+  <section v-if="v.aa" id="aa-note">
     <h2>
       <a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a>
     </h2>
@@ -243,10 +250,10 @@ const sources = computed(() =>
     <summary>{{ t('能力记录') }} {{ caps.length }} {{ t('项，含缺可比费用的配置') }}</summary>
     <Grid :titles="['配置', '单榜得分', '成本坐标', '来源']" :data="caps" />
   </details>
-  <section id="selection" class="lens">
+  <section id="selection">
     <h2>
       {{ t('对比') }} · {{ comparison.length }} / {{ selected.size }}
-      <button v-if="selected.size" @click="selected.clear()">{{ t('清空') }}</button>
+      <ElButton v-if="selected.size" @click="selected.clear()">{{ t('清空') }}</ElButton>
     </h2>
     <Grid
       v-if="comparison.length"
@@ -256,7 +263,7 @@ const sources = computed(() =>
     />
     <p v-else>{{ t('选择名称加入对比。') }}</p>
   </section>
-  <div id="more" class="lens">
+  <div id="more">
     <details id="rank" @toggle="toggle">
       <summary>
         {{ v.aa ? aaTitle + ' · ' + aaDate + ' · ' : '' }}{{ t('排名、边际收益与更优替代') }}
