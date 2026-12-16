@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { ElButton, ElDialog, ElInput } from 'element-plus'
 import { MessageSquarePlus, Send, CheckCircle2 } from '@lucide/vue'
 import 'element-plus/theme-chalk/base.css'
@@ -19,6 +19,78 @@ const sending = ref(false)
 const status = ref<'' | 'success' | 'duplicate' | 'failed' | 'limited' | 'rejected'>('')
 const delivered = computed(() => status.value === 'success' || status.value === 'duplicate')
 const field = ref<InstanceType<typeof ElInput>>()
+const sizeLabels: Record<string, string> = {
+  zh: '调节输入框高度',
+  en: 'Resize text area',
+  ja: '入力欄の高さを調整',
+  fr: 'Ajuster la hauteur du champ',
+  es: 'Ajustar la altura del campo',
+  pt: 'Ajustar a altura do campo',
+  ru: 'Изменить высоту поля',
+}
+let fitHeight = 0,
+  startY = 0,
+  startHeight = 0
+function startSize(event: PointerEvent) {
+  const message = field.value?.textarea
+  if (!message) return
+  if (!event.isPrimary || event.button !== 0) return
+  const grip = event.currentTarget as HTMLElement
+  grip.setPointerCapture(event.pointerId)
+  startY = event.clientY
+  startHeight = message.offsetHeight
+  const dialog = message.closest('dialog, .feedback-dialog')
+  if (dialog) {
+    const style = getComputedStyle(dialog)
+    const innerLimit =
+      parseFloat(style.maxHeight) -
+      parseFloat(style.borderTopWidth) -
+      parseFloat(style.borderBottomWidth)
+    fitHeight = startHeight + innerLimit - dialog.scrollHeight
+  }
+}
+function dragSize(event: PointerEvent) {
+  const message = field.value?.textarea
+  if (!message) return
+  if (!event.isPrimary || !(event.currentTarget as HTMLElement).hasPointerCapture(event.pointerId))
+    return
+  // The dialog stays centered until it reaches its height limit, then scrolls.
+  const edge = startHeight - Math.min(startHeight, fitHeight) / 2 + event.clientY - startY
+  const height = edge < fitHeight / 2 ? edge * 2 : edge + fitHeight / 2
+  message.style.height = Math.max(96, height) + 'px'
+}
+function keySize(event: KeyboardEvent) {
+  const message = field.value?.textarea
+  if (!message) return
+  if (!['ArrowUp', 'ArrowDown', 'Home', 'End', 'Enter'].includes(event.key)) return
+  event.preventDefault()
+  const step = event.key === 'ArrowUp' ? -32 : 32
+  message.style.height =
+    event.key === 'Enter'
+      ? ''
+      : event.key === 'Home'
+        ? '96px'
+        : event.key === 'End'
+          ? '65dvh'
+          : Math.max(96, message.offsetHeight + step) + 'px'
+}
+const sizeLabel = computed(() => sizeLabels[props.lang.split('-')[0]] ?? sizeLabels.en)
+const heightPercent = ref(0)
+let observer: ResizeObserver | undefined
+function readyToWrite() {
+  field.value?.focus()
+  const message = field.value?.textarea
+  if (!message) return
+  observer?.disconnect()
+  observer = new ResizeObserver(() => {
+    heightPercent.value = Math.min(
+      100,
+      Math.round((100 * message.offsetHeight) / Math.max(180, innerHeight * 0.65)),
+    )
+  })
+  observer.observe(message)
+}
+onBeforeUnmount(() => observer?.disconnect())
 async function submit() {
   const content = draft.value.trim()
   if (!content || sending.value || delivered.value) return
@@ -62,12 +134,13 @@ async function submit() {
     class="feedback-dialog"
     append-to-body
     align-center
-    width="min(480px,94vw)"
+    width="min(704px,94vw)"
     :title="copy.title"
     :show-close="false"
     :close-on-click-modal="false"
     :close-on-press-escape="!sending"
-    @opened="field?.focus()"
+    @opened="readyToWrite"
+    @close="observer?.disconnect()"
     @closed="status = ''"
   >
     <div class="project">LLM Pareto Frontier · v{{ version }}</div>
@@ -77,8 +150,8 @@ async function submit() {
       ref="field"
       v-model="draft"
       type="textarea"
-      resize="none"
-      :rows="5"
+      resize="vertical"
+      :rows="10"
       :aria-label="copy.title"
       maxlength="2000"
       show-word-limit
@@ -86,6 +159,19 @@ async function submit() {
       :placeholder="copy.placeholder"
       @input="status = ''"
     />
+    <div
+      v-if="!delivered"
+      class="size-grip"
+      tabindex="0"
+      role="separator"
+      aria-orientation="horizontal"
+      :aria-label="sizeLabel"
+      :aria-valuenow="heightPercent"
+      @pointerdown="startSize"
+      @pointermove="dragSize"
+      @keydown="keySize"
+      @dblclick="field?.textarea?.style.removeProperty('height')"
+    ></div>
     <div role="status" :class="{ receipt: delivered }">
       <CheckCircle2 v-if="delivered" :size="21" />{{ status ? copy[status] : '' }}
     </div>
@@ -156,6 +242,9 @@ async function submit() {
 .feedback-dialog textarea.el-textarea__inner {
   font: 16px/1.55 var(--font);
   padding: 12px 14px 34px;
+  height: clamp(168px, 37dvh, 360px);
+  min-height: 96px !important;
+  max-height: max(180px, 65dvh);
   border-radius: 12px;
 }
 .feedback-dialog .el-input__count {
@@ -198,5 +287,39 @@ async function submit() {
 }
 .feedback-dialog .el-button + .el-button {
   margin: 0;
+}
+.feedback-dialog .size-grip {
+  width: 88px;
+  height: 28px;
+  margin: 0 auto;
+  cursor: ns-resize;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  border-radius: 8px;
+  color: var(--accent);
+}
+.feedback-dialog .size-grip::after {
+  content: '';
+  width: 42px;
+  height: 4px;
+  border-block: 2px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.72;
+}
+.feedback-dialog .size-grip:hover::after,
+.feedback-dialog .size-grip:focus-visible::after {
+  opacity: 1;
+}
+.feedback-dialog .size-grip:focus-visible {
+  outline: 2px solid currentColor;
+}
+.feedback-dialog .el-input__count {
+  right: 24px;
+  pointer-events: none;
+}
+.feedback-dialog .el-dialog__footer {
+  padding-top: 4px;
 }
 </style>
