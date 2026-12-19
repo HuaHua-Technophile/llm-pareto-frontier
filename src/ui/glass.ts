@@ -28,7 +28,9 @@ surface.append(sky)
 document.body.prepend(surface)
 
 function night() {
-  const scheme = getComputedStyle(document.body).colorScheme
+  const scheme = getComputedStyle(document.documentElement)
+    .colorScheme.replace(/\bonly\b/g, '')
+    .trim()
   return scheme === 'dark' || (scheme !== 'light' && dark.matches)
 }
 

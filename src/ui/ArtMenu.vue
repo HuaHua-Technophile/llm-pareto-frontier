@@ -108,7 +108,9 @@ const trigger = ref<HTMLButtonElement>()
 function update() {
   if (root.dataset.artColor !== String(accent.value)) root.dataset.artColor = String(accent.value)
   lang.value = root.lang
-  const scheme = getComputedStyle(document.body).colorScheme
+  const scheme = getComputedStyle(document.documentElement)
+    .colorScheme.replace(/\bonly\b/g, '')
+    .trim()
   dim.value = scheme === 'dark' || (scheme !== 'light' && system.matches)
   oled.value = (root.dataset.mode || root.dataset.theme) === 'oled'
   if (accent.value >= 0) root.style.setProperty('--art-accent', colors[accent.value][Number(dim.value)])

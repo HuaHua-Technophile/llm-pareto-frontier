@@ -1,0 +1,9 @@
+:root {
+  color-scheme: only light;
+}
+:root.dark {
+  color-scheme: only dark;
+}
+:root[data-mode='oled'] {
+  background: black;
+}
