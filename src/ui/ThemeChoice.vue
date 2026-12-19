@@ -3,11 +3,12 @@ import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { ElSegmented } from 'element-plus'
 const props = defineProps<{ modelValue: string; labels: string[] }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
-const modes = ['light', 'dark', 'oled']
+const modes = ['light', 'dark', 'oled', 'system']
 const icons = [
   'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
   'M20.8 14.2A9 9 0 1 1 9.8 3.2a8.4 8.4 0 0 0 11 11ZM17 3v5m-2.5-2.5h5',
   'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM18 12a6 6 0 0 1-6 6',
+  'M3 4h18v13H3zM12 17v3M8 20h8',
 ]
 const options = computed(() =>
   modes.map((value, i) => ({ value, label: props.labels[i], icon: icons[i] })),
@@ -20,9 +21,6 @@ function sync() {
   mobile.value = narrow.matches
 }
 onMounted(() => {
-  if (!modes.includes(props.modelValue)) {
-    emit('update:modelValue', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-  }
   narrow = matchMedia('(max-width:760px)')
   sync()
   narrow.addEventListener('change', sync)

@@ -24,6 +24,11 @@ body .hh-choice[data-tone='oled'] {
   --tile: #000;
   --glyph: #89f3eb;
 }
+body .hh-choice[data-tone='system'] {
+  --slide: 300%;
+  --tile: light-dark(#e2f4ff, #244769);
+  --glyph: light-dark(#184a72, #e3f6ff);
+}
 body .hh-choice .el-segmented {
   display: flex;
   box-sizing: border-box;

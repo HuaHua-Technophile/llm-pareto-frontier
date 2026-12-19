@@ -1,6 +1,6 @@
 @import '../ui/optics.css';
 html {
-  color-scheme: only light;
+  color-scheme: only light !important;
   --bg: light-dark(#f8f9fc, #11141b);
   --surface: light-dark(#fff, #181c25);
   --ink: light-dark(#171f32, #eef2fb);
@@ -10,15 +10,15 @@ html {
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
-    color-scheme: only dark;
+    color-scheme: only dark !important;
   }
 }
 html[data-theme='dark'],
 html[data-theme='oled'] {
-  color-scheme: only dark;
+  color-scheme: only dark !important;
 }
 html[data-theme='light'] {
-  color-scheme: only light;
+  color-scheme: only light !important;
 }
 html[data-theme='oled'] {
   --bg: black;

@@ -1,8 +1,8 @@
 :root {
-  color-scheme: only light;
+  color-scheme: only light !important;
 }
 :root.dark {
-  color-scheme: only dark;
+  color-scheme: only dark !important;
 }
 :root[data-mode='oled'] {
   background: black;

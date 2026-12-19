@@ -54,6 +54,13 @@ try {
       resources: performance.getEntriesByType('resource').length,
     })),
   )
+  for (const colorScheme of ['dark', 'light']) {
+    await page.emulateMedia({ colorScheme })
+    await page.waitForFunction((expected) => {
+      const scheme = getComputedStyle(document.documentElement).colorScheme.split(' ')
+      return scheme.includes('only') && scheme.includes(expected)
+    }, colorScheme)
+  }
   await page.locator('.ranklist button').first().click()
   const seen = []
   for (const [width, height] of [

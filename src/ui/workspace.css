@@ -11,7 +11,7 @@
   --line: #dfe6eb;
   --panel: #fff;
   --bg: #edf3f8;
-  color-scheme: only light;
+  color-scheme: only light !important;
 }
 :root.dark {
   --text: #e4ebf5;
@@ -19,7 +19,7 @@
   --line: #2a3747;
   --panel: #101923;
   --bg: #0b111a;
-  color-scheme: only dark;
+  color-scheme: only dark !important;
 }
 :root[data-mode='oled'] {
   --panel: #000;
