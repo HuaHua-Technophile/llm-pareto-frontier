@@ -64,8 +64,11 @@ export const artColors = [
 
 // Each day/night swatch already includes its lightness adjustment. Derive
 // themed pigments before drawing, retaining luminance and transparency.
-function sceneColors(theme: number) {
-  const palette = artColors[theme]
+function sceneColors(theme: number | string) {
+  const palette =
+    typeof theme === 'string' && /^#[a-f0-9]{6}$/i.test(theme)
+      ? [theme, theme, theme]
+      : artColors[Number(theme)]
   if (!palette) return (hex: string) => hex
   const cache = new Map<string, string>()
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
@@ -97,7 +100,12 @@ function sceneColors(theme: number) {
   }
 }
 
-export function drawArtwork(canvas: HTMLCanvasElement, index: number, dark: boolean, theme = -1) {
+export function drawArtwork(
+  canvas: HTMLCanvasElement,
+  index: number,
+  dark: boolean,
+  theme: number | string = -1,
+) {
   const ctx = canvas.getContext('2d')
   if (!ctx || !canvas.width || !canvas.height) return
   const pigment = sceneColors(theme)

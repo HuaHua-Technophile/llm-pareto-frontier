@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { artNames, drawArtwork, artColors as colors } from './artwork'
 
+const props = defineProps<{ customColorKey?: string }>()
 const root = document.documentElement
 const words = {
   zh: [
@@ -105,24 +106,90 @@ const oled = ref(false)
 const opened = ref(false)
 const popup = ref<HTMLDialogElement>()
 const trigger = ref<HTMLButtonElement>()
+
+const follow = ref(Boolean(storage('art-follow', 2, 1)))
+const followLabels = computed(() => {
+  const names: Record<string, string[]> = {
+    zh: ['跟随系统主题色', '背景跟随主题色'],
+    en: ['Use system accent', 'Tint background with theme color'],
+    ja: ['システムのアクセントカラーを使う', '背景にテーマカラーを反映'],
+    es: ['Usar el color del sistema', 'Teñir el fondo con el color del tema'],
+    pt: ['Usar a cor do sistema', 'Aplicar a cor do tema ao fundo'],
+    fr: ['Utiliser la couleur du système', 'Teinter le fond avec la couleur du thème'],
+    ru: ['Цвет системы', 'Окрашивать фон в цвет темы'],
+  }
+  return names[lang.value.split('-')[0]] || names.en
+})
+const systemColor = ref('')
+const tint = ref('-1')
+const custom = ref('')
+try {
+  const stored = (props.customColorKey && localStorage.getItem(props.customColorKey)) || ''
+  if (/^#[a-f0-9]{6}$/i.test(stored)) custom.value = stored
+} catch {
+  /* session only */
+}
+// Resolve the browser's system color to sRGB for canvas and chart consumers.
+function readAccent() {
+  const fallback = colors[0][Number(dim.value)]
+  if (!CSS.supports('color', 'AccentColor')) return fallback
+  const probe = document.createElement('span')
+  probe.style.cssText = 'position:fixed;visibility:hidden;color:AccentColor!important'
+  root.append(probe)
+  const color = getComputedStyle(probe).color
+  probe.remove()
+  const rgb = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/)
+  if (!rgb) return fallback
+  const channels = rgb.slice(1).map(Number)
+  // Keep link text legible on the light and dark panels.
+  const level = channels[0] * 0.299 + channels[1] * 0.587 + channels[2] * 0.114
+  const mix = dim.value
+    ? Math.max(0, (166 - level) / (255 - level || 1))
+    : Math.max(0, 1 - 105 / (level || 1))
+  return (
+    '#' +
+    channels
+      .map((v) =>
+        Math.round(v * (1 - mix) + (dim.value ? 255 : 0) * mix)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  )
+}
 function update() {
-  if (root.dataset.artColor !== String(accent.value)) root.dataset.artColor = String(accent.value)
   lang.value = root.lang
-  const scheme = getComputedStyle(document.documentElement)
+  const scheme = getComputedStyle(root)
     .colorScheme.replace(/\bonly\b/g, '')
     .trim()
   dim.value = scheme === 'dark' || (scheme !== 'light' && system.matches)
   oled.value = (root.dataset.mode || root.dataset.theme) === 'oled'
-  if (accent.value >= 0) root.style.setProperty('--art-accent', colors[accent.value][Number(dim.value)])
-  else root.style.removeProperty('--art-accent')
+  systemColor.value = readAccent()
+  const color =
+    custom.value || (accent.value < 0 ? systemColor.value : colors[accent.value][Number(dim.value)])
+  root.style.setProperty('--art-accent', color)
+  tint.value = follow.value ? custom.value || (accent.value < 0 ? color : String(accent.value)) : '-1'
+  if (root.dataset.artColor !== tint.value) root.dataset.artColor = tint.value
   window.dispatchEvent(new Event('palette-updated'))
-  if (opened.value) void nextTick(previews)
+  if (opened.value)
+    void nextTick(() => {
+      position()
+      previews()
+    })
+}
+function toggleFollow(value: boolean) {
+  follow.value = value
+  save('art-follow', Number(value))
+  update()
 }
 function resetPalette() {
+  follow.value = true
+  save('art-follow', 1)
   chooseColor(-1)
   chooseArt(0)
 }
 function chooseColor(i: number) {
+  custom.value = ''
   accent.value = i
   save('art-accent', i)
   update()
@@ -133,19 +200,22 @@ function chooseArt(i: number) {
   root.dataset.artwork = String(i)
   save('journal-art', i)
   window.dispatchEvent(new Event('art-background'))
+  void nextTick(moveRings)
 }
-function forgetColor() {
+function forgetColor(event: Event) {
+  custom.value = (event as CustomEvent<string>).detail || ''
   accent.value = -1
   save('art-accent', -1)
   update()
 }
 window.addEventListener('custom-accent', forgetColor)
 function previews() {
+  moveRings()
   if (oled.value) return
-  const variant = String(dim.value) + ':' + accent.value
+  const variant = String(dim.value) + ':' + tint.value
   popup.value?.querySelectorAll('canvas').forEach((c, i) => {
     if (c.dataset.variant === variant) return
-    drawArtwork(c, i, dim.value, accent.value)
+    drawArtwork(c, i, dim.value, tint.value)
     c.dataset.variant = variant
   })
 }
@@ -157,13 +227,55 @@ function position() {
     Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, r.right - p.offsetWidth + 24)) + 'px'
   p.style.top = Math.max(8, Math.min(innerHeight - p.offsetHeight - 8, r.bottom + 10)) + 'px'
 }
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const motion = [
+  { opacity: 0, transform: 'translateY(-8px) scale(.95)' },
+  { opacity: 1, transform: 'none' },
+]
+let closing = false
+async function closeMenu() {
+  const panel = popup.value
+  if (!panel?.open || closing) return
+  closing = true
+  if (!reduce.matches)
+    await panel
+      .animate(motion, { duration: 145, direction: 'reverse', easing: 'ease-in' })
+      .finished.catch(() => {})
+  panel.close()
+  closing = false
+}
+function moveRings() {
+  const panel = popup.value
+  if (!panel?.open) return
+  for (const ring of panel.querySelectorAll<HTMLElement>('.art-marker')) {
+    const item = ring.parentElement?.querySelector<HTMLElement>(
+      '[aria-pressed=true] canvas, [aria-pressed=true] i',
+    )
+    ring.hidden = !item
+    if (!item) continue
+    ring.style.width = item.offsetWidth + 'px'
+    ring.style.height = item.offsetHeight + 'px'
+    ring.style.transform = 'translate(' + item.offsetLeft + 'px,' + item.offsetTop + 'px)'
+  }
+}
+const sizes = new ResizeObserver(moveRings)
+function onClose() {
+  opened.value = false
+  sizes.disconnect()
+}
 async function open() {
   opened.value = true
   await nextTick()
-  popup.value?.showModal()
-  if (popup.value) popup.value.scrollTop = 0
+  const panel = popup.value!
+  panel.showModal()
+  panel.scrollTop = 0
+  update()
   position()
   previews()
+  moveRings()
+  sizes.observe(panel)
+  if (!reduce.matches) panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
 }
 function outside(event: MouseEvent) {
   if (!popup.value || event.target !== popup.value) return
@@ -174,7 +286,7 @@ function outside(event: MouseEvent) {
     event.clientY < r.top ||
     event.clientY > r.bottom
   )
-    popup.value.close()
+    void closeMenu()
 }
 root.dataset.artwork = String(active.value)
 update()
@@ -184,9 +296,14 @@ observer.observe(root, {
   attributeFilter: ['data-mode', 'data-theme', 'lang', 'data-darkreader-scheme'],
 })
 system.addEventListener('change', update)
+window.addEventListener('focus', update)
+document.addEventListener('visibilitychange', update)
 window.addEventListener('resize', position)
 onBeforeUnmount(() => {
   window.removeEventListener('custom-accent', forgetColor)
+  sizes.disconnect()
+  window.removeEventListener('focus', update)
+  document.removeEventListener('visibilitychange', update)
   observer.disconnect()
   system.removeEventListener('change', update)
   window.removeEventListener('resize', position)
@@ -226,11 +343,13 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <dialog
       class="art-popup"
+      :class="{ 'art-dim': dim }"
       ref="popup"
       translate="no"
       :aria-label="labels[0]"
       @click="outside"
-      @close="opened = false"
+      @cancel.prevent="closeMenu"
+      @close="onClose"
     >
       <template v-if="opened">
         <div class="art-head">
@@ -238,22 +357,38 @@ onBeforeUnmount(() => {
           <button type="button" class="art-reset" @click="resetPalette">
             {{ labels[2] }}
           </button>
-          <button type="button" class="art-close" :aria-label="labels[3]" @click="popup?.close()">
-            ×
-          </button>
+          <button type="button" class="art-close" :aria-label="labels[3]" @click="closeMenu()">×</button>
         </div>
-        <div class="art-swatches">
+        <div class="art-colors">
           <button
-            v-for="(pair, i) in colors"
-            :key="i"
             type="button"
-            :style="{ '--swatch': pair[Number(dim)] }"
-            :aria-label="labels[5].split(' ')[i]"
-            :title="labels[5].split(' ')[i]"
-            :aria-pressed="accent === i"
-            @click="chooseColor(i)"
-          ></button>
+            class="art-system"
+            :aria-pressed="!custom && accent < 0"
+            @click="chooseColor(-1)"
+          >
+            <i :style="{ '--swatch': systemColor }"></i>{{ followLabels[0] }}
+          </button>
+          <div class="art-swatches">
+            <button
+              v-for="(pair, i) in colors"
+              :key="i"
+              type="button"
+              :style="{ '--swatch': pair[Number(dim)] }"
+              :aria-label="labels[5].split(' ')[i]"
+              :title="labels[5].split(' ')[i]"
+              :aria-pressed="!custom && accent === i"
+              @click="chooseColor(i)"
+            >
+              <i></i>
+            </button>
+          </div>
+          <b aria-hidden="true" class="art-marker"></b>
         </div>
+        <label class="art-follow"
+          ><input type="checkbox" :checked="follow" @change="toggleFollow(!follow)" />{{
+            followLabels[1]
+          }}</label
+        >
         <div class="art-head">
           <strong>{{ labels[1] }}</strong><small v-if="!oled"
             >{{ active + 1 }} / {{ artNames.length }}</small
@@ -261,6 +396,7 @@ onBeforeUnmount(() => {
         </div>
         <p v-if="oled">{{ labels[4] }}</p>
         <div v-else class="art-gallery">
+          <b aria-hidden="true" class="art-marker"></b>
           <button
             v-for="(names, i) in artNames"
             :key="i"
@@ -300,7 +436,7 @@ body #art-menu .art-trigger:hover {
   background: color-mix(in srgb, currentColor 13%, transparent);
 }
 dialog.art-popup {
-  --ring: var(--art-accent, light-dark(#146197, #9ddcff));
+  --ring: var(--art-accent, currentColor);
   --line-art: color-mix(in srgb, currentColor 15%, transparent);
   font: 14px/1.4 var(--hh-font, var(--font, system-ui));
   position: fixed;
@@ -313,12 +449,16 @@ dialog.art-popup {
   border-radius: 22px;
   border: 1px solid var(--line-art);
   padding: 16px 18px 20px;
-  background: light-dark(#f9fbff, #111a27);
-  color: light-dark(#182738, #edf3fc);
+  background: #f9fbff;
+  color: #182738;
   box-shadow: 0 14px 60px #08152542;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+}
+dialog.art-popup.art-dim {
+  background: #111a27;
+  color: #edf3fc;
 }
 .art-popup::backdrop {
   background: #08142922;
@@ -373,17 +513,7 @@ dialog.art-popup {
   display: grid;
   place-items: center;
 }
-.art-swatches button::before {
-  content: '';
-  width: clamp(16px, 5vw, 23px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--swatch);
-}
-.art-swatches button[aria-pressed='true']::before {
-  outline: 2px solid var(--swatch);
-  outline-offset: 3px;
-}
+
 .art-gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -409,10 +539,7 @@ dialog.art-popup {
   box-sizing: border-box;
   border: 1px solid var(--line-art);
 }
-.art-gallery button[aria-pressed='true'] canvas {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
-}
+
 .art-gallery button[aria-pressed='true'] span {
   color: var(--ring);
   font-weight: bold;
@@ -439,6 +566,91 @@ dialog.art-popup {
 @media (max-width: 420px) {
   .art-popup .art-head:first-child {
     top: -12px;
+  }
+}
+
+.art-popup {
+  transform-origin: top right;
+}
+.art-popup .art-colors,
+.art-popup .art-gallery {
+  position: relative;
+}
+.art-popup .art-colors button,
+.art-popup .art-gallery button {
+  position: static;
+}
+.art-popup .art-system,
+.art-popup .art-follow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: start;
+}
+.art-popup .art-system {
+  padding-inline: 7px;
+  margin-top: 6px;
+}
+.art-popup .art-system[aria-pressed='true'] {
+  color: var(--ring);
+  font-weight: 600;
+}
+.art-popup .art-follow {
+  margin: -7px 0 5px;
+  padding-left: 5px;
+}
+.art-popup .art-follow input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--ring);
+  cursor: pointer;
+}
+.art-colors i {
+  display: block;
+  width: clamp(16px, 5vw, 23px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--swatch);
+  flex: none;
+}
+.art-popup .art-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.art-gallery .art-marker {
+  border-radius: 10px;
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-popup .art-marker {
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      outline-color 0.2s;
+  }
+  .art-popup[open]::backdrop {
+    animation: art-shade 0.2s ease-out;
+  }
+  @keyframes art-shade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .art-colors i {
+    forced-color-adjust: none;
+  }
+  .art-popup .art-marker {
+    outline-color: Highlight;
   }
 }
 </style>

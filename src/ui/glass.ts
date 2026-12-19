@@ -19,7 +19,7 @@ const opaque = matchMedia('(prefers-reduced-transparency: reduce)')
 const contrast = matchMedia('(forced-colors: active)')
 const root = document.documentElement
 const menu = document.getElementById('art-menu')
-if (menu) createApp(ArtMenu).mount(menu)
+if (menu) createApp(ArtMenu, { customColorKey: 'frontier.accent' }).mount(menu)
 const surface = document.createElement('div')
 const sky = document.createElement('canvas')
 surface.className = 'hh-sky'
@@ -70,7 +70,7 @@ function paint() {
       sky,
       Number.isInteger(index) && index >= 0 && index < artCount ? index : 0,
       night(),
-      Number(root.dataset.artColor),
+      root.dataset.artColor ?? '-1',
     )
   }
   positionArtwork()

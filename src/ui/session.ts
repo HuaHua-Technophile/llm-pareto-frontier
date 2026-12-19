@@ -68,10 +68,10 @@ export const useSession = defineStore('research', () => {
   const theme = ref('system'),
     accent = ref(validColor(read('accent') || '')),
     background = ref(validColor(read('background') || ''))
-  const paletteColor = ref('')
+  const paletteColor = ref(document.documentElement.style.getPropertyValue('--art-accent'))
   const activeAccent = computed(() => accent.value || paletteColor.value)
   function customAccent(value: string) {
-    window.dispatchEvent(new Event('custom-accent'))
+    window.dispatchEvent(new CustomEvent('custom-accent', { detail: value }))
     accent.value = value
   }
   const page = computed<number>(() => state.value.tab),
