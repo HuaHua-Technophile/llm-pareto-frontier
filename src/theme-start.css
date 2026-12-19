@@ -1,9 +1,16 @@
 :root {
   color-scheme: only light !important;
 }
+:root[data-directory][data-theme='dark'],
+:root[data-directory][data-theme='oled'],
 :root.dark {
   color-scheme: only dark !important;
 }
 :root[data-mode='oled'] {
   background: black;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-directory]:not([data-theme]) {
+    color-scheme: only dark !important;
+  }
 }

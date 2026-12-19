@@ -12,13 +12,4 @@
     root.dataset.mode = mode
     root.classList.toggle('dark', mode !== 'light')
   }
-  const meta = document.querySelector('meta[name="color-scheme"]')
-  function sync() {
-    const current = root.dataset.theme || root.dataset.mode
-    const dark = current ? current !== 'light' : system.matches
-    meta.content = dark ? 'dark' : 'only light'
-  }
-  sync()
-  new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme', 'data-mode'] })
-  system.addEventListener('change', sync)
 })()

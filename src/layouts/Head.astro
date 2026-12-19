@@ -1,6 +1,7 @@
 ---
 import { languages, origin, locale, prefix, type Language } from '../platform/copy'
 import '../fonts.css'
+import initialStyle from '../theme-start.css?raw'
 interface Props {
   lang: Language
   route: string
@@ -37,8 +38,8 @@ const name = title + ' · LLM Pareto Frontier'
 ---
 
 <meta charset="utf-8" />
-<meta name="darkreader-lock" />
-<meta name="color-scheme" content="only light" />
+<meta name="color-scheme" content="only dark" />
+<style is:inline set:html={initialStyle}></style>
 <meta http-equiv="Content-Security-Policy" content="font-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link
