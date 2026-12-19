@@ -342,7 +342,7 @@ details {
   overflow-wrap: anywhere;
 }
 #more > details,
-.el-drawer details {
+.weight-group {
   border-bottom: 1px solid var(--line);
 }
 summary {
@@ -430,6 +430,37 @@ main footer {
 .el-drawer__body {
   overscroll-behavior-y: contain;
   color: var(--text);
+}
+.el-drawer button.weight-toggle {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 12px 2px;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+}
+.weight-toggle svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 220ms ease;
+}
+.weight-toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.weight-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 260ms ease,
+    opacity 180ms ease;
+}
+.weight-content[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.weight-content > div {
+  min-height: 0;
+  overflow: clip;
 }
 .fields {
   display: grid;

@@ -547,6 +547,30 @@ def optics(browser, fallback=False):
         pos = position()
         return pos["y"], pos["sky"], pos["windowY"]
 
+    # Sample both directions at mid-transition, independently of frame rate.
+    heights = page.locator(".weight-group").evaluate_all("""async groups => {
+      const sample = () => groups.map(g => g.querySelector('.weight-content').offsetHeight)
+      const start = sample()
+      const frames = []
+      for (let pass = 0; pass < 2; pass++) {
+        groups.forEach(g => g.querySelector('button').click())
+        await Promise.resolve()
+        const animations = groups.flatMap(g => g.getAnimations({subtree:true}))
+        for (const a of animations) {
+          a.pause()
+          a.currentTime = a.effect.getTiming().duration / 2
+        }
+        frames.push(sample())
+        animations.forEach(a => a.finish())
+        frames.push(sample())
+      }
+      return [start, ...frames]
+    }""")
+    assert [h > 0 for h in heights[0]] == [True, True, False, False, False, False]
+    for start, mid, end, reverse, restored in zip(*heights):
+        assert restored == start and min(start, end) == 0
+        assert 0 < mid < max(start, end) and 0 < reverse < max(start, end), heights
+
     frozen = scroll_offsets()
     page.mouse.move(box["x"] + 8, box["y"] + 60)
     page.mouse.wheel(0, 120)

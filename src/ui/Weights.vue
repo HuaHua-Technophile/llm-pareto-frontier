@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { reactive } from 'vue'
+import { ChevronRight } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { ElButton, ElCheckbox, ElSlider, ElInputNumber, ElMessage } from 'element-plus'
 import { initial, toggle, fields } from '../state.js'
@@ -16,6 +18,7 @@ const groups = {
   ab: '能力 · Benchmark',
   cb: '成本 · Benchmark',
 }
+const expanded = reactive<Record<string, boolean>>({ ability: true, cost: true })
 const name = (key: string) => (fields as Record<string, string>)[key] || key
 function edited(g: string) {
   const s = state.value
@@ -103,32 +106,45 @@ function upload(aa: boolean) {
         )
       }}
     </p>
-    <details v-for="(label, g) in groups" :key="g" :open="g === 'ability' || g === 'cost'">
-      <summary>{{ t(label) }}</summary>
-      <div class="row">
-        <ElButton v-for="(text, i) in ['清空', '全选', '恢复默认']" :key="i" @click="bulk(g, i)">
-          {{ t(text) }}
-        </ElButton>
+    <section v-for="(label, g) in groups" :key="g" class="weight-group">
+      <button
+        type="button"
+        class="weight-toggle"
+        :aria-expanded="!!expanded[g]"
+        :aria-controls="'weight-group-' + g"
+        @click="expanded[g] = !expanded[g]"
+      >
+        <ChevronRight :size="16" aria-hidden="true" />
+        {{ t(label) }}
+      </button>
+      <div :id="'weight-group-' + g" class="weight-content" :inert="!expanded[g]">
+        <div>
+          <div class="row">
+            <ElButton v-for="(text, i) in ['清空', '全选', '恢复默认']" :key="i" @click="bulk(g, i)">
+              {{ t(text) }}
+            </ElButton>
+          </div>
+          <div v-for="(k, i) in Object.keys(state.w[g])" :id="'w' + g + i" :key="k" class="weight">
+            <ElCheckbox :model-value="state.w[g][k] > 0" @change="(v) => edit(g, k, !!v)">{{
+              t(name(k))
+            }}</ElCheckbox>
+            <ElSlider
+              :model-value="Math.min(100, state.w[g][k])"
+              :aria-label="t(name(k))"
+              @update:model-value="(v) => edit(g, k, Number(v))"
+            />
+            <ElInputNumber
+              :model-value="state.w[g][k]"
+              :aria-label="t(name(k))"
+              :min="0"
+              :max="1e9"
+              :controls="false"
+              @input="(v) => edit(g, k, v)"
+            />
+            <span>{{ sum(g) ? ((100 * state.w[g][k]) / sum(g)).toFixed(1) + '%' : t('暂停') }}</span>
+          </div>
+        </div>
       </div>
-      <div v-for="(k, i) in Object.keys(state.w[g])" :id="'w' + g + i" :key="k" class="weight">
-        <ElCheckbox :model-value="state.w[g][k] > 0" @change="(v) => edit(g, k, !!v)">{{
-          t(name(k))
-        }}</ElCheckbox>
-        <ElSlider
-          :model-value="Math.min(100, state.w[g][k])"
-          :aria-label="t(name(k))"
-          @update:model-value="(v) => edit(g, k, Number(v))"
-        />
-        <ElInputNumber
-          :model-value="state.w[g][k]"
-          :aria-label="t(name(k))"
-          :min="0"
-          :max="1e9"
-          :controls="false"
-          @input="(v) => edit(g, k, v)"
-        />
-        <span>{{ sum(g) ? ((100 * state.w[g][k]) / sum(g)).toFixed(1) + '%' : t('暂停') }}</span>
-      </div>
-    </details>
+    </section>
   </div>
 </template>
