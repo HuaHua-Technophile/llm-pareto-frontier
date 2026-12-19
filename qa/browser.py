@@ -534,6 +534,34 @@ def optics(browser, fallback=False):
 
     initial = position()
     assert abs(initial["bar"] - 4) < 1, initial
+    # A drawer lives inside the fixed frame. Its native scroll must not also
+    # drive the main panel or its background, even at the end or on the mask.
+    page.click("#weights-open")
+    drawer = page.locator(".el-drawer__body:visible")
+    drawer.wait_for()
+    page.wait_for_timeout(450)
+    box = drawer.bounding_box()
+
+    # The glass header tilts slightly when the pointer passes over it.
+    def scroll_offsets():
+        pos = position()
+        return pos["y"], pos["sky"], pos["windowY"]
+
+    frozen = scroll_offsets()
+    page.mouse.move(box["x"] + 8, box["y"] + 60)
+    page.mouse.wheel(0, 120)
+    wait_until_true(page, "document.querySelector('.el-drawer__body').scrollTop > 0")
+    page.wait_for_timeout(350)
+    assert scroll_offsets() == frozen
+    drawer.evaluate("el => el.scrollTop = el.scrollHeight")
+    for x, y in [(box["x"] + 8, box["y"] + 60), (box["x"] + 30, 25), (40, 200)]:
+        page.mouse.move(x, y)
+        page.mouse.wheel(0, 120)
+        page.wait_for_timeout(350)
+        assert scroll_offsets() == frozen
+    page.click(".el-drawer__close-btn:visible")
+    drawer.wait_for(state="hidden")
+
     # A notch over the bar should produce intermediate frames and move the
     # background with the content, while the page and the bar stay fixed.
     page.evaluate("""() => {

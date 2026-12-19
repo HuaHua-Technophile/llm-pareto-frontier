@@ -51,6 +51,9 @@ export function forwardWheel(
         !el ||
         !(target instanceof Element) ||
         el.contains(target) ||
+        // Element Plus mounts drawers and their masks inside the fixed .desk.
+        // Leave wheel input to the overlay, including at its scroll limits.
+        target.closest('.el-overlay, [role="dialog"]') ||
         event.defaultPrevented ||
         event.ctrlKey ||
         event.metaKey ||

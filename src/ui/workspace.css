@@ -428,6 +428,7 @@ main footer {
   margin-bottom: 0 !important;
 }
 .el-drawer__body {
+  overscroll-behavior-y: contain;
   color: var(--text);
 }
 .fields {
