@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Disclosure from './Disclosure.vue'
 import { computed, ref, watch } from 'vue'
 import { tableFeatures, useTable, columnVisibilityFeature } from '@tanstack/vue-table'
 import { ElButton, ElCheckbox } from 'element-plus'
@@ -41,8 +42,8 @@ const toggle = (key: string) => {
 const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c.id)))
 </script>
 <template>
-  <details class="columns">
-    <summary>{{ t('显示列') }}</summary>
+  <Disclosure class="columns">
+    <template #summary>{{ t('显示列') }}</template>
     <ElCheckbox
       v-for="col in table.getAllLeafColumns().slice(1)"
       :key="col.id"
@@ -50,7 +51,7 @@ const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c
       @change="(v) => col.toggleVisibility(!!v)"
       >{{ t(titles[Number(col.id)]) }}</ElCheckbox
     >
-  </details>
+  </Disclosure>
   <div class="scroll" tabindex="0">
     <table :style="{ minWidth: Math.max(300, 170 + (visible.length - 1) * 117) + 'px' }">
       <thead>
@@ -85,26 +86,37 @@ const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c
               <template v-else>{{ t(String(row.original[i] ?? '—')) }}</template>
             </td>
           </tr>
-          <tr v-if="expanded.has(keys[row.index])" class="expanded">
-            <td :colspan="visible.length">
-              <dl>
-                <template v-for="(title, i) in titles" :key="i"
-                  ><dt>{{ t(title) }}</dt>
-                  <dd>
-                    {{
-                      Array.isArray(row.original[i])
-                        ? row.original[i]
-                            .map((r: any) => [r.name || r.org, r.url, r.info].join(' '))
-                            .join(' · ')
-                        : t(String(row.original[i] ?? '—'))
-                    }}
-                  </dd></template
-                >
-              </dl>
-            </td>
-          </tr>
+          <Transition name="row-expand">
+            <tr v-if="expanded.has(keys[row.index])" class="expanded">
+              <td :colspan="visible.length">
+                <div class="unfold">
+                  <div>
+                    <dl>
+                      <template v-for="(title, i) in titles" :key="i"
+                        ><dt>{{ t(title) }}</dt>
+                        <dd>
+                          {{
+                            Array.isArray(row.original[i])
+                              ? row.original[i]
+                                  .map((r: any) => [r.name || r.org, r.url, r.info].join(' '))
+                                  .join(' · ')
+                              : t(String(row.original[i] ?? '—'))
+                          }}
+                        </dd></template
+                      >
+                    </dl>
+                  </div>
+                </div>
+              </td>
+            </tr></Transition
+          >
         </template>
       </tbody>
     </table>
   </div>
 </template>
+<style scoped>
+.expanded > td {
+  padding-block: 0;
+}
+</style>

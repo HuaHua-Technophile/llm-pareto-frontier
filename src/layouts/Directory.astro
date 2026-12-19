@@ -206,11 +206,13 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                       ) : (
                         <details class="tests">
                           <summary>{names('benchmarks', related).length}</summary>
-                          {names('benchmarks', related).map((b) => (
-                            <a class="tag" href={link('benchmarks', b)}>
-                              {b}
-                            </a>
-                          ))}
+                          <div>
+                            {names('benchmarks', related).map((b) => (
+                              <a class="tag" href={link('benchmarks', b)}>
+                                {b}
+                              </a>
+                            ))}
+                          </div>
                         </details>
                       )}
                     </td>
@@ -468,6 +470,16 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         }
       })
       void import('../ui/glass')
+      const menu = document.querySelector<HTMLDetailsElement>('.lang')!
+      document.addEventListener('pointerdown', (event) => {
+        if (menu.open && !event.composedPath().includes(menu)) menu.open = false
+      })
+      menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false
+          menu.querySelector('summary')?.focus()
+        }
+      })
       for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
         link.addEventListener('click', () => {
           try {

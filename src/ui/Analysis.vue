@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Disclosure from './Disclosure.vue'
 import { computed, ref, defineAsyncComponent } from 'vue'
 import { ElButton, ElInput } from 'element-plus'
 import { storeToRefs } from 'pinia'
@@ -16,12 +17,7 @@ defineProps<{ review: boolean }>()
 defineEmits<{ close: [] }>()
 const store = useSession(pinia)
 const { view: v, state: s, ev, rows, selected } = storeToRefs(store)
-const query = ref(''),
-  open = ref<Record<string, boolean>>({})
-function toggle(e: Event) {
-  const el = e.target as HTMLDetailsElement
-  open.value[el.id] = el.open
-}
+const query = ref('')
 const fmt = (x: number, n = 2) => (Number.isFinite(x) ? x.toFixed(n) : '—')
 const pct = (x: number) => (Number.isFinite(x) ? fmt(x * 100, 1) + '%' : '—')
 const fraction = (obj: Record<string, number>) =>
@@ -195,61 +191,65 @@ const sources = computed(() =>
 )
 </script>
 <template>
-  <section v-if="review" id="review">
-    <ElButton @click="$emit('close')">{{ t('关闭') }} ×</ElButton>
-    <h2>{{ t('来源审阅') }} · {{ reviews.length }}</h2>
-    <p>
-      {{
-        t(
-          '逐项核查能力与任务费用。原页表示查看了发布页面，不代表所有执行记录均已公开。部分或受阻的项目保留待核说明。',
-        )
-      }}
-    </p>
-    <label
-      >{{ t('查找来源') }}
-      <ElInput
-        clearable
-        :aria-label="t('查找来源')"
-        id="review-query"
-        v-model="query"
-        type="search"
-        :placeholder="t('例如 Agent')"
-    /></label>
-    <Grid
-      :titles="['项目与原始链接', '访问情况', '能力证据', '费用证据', '采用方式与缺口', '采集日']"
-      :data="sources"
-    />
-  </section>
-  <section v-if="v.aa" id="aa-note">
-    <h2>
-      <a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a>
-    </h2>
-    <a href="https://artificialanalysis.ai/models/comparisons/">{{ t('9 项评测说明 ↗') }}</a>
-    <p>
-      {{
-        t(
-          '选取四款 GPT 的 max、Sol 其他四档和四款其他厂商模型作对照。原指数不能拆成自定义领域分。费用是 AA 任务组合的加权均费，时间是推理估算，均非完整账单或墙钟时间。下方四组合审计以 Sol medium 为 1×。如无点，请检查 AA 机构、题库、折算费用及探索开关。',
-        )
-      }}
-    </p>
-    <Grid
-      :titles="['模型及原生档位', aaTitle, 'Cost per Task (USD)', 'Time per Task (Minutes)']"
-      :data="
-        aaRef.map((r) => [
-          [{ ...r, name: r.id }],
-          r.score,
-          '$' + fmt(Number(r.usd)),
-          fmt(Number(r.minutes), 1),
-        ])
-      "
-    />
-  </section>
-  <details
+  <Transition name="analysis-panel">
+    <section v-if="review" id="review">
+      <ElButton @click="$emit('close')">{{ t('关闭') }} ×</ElButton>
+      <h2>{{ t('来源审阅') }} · {{ reviews.length }}</h2>
+      <p>
+        {{
+          t(
+            '逐项核查能力与任务费用。原页表示查看了发布页面，不代表所有执行记录均已公开。部分或受阻的项目保留待核说明。',
+          )
+        }}
+      </p>
+      <label
+        >{{ t('查找来源') }}
+        <ElInput
+          clearable
+          :aria-label="t('查找来源')"
+          id="review-query"
+          v-model="query"
+          type="search"
+          :placeholder="t('例如 Agent')"
+      /></label>
+      <Grid
+        :titles="['项目与原始链接', '访问情况', '能力证据', '费用证据', '采用方式与缺口', '采集日']"
+        :data="sources"
+      />
+    </section>
+  </Transition>
+  <Transition name="analysis-panel">
+    <section v-if="v.aa" id="aa-note">
+      <h2>
+        <a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a>
+      </h2>
+      <a href="https://artificialanalysis.ai/models/comparisons/">{{ t('9 项评测说明 ↗') }}</a>
+      <p>
+        {{
+          t(
+            '选取四款 GPT 的 max、Sol 其他四档和四款其他厂商模型作对照。原指数不能拆成自定义领域分。费用是 AA 任务组合的加权均费，时间是推理估算，均非完整账单或墙钟时间。下方四组合审计以 Sol medium 为 1×。如无点，请检查 AA 机构、题库、折算费用及探索开关。',
+          )
+        }}
+      </p>
+      <Grid
+        :titles="['模型及原生档位', aaTitle, 'Cost per Task (USD)', 'Time per Task (Minutes)']"
+        :data="
+          aaRef.map((r) => [
+            [{ ...r, name: r.id }],
+            r.score,
+            '$' + fmt(Number(r.usd)),
+            fmt(Number(r.minutes), 1),
+          ])
+        "
+      />
+    </section>
+  </Transition>
+  <Disclosure
     v-if="!v.aa && v.c.bench !== '综合' && caps.length && caps.some((x: any) => x[2] === t('未计入'))"
   >
-    <summary>{{ t('能力记录') }} {{ caps.length }} {{ t('项，含缺可比费用的配置') }}</summary>
+    <template #summary>{{ t('能力记录') }} {{ caps.length }} {{ t('项，含缺可比费用的配置') }}</template>
     <Grid :titles="['配置', '单榜得分', '成本坐标', '来源']" :data="caps" />
-  </details>
+  </Disclosure>
   <section id="selection">
     <h2>
       {{ t('对比') }} · {{ comparison.length }} / {{ selected.size }}
@@ -264,13 +264,12 @@ const sources = computed(() =>
     <p v-else>{{ t('选择名称加入对比。') }}</p>
   </section>
   <div id="more">
-    <details id="rank" @toggle="toggle">
-      <summary>
+    <Disclosure id="rank">
+      <template #summary>
         {{ v.aa ? aaTitle + ' · ' + aaDate + ' · ' : '' }}{{ t('排名、边际收益与更优替代') }}
-      </summary>
+      </template>
       <p>{{ t('边际收益按相对前一个更便宜前沿点的分差除以成本增量计算。选择名称加入对比。') }}</p>
       <Grid
-        v-if="open.rank"
         choose
         :titles="[
           '配置',
@@ -286,11 +285,10 @@ const sources = computed(() =>
         ]"
         :data="ranked"
       />
-    </details>
-    <details id="audit" @toggle="toggle">
-      <summary>{{ t('有效权重与约束审计') }}</summary>
+    </Disclosure>
+    <Disclosure id="audit">
+      <template #summary>{{ t('有效权重与约束审计') }}</template>
       <Grid
-        v-if="open.audit"
         :titles="[
           '配置',
           '等级',
@@ -304,9 +302,9 @@ const sources = computed(() =>
         ]"
         :data="audit"
       />
-    </details>
-    <details id="radar" @toggle="toggle">
-      <summary>{{ t('能力雷达与每题费用分布') }}</summary>
+    </Disclosure>
+    <Disclosure id="radar">
+      <template #summary>{{ t('能力雷达与每题费用分布') }}</template>
       <p>
         {{
           t(
@@ -314,22 +312,21 @@ const sources = computed(() =>
           )
         }}
       </p>
-      <template v-if="open.radar"
-        ><div class="radars">
-          <RadarChart v-for="p in radar" :key="p.id" :point="p" :fields="fields" :t="t" />
-        </div>
-        <Grid
-          :titles="['任务', '样本', '最低', 'P25', 'P50', 'P75', '最高', 'log(1+最高)']"
-          :data="hist"
-      /></template>
-    </details>
-    <details id="heat" @toggle="toggle">
-      <summary>{{ t('跨榜热力图与证据覆盖矩阵') }}</summary>
+      <div class="radars">
+        <RadarChart v-for="p in radar" :key="p.id" :point="p" :fields="fields" :t="t" />
+      </div>
+      <Grid
+        :titles="['任务', '样本', '最低', 'P25', 'P50', 'P75', '最高', 'log(1+最高)']"
+        :data="hist"
+      />
+    </Disclosure>
+    <Disclosure id="heat">
+      <template #summary>{{ t('跨榜热力图与证据覆盖矩阵') }}</template>
       <p>{{ t('各格为单榜原分 / 每题美元。空格表示缺测。不同列不能直接相减。') }}</p>
-      <Heatmap v-if="open.heat" :rows="rows" :t="t" @pick="store.pick" />
-    </details>
-    <details id="cal" @toggle="toggle">
-      <summary>{{ t('校准、噪声与饱和检查') }}</summary>
+      <Heatmap :rows="rows" :t="t" @pick="store.pick" />
+    </Disclosure>
+    <Disclosure id="cal">
+      <template #summary>{{ t('校准、噪声与饱和检查') }}</template>
       <p>
         {{
           t(
@@ -338,7 +335,6 @@ const sources = computed(() =>
         }}
       </p>
       <Grid
-        v-if="open.cal"
         :titles="[
           '机构',
           '题库',
@@ -354,10 +350,10 @@ const sources = computed(() =>
         ]"
         :data="cal"
       />
-    </details>
-    <details id="sens" @toggle="toggle">
-      <summary>{{ t('逐机构剔除、AA 四组合与权重扰动') }}</summary>
-      <div v-if="open.sens" id="sensitivity">
+    </Disclosure>
+    <Disclosure id="sens">
+      <template #summary>{{ t('逐机构剔除、AA 四组合与权重扰动') }}</template>
+      <div id="sensitivity">
         <p>
           {{
             t(
@@ -386,20 +382,20 @@ const sources = computed(() =>
         />
         <Grid :titles="['轴', '机构', '最低', '平均', '最高', '平均 HHI', '平均有效数']" :data="hhi" />
       </div>
-    </details>
-    <details id="raw" @toggle="toggle">
-      <summary>
+    </Disclosure>
+    <Disclosure id="raw">
+      <template #summary>
         {{ t('原始统计与来源') }} · {{ rows.length }} + {{ extra.length }} {{ t('条隔离记录') }}
-      </summary>
-      <div v-if="open.raw" id="rawdata">
+      </template>
+      <div id="rawdata">
         <p>{{ t('仅发布统计结果。费用细项未列出的均未知，版本、评测方与工具见表。') }}</p>
         <Grid :titles="titles" :data="raw(rows)" />
         <h3>{{ t('隔离记录') }}</h3>
         <Grid :titles="titles" :data="raw(extra)" />
       </div>
-    </details>
-    <details id="special" :open="s.ultra" @toggle="toggle">
-      <summary>{{ t('ultra 与 max · 独立小样本核查') }}</summary>
+    </Disclosure>
+    <Disclosure id="special" :open="s.ultra">
+      <template #summary>{{ t('ultra 与 max · 独立小样本核查') }}</template>
       <h3>{{ t('ultra · 仅四题，完整费用未知') }}</h3>
       <p>
         {{
@@ -409,10 +405,23 @@ const sources = computed(() =>
         }}
       </p>
       <Grid
-        v-if="open.special"
         :titles="titles"
         :data="raw(rows.filter((r) => r.bench === 'Radar 4' && ['ultra', 'max'].includes(r.effort)))"
       />
-    </details>
+    </Disclosure>
   </div>
 </template>
+
+<style scoped>
+@media (prefers-reduced-motion: no-preference) {
+  .analysis-panel-enter-active,
+  .analysis-panel-leave-active {
+    transition: opacity 180ms ease;
+  }
+  .analysis-panel-enter-from,
+  .analysis-panel-leave-to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+</style>

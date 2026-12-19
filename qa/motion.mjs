@@ -1,0 +1,83 @@
+import { chromium } from '@playwright/test'
+import assert from 'node:assert/strict'
+import { pathToFileURL } from 'node:url'
+
+const base = process.argv[2] || pathToFileURL('dist/llm-pareto-frontier.html').href
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  page.setDefaultTimeout(15000)
+  await page.goto(base, { timeout: 60000 })
+  await page.waitForSelector('.plot svg')
+  const rank = page.locator('#rank')
+  const summary = page.locator('#rank > summary')
+  // Capture transitions at the point of creation, even on slow renderers.
+  await page.evaluate(() => {
+    window.motion = []
+    document.addEventListener('transitionrun', (e) => {
+      if (e.target.matches('.unfold') && e.propertyName === 'grid-template-rows')
+        window.motion.push(e.target.closest('details').id)
+    })
+  })
+  await summary.press('Enter')
+  await rank.locator('table').waitFor()
+  await page.waitForTimeout(400)
+  const first = rank.locator('tbody tr:first-child button[aria-expanded]')
+  await first.click()
+  await rank.locator('tr.expanded dd').first().waitFor()
+  await page.waitForTimeout(350)
+  await first.click()
+  await rank.locator('tr.expanded').waitFor({ state: 'detached' })
+  await summary.press('Space')
+  await rank.locator('table').waitFor({ state: 'detached' })
+  assert.deepEqual(await page.evaluate(() => window.motion), ['rank', 'rank', 'rank', 'rank'])
+  await summary.evaluate(async (el) => {
+    for (let i = 0; i < 5; i++) {
+      el.click()
+      await new Promise((resolve) => setTimeout(resolve, 48))
+    }
+  })
+  await page.waitForTimeout(400)
+  assert.equal(await summary.getAttribute('aria-expanded'), 'true')
+  assert.equal(await rank.locator('table').count(), 1)
+  await summary.click()
+  await rank.locator('table').waitFor({ state: 'detached' })
+  const search = page.locator('#ranking input')
+  const rows = page.locator('.ranklist button')
+  const count = await rows.count()
+  assert.ok(count > 0)
+  await search.fill('no-such-model')
+  await page.locator('.ranklist p').waitFor()
+  await search.fill('')
+  await page.waitForTimeout(400)
+  assert.equal(await rows.count(), count)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.evaluate(() => (window.motion.length = 0))
+  await summary.click()
+  await rank.locator('table').waitFor()
+  await summary.click()
+  await rank.locator('table').waitFor({ state: 'detached' })
+  assert.deepEqual(await page.evaluate(() => window.motion), [])
+  if (base.startsWith('http')) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(new URL('models/', base).href)
+    await page.waitForSelector('.art-trigger')
+    await page.click('.lang summary')
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('.lang[open]', { state: 'detached' })
+    const tests = page.locator('details.tests').first()
+    const height = await tests.evaluate((el) => el.offsetHeight)
+    await tests.locator('summary').click()
+    await page.waitForTimeout(360)
+    assert.ok((await tests.evaluate((el) => el.offsetHeight)) > height)
+    await tests.locator('summary').click()
+    await page.waitForTimeout(360)
+    assert.equal(await tests.evaluate((el) => el.offsetHeight), height)
+  }
+  assert.deepEqual(errors, [])
+  console.log('Disclosures, keyboard, interrupted transitions, ranking and reduced motion OK', base)
+} finally {
+  await browser.close()
+}

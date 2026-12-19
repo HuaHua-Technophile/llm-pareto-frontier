@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import Disclosure from '../ui/Disclosure.vue'
 import MatrixPlot from './MatrixPlot.vue'
 import { display, type RecordRow, type Translate } from './model'
 const props = defineProps<{ rows: RecordRow[]; t: Translate }>()
 const emit = defineEmits<{ pick: [id: string] }>()
-const details = ref(false)
 const names = computed(() => [...new Set(props.rows.map((r) => r.id))])
 const columns = computed(() => [...new Set(props.rows.map((r) => r.bench))])
 const cells = computed(() => {
@@ -31,9 +31,9 @@ const cells = computed(() => {
     :max="100"
     @pick="(i) => emit('pick', names[i])"
   />
-  <details @toggle="details = ($event.target as HTMLDetailsElement).open">
-    <summary>{{ t('原始统计与来源') }}</summary>
-    <div v-if="details" class="scroll" tabindex="0">
+  <Disclosure id="heat-sources">
+    <template #summary>{{ t('原始统计与来源') }}</template>
+    <div class="scroll" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -55,11 +55,18 @@ const cells = computed(() => {
         </tbody>
       </table>
     </div>
-  </details>
+  </Disclosure>
 </template>
 <style scoped>
 .scroll {
   max-height: 45vh;
   overflow: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll button {
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
 }
 </style>

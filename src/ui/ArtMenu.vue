@@ -233,16 +233,22 @@ const motion = [
   { opacity: 0, transform: 'translateY(-8px) scale(.95)' },
   { opacity: 1, transform: 'none' },
 ]
+let entrance: Animation | undefined
 let closing = false
 async function closeMenu() {
   const panel = popup.value
   if (!panel?.open || closing) return
   closing = true
-  if (!reduce.matches)
+  panel.classList.add('art-closing')
+  if (!reduce.matches) {
+    const { opacity, transform } = getComputedStyle(panel)
+    entrance?.cancel()
     await panel
-      .animate(motion, { duration: 145, direction: 'reverse', easing: 'ease-in' })
+      .animate([{ opacity, transform }, motion[0]], { duration: 145, easing: 'ease-in' })
       .finished.catch(() => {})
+  }
   panel.close()
+  panel.classList.remove('art-closing')
   closing = false
 }
 function moveRings() {
@@ -261,6 +267,7 @@ function moveRings() {
 }
 const sizes = new ResizeObserver(moveRings)
 function onClose() {
+  if (popup.value?.open) return
   opened.value = false
   sizes.disconnect()
 }
@@ -275,7 +282,8 @@ async function open() {
   previews()
   moveRings()
   sizes.observe(panel)
-  if (!reduce.matches) panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
+  if (!reduce.matches)
+    entrance = panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
 }
 function outside(event: MouseEvent) {
   if (!popup.value || event.target !== popup.value) return
@@ -637,12 +645,37 @@ dialog.art-popup.art-dim {
       outline-color 0.2s;
   }
   .art-popup[open]::backdrop {
-    animation: art-shade 0.2s ease-out;
+    transition: opacity 145ms ease;
   }
-  @keyframes art-shade {
-    from {
+  @starting-style {
+    .art-popup[open]::backdrop {
       opacity: 0;
     }
+  }
+  .art-popup.art-closing::backdrop {
+    opacity: 0;
+  }
+  #art-menu .art-trigger,
+  .art-popup button {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  #art-menu .art-trigger svg,
+  .art-swatches i,
+  .art-gallery canvas {
+    transition:
+      transform 180ms ease,
+      filter 180ms ease;
+  }
+  #art-menu .art-trigger[aria-expanded='true'] svg {
+    transform: rotate(-15deg);
+  }
+  .art-swatches button:is(:hover, :focus-visible) i {
+    transform: scale(1.1);
+  }
+  .art-gallery button:active canvas {
+    transform: scale(0.96);
   }
 }
 @media (forced-colors: active) {

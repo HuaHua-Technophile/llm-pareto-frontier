@@ -308,6 +308,25 @@ async function submit() {
   border-radius: 2px;
   opacity: 0.72;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .feedback-dialog [role='status']:not(:empty) {
+    animation: feedback-result 180ms ease-out;
+  }
+  .feedback-dialog .size-grip::after {
+    transition:
+      opacity 160ms ease,
+      width 160ms ease;
+  }
+  .feedback-dialog .size-grip:is(:hover, :focus-visible)::after {
+    width: 54px;
+  }
+  @keyframes feedback-result {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
 .feedback-dialog .size-grip:hover::after,
 .feedback-dialog .size-grip:focus-visible::after {
   opacity: 1;

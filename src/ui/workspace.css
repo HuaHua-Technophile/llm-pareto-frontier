@@ -282,6 +282,7 @@ main footer,
   justify-content: space-between;
 }
 .ranklist {
+  position: relative;
   height: 0;
   flex: 1;
   overflow: auto;
@@ -296,6 +297,72 @@ main footer,
   border-radius: 0;
   border-bottom: 1px solid var(--line);
   font-size: clamp(12px, 0.94vw, 17px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The offline license block is supplied by the standalone HTML shell. */
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    main > details:has(> pre)::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 240ms ease,
+        opacity 180ms ease,
+        content-visibility 240ms allow-discrete;
+    }
+    main > details[open]:has(> pre)::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    main > details > pre {
+      min-height: 0;
+      margin: 0;
+      overflow: clip;
+    }
+  }
+  #tabs a {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .desk .ranklist button {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .desk .ranklist .rank-move,
+  .desk .ranklist .rank-enter-active {
+    transition:
+      transform 200ms ease-out,
+      opacity 160ms ease-out;
+  }
+  .rank-enter-from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .desk .ranklist .rank-leave-active {
+    position: absolute;
+    pointer-events: none;
+    transition: opacity 100ms ease-out;
+  }
+  .rank-leave-to {
+    opacity: 0;
+  }
+  .ranktop .compare-link,
+  .ranktop strong,
+  .ranklist .ordinal svg,
+  .desk .overview-note > p,
+  #selection > p,
+  #selection > .scroll {
+    animation: reveal-result 180ms ease-out;
+  }
+  @keyframes reveal-result {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
 }
 .configuration {
   overflow-wrap: anywhere;

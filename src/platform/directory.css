@@ -240,3 +240,54 @@ footer {
     margin-right: 0;
   }
 }
+
+:where(a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lang a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 0.4em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lang a,
+  tbody tr > * {
+    transition: background-color 150ms ease;
+  }
+  .tests summary {
+    transition: margin-bottom 240ms ease;
+  }
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .lang::details-content {
+      transition: content-visibility 170ms allow-discrete;
+    }
+    .lang div {
+      transform-origin: top right;
+      transition:
+        transform 170ms ease,
+        opacity 170ms ease;
+    }
+    .lang:not([open]) div {
+      opacity: 0;
+      transform: translateY(-5px) scale(0.98);
+      pointer-events: none;
+    }
+    .tests::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 240ms ease,
+        opacity 180ms ease,
+        content-visibility 240ms allow-discrete;
+    }
+    .tests[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .tests > div {
+      min-height: 0;
+      overflow: clip;
+    }
+  }
+}

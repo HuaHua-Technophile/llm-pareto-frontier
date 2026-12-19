@@ -118,7 +118,7 @@ const { plot } = usePlot(
       <button aria-label="←" :disabled="!page" @click="offset = page - 1">
         <ChevronLeft :size="15" />
       </button>
-      ↕ {{ start + 1 }}–{{ start + visible.length }} / {{ names.length }}
+      <span :key="start">↕ {{ start + 1 }}–{{ start + visible.length }} / {{ names.length }}</span>
       <button aria-label="→" :disabled="start + size >= names.length" @click="offset = page + 1">
         <ChevronRight :size="15" />
       </button>
@@ -127,7 +127,7 @@ const { plot } = usePlot(
       <button aria-label="←" :disabled="!first" @click="columnOffset = first / capacity - 1">
         <ChevronLeft :size="15" />
       </button>
-      ↔ {{ first + 1 }}–{{ first + shown.length }} / {{ columns.length }}
+      <span :key="first">↔ {{ first + 1 }}–{{ first + shown.length }} / {{ columns.length }}</span>
       <button
         aria-label="→"
         :disabled="first + capacity >= columns.length"
@@ -163,6 +163,30 @@ const { plot } = usePlot(
 }
 .pager button:disabled {
   opacity: 0.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pager button {
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      opacity 140ms ease;
+  }
+  .pager button svg {
+    transition: transform 130ms ease;
+  }
+  .pager button:enabled:active svg {
+    transform: scale(0.84);
+  }
+  .pager span {
+    animation: page-in 180ms ease-out;
+  }
+  @keyframes page-in {
+    from {
+      color: var(--accent);
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+  }
 }
 .plot-scroll {
   overflow-x: auto;

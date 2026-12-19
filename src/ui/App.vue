@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Disclosure from './Disclosure.vue'
 import ThemeChoice from './ThemeChoice.vue'
 import './theme-choice.css'
 import { computed, provide, ref, onMounted, watch, watchEffect, nextTick } from 'vue'
@@ -110,7 +111,8 @@ const controls = {
   ultra: 'ultra 专区',
 }
 function go(id: string) {
-  document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  document.getElementById(id)?.scrollIntoView({ block: 'start', behavior })
 }
 async function sources() {
   review.value = true
@@ -316,7 +318,7 @@ onMounted(() => {
               :placeholder="t('搜索模型')"
               :aria-label="t('搜索模型')"
             />
-            <div class="ranklist">
+            <TransitionGroup tag="div" name="rank" class="ranklist">
               <button
                 v-for="p in list"
                 :key="p.id"
@@ -337,8 +339,8 @@ onMounted(() => {
                 >
                 <strong>{{ p.score.toFixed(2) }}</strong>
               </button>
-              <p v-if="!list.length">{{ t('暂无可绘制配置') }}</p>
-            </div>
+              <p v-if="!list.length" key="empty">{{ t('暂无可绘制配置') }}</p>
+            </TransitionGroup>
           </aside>
         </div>
         <div class="overview-note">
@@ -406,14 +408,14 @@ onMounted(() => {
         </div>
       </article>
       <Analysis :review="review" @close="review = false" />
-      <details>
-        <summary>{{ t('方法与边界') }} · Pareto frontier</summary>
+      <Disclosure>
+        <template #summary>{{ t('方法与边界') }} · Pareto frontier</template>
         <p>{{ t('比较相同任务的能力与单次成本。越靠左上，花费越少、得分越高。') }}</p>
         <p v-for="note in notes" :key="note">{{ t(note) }}</p>
         <a href="https://github.com/HuaHua-Technophile/llm-pareto-frontier/blob/main/METHOD.md">{{
           t('校准、等级和验证细节 ↗')
         }}</a>
-      </details>
+      </Disclosure>
       <footer>
         <Feedback :lang="language" />
         · Results by <a href="https://agents-last-exam.org/leaderboard">UC Berkeley RDI</a> and

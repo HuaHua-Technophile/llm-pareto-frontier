@@ -285,19 +285,21 @@ async function save(format: 'png' | 'svg') {
         @blur="chart()?.dispatchAction({ type: 'hideTip' })"
         @click="emit('pick', p.id)"
       />
-      <div v-if="choices.length" class="choices" role="group" :aria-label="t('配置')">
-        <button :aria-label="t('关闭')" @click="choices = []"><X /></button>
-        <button
-          v-for="p of choices"
-          :key="p.id"
-          :data-id="p.id"
-          :aria-pressed="selected.has(p.id)"
-          @click="emit('pick', p.id)"
-        >
-          {{ selected.has(p.id) ? '✓' : '○' }} {{ p.id }} · {{ display(p.score) }} ·
-          {{ display(p.cost, 3) }}{{ view.usd ? ' USD' : '×' }}
-        </button>
-      </div>
+      <Transition name="point-menu">
+        <div v-if="choices.length" class="choices" role="group" :aria-label="t('配置')">
+          <button :aria-label="t('关闭')" @click="choices = []"><X /></button>
+          <button
+            v-for="p of choices"
+            :key="p.id"
+            :data-id="p.id"
+            :aria-pressed="selected.has(p.id)"
+            @click="emit('pick', p.id)"
+          >
+            {{ selected.has(p.id) ? '✓' : '○' }} {{ p.id }} · {{ display(p.score) }} ·
+            {{ display(p.cost, 3) }}{{ view.usd ? ' USD' : '×' }}
+          </button>
+        </div>
+      </Transition>
     </div>
     <div v-if="points.length" class="plot-legend">
       <span class="symbols" :style="{ color: 'var(--accent)' }">{{ t('━ 前沿 / 双圈拐点') }}</span>
@@ -433,6 +435,51 @@ button[aria-pressed='true'] {
   justify-content: flex-start;
   text-align: left;
   color: var(--text);
+}
+.point-menu-leave-active {
+  pointer-events: none;
+}
+.plot-actions button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plot-actions button,
+  .choices button {
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      opacity 140ms ease;
+  }
+  .plot-actions button svg {
+    transition: transform 130ms ease;
+  }
+  .plot-actions button:enabled:active svg {
+    transform: scale(0.84);
+  }
+  .point-menu-enter-active,
+  .point-menu-leave-active {
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+  .point-menu-enter-from,
+  .point-menu-leave-to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .plot-legend span {
+    animation: legend-in 180ms ease-out;
+  }
+  .plot-legend i {
+    transition: background-color 180ms ease;
+  }
+  @keyframes legend-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
 }
 .full {
   position: fixed;

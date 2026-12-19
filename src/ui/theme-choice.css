@@ -128,11 +128,12 @@ body .hh-choice button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 1px;
 }
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   body .hh-choice .el-segmented__item:hover {
     opacity: 1;
   }
-  .hh-choice :is(label, button):hover svg {
+  .hh-choice :is(label, button):hover svg,
+  .hh-choice :is(label, button):has(:focus-visible) svg {
     transform: translateY(-1px) scale(1.1);
   }
 }
@@ -141,7 +142,7 @@ body .hh-choice button:focus-visible {
   .hh-choice .is-selected svg {
     animation: hh-rise 0.36s cubic-bezier(0.2, 0.9, 0.35, 1.18);
   }
-  .hh-choice button:active svg {
+  .hh-choice :is(button, label):active svg {
     transform: scale(0.86);
   }
 }
