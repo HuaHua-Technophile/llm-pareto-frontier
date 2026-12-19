@@ -16,7 +16,7 @@
   function sync() {
     const current = root.dataset.theme || root.dataset.mode
     const dark = current ? current !== 'light' : system.matches
-    meta.content = dark ? 'only dark' : 'only light'
+    meta.content = dark ? 'dark' : 'only light'
   }
   sync()
   new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme', 'data-mode'] })
