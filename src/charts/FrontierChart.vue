@@ -252,7 +252,7 @@ async function save(format: 'png' | 'svg') {
         <Minimize v-if="full" /><Maximize v-else />
       </button>
       <span class="spacer" />
-      <span class="instructions">{{ t('·\u3000拖动平移，Ctrl + 滚轮缩放，点击对比。') }}</span>
+      <span class="instructions">{{ t('·\u3000拖动平移，滚轮缩放，点击对比。') }}</span>
       <button data-action="png" :disabled="busy" @click="save('png')"><Download /> PNG</button>
       <button v-if="!view.aa" data-action="svg" :disabled="busy" @click="save('svg')">SVG</button>
       <span v-if="failed" role="alert">⚠</span>
@@ -424,7 +424,7 @@ button[aria-pressed='true'] {
   flex-direction: column;
   max-height: 60%;
   overflow: auto;
-  background: var(--panel);
+  background: var(--popup-fill);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 5px;
@@ -438,8 +438,11 @@ button[aria-pressed='true'] {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--panel);
+  background: var(--popup-fill);
   padding: 12px;
+}
+.full::backdrop {
+  background: var(--bg);
 }
 .full .plot-stage {
   flex: 1;

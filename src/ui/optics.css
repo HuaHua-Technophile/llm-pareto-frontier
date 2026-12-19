@@ -44,6 +44,47 @@ html[data-optics='liquid'] .hh-optics[data-tone='light'] canvas {
   }
 }
 
+/* Keep controls on the glass lighter than floating layers over text.
+   Declare on body so teleported dialogs and directory pages share the palette. */
+body {
+  --surface-base: var(--panel, var(--surface));
+  --control-fill: color-mix(in srgb, var(--surface-base) 44%, transparent);
+  --popup-fill: color-mix(in srgb, var(--surface-base) 92%, transparent);
+  --sticky-fill: color-mix(in srgb, var(--surface-base) 96%, transparent);
+  --strong-fill: color-mix(in srgb, var(--text, var(--ink)) 86%, transparent);
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body {
+    --control-fill: var(--surface-base);
+    --popup-fill: var(--surface-base);
+    --sticky-fill: var(--surface-base);
+    --strong-fill: var(--text, var(--ink));
+  }
+}
+
+/* Increase contrast only when other cells slide under a frozen row or column.
+   Browsers without scroll-state queries keep the more legible fill. */
+@supports (container-type: scroll-state) {
+  .scroll {
+    container-type: scroll-state;
+  }
+  .scroll table {
+    --column-fill: var(--control-fill);
+    --header-fill: var(--control-fill);
+  }
+  @container scroll-state(scrollable: left) {
+    .scroll table {
+      --column-fill: var(--sticky-fill);
+      --header-fill: var(--sticky-fill);
+    }
+  }
+  @container scroll-state(scrollable: top) {
+    .scroll table {
+      --header-fill: var(--sticky-fill);
+    }
+  }
+}
+
 /* The same two fixed surfaces frame both the app and static directory. */
 html:has(main.lens) {
   overflow: hidden;

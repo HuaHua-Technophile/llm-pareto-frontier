@@ -449,7 +449,7 @@ dialog.art-popup {
   border-radius: 22px;
   border: 1px solid var(--line-art);
   padding: 16px 18px 20px;
-  background: #f9fbff;
+  background: var(--popup-fill, #f9fbff);
   color: #182738;
   box-shadow: 0 14px 60px #08152542;
   overflow: auto;
@@ -457,7 +457,7 @@ dialog.art-popup {
   scrollbar-width: thin;
 }
 dialog.art-popup.art-dim {
-  background: #111a27;
+  background: var(--popup-fill, #111a27);
   color: #edf3fc;
 }
 .art-popup::backdrop {

@@ -204,13 +204,13 @@ async function submit() {
   flex: none;
 }
 .el-dialog.feedback-dialog {
-  background: var(--paper);
+  background: var(--popup-fill);
   color: var(--body);
   --paper: var(--panel, var(--surface));
   --body: var(--text, var(--ink));
   --border: var(--line, var(--edge));
   --el-bg-color-overlay: var(--paper);
-  --el-fill-color-blank: var(--paper);
+  --el-fill-color-blank: var(--control-fill);
   --el-border-color: var(--border);
   --el-text-color-primary: var(--body);
   --el-text-color-regular: var(--body);
@@ -258,7 +258,7 @@ async function submit() {
 }
 .feedback-dialog .el-button--primary,
 .feedback-dialog .el-button--primary.is-disabled {
-  background: var(--body);
+  background: var(--strong-fill);
   border-color: var(--body);
   color: var(--paper);
 }

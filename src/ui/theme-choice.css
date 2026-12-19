@@ -1,6 +1,6 @@
 body .hh-choice {
   --slide: 0%;
-  --tile: linear-gradient(150deg, #fffefa, #fff1cb);
+  --tile: linear-gradient(150deg, #fffefae6, #fff1cbba);
   --glyph: #a45400;
   display: inline-flex;
   align-items: center;
@@ -16,7 +16,7 @@ body .hh-choice {
 }
 body .hh-choice[data-tone='dark'] {
   --slide: 100%;
-  --tile: linear-gradient(145deg, #49527e, #212841);
+  --tile: linear-gradient(145deg, #49527ee6, #212841ba);
   --glyph: #e4e5ff;
 }
 body .hh-choice[data-tone='oled'] {
@@ -26,7 +26,7 @@ body .hh-choice[data-tone='oled'] {
 }
 body .hh-choice[data-tone='system'] {
   --slide: 300%;
-  --tile: light-dark(#e2f4ff, #244769);
+  --tile: light-dark(#e2f4ffcf, #244769cf);
   --glyph: light-dark(#184a72, #e3f6ff);
 }
 body .hh-choice .el-segmented {
@@ -153,6 +153,13 @@ body .hh-choice button:focus-visible {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body .hh-choice .el-segmented__group:before,
+  body .hh-choice button.hh-cycle {
+    background: var(--surface-base);
+    color: var(--accent);
   }
 }
 @media (prefers-reduced-motion: reduce) {

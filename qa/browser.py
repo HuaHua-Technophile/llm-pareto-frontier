@@ -302,6 +302,23 @@ def interactions(browser):
     box = page.locator(".plot").bounding_box()
     x, y = xy(box["width"] / 2, box["height"] / 2)
     page.mouse.move(x, y)
+    scroll = page.locator("main.lens")
+    before = scroll.evaluate("el => el.scrollTop")
+    page.mouse.wheel(0, -120)
+    page.wait_for_timeout(300)
+    magnified = positions()
+
+    def spans(data):
+        return [max(axis) - min(axis) for axis in zip(*data)]
+
+    assert all(a > b for a, b in zip(spans(magnified), spans(initial)))
+    page.mouse.wheel(0, 120)
+    page.wait_for_timeout(300)
+    assert all(a < b for a, b in zip(spans(positions()), spans(magnified)))
+    assert scroll.evaluate("el => el.scrollTop") == before
+    action("reset")
+    assert positions() == initial
+    page.mouse.move(x, y)
     page.keyboard.down("Control")
     page.mouse.wheel(0, -130)
     page.keyboard.up("Control")

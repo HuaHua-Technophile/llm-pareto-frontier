@@ -77,7 +77,7 @@ summary {
   inset-inline-end: 0;
   top: 110%;
   padding: 0.7em;
-  background: var(--surface);
+  background: var(--popup-fill);
   border: 1px solid var(--edge);
   z-index: 3;
   border-radius: 0.7em;
@@ -148,7 +148,7 @@ td {
   vertical-align: top;
 }
 thead th {
-  background: var(--bg);
+  background: var(--control-fill);
   color: var(--sub);
 }
 tbody th {
@@ -160,7 +160,7 @@ tbody th {
   border-top: 1px solid var(--edge);
 }
 tbody tr:hover > * {
-  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 10%, var(--control-fill));
 }
 .tag {
   display: inline-block;
@@ -183,7 +183,7 @@ footer {
     position: static;
   }
   .lang div {
-    top: 3.8em;
+    top: 100%;
     right: 4%;
   }
   th,
@@ -191,14 +191,15 @@ footer {
     padding: 0.65em;
     min-width: 6.5em;
   }
-  tr > :first-child {
+  tr > :first-child,
+  tbody tr:hover > :first-child {
     position: sticky;
     left: 0;
     z-index: 1;
     min-width: 8em;
     max-width: 8em;
     overflow-wrap: anywhere;
-    background: var(--surface);
+    background: var(--column-fill, var(--sticky-fill));
     border-right: 1px solid var(--edge);
   }
   .tag {

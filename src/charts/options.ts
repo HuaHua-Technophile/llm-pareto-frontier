@@ -224,7 +224,8 @@ export function options(
       show: !mobile,
       className: 'frontier-tip',
       enterable: true,
-      extraCssText: 'max-width:95%;white-space:pre-line;overflow-wrap:anywhere',
+      extraCssText:
+        'background-color:var(--popup-fill);max-width:95%;white-space:pre-line;overflow-wrap:anywhere',
       renderMode: 'html',
       formatter: ({ dataIndex }: { dataIndex: number }) => {
         const node = document.createElement('div')
@@ -264,7 +265,7 @@ export function options(
       type: 'inside',
       [axis + 'AxisIndex']: axis === 'x' && s.log ? 1 : 0,
       filterMode: 'none',
-      zoomOnMouseWheel: mobile || 'ctrl',
+      zoomOnMouseWheel: true,
       moveOnMouseMove: !s.log || mobile,
       preventDefaultMouseMove: !mobile,
       minSpan: 0.1,

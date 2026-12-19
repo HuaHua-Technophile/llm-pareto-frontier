@@ -62,14 +62,20 @@ try {
         getComputedStyle(d.querySelector('textarea')).color,
       ]),
     )
-    assert.equal(
-      await dialog.evaluate((d) => getComputedStyle(d).backgroundColor),
-      {
-        light: 'rgb(255, 255, 255)',
-        dark: i % 2 ? 'rgb(24, 28, 37)' : 'rgb(16, 25, 35)',
-        oled: 'rgb(0, 0, 0)',
-      }[mode],
-    )
+    // color-mix may serialize as color(srgb …). Check the painted RGBA instead.
+    const rgba = await dialog.evaluate((d) => {
+      const ctx = document.createElement('canvas').getContext('2d')
+      ctx.fillStyle = getComputedStyle(d).backgroundColor
+      ctx.fillRect(0, 0, 1, 1)
+      return [...ctx.getImageData(0, 0, 1, 1).data]
+    })
+    const expected = {
+      light: [255, 255, 255],
+      dark: i % 2 ? [24, 28, 37] : [16, 25, 35],
+      oled: [0, 0, 0],
+    }[mode]
+    assert.ok(expected.every((v, index) => Math.abs(v - rgba[index]) <= 1))
+    assert.ok(rgba[3] >= 220 && rgba[3] < 255)
     await dialog.screenshot({ path: join(tmpdir(), 'pareto-dialog-' + i + '.png') })
     const content = 'Feedback ' + lang
     await input.fill('  ' + content + '  ')

@@ -1,8 +1,6 @@
 /* Element Plus controls share the site's palette, including teleported surfaces. */
 body {
-  --control-fill: color-mix(in srgb, var(--panel) 44%, transparent);
   --control-edge: color-mix(in srgb, var(--text) 18%, transparent);
-  --popup-fill: color-mix(in srgb, var(--panel) 92%, transparent);
   --el-fill-color-blank: var(--control-fill);
   --el-border-color: var(--control-edge);
   --el-border-color-light: var(--control-edge);
@@ -60,7 +58,7 @@ body .el-button + .el-button {
   height: auto;
 }
 .desk #weights-open.el-button {
-  background: var(--text);
+  background: var(--strong-fill);
   color: var(--panel);
 }
 .desk #share.el-button {
@@ -94,7 +92,12 @@ body .el-dialog {
 }
 body .el-select__popper .el-popper__arrow::before,
 body .color-options .el-popper__arrow::before {
-  background: var(--panel);
+  background: var(--popup-fill);
+}
+/* The color picker already sits inside the translucent popper. */
+.color-options .el-color-picker-panel {
+  --el-colorpicker-bg-color: transparent;
+  --el-fill-color-blank: var(--control-fill);
 }
 body .el-drawer.rtl {
   border-radius: 18px 0 0 18px;
@@ -115,6 +118,9 @@ body .el-select-dropdown__item.is-hovering {
 .el-drawer .el-color-picker__color,
 .el-drawer .el-color-picker__color-inner {
   border-radius: 5px;
+}
+.el-drawer .weight .el-slider__button {
+  background: var(--popup-fill);
 }
 .el-drawer .weight .el-slider__runway {
   background: var(--control-edge);
@@ -184,11 +190,5 @@ body .el-select-dropdown__item.is-hovering {
 @media (max-width: 440px) {
   .desk .tool-actions .el-button > span > span {
     display: none;
-  }
-}
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  body {
-    --popup-fill: var(--panel);
-    --control-fill: var(--panel);
   }
 }
