@@ -156,6 +156,10 @@ def palette(browser):
     page = browser.new_page(viewport=dict(width=390, height=844), color_scheme="light")
     errors = monitor(page)
     open_chart(page)
+    # The narrow toggle must return directly to light after OLED.
+    for expected in ("dark", "oled", "light"):
+        page.locator(".hh-cycle").click()
+        assert page.locator(".hh-choice").get_attribute("data-choice") == expected
     page.locator(".art-trigger").click()
     assert page.locator(".art-gallery canvas").count() == 20
     assert page.locator(".art-swatches button").count() == 10
@@ -170,6 +174,17 @@ def palette(browser):
     follow.check()
     assert preview.evaluate("c => c.toDataURL()") != original
     page.locator(".art-gallery button").nth(19).click()
+    page.evaluate("""async () => {
+      const markers = [...document.querySelectorAll('.art-marker')]
+      await Promise.all(markers.flatMap(m => m.getAnimations().map(a => a.finished)))
+      for (const marker of markers) {
+        const target = marker.closest('button').querySelector('i,canvas').getBoundingClientRect()
+        const ring = marker.getBoundingClientRect()
+        for (const edge of ['top', 'left', 'bottom', 'right']) {
+          if (ring[edge] !== target[edge]) throw new Error('Misaligned selection ' + edge)
+        }
+      }
+    }""")
     page.keyboard.press("Escape")
     page.reload()
     page.wait_for_selector(".art-trigger")

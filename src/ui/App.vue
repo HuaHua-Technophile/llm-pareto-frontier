@@ -207,7 +207,6 @@ onMounted(() => {
             language === 'zh-CN' ? '明' : t('明亮'),
             language === 'zh-CN' ? '暗' : t('深色'),
             'OLED',
-            t('跟随系统'),
             t('主题'),
           ]"
         />

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { artNames, drawArtwork, artColors as colors } from './artwork'
 
 const props = defineProps<{ customColorKey?: string }>()
@@ -204,7 +204,6 @@ function chooseArt(i: number) {
   root.dataset.artwork = String(i)
   save('journal-art', i)
   window.dispatchEvent(new Event('art-background'))
-  void nextTick(moveRings)
 }
 function forgetColor(event: Event) {
   custom.value = (event as CustomEvent<string>).detail || ''
@@ -214,7 +213,6 @@ function forgetColor(event: Event) {
 }
 window.addEventListener('custom-accent', forgetColor)
 function previews() {
-  moveRings()
   if (oled.value) return
   const variant = String(dim.value) + ':' + tint.value
   popup.value?.querySelectorAll('canvas').forEach((c, i) => {
@@ -255,25 +253,37 @@ async function closeMenu() {
   panel.classList.remove('art-closing')
   closing = false
 }
-function moveRings() {
+// Keep each outline in its target's layout box. Only the animation needs coordinates.
+function slideMarker(selector: string) {
   const panel = popup.value
-  if (!panel?.open) return
-  for (const ring of panel.querySelectorAll<HTMLElement>('.art-marker')) {
-    const item = ring.parentElement?.querySelector<HTMLElement>(
-      '[aria-pressed=true] canvas, [aria-pressed=true] i',
+  if (!panel?.open || reduce.matches) return
+  const previous = panel.querySelector(selector)?.getBoundingClientRect()
+  if (!previous) return
+  void nextTick(() => {
+    const marker = panel.querySelector<HTMLElement>(selector)
+    if (!marker || !panel.open) return
+    const target = marker.getBoundingClientRect()
+    if (!target.width || !target.height) return
+    const x = previous.left - target.left
+    const y = previous.top - target.top
+    marker.animate(
+      [
+        {
+          transform: 'translate(' + x + 'px,' + y + 'px)',
+          width: previous.width + 'px',
+          height: previous.height + 'px',
+        },
+        { transform: 'translate(0,0)', width: target.width + 'px', height: target.height + 'px' },
+      ],
+      { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' },
     )
-    ring.hidden = !item
-    if (!item) continue
-    ring.style.width = item.offsetWidth + 'px'
-    ring.style.height = item.offsetHeight + 'px'
-    ring.style.transform = 'translate(' + item.offsetLeft + 'px,' + item.offsetTop + 'px)'
-  }
+  })
 }
-const sizes = new ResizeObserver(moveRings)
+watch(accent, () => slideMarker('.art-colors .art-marker'))
+watch(active, () => slideMarker('.art-gallery .art-marker'))
 function onClose() {
   if (popup.value?.open) return
   opened.value = false
-  sizes.disconnect()
 }
 async function open() {
   opened.value = true
@@ -284,8 +294,6 @@ async function open() {
   update()
   position()
   previews()
-  moveRings()
-  sizes.observe(panel)
   if (!reduce.matches)
     entrance = panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
 }
@@ -313,7 +321,6 @@ document.addEventListener('visibilitychange', update)
 window.addEventListener('resize', position)
 onBeforeUnmount(() => {
   window.removeEventListener('custom-accent', forgetColor)
-  sizes.disconnect()
   window.removeEventListener('focus', update)
   document.removeEventListener('visibilitychange', update)
   observer.disconnect()
@@ -380,7 +387,9 @@ onBeforeUnmount(() => {
             :aria-pressed="!custom && accent < 0"
             @click="chooseColor(-1)"
           >
-            <i :style="{ '--swatch': systemColor }">AUTO</i>
+            <i :style="{ '--swatch': systemColor }"
+              >AUTO<b v-if="!custom && accent < 0" aria-hidden="true" class="art-marker"></b
+            ></i>
           </button>
           <div class="art-swatches">
             <button
@@ -393,10 +402,9 @@ onBeforeUnmount(() => {
               :aria-pressed="!custom && accent === i"
               @click="chooseColor(i)"
             >
-              <i></i>
+              <i><b v-if="!custom && accent === i" aria-hidden="true" class="art-marker"></b></i>
             </button>
           </div>
-          <b aria-hidden="true" class="art-marker"></b>
         </div>
         <div class="art-head art-background-head">
           <strong>{{ labels[1] }}</strong>
@@ -413,7 +421,6 @@ onBeforeUnmount(() => {
         </div>
         <p v-if="oled">{{ labels[4] }}</p>
         <div v-else class="art-gallery">
-          <b aria-hidden="true" class="art-marker"></b>
           <button
             v-for="(names, i) in artNames"
             :key="i"
@@ -421,7 +428,10 @@ onBeforeUnmount(() => {
             :aria-pressed="active === i"
             @click="chooseArt(i)"
           >
-            <canvas width="200" height="126" aria-hidden="true"></canvas>
+            <span class="art-preview">
+              <canvas width="200" height="126" aria-hidden="true"></canvas>
+              <b v-if="active === i" aria-hidden="true" class="art-marker"></b>
+            </span>
             <span>{{
               otherNames[lang.split('-')[0]]?.[i] ?? names[lang.startsWith('zh') ? 0 : 1]
             }}</span>
@@ -639,15 +649,13 @@ dialog.art-popup.art-dim {
 .art-popup {
   transform-origin: top right;
 }
-.art-popup .art-colors,
-.art-popup .art-gallery {
+.art-preview {
   position: relative;
-}
-.art-popup .art-colors button,
-.art-popup .art-gallery button {
-  position: static;
+  width: 100%;
+  border-radius: 10px;
 }
 .art-colors i {
+  position: relative;
   background: var(--swatch);
 }
 .art-swatches i {
@@ -659,25 +667,17 @@ dialog.art-popup.art-dim {
 }
 .art-popup .art-marker {
   position: absolute;
-  left: 0;
-  top: 0;
+  inset: 0;
   pointer-events: none;
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 999px;
+  border-radius: inherit;
+  z-index: 1;
 }
 .art-gallery .art-marker {
-  border-radius: 10px;
   outline-offset: 1px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .art-popup .art-marker {
-    transition:
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      outline-color 0.2s;
-  }
   .art-popup[open]::backdrop {
     transition: opacity 145ms ease;
   }
@@ -697,6 +697,7 @@ dialog.art-popup.art-dim {
   }
   #art-menu .art-trigger svg,
   .art-colors i,
+  .art-gallery .art-preview,
   .art-gallery canvas {
     transition:
       transform 180ms ease,
@@ -706,9 +707,9 @@ dialog.art-popup.art-dim {
     transform: rotate(-15deg);
   }
   .art-colors button:is(:hover, :focus-visible) i {
-    transform: scale(1.1);
+    filter: brightness(1.08);
   }
-  .art-gallery button:active canvas {
+  .art-gallery button:active .art-preview {
     transform: scale(0.96);
   }
 }
