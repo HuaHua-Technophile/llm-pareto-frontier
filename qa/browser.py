@@ -162,6 +162,9 @@ def palette(browser):
         assert page.locator(".hh-choice").get_attribute("data-choice") == expected
     page.locator(".art-trigger").click()
     assert page.locator(".art-gallery canvas").count() == 20
+    assert page.locator(".art-gallery canvas").evaluate_all(
+        "cs => cs.every(c => c.width === c.height && c.clientWidth === c.clientHeight)"
+    )
     assert page.locator(".art-swatches button").count() == 10
     follow = page.locator(".art-follow input")
     assert follow.is_checked()
@@ -622,12 +625,18 @@ def optics(browser, fallback=False):
         assert current["top"] == initial["top"] and current["bar"] == initial["bar"]
         assert current["windowY"] == 0 and (current["y"] > 0) == bool(scroll)
         assert (current["sky"] < 0) == bool(scroll), current
+        assert -current["sky"] <= current["y"] * 0.14 + 0.1, current
     page.evaluate("document.documentElement.style.zoom='125%'")
     page.evaluate("window.dispatchEvent(new Event('resize'))")
     check("zoom")
     page.evaluate("document.documentElement.style.zoom=''")
     page.set_viewport_size(dict(width=390, height=844))
     check("portrait")
+    assert page.evaluate("""() => {
+      const c=document.querySelector('.hh-sky canvas'), r=c.getBoundingClientRect()
+      return c.width===c.height && r.width===r.height && r.height===innerHeight &&
+        r.left<=0 && r.right>=innerWidth && r.top===0
+    }""")
     assert page.evaluate("""()=>document.querySelector('.tool-actions').getBoundingClientRect().top >=
         document.querySelector('main.lens').getBoundingClientRect().bottom""")
     page.set_viewport_size(dict(width=844, height=390))

@@ -429,7 +429,7 @@ onBeforeUnmount(() => {
             @click="chooseArt(i)"
           >
             <span class="art-preview">
-              <canvas width="200" height="126" aria-hidden="true"></canvas>
+              <canvas width="200" height="200" aria-hidden="true"></canvas>
               <b v-if="active === i" aria-hidden="true" class="art-marker"></b>
             </span>
             <span>{{
@@ -610,7 +610,7 @@ dialog.art-popup.art-dim {
 .art-gallery canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 1.65;
+  aspect-ratio: 1;
   height: auto;
   border-radius: 10px;
   box-sizing: border-box;

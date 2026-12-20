@@ -1,5 +1,4 @@
-// Each print spans the full scroll track. All marks are deterministic so a
-// resize or a theme change keeps the same composition under the reader.
+// The preview and the background share one deterministic square composition.
 const palettes = [
   // Tidal silk
   [
@@ -1055,4 +1054,86 @@ function paintScene(
       c.restore()
     }
   }
+}
+
+// Move the same square snapshot liquidGL samples. The reader is the only scroll owner.
+export function createArtSurface(surface: HTMLElement, canvas: HTMLCanvasElement) {
+  let width = 0
+  let height = 0
+  let still = true
+
+  function position(reader: HTMLElement | null) {
+    const vertical = reader ? Math.max(0, reader.scrollHeight - reader.clientHeight) : 0
+    const horizontal = reader ? Math.max(0, reader.scrollWidth - reader.clientWidth) : 0
+    const range = still ? 0 : vertical || horizontal
+    const offset = reader ? (vertical ? reader.scrollTop : Math.abs(reader.scrollLeft)) : 0
+    const progress = range ? Math.max(0, Math.min(1, offset / range)) : 0
+    // Short pages traverse only part of the picture. Longer ones can reach the opposite edge.
+    const y = Math.min(Math.max(0, width - height), range * 0.14) * progress
+    const excess = Math.max(0, height - width)
+    const pan = Math.min(excess, width * 0.14, range * 0.06)
+    const x = excess / 2 + (progress - 0.5) * pan
+    surface.style.top = -y + 'px'
+    surface.style.left = -x + 'px'
+  }
+
+  // Resize the existing square immediately while the expensive repaint is debounced.
+  function layout() {
+    const zoom = surface.currentCSSZoom || 1
+    width = innerWidth / zoom
+    height = innerHeight / zoom
+    const side = Math.max(1, width, height)
+    surface.style.width = surface.style.height = side + 'px'
+    return side
+  }
+
+  function paint(index: number, dark: boolean, tint: string, solid: string, reduced: boolean) {
+    still = reduced || Boolean(solid)
+    const side = layout()
+    const resolution = Math.min(2, Math.sqrt(6_000_000) / side)
+    const pixels = Math.max(1, Math.round(side * resolution))
+    canvas.width = canvas.height = pixels
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return resolution
+    if (solid) {
+      ctx.fillStyle = solid
+      ctx.fillRect(0, 0, pixels, pixels)
+      return resolution
+    }
+    const scene = Number.isInteger(index) && index >= 0 && index < artCount ? index : 0
+    // A tall phone would lose roughly half of a cover-sized scene. Limit the
+    // original square to 118% of the viewport width and extend its colours beyond it.
+    const size = Math.min(pixels, Math.ceil(width * 1.18 * resolution))
+    if (size === pixels) {
+      drawArtwork(canvas, scene, dark, tint)
+      return resolution
+    }
+    const print = document.createElement('canvas')
+    print.width = print.height = size
+    drawArtwork(print, scene, dark, tint)
+    // A low-resolution colour field continues the sky and foreground without
+    // stretching the detailed artwork or duplicating objects above/below it.
+    const field = document.createElement('canvas')
+    field.width = field.height = 12
+    const brush = field.getContext('2d')!
+    brush.imageSmoothingQuality = 'high'
+    brush.drawImage(print, 0, 0, 12, 12)
+    ctx.drawImage(field, 0, 0, pixels, pixels)
+    const pad = Math.floor((pixels - size) / 2)
+    const fade = Math.min(size * 0.09, pad)
+    if (fade > 0) {
+      const ink = print.getContext('2d')!
+      const mask = ink.createLinearGradient(0, 0, 0, size)
+      mask.addColorStop(0, 'transparent')
+      mask.addColorStop(fade / size, 'black')
+      mask.addColorStop(1 - fade / size, 'black')
+      mask.addColorStop(1, 'transparent')
+      ink.globalCompositeOperation = 'destination-in'
+      ink.fillStyle = mask
+      ink.fillRect(0, 0, size, size)
+    }
+    ctx.drawImage(print, pad, pad)
+    return resolution
+  }
+  return { paint, position, layout }
 }

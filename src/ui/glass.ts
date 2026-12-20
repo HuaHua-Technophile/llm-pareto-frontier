@@ -2,7 +2,7 @@ import { forwardWheel } from './forward-wheel'
 // The tool and static reference pages share the same decorative layer.
 // @ts-expect-error liquid-gl 3.0.0 ships a browser ES module without declarations.
 import liquidGL from 'liquid-gl'
-import { artCount, drawArtwork } from './artwork'
+import { createArtSurface } from './artwork'
 import { createApp } from 'vue'
 import ArtMenu from './ArtMenu.vue'
 
@@ -35,7 +35,7 @@ function night() {
 }
 
 const reader = document.querySelector<HTMLElement>('main.lens')!
-let travel = 0
+const artwork = createArtSurface(surface, sky)
 let resolution = 2
 function oled() {
   return root.dataset.mode === 'oled' || root.dataset.theme === 'oled'
@@ -43,36 +43,17 @@ function oled() {
 // Moving the snapshot target moves the texture coordinates used by liquidGL.
 // No readback or per-scroll GPU texture upload is required.
 function positionArtwork() {
-  const range = reader.scrollHeight - reader.clientHeight
-  const progress = range > 0 ? Math.min(1, Math.max(0, reader.scrollTop / range)) : 0
-  surface.style.top = -progress * travel + 'px'
+  artwork.position(reader)
 }
 function paint() {
   const bg = oled() ? '#000' : getComputedStyle(document.body).getPropertyValue('--custom').trim()
-  const scale = surface.currentCSSZoom || 1
-  const width = surface.clientWidth || innerWidth
-  const viewport = Math.ceil(innerHeight / scale)
-  travel = bg || reduce.matches ? 0 : viewport * 2
-  const height = viewport + travel
-  surface.style.height = height + 'px'
-  resolution = Math.min(2, 7680 / width, 7680 / height, Math.sqrt(6_000_000 / (width * height)))
-  sky.width = Math.max(1, Math.round(width * resolution))
-  sky.height = Math.max(1, Math.round(height * resolution))
-  if (bg) {
-    const ctx = sky.getContext('2d')
-    if (ctx) {
-      ctx.fillStyle = bg
-      ctx.fillRect(0, 0, sky.width, sky.height)
-    }
-  } else {
-    const index = Number(root.dataset.artwork || 0)
-    drawArtwork(
-      sky,
-      Number.isInteger(index) && index >= 0 && index < artCount ? index : 0,
-      night(),
-      root.dataset.artColor ?? '-1',
-    )
-  }
+  resolution = artwork.paint(
+    Number(root.dataset.artwork || 0),
+    night(),
+    root.dataset.artColor ?? '-1',
+    bg,
+    reduce.matches,
+  )
   positionArtwork()
 }
 
@@ -275,7 +256,11 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('pageshow', schedule)
 document.fonts.ready.then(schedule)
 document.addEventListener('animationend', schedule)
-window.addEventListener('resize', renew)
+window.addEventListener('resize', () => {
+  artwork.layout()
+  positionArtwork()
+  renew()
+})
 document.addEventListener('visibilitychange', () => (document.hidden ? clear() : renew()))
 new MutationObserver(renew).observe(root, {
   attributes: true,

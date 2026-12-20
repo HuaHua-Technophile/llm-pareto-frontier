@@ -19,6 +19,17 @@ const active = computed(() =>
   modes.includes(props.modelValue) ? props.modelValue : night.value ? 'dark' : 'light',
 )
 const next = computed(() => (modes.indexOf(active.value) + 1) % modes.length)
+// A legacy system preference displays the resolved radio as already checked.
+// Selecting that same radio must still pin the user's explicit choice.
+function pinCurrent(event: MouseEvent) {
+  if (
+    props.modelValue === 'system' &&
+    event.target instanceof Element &&
+    event.target.closest('input:checked')
+  ) {
+    emit('update:modelValue', active.value)
+  }
+}
 let narrow: MediaQueryList
 function sync() {
   mobile.value = narrow.matches
@@ -42,6 +53,7 @@ onBeforeUnmount(() => {
         :model-value="active"
         :options="options"
         :aria-label="labels[3]"
+        @click.capture="pinCurrent"
         @change="emit('update:modelValue', String($event))"
       >
         <template #default="{ item }">
