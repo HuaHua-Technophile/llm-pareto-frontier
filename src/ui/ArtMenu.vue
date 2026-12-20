@@ -110,13 +110,17 @@ const trigger = ref<HTMLButtonElement>()
 const follow = ref(Boolean(storage('art-follow', 2, 1)))
 const followLabels = computed(() => {
   const names: Record<string, string[]> = {
-    zh: ['跟随系统主题色', '背景跟随主题色'],
-    en: ['Use system accent', 'Tint background with theme color'],
-    ja: ['システムのアクセントカラーを使う', '背景にテーマカラーを反映'],
-    es: ['Usar el color del sistema', 'Teñir el fondo con el color del tema'],
-    pt: ['Usar a cor do sistema', 'Aplicar a cor do tema ao fundo'],
-    fr: ['Utiliser la couleur du système', 'Teinter le fond avec la couleur du thème'],
-    ru: ['Цвет системы', 'Окрашивать фон в цвет темы'],
+    zh: ['跟随系统主题色', '背景跟随主题色', '跟随主题色'],
+    en: ['Use system accent', 'Tint background with theme color', 'Match theme'],
+    ja: ['システムのアクセントカラーを使う', '背景にテーマカラーを反映', 'テーマ色に連動'],
+    es: ['Usar el color del sistema', 'Teñir el fondo con el color del tema', 'Color del tema'],
+    pt: ['Usar a cor do sistema', 'Aplicar a cor do tema ao fundo', 'Cor do tema'],
+    fr: [
+      'Utiliser la couleur du système',
+      'Teinter le fond avec la couleur du thème',
+      'Couleur du thème',
+    ],
+    ru: ['Цвет системы', 'Окрашивать фон в цвет темы', 'В цвет темы'],
   }
   return names[lang.value.split('-')[0]] || names.en
 })
@@ -224,7 +228,7 @@ function position() {
   const r = trigger.value.getBoundingClientRect()
   const p = popup.value
   p.style.left =
-    Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, r.right - p.offsetWidth + 24)) + 'px'
+    Math.max(4, Math.min(innerWidth - p.offsetWidth - 4, r.right - p.offsetWidth + 24)) + 'px'
   p.style.top = Math.max(8, Math.min(innerHeight - p.offsetHeight - 8, r.bottom + 10)) + 'px'
 }
 
@@ -371,10 +375,12 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="art-system"
+            :title="followLabels[0]"
+            :aria-label="followLabels[0]"
             :aria-pressed="!custom && accent < 0"
             @click="chooseColor(-1)"
           >
-            <i :style="{ '--swatch': systemColor }"></i>{{ followLabels[0] }}
+            <i :style="{ '--swatch': systemColor }">AUTO</i>
           </button>
           <div class="art-swatches">
             <button
@@ -392,15 +398,18 @@ onBeforeUnmount(() => {
           </div>
           <b aria-hidden="true" class="art-marker"></b>
         </div>
-        <label class="art-follow"
-          ><input type="checkbox" :checked="follow" @change="toggleFollow(!follow)" />{{
-            followLabels[1]
-          }}</label
-        >
-        <div class="art-head">
-          <strong>{{ labels[1] }}</strong><small v-if="!oled"
-            >{{ active + 1 }} / {{ artNames.length }}</small
-          >
+        <div class="art-head art-background-head">
+          <strong>{{ labels[1] }}</strong>
+          <small v-if="!oled">{{ active + 1 }}/{{ artNames.length }}</small>
+          <label class="art-follow" :title="followLabels[1]">
+            <input
+              type="checkbox"
+              :checked="follow"
+              :aria-label="followLabels[1]"
+              @change="toggleFollow(!follow)"
+            />
+            {{ followLabels[2] }}
+          </label>
         </div>
         <p v-if="oled">{{ labels[4] }}</p>
         <div v-else class="art-gallery">
@@ -495,6 +504,7 @@ dialog.art-popup.art-dim {
 }
 .art-head .art-reset {
   margin-left: auto;
+  min-height: 30px;
   font-size: 12px;
   color: var(--ring);
 }
@@ -503,25 +513,74 @@ dialog.art-popup.art-dim {
   place-items: center;
   border-radius: 50%;
   background: var(--line-art);
+  min-height: 0;
   width: 30px;
   height: 30px;
   font-size: 20px;
   line-height: 1;
 }
+.art-colors {
+  display: grid;
+  grid-template-columns: clamp(44px, 12vw, 54px) minmax(0, 1fr);
+  align-items: center;
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-art);
+}
 .art-swatches {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 1px;
-  margin: 10px 0 14px;
-  border-bottom: 1px solid var(--line-art);
-  padding-bottom: 14px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
 }
+.art-popup .art-system,
 .art-swatches button {
-  height: 34px;
+  min-height: 0;
+  height: 38px;
   display: grid;
   place-items: center;
+  min-width: 0;
+  border-radius: 999px;
 }
-
+.art-system i {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 9px);
+  height: clamp(20px, 5vw, 23px);
+  border-radius: 999px;
+  font: 700 clamp(10px, 2.6vw, 12px)/1 var(--hh-font, var(--font, system-ui));
+  color: white;
+}
+.art-dim .art-system i {
+  color: #081429;
+}
+.art-popup .art-background-head {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.art-background-head small {
+  font-variant-numeric: tabular-nums;
+}
+.art-popup .art-follow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  margin-left: auto;
+  font-size: 12px;
+  cursor: pointer;
+}
+.art-popup .art-follow input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ring);
+  cursor: pointer;
+}
+@media (max-width: 340px) {
+  dialog.art-popup {
+    width: calc(100vw - 8px);
+    padding-inline: 8px;
+  }
+}
 .art-gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -588,41 +647,14 @@ dialog.art-popup.art-dim {
 .art-popup .art-gallery button {
   position: static;
 }
-.art-popup .art-system,
-.art-popup .art-follow {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 34px;
-  font-size: 13px;
-  cursor: pointer;
-  text-align: start;
-}
-.art-popup .art-system {
-  padding-inline: 7px;
-  margin-top: 6px;
-}
-.art-popup .art-system[aria-pressed='true'] {
-  color: var(--ring);
-  font-weight: 600;
-}
-.art-popup .art-follow {
-  margin: -7px 0 5px;
-  padding-left: 5px;
-}
-.art-popup .art-follow input {
-  width: 17px;
-  height: 17px;
-  margin: 0;
-  accent-color: var(--ring);
-  cursor: pointer;
-}
 .art-colors i {
+  background: var(--swatch);
+}
+.art-swatches i {
   display: block;
   width: clamp(16px, 5vw, 23px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--swatch);
   flex: none;
 }
 .art-popup .art-marker {
@@ -631,8 +663,8 @@ dialog.art-popup.art-dim {
   top: 0;
   pointer-events: none;
   outline: 2px solid var(--ring);
-  outline-offset: 3px;
-  border-radius: 50%;
+  outline-offset: 2px;
+  border-radius: 999px;
 }
 .art-gallery .art-marker {
   border-radius: 10px;
@@ -642,6 +674,8 @@ dialog.art-popup.art-dim {
   .art-popup .art-marker {
     transition:
       transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
       outline-color 0.2s;
   }
   .art-popup[open]::backdrop {
@@ -662,7 +696,7 @@ dialog.art-popup.art-dim {
       color 160ms ease;
   }
   #art-menu .art-trigger svg,
-  .art-swatches i,
+  .art-colors i,
   .art-gallery canvas {
     transition:
       transform 180ms ease,
@@ -671,7 +705,7 @@ dialog.art-popup.art-dim {
   #art-menu .art-trigger[aria-expanded='true'] svg {
     transform: rotate(-15deg);
   }
-  .art-swatches button:is(:hover, :focus-visible) i {
+  .art-colors button:is(:hover, :focus-visible) i {
     transform: scale(1.1);
   }
   .art-gallery button:active canvas {
