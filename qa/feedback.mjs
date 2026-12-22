@@ -75,7 +75,9 @@ try {
       oled: [0, 0, 0],
     }[mode]
     assert.ok(expected.every((v, index) => Math.abs(v - rgba[index]) <= 1))
-    assert.ok(rgba[3] >= 220 && rgba[3] < 255)
+    // Reduced motion disables GPU lenses. Keep an opaque surface behind the form.
+    assert.equal(rgba[3], 255)
+    assert.equal(await page.locator('.panel-optics canvas').count(), 0)
     await dialog.screenshot({ path: join(tmpdir(), 'pareto-dialog-' + i + '.png') })
     const content = 'Feedback ' + lang
     await input.fill('  ' + content + '  ')

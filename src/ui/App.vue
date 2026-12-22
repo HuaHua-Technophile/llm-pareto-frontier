@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePanelGlass } from './panel-glass'
 import Disclosure from './Disclosure.vue'
 import ThemeChoice from './ThemeChoice.vue'
 import './theme-choice.css'
@@ -69,6 +70,9 @@ const { state: s, view: v, page: current, card: c, selected, ev, rows, warning }
 const prefix = computed(() => (language.value === 'zh-CN' ? '' : language.value + '/'))
 const route = (i: number) => props.base + prefix.value + (i ? 'global.html' : '')
 const href = (i: number) => (standalone ? (i ? '#global' : '#gpt') : route(i))
+const filterGlass = usePanelGlass('.filters-panel')
+const weightGlass = usePanelGlass('.weights-panel')
+const shareGlass = usePanelGlass('.share-panel')
 const filters = ref(false),
   weights = ref(false),
   share = ref(false),
@@ -441,7 +445,15 @@ onMounted(() => {
         <a v-if="!standalone" :href="props.base + 'licenses.txt'">Licenses</a>
       </footer>
     </main>
-    <ElDrawer v-model="filters" :title="t('筛选')" size="min(420px,100vw)" destroy-on-close>
+    <ElDrawer
+      class="filters-panel"
+      @opened="filterGlass.open"
+      @close="filterGlass.close"
+      v-model="filters"
+      :title="t('筛选')"
+      size="min(420px,100vw)"
+      destroy-on-close
+    >
       <div class="fields">
         <label
           >{{ t('证据集')
@@ -492,10 +504,24 @@ onMounted(() => {
         ><ElButton @click="resetColors">{{ t('恢复默认') }}</ElButton>
       </div>
     </ElDrawer>
-    <ElDrawer v-model="weights" :title="t('研究权重')" size="min(680px,100vw)" destroy-on-close
+    <ElDrawer
+      class="weights-panel"
+      @opened="weightGlass.open"
+      @close="weightGlass.close"
+      v-model="weights"
+      :title="t('研究权重')"
+      size="min(680px,100vw)"
+      destroy-on-close
       ><Weights
     /></ElDrawer>
-    <ElDialog append-to-body v-model="share" :title="t('分享配置')" width="min(540px,94vw)"
+    <ElDialog
+      append-to-body
+      class="share-panel"
+      @opened="shareGlass.open"
+      @close="shareGlass.close"
+      v-model="share"
+      :title="t('分享配置')"
+      width="min(540px,94vw)"
       ><p>{{ t('复制链接即可恢复当前设置。私有数据需另行载入。') }}</p>
       <ElInput
         type="textarea"

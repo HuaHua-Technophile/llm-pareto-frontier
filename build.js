@@ -84,7 +84,10 @@ const licenses = ['LLM Pareto Frontier', read('LICENSE')]
 for (const [name, dir] of [...packages.entries()].sort()) {
   const files = readdirSync(dir).filter((n) => /^(licen[sc]e|notice)([.-]|$)/i.test(n))
   licenses.push(name, ...files.map((f) => read(join(dir, f))))
-  if (!files.length) console.warn('Check distribution terms:', name)
+  // The npm distribution retains the attribution header, but omits LICENSE.
+  if (name.startsWith('overlayscrollbars@') && !files.length)
+    licenses.push(read('licenses/overlayscrollbars.txt'))
+  else if (!files.length) console.warn('Check distribution terms:', name)
 }
 const credits = licenses.join('\n\n').replaceAll('\r\n', '\n')
 if (

@@ -81,8 +81,7 @@ body .el-button + .el-button {
 .language-menu [data-language] {
   display: block;
 }
-body .el-select__popper.el-popper,
-body .color-options.el-popper,
+
 body .el-drawer,
 body .el-dialog {
   background: var(--popup-fill);
@@ -90,10 +89,7 @@ body .el-dialog {
   border: 1px solid var(--control-edge);
   border-radius: 16px;
 }
-body .el-select__popper .el-popper__arrow::before,
-body .color-options .el-popper__arrow::before {
-  background: var(--popup-fill);
-}
+
 /* The color picker already sits inside the translucent popper. */
 .color-options .el-color-picker-panel {
   --el-colorpicker-bg-color: transparent;
@@ -190,5 +186,16 @@ body .el-select-dropdown__item.is-hovering {
 @media (max-width: 440px) {
   .desk .tool-actions .el-button > span > span {
     display: none;
+  }
+}
+/* The active accent can be a pale custom color even in the light theme. */
+body :is(.desk, .el-drawer) .el-checkbox {
+  --el-checkbox-checked-icon-color: light-dark(white, #081429);
+  --el-checkbox-checked-text-color: var(--text);
+  --el-checkbox-input-border: 1px solid color-mix(in srgb, var(--text) 46%, transparent);
+}
+@supports (color: contrast-color(red)) {
+  body :is(.desk, .el-drawer) .el-checkbox {
+    --el-checkbox-checked-icon-color: contrast-color(var(--accent));
   }
 }

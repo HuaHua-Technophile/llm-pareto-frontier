@@ -115,3 +115,73 @@ main.lens:focus-visible {
 html:is([data-theme='oled'], [data-mode='oled']) body {
   background: #000;
 }
+
+/* Fixed overlays render only the shared artwork. Keep an opaque fallback
+   while a renderer is unavailable or still initializing. */
+body .el-overlay .el-drawer {
+  transition-property: transform, opacity;
+}
+body .el-overlay :is(.el-drawer, .el-dialog) {
+  box-shadow: none;
+}
+.panel-optics {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.panel-optics[data-tone='light'] canvas {
+  filter: invert(1) brightness(0.68) invert(1);
+}
+body .el-overlay :is(.el-drawer, .el-dialog)[data-optical-panel='ready'] {
+  background: transparent;
+  box-shadow: none;
+}
+body .el-overlay :is(.el-drawer, .el-dialog):not([data-optical-panel]) {
+  background: var(--surface-base);
+}
+body :is(.el-select__popper.el-popper, .color-options.el-popper, .lang div, .frontier-chart .choices) {
+  background: var(--surface-base);
+  border: 1px solid var(--control-edge, var(--edge));
+  color: var(--text, var(--ink));
+  border-radius: 14px;
+  box-shadow: none;
+}
+body :is(.el-select__popper, .color-options) .el-popper__arrow {
+  display: none;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html:not([data-mode='oled'], [data-theme='oled'])
+    body
+    :is(.el-select__popper.el-popper, .color-options.el-popper, .lang div, .frontier-chart .choices) {
+    background: light-dark(rgb(247 251 255 / 56%), rgb(12 24 37 / 58%));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  html:not([data-mode='oled'], [data-theme='oled'])
+    body
+    :is(.el-select__popper.el-popper, .color-options.el-popper, .lang div, .frontier-chart .choices) {
+    background: var(--surface-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+body .os-scrollbar.os-pareto {
+  --os-size: 11px;
+  --os-padding-perpendicular: 3px;
+  --os-handle-bg: color-mix(in srgb, var(--text, var(--ink)) 38%, transparent);
+  --os-handle-bg-hover: color-mix(in srgb, var(--accent) 78%, transparent);
+  --os-handle-bg-active: var(--accent);
+  z-index: 4;
+}
+body .el-scrollbar {
+  --el-scrollbar-bg-color: var(--text, var(--ink));
+  --el-scrollbar-hover-bg-color: var(--accent);
+}
+body textarea {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text, var(--ink)) 38%, transparent) transparent;
+}

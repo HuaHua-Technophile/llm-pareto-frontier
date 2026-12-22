@@ -1,3 +1,4 @@
+import { enhanceScrollers } from './scrollbars'
 import { forwardWheel } from './forward-wheel'
 // The tool and static reference pages share the same decorative layer.
 // @ts-expect-error liquid-gl 3.0.0 ships a browser ES module without declarations.
@@ -268,3 +269,5 @@ new MutationObserver(renew).observe(root, {
 })
 for (const media of [dark, reduce, opaque, contrast]) media.addEventListener('change', renew)
 refresh()
+
+enhanceScrollers()

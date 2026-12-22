@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePanelGlass } from './panel-glass'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { ElButton, ElDialog, ElInput } from 'element-plus'
 import { MessageSquarePlus, Send, CheckCircle2 } from '@lucide/vue'
@@ -13,6 +14,7 @@ import { feedbackCopy } from '../platform/feedback'
 
 const props = defineProps<{ lang: string }>()
 const copy = computed(() => feedbackCopy(props.lang))
+const feedbackGlass = usePanelGlass('.feedback-dialog')
 const visible = ref(false)
 const draft = ref('')
 const sending = ref(false)
@@ -78,6 +80,7 @@ const sizeLabel = computed(() => sizeLabels[props.lang.split('-')[0]] ?? sizeLab
 const heightPercent = ref(0)
 let observer: ResizeObserver | undefined
 function readyToWrite() {
+  feedbackGlass.open()
   field.value?.focus()
   const message = field.value?.textarea
   if (!message) return
@@ -90,7 +93,11 @@ function readyToWrite() {
   })
   observer.observe(message)
 }
-onBeforeUnmount(() => observer?.disconnect())
+function closePanel() {
+  feedbackGlass.close()
+  observer?.disconnect()
+}
+onBeforeUnmount(closePanel)
 async function submit() {
   const content = draft.value.trim()
   if (!content || sending.value || delivered.value) return
@@ -140,7 +147,7 @@ async function submit() {
     :close-on-click-modal="false"
     :close-on-press-escape="!sending"
     @opened="readyToWrite"
-    @close="observer?.disconnect()"
+    @close="closePanel"
     @closed="status = ''"
   >
     <div class="project">LLM Pareto Frontier · v{{ version }}</div>
