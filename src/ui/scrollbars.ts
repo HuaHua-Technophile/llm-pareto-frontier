@@ -4,7 +4,7 @@ import 'overlayscrollbars/overlayscrollbars.css'
 // Keep the same scroll owner for anchors, background position, chart pointer
 // coordinates and sticky table cells. Element Plus already manages its lists.
 const targets =
-  'main.lens,.ranklist,.scroll,.plot-scroll,.plot-legend,.choices,.el-drawer__body,.el-dialog'
+  'main.lens,.directory-links,.ranklist,.scroll,.plot-scroll,.plot-legend,.choices,.el-drawer__body,.el-dialog'
 export function enhanceScrollers() {
   const forced = matchMedia('(forced-colors: active)')
   const instances = new Map<HTMLElement, OverlayScrollbars>()
@@ -15,8 +15,8 @@ export function enhanceScrollers() {
         { target: el, elements: { viewport: el } },
         {
           overflow: {
-            x: el.matches('.scroll,.plot-scroll') ? 'scroll' : 'hidden',
-            y: el.matches('.plot-scroll') ? 'hidden' : 'scroll',
+            x: el.matches('.scroll,.plot-scroll,.directory-links') ? 'scroll' : 'hidden',
+            y: el.matches('.plot-scroll,.directory-links') ? 'hidden' : 'scroll',
           },
           scrollbars: { theme: 'os-theme-dark os-pareto', autoHide: 'leave', autoHideDelay: 550 },
         },

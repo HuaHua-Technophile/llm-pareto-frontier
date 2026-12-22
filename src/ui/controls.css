@@ -199,3 +199,50 @@ body :is(.desk, .el-drawer) .el-checkbox {
     --el-checkbox-checked-icon-color: contrast-color(var(--accent));
   }
 }
+
+/* Element Plus defaults to a 300px content box plus 24px of padding. */
+.color-options .el-color-picker-panel {
+  width: min(300px, calc(100vw - 50px));
+}
+.color-options .el-color-svpanel {
+  width: calc(100% - 20px);
+}
+.color-options .el-color-picker-panel__footer {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.color-options .el-color-picker-panel__footer .el-input {
+  min-width: 90px;
+  flex: 1 1 100px;
+}
+body .el-drawer .el-checkbox {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 32px;
+}
+body .el-drawer .el-checkbox__label {
+  min-width: 0;
+}
+body .el-drawer .el-checkbox__input {
+  flex: none;
+}
+body .el-drawer .el-checkbox:last-of-type {
+  margin-inline-end: 0;
+}
+body .el-drawer .weight-toggle {
+  overflow-wrap: anywhere;
+}
+body .el-drawer .weight {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 90px 60px;
+}
+@media (max-width: 760px) {
+  body .el-drawer .weight {
+    grid-template-columns: minmax(0, 1fr) 75px 44px;
+    column-gap: 10px;
+  }
+  body .el-drawer .el-button {
+    max-width: 100%;
+  }
+}

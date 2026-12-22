@@ -185,3 +185,29 @@ body textarea {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--text, var(--ink)) 38%, transparent) transparent;
 }
+
+/* Wrap long translated benchmarks instead of clipping the dropdown at the viewport. */
+body .el-select__popper.el-popper {
+  min-width: min(160px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  font-family: var(--font);
+}
+body .el-select__popper .el-select-dropdown__item {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 36px;
+  padding: 8px 14px;
+  line-height: 1.45;
+}
+body .el-select__popper .el-select-dropdown__item.is-selected {
+  color: var(--text, var(--ink));
+  font-weight: 700;
+}
+
+body .el-select__popper:is(.directory-locales, .language-menu) .el-select-dropdown__item {
+  white-space: nowrap;
+}
+body .el-select__wrapper.is-focused input:focus-visible {
+  outline: none;
+}

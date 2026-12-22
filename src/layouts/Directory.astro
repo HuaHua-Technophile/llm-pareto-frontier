@@ -112,13 +112,15 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
           </svg>
           LLM Pareto Frontier
         </a>
-        <a href={root}>{t.gpt}</a>
-        <a href={root + 'global.html'}>{t.global}</a>
-        {sections.map((key) => (
-          <a aria-current={section === key ? 'page' : undefined} href={root + key + '/'}>
-            {t[key]}
-          </a>
-        ))}
+        <div class="directory-links">
+          <a href={root}>{t.gpt}</a>
+          <a href={root + 'global.html'}>{t.global}</a>
+          {sections.map((key) => (
+            <a aria-current={section === key ? 'page' : undefined} href={root + key + '/'}>
+              {t[key]}
+            </a>
+          ))}
+        </div>
         <div
           id="directory-theme"
           data-labels={JSON.stringify([
@@ -129,7 +131,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
           ])}
         ></div>
         <span id="art-menu"></span>
-        <details class="lang">
+        <details class="lang" data-label={tr('语言')}>
           <summary>{languages[lang]}</summary>
           <div>
             {(Object.keys(languages) as Language[]).map((l) => (
@@ -424,6 +426,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       import { createApp, h, ref } from 'vue'
       import ThemeChoice from '../ui/ThemeChoice.vue'
       import '../ui/theme-choice.css'
+      import DirectoryLanguage from '../ui/DirectoryLanguage.vue'
       import Feedback from '../ui/Feedback.vue'
       const feedback = document.getElementById('directory-feedback')!
       createApp(Feedback, { lang: feedback.dataset.lang! }).mount(feedback)
@@ -470,24 +473,48 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       })
       void import('../ui/glass')
       const menu = document.querySelector<HTMLDetailsElement>('.lang')!
-      document.addEventListener('pointerdown', (event) => {
-        if (menu.open && !event.composedPath().includes(menu)) menu.open = false
-      })
-      menu.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menu.open) {
-          menu.open = false
-          menu.querySelector('summary')?.focus()
-        }
-      })
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
-        link.addEventListener('click', () => {
-          try {
-            localStorage.setItem('frontier.lang', link.lang)
-          } catch {
-            /* browser storage is optional */
-          }
-        })
+
+      // Keep the links as a no-script fallback until the component is ready.
+      const choices = Array.from(menu.querySelectorAll('a'), (link) => ({
+        value: link.lang,
+        label: link.textContent?.trim() || link.lang,
+        href: link.href,
+      }))
+      const select = document.createElement('div')
+      select.className = 'directory-select'
+      createApp(DirectoryLanguage, { label: menu.dataset.label!, choices }).mount(select)
+      menu.replaceWith(select)
+      const links = document.querySelector<HTMLElement>('.directory-links')!
+      const reveal = (target: Element | null) => {
+        if (!target) return
+        const r = target.getBoundingClientRect()
+        const bounds = links.getBoundingClientRect()
+        if (r.left < bounds.left + 5) links.scrollLeft += r.left - bounds.left - 5
+        else if (r.right > bounds.right - 5) links.scrollLeft += r.right - bounds.right + 5
       }
+      links.addEventListener('focusin', (event) => reveal(event.target as Element))
+      new ResizeObserver(() =>
+        reveal(links.querySelector('a:focus') || links.querySelector('[aria-current]')),
+      ).observe(links)
+      links.addEventListener(
+        'wheel',
+        (event) => {
+          if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.deltaX ||
+            event.defaultPrevented ||
+            !event.deltaY
+          )
+            return
+          const before = links.scrollLeft
+          links.scrollLeft +=
+            event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? links.clientWidth : 1)
+          if (links.scrollLeft !== before) event.preventDefault()
+        },
+        { passive: false },
+      )
     </script>
   </body>
 </html>
