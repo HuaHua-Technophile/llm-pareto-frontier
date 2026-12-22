@@ -541,6 +541,20 @@ def optics(browser, fallback=False):
         return geometry["canvases"]
 
     count = check("glass")
+    page.locator(".art-trigger").click()
+    popup = page.locator(".art-popup")
+    layer = popup.locator(":scope > canvas")
+    layer.wait_for(state="visible")
+    popup.evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
+    anchor = popup.bounding_box()
+    page.locator(".art-swatches button").nth(7).click()
+    assert popup.bounding_box() == anchor
+    page.locator(".art-system").click()
+    assert popup.bounding_box() == anchor
+    page.keyboard.press("Escape")
+    layer.wait_for(state="detached")
+    page.mouse.move(0, 0)
+    page.wait_for_timeout(650)
     def position():
         return page.evaluate("""() => {
           const main=document.querySelector('main.lens')

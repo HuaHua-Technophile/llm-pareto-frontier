@@ -175,11 +175,7 @@ function update() {
   tint.value = follow.value ? custom.value || (accent.value < 0 ? color : String(accent.value)) : '-1'
   if (root.dataset.artColor !== tint.value) root.dataset.artColor = tint.value
   window.dispatchEvent(new Event('palette-updated'))
-  if (opened.value)
-    void nextTick(() => {
-      position()
-      previews()
-    })
+  if (opened.value) void nextTick(previews)
 }
 function toggleFollow(value: boolean) {
   follow.value = value
@@ -215,19 +211,24 @@ window.addEventListener('custom-accent', forgetColor)
 function previews() {
   if (oled.value) return
   const variant = String(dim.value) + ':' + tint.value
-  popup.value?.querySelectorAll('canvas').forEach((c, i) => {
+  popup.value?.querySelectorAll<HTMLCanvasElement>('.art-gallery canvas').forEach((c, i) => {
     if (c.dataset.variant === variant) return
     drawArtwork(c, i, dim.value, tint.value)
     c.dataset.variant = variant
   })
 }
+// The trigger moves while the header settles. Re-anchor only on open and viewport resize.
 function position() {
   if (!opened.value || !popup.value || !trigger.value) return
   const r = trigger.value.getBoundingClientRect()
   const p = popup.value
+  // Match liquidGL's viewport-sized canvas even when the host scales its content with CSS zoom.
+  p.style.zoom = String(1 / (document.body.currentCSSZoom || 1))
+  const zoom = p.currentCSSZoom || 1
   p.style.left =
-    Math.max(4, Math.min(innerWidth - p.offsetWidth - 4, r.right - p.offsetWidth + 24)) + 'px'
-  p.style.top = Math.max(8, Math.min(innerHeight - p.offsetHeight - 8, r.bottom + 10)) + 'px'
+    Math.max(4, Math.min((innerWidth - 4) / zoom, r.right / zoom + 24) - p.offsetWidth) + 'px'
+  p.style.top =
+    Math.max(8, Math.min((innerHeight - 8) / zoom - p.offsetHeight, r.bottom / zoom + 10)) + 'px'
 }
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -281,8 +282,90 @@ function slideMarker(selector: string) {
 }
 watch(accent, () => slideMarker('.art-colors .art-marker'))
 watch(active, () => slideMarker('.art-gallery .art-marker'))
+// A modal lives in the browser's top layer. Its own lens samples the same
+// decorative canvas as the page; the scrolling controls never enter the snapshot.
+type PaletteLens = {
+  destroy(): void
+  renderer?: { captureSnapshot(): Promise<unknown>; _backendReady?: Promise<boolean> }
+}
+const lowTransparency = matchMedia('(prefers-reduced-transparency: reduce)')
+const forced = matchMedia('(forced-colors: active)')
+let lens: PaletteLens | undefined
+function releaseGlass() {
+  const old = lens
+  lens = undefined
+  if (popup.value) delete popup.value.dataset.glass
+  old?.destroy()
+}
+function syncGlass() {
+  const panel = popup.value
+  if (!panel?.open || closing || reduce.matches || lowTransparency.matches || forced.matches) {
+    releaseGlass()
+    return
+  }
+  const liquid = (window as Window & { liquidGL?: (options: object) => PaletteLens }).liquidGL
+  if (!liquid || root.dataset.optics !== 'liquid') return
+  if (lens) {
+    void lens.renderer?.captureSnapshot()
+    return
+  }
+  const sky = document.querySelector<HTMLCanvasElement>('.hh-sky canvas')
+  if (!sky) return
+  try {
+    const instance = liquid({
+      target: 'dialog.art-popup[open] > .art-pane',
+      snapshot: '.hh-sky',
+      resolution: Math.min(2, sky.width / Math.max(1, sky.clientWidth)),
+      zIndex: 1,
+      refraction: 0.008,
+      aberration: 0,
+      bevelDepth: 0.08,
+      bevelWidth: 0.15,
+      frost: 4,
+      shadow: false,
+      specular: !oled.value,
+      magnify: 1.15,
+      tilt: false,
+      interaction: 'none',
+      reveal: 'none',
+      tint: dim.value ? 'rgba(0,0,0,0.32)' : 'rgba(255,255,255,0.32)',
+      on: {
+        init(ready: PaletteLens) {
+          if (ready === lens && panel.open) panel.dataset.glass = 'liquid'
+        },
+      },
+    })
+    lens = instance
+    const layer = panel.querySelector(':scope > canvas')
+    if (!layer || !instance?.renderer) {
+      releaseGlass()
+      return
+    }
+    const failed = () => {
+      if (lens === instance) releaseGlass()
+    }
+    layer.setAttribute('aria-hidden', 'true')
+    layer.addEventListener('webglcontextlost', failed, { once: true })
+    void instance.renderer._backendReady?.then((ready) => {
+      if (!ready) failed()
+    }, failed)
+  } catch {
+    releaseGlass()
+  }
+}
+const optics = new MutationObserver(() => {
+  if (popup.value?.open && root.dataset.optics === 'liquid') syncGlass()
+})
+optics.observe(root, { attributes: true, attributeFilter: ['data-optics'] })
+const media = [reduce, lowTransparency, forced]
+for (const query of media) query.addEventListener('change', syncGlass)
+watch([dim, oled], () => {
+  releaseGlass()
+  void nextTick(syncGlass)
+})
 function onClose() {
   if (popup.value?.open) return
+  releaseGlass()
   opened.value = false
 }
 async function open() {
@@ -290,12 +373,16 @@ async function open() {
   await nextTick()
   const panel = popup.value!
   panel.showModal()
-  panel.scrollTop = 0
   update()
   position()
   previews()
+  syncGlass()
   if (!reduce.matches)
     entrance = panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
+}
+function scrollHeader(event: Event) {
+  const body = event.currentTarget as HTMLElement
+  body.classList.toggle('art-scrolled', body.scrollTop > 0)
 }
 function outside(event: MouseEvent) {
   if (!popup.value || event.target !== popup.value) return
@@ -323,6 +410,9 @@ onBeforeUnmount(() => {
   window.removeEventListener('custom-accent', forgetColor)
   window.removeEventListener('focus', update)
   document.removeEventListener('visibilitychange', update)
+  optics.disconnect()
+  for (const query of media) query.removeEventListener('change', syncGlass)
+  releaseGlass()
   observer.disconnect()
   system.removeEventListener('change', update)
   window.removeEventListener('resize', position)
@@ -370,7 +460,8 @@ onBeforeUnmount(() => {
       @cancel.prevent="closeMenu"
       @close="onClose"
     >
-      <template v-if="opened">
+      <div class="art-pane" aria-hidden="true"></div>
+      <div v-if="opened" class="art-content" @scroll="scrollHeader">
         <div class="art-head">
           <strong>{{ labels[0] }}</strong>
           <button type="button" class="art-reset" @click="resetPalette">
@@ -437,7 +528,7 @@ onBeforeUnmount(() => {
             }}</span>
           </button>
         </div>
-      </template>
+      </div>
     </dialog>
   </Teleport>
 </template>
@@ -475,11 +566,36 @@ dialog.art-popup {
   max-height: calc(100dvh - 16px);
   border-radius: 22px;
   border: 1px solid var(--line-art);
-  padding: 16px 18px 20px;
+  padding: 0;
   background: var(--popup-fill, #f9fbff);
   color: #182738;
   box-shadow: 0 14px 60px #08152542;
-  overflow: auto;
+  overflow: clip;
+}
+.art-pane {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.art-popup > canvas {
+  visibility: hidden;
+  max-width: none;
+  max-height: none;
+}
+.art-popup[data-glass='liquid'] > canvas {
+  visibility: visible;
+}
+.art-popup[data-glass='liquid']:not(.art-dim) > canvas {
+  filter: invert(1) brightness(0.68) invert(1);
+}
+.art-content {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 20px;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 18px);
+  overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
@@ -588,7 +704,6 @@ dialog.art-popup.art-dim {
 @media (max-width: 340px) {
   dialog.art-popup {
     width: calc(100vw - 8px);
-    padding-inline: 8px;
   }
 }
 .art-gallery {
@@ -625,7 +740,7 @@ dialog.art-popup.art-dim {
   filter: brightness(1.07);
 }
 @media (max-width: 420px) {
-  dialog.art-popup {
+  .art-content {
     padding: 12px;
   }
   .art-gallery {
@@ -638,7 +753,17 @@ dialog.art-popup.art-dim {
   z-index: 1;
   padding-block: 8px;
   margin-top: -8px;
-  background: inherit;
+}
+.art-content.art-scrolled > .art-head:first-child {
+  background: var(--sticky-fill, #f9fbff);
+}
+.art-dim .art-content.art-scrolled > .art-head:first-child {
+  background: var(--sticky-fill, #111a27);
+}
+@media (max-width: 340px) {
+  .art-content {
+    padding-inline: 8px;
+  }
 }
 @media (max-width: 420px) {
   .art-popup .art-head:first-child {
