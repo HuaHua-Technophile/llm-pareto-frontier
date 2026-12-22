@@ -168,13 +168,15 @@ def palette(browser):
     assert page.locator(".art-swatches button").count() == 10
     follow = page.locator(".art-follow input")
     assert follow.is_checked()
-    follow.uncheck()
+    page.locator(".art-follow").click()
+    assert not follow.is_checked()
     preview = page.locator(".art-gallery canvas").first
     original = preview.evaluate("c => c.toDataURL()")
     page.locator(".art-swatches button").nth(5).click()
     assert preview.evaluate("c => c.toDataURL()") == original
     assert page.locator(".art-marker").count() == 2
-    follow.check()
+    page.locator(".art-follow").click()
+    assert follow.is_checked()
     assert preview.evaluate("c => c.toDataURL()") != original
     page.locator(".art-gallery button").nth(19).click()
     page.evaluate("""async () => {

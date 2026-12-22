@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { ElCheckbox } from 'element-plus/es/components/checkbox/index'
+import { ElScrollbar } from 'element-plus/es/components/scrollbar/index'
+import 'element-plus/es/components/checkbox/style/css'
+import 'element-plus/es/components/scrollbar/style/css'
 import { artNames, drawArtwork, artColors as colors } from './artwork'
 
 const props = defineProps<{ customColorKey?: string }>()
@@ -380,9 +384,8 @@ async function open() {
   if (!reduce.matches)
     entrance = panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
 }
-function scrollHeader(event: Event) {
-  const body = event.currentTarget as HTMLElement
-  body.classList.toggle('art-scrolled', body.scrollTop > 0)
+function scrollHeader({ scrollTop }: { scrollTop: number }) {
+  popup.value?.querySelector('.art-options')?.classList.toggle('art-scrolled', scrollTop > 0)
 }
 function outside(event: MouseEvent) {
   if (!popup.value || event.target !== popup.value) return
@@ -461,7 +464,14 @@ onBeforeUnmount(() => {
       @close="onClose"
     >
       <div class="art-pane" aria-hidden="true"></div>
-      <div v-if="opened" class="art-content" @scroll="scrollHeader">
+      <ElScrollbar
+        v-if="opened"
+        class="art-scroll"
+        wrap-class="art-content"
+        view-class="art-options"
+        max-height="calc(100dvh - 18px)"
+        @scroll="scrollHeader"
+      >
         <div class="art-head">
           <strong>{{ labels[0] }}</strong>
           <button type="button" class="art-reset" @click="resetPalette">
@@ -500,15 +510,15 @@ onBeforeUnmount(() => {
         <div class="art-head art-background-head">
           <strong>{{ labels[1] }}</strong>
           <small v-if="!oled">{{ active + 1 }}/{{ artNames.length }}</small>
-          <label class="art-follow" :title="followLabels[1]">
-            <input
-              type="checkbox"
-              :checked="follow"
-              :aria-label="followLabels[1]"
-              @change="toggleFollow(!follow)"
-            />
+          <ElCheckbox
+            class="art-follow"
+            :title="followLabels[1]"
+            :model-value="follow"
+            :aria-label="followLabels[1]"
+            @change="toggleFollow(Boolean($event))"
+          >
             {{ followLabels[2] }}
-          </label>
+          </ElCheckbox>
         </div>
         <p v-if="oled">{{ labels[4] }}</p>
         <div v-else class="art-gallery">
@@ -528,7 +538,7 @@ onBeforeUnmount(() => {
             }}</span>
           </button>
         </div>
-      </div>
+      </ElScrollbar>
     </dialog>
   </Teleport>
 </template>
@@ -589,15 +599,20 @@ dialog.art-popup {
 .art-popup[data-glass='liquid']:not(.art-dim) > canvas {
   filter: invert(1) brightness(0.68) invert(1);
 }
-.art-content {
+.art-popup .art-scroll {
   position: relative;
   z-index: 2;
+  height: auto;
+  --el-scrollbar-bg-color: currentColor;
+  --el-scrollbar-hover-bg-color: var(--ring);
+}
+.art-popup .art-content {
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+}
+.art-options {
   padding: 16px 18px 20px;
   box-sizing: border-box;
-  max-height: calc(100dvh - 18px);
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 dialog.art-popup.art-dim {
   background: var(--popup-fill, #111a27);
@@ -694,12 +709,30 @@ dialog.art-popup.art-dim {
   font-size: 12px;
   cursor: pointer;
 }
-.art-popup .art-follow input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: var(--ring);
-  cursor: pointer;
+.art-popup .art-follow.el-checkbox {
+  --el-checkbox-text-color: inherit;
+  --el-checkbox-checked-text-color: inherit;
+  --el-checkbox-bg-color: transparent;
+  --el-checkbox-input-border: 1px solid var(--line-art);
+  --el-checkbox-checked-bg-color: var(--ring);
+  --el-checkbox-checked-input-border-color: var(--ring);
+  --el-checkbox-checked-icon-color: light-dark(white, #081429);
+  --el-checkbox-input-border-color-hover: var(--ring);
+  color: inherit;
+  margin-right: 0;
+}
+.art-popup .art-follow .el-checkbox__label {
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+.art-popup .art-follow .el-checkbox__inner {
+  border-radius: 4px;
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.art-follow:focus-within .el-checkbox__inner {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 @media (max-width: 340px) {
   dialog.art-popup {
@@ -740,7 +773,7 @@ dialog.art-popup.art-dim {
   filter: brightness(1.07);
 }
 @media (max-width: 420px) {
-  .art-content {
+  .art-options {
     padding: 12px;
   }
   .art-gallery {
@@ -754,14 +787,14 @@ dialog.art-popup.art-dim {
   padding-block: 8px;
   margin-top: -8px;
 }
-.art-content.art-scrolled > .art-head:first-child {
+.art-options.art-scrolled > .art-head:first-child {
   background: var(--sticky-fill, #f9fbff);
 }
-.art-dim .art-content.art-scrolled > .art-head:first-child {
+.art-dim .art-options.art-scrolled > .art-head:first-child {
   background: var(--sticky-fill, #111a27);
 }
 @media (max-width: 340px) {
-  .art-content {
+  .art-options {
     padding-inline: 8px;
   }
 }
