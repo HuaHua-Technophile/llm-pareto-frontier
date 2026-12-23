@@ -54,6 +54,28 @@ try {
     assert.equal(initial, calls.length)
     assert.equal(await dialog.locator('input,textarea').count(), 1)
     assert.equal(await send.isDisabled(), true)
+    if (i === 0) {
+      for (const invalid of [
+        '\u200b \u200d\ufeff',
+        'HTTP://a www.b Https://c WWW.d',
+        '🚀'.repeat(2001),
+      ]) {
+        await input.fill(invalid)
+        assert.equal(await send.isDisabled(), true)
+        assert.equal(await input.inputValue(), invalid)
+      }
+      await input.fill('🚀'.repeat(2000))
+      assert.equal(await send.isDisabled(), false)
+      assert.match(await dialog.locator('#feedback-limit').innerText(), /2000 \/ 2000/)
+      await input.fill('abc')
+      await input.press('ArrowLeft')
+      await input.press('x')
+      assert.equal(await input.inputValue(), 'abxc')
+      assert.equal(await input.evaluate((el) => el.selectionStart), 3)
+      await input.fill('https://a HTTP://b www.c')
+      assert.equal(await send.isDisabled(), false)
+      assert.equal(initial, calls.length)
+    }
     assert(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth))
     console.log(
       lang,
@@ -75,8 +97,12 @@ try {
       oled: [0, 0, 0],
     }[mode]
     assert.ok(expected.every((v, index) => Math.abs(v - rgba[index]) <= 1))
-    // Reduced motion disables GPU lenses. Keep an opaque surface behind the form.
-    assert.equal(rgba[3], 255)
+    // Reduced motion disables the renderer but preserves static blur outside OLED.
+    assert.equal(rgba[3], mode === 'oled' ? 255 : Math.round(255 * 0.82))
+    assert.equal(
+      await dialog.evaluate((d) => getComputedStyle(d).backdropFilter),
+      mode === 'oled' ? 'none' : 'blur(16px)',
+    )
     assert.equal(await page.locator('.panel-optics canvas').count(), 0)
     await dialog.screenshot({ path: join(tmpdir(), 'pareto-dialog-' + i + '.png') })
     const content = 'Feedback ' + lang

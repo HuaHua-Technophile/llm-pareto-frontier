@@ -5,6 +5,21 @@ import { evaluate, analyze } from '../src/engine.js'
 import { initial, restore, toggle, makeView } from '../src/state.js'
 import { records as rows } from '../catalog.js'
 const view = (s, i = 0) => makeView(rows, s, i, evaluate, analyze)
+test('settings reject malformed weight maps but preserve legacy defaults', () => {
+  for (const invalid of [[], 5, true, '']) {
+    const s = initial(rows)
+    s.w.ability = invalid
+    assert.throws(() => restore(JSON.stringify(s), rows))
+    s.w.ability = initial(rows).w.ability
+    s.remember = invalid
+    assert.throws(() => restore(JSON.stringify(s), rows))
+  }
+  const s = initial(rows)
+  s.w.multi = 'false'
+  assert.throws(() => restore(JSON.stringify(s), rows))
+  delete s.w.multi
+  assert.equal(restore(JSON.stringify(s), rows).w.multi, true)
+})
 test('weights round trip, restore, invalid settings and empty axis', () => {
   const s = initial(rows)
   s.cards[0].bench = 'Radar 4'

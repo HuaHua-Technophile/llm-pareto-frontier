@@ -17,6 +17,15 @@ const copy = computed(() => feedbackCopy(props.lang))
 const feedbackGlass = usePanelGlass('.feedback-dialog')
 const visible = ref(false)
 const draft = ref('')
+// Match the server's validBody rune count without truncating pasted text or IME composition.
+const length = computed(() => Array.from(draft.value).length)
+const valid = computed(
+  () =>
+    length.value <= 2000 &&
+    /\P{White_Space}/u.test(draft.value.replace(/\u200b|\u200d|\ufeff/g, '')) &&
+    !draft.value.includes('\0') &&
+    (draft.value.match(/https?:\/\/|www\./gi)?.length ?? 0) < 4,
+)
 const sending = ref(false)
 const status = ref<'' | 'success' | 'duplicate' | 'failed' | 'limited' | 'rejected'>('')
 const delivered = computed(() => status.value === 'success' || status.value === 'duplicate')
@@ -100,7 +109,7 @@ function closePanel() {
 onBeforeUnmount(closePanel)
 async function submit() {
   const content = draft.value.trim()
-  if (!content || sending.value || delivered.value) return
+  if (!valid.value || sending.value || delivered.value) return
   sending.value = true
   status.value = ''
   try {
@@ -160,12 +169,15 @@ async function submit() {
       resize="vertical"
       :rows="10"
       :aria-label="copy.title"
-      maxlength="2000"
-      show-word-limit
+      :aria-invalid="!!draft && !valid"
+      aria-describedby="feedback-limit"
       :disabled="sending"
       :placeholder="copy.placeholder"
       @input="status = ''"
     />
+    <div v-if="!delivered" id="feedback-limit">
+      {{ draft && !valid ? copy.rejected : '' }} {{ length }} / 2000
+    </div>
     <div
       v-if="!delivered"
       class="size-grip"
@@ -184,12 +196,7 @@ async function submit() {
     </div>
     <template #footer>
       <ElButton :disabled="sending" @click="visible = false">{{ copy.close }}</ElButton>
-      <ElButton
-        v-if="!delivered"
-        type="primary"
-        :loading="sending"
-        :disabled="!draft.trim()"
-        @click="submit"
+      <ElButton v-if="!delivered" type="primary" :loading="sending" :disabled="!valid" @click="submit"
         ><Send v-if="!sending" :size="16" />{{ copy.send }}</ElButton
       >
     </template>
@@ -254,7 +261,9 @@ async function submit() {
   max-height: max(180px, 65dvh);
   border-radius: 12px;
 }
-.feedback-dialog .el-input__count {
+.feedback-dialog #feedback-limit {
+  text-align: end;
+  margin-top: 4px;
   font: 12px var(--font);
   color: var(--el-text-color-secondary);
 }

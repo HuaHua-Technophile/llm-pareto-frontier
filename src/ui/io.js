@@ -64,9 +64,11 @@ export function downloadData(format, views, state, rows, extra, translate) {
 export function licensed(raw) {
   const list = JSON.parse(raw)
   if (!Array.isArray(list) || !list.length || list.length > 3000) throw Error('需要记录数组')
+  const seen = new Set()
   for (const r of list) {
     if (
-      !['model', 'effort', 'vendor', 'region', 'bench', 'url', 'id'].every(
+      !r ||
+      !['model', 'effort', 'vendor', 'region', 'bench', 'url', 'id', 'domain'].every(
         (k) => typeof r[k] === 'string',
       ) ||
       !Number.isSafeInteger(r.repeats) ||
@@ -81,17 +83,23 @@ export function licensed(raw) {
       !/^AA [\w .-]{1,75}$/.test(r.bench) ||
       !/^https:\/\/(www\.)?artificialanalysis\.ai\//.test(r.url) ||
       r.id !== r.model + ' · ' + r.effort ||
-      typeof r.vendor !== 'string' ||
       !Number.isFinite(r.score) ||
       r.score < 0 ||
       r.score > 100 ||
       !(Number.isFinite(r.usd) && r.usd > 0) ||
-      !Number.isInteger(r.n) ||
+      (r.totalUsd != null && !(Number.isFinite(r.totalUsd) && r.totalUsd > 0)) ||
+      !Number.isSafeInteger(r.n) ||
+      !Number.isSafeInteger(r.n * r.repeats) ||
       r.n < 1 ||
       r.originOrg ||
       r.originBench
     )
       throw Error('AA 记录无效')
+    // One observation per configuration and benchmark. The raw USD view
+    // reads the first match while the scoring map would keep the last.
+    const key = JSON.stringify([r.id, r.bench])
+    if (seen.has(key)) throw Error('AA 记录无效')
+    seen.add(key)
     if (
       (r.vendor === 'OpenAI' || /^gpt/i.test(r.model)) &&
       !records.some((p) => p.id === r.id && r.effort !== 'ultra')

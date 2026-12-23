@@ -81,9 +81,12 @@ export function restore(raw, rows) {
   )
     throw Error('版本或视图不兼容')
   const number = (v) => Number.isFinite(v) && v >= 0 && v <= 1e9
+  const weights = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(number)
+  if (!s.w || typeof s.w !== 'object' || Array.isArray(s.w)) throw Error('权重无效')
+  if (Object.hasOwn(s.w, 'multi') && typeof s.w.multi !== 'boolean') throw Error('权重无效')
   for (const k in d) if (typeof d[k] === 'boolean' && typeof s[k] !== 'boolean') throw Error(k)
   for (const g of dimensions) {
-    if (!s.w[g] || !Object.values(s.w[g]).every(number)) throw Error('权重无效')
+    if (!weights(s.w[g])) throw Error('权重无效')
     for (const k of Object.keys(d.w[g])) d.w[g][k] = s.w[g][k] ?? d.w[g][k]
   }
   for (const k of ['estimates', 'strict']) if (typeof s.w[k] !== 'boolean') throw Error(k)
@@ -95,7 +98,7 @@ export function restore(raw, rows) {
       ['model', 'region', 'vendor', 'grade', 'effort'].some((k) => typeof c[k] !== 'string')
     )
       throw Error('图表配置无效')
-  if (!Object.values(s.remember).every(number)) throw Error('缓存数值无效')
+  if (!weights(s.remember)) throw Error('缓存数值无效')
   if (s.linked) d.w.cost = { ...d.w.ability }
   return {
     ...s,
