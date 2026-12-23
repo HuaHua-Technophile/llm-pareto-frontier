@@ -303,7 +303,14 @@ function releaseGlass() {
 }
 function syncGlass() {
   const panel = popup.value
-  if (!panel?.open || closing || reduce.matches || lowTransparency.matches || forced.matches) {
+  if (
+    !panel?.open ||
+    closing ||
+    oled.value ||
+    reduce.matches ||
+    lowTransparency.matches ||
+    forced.matches
+  ) {
     releaseGlass()
     return
   }
@@ -358,7 +365,9 @@ function syncGlass() {
   }
 }
 const optics = new MutationObserver(() => {
-  if (popup.value?.open && root.dataset.optics === 'liquid') syncGlass()
+  if (!popup.value?.open) return
+  if (root.dataset.optics === 'liquid') syncGlass()
+  else releaseGlass()
 })
 optics.observe(root, { attributes: true, attributeFilter: ['data-optics'] })
 const media = [reduce, lowTransparency, forced]

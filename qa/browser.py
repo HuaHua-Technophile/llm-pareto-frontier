@@ -479,15 +479,15 @@ def optics(browser, fallback=False):
     open_chart(page)
     page.wait_for_timeout(650)
 
-    def check_fallback():
+    def check_fallback(solid=False):
         wait_until_true(
             page,
             "document.documentElement.dataset.optics==='frost' && !document.querySelector('.hh-lens, .hh-optics canvas')",
         )
         assert page.locator(".plot svg").first.is_visible()
         assert page.locator(".lens").evaluate_all(
-            """els => els.length > 0 && els.every(e =>
-              getComputedStyle(e).backdropFilter === 'none')"""
+            """(els, solid) => els.length > 0 && els.every(e =>
+              getComputedStyle(e).backdropFilter === (solid ? 'none' : 'blur(16px)'))""", solid
         )
         assert not failures, failures
 
@@ -660,7 +660,10 @@ def optics(browser, fallback=False):
     page.set_viewport_size(dict(width=1440, height=900))
     for t in ["dark", "oled", "light"]:
         choose_theme(page, t)
-        assert check("glass" + t) == count
+        if t == "oled":
+            check_fallback(True)
+        else:
+            assert check("glass" + t) == count
     choose_theme(page, "light")
     for mode in ["dark", "light"]:
         page.emulate_media(color_scheme=mode)

@@ -211,3 +211,34 @@ body .el-select__popper:is(.directory-locales, .language-menu) .el-select-dropdo
 body .el-select__wrapper.is-focused input:focus-visible {
   outline: none;
 }
+
+/* Use native blur only on surfaces without a live liquidGL lens. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not all and (prefers-reduced-transparency: reduce) {
+    @media (forced-colors: none) {
+      html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid']) .lens,
+      html:not([data-mode='oled'], [data-theme='oled']) body dialog.art-popup:not([data-glass]),
+      html:not([data-mode='oled'], [data-theme='oled'])
+        body
+        .el-overlay
+        :is(.el-drawer, .el-dialog):not([data-optical-panel]) {
+        background: color-mix(in srgb, var(--surface-base) 82%, transparent);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+    }
+  }
+}
+html:is([data-mode='oled'], [data-theme='oled'])
+  body
+  :is(.lens, dialog.art-popup, .el-drawer, .el-dialog) {
+  background: #000;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  body :is(.lens, dialog.art-popup, .el-dialog, .el-drawer) {
+    background: Canvas !important;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+}

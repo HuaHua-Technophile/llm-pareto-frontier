@@ -142,7 +142,7 @@ function refresh() {
   clear()
   if (document.hidden) return
   paint()
-  if (reduce.matches || opaque.matches || contrast.matches) return
+  if (oled() || reduce.matches || opaque.matches || contrast.matches) return
   const ticket = revision
   for (const panel of document.querySelectorAll<HTMLElement>('.lens')) {
     const proxy = document.createElement('span')
