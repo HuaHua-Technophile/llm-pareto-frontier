@@ -514,6 +514,7 @@ def optics(browser, fallback=False):
               return {a:rects(panels), b:rects(proxies), mode:document.documentElement.dataset.mode,
                ready:!!(document.documentElement.dataset.optics==='liquid' && renderer?.hasTexture &&
                 canvas.isConnected && canvas.width && canvas.height && getComputedStyle(canvas).opacity==='1'),
+               strip:panels[0]?.hasAttribute('data-strip'),
                tints:renderer?.lenses.filter(l=>l.el.matches('.hh-header')).map(l=>l.options.tint),
                segmented:visible('.hh-sheet').length>0 && panels.length===1 && panels[0].matches('header') && sheets.length>=5 &&
                 sheets.every(el=>getComputedStyle(el).backdropFilter==='none') &&
@@ -523,7 +524,7 @@ def optics(browser, fallback=False):
                canvases:document.querySelectorAll('canvas').length}
             }""")
             light = geometry["mode"] == "light"
-            tint = [1, 1, 1, 0.32] if light else [0, 0, 0, 0.32]
+            tint = [0, 0, 0, 0.02] if geometry['strip'] else ([1, 1, 1, 0.32] if light else [0, 0, 0, 0.32])
             if geometry["ready"] and geometry["a"] and len(geometry["a"]) == len(geometry["b"]):
                 delta = max(
                     abs(x - y)
@@ -538,7 +539,7 @@ def optics(browser, fallback=False):
         assert geometry["ready"] and not geometry["oldFilters"], geometry
         assert geometry["segmented"], geometry
         assert geometry["mode"] in ("light", "dark", "oled"), geometry
-        expected_filter = "invert(1) brightness(0.68) invert(1)" if light else "none"
+        expected_filter = "none"
         assert geometry["filter"] == expected_filter, geometry
         page.screenshot(path=str(OUT / (name + ".png")))
         print(name, geometry["canvases"], delta, flush=True)

@@ -9,9 +9,15 @@ import ArtMenu from './ArtMenu.vue'
 
 // Only a decorative bitmap and empty, inert geometry are sent to the renderer.
 type Lens = {
+  options: { tilt: boolean; shadow: boolean }
+  setTint(value: string): void
+  setTilt(value: boolean): void
+  revealTypeIndex: number
+  _revealProgress: number
+  _fluid?: unknown
   renderer?: {
     _backendReady?: Promise<boolean>
-    backend?: { drawLens(lens: Lens, params: { stackRegion: unknown }): void }
+    backend?: { drawLens(lens: Lens, params: { stackRegion: unknown; shadow: boolean }): void }
     render(): void
   }
   destroy(): void
@@ -78,12 +84,84 @@ const frost = {
   tiltEase: 500,
   magnify: 1.15,
   interaction: 'none',
+  interactionStrength: 0.5,
+  interactionRadius: 0.35,
+  interactionViscosity: 0.65,
+}
+const strip = {
+  refraction: 0.007,
+  bevelDepth: 0.084,
+  bevelWidth: 0.108,
+  frost: 4.2,
+  tiltFactor: 5,
+  tiltEase: 400,
+  magnify: 1.3,
+  interaction: 'none',
+  interactionStrength: 5,
+  interactionRadius: 2.4,
+  interactionViscosity: 0.5,
+}
+const summary = {
+  refraction: 0.1,
+  bevelDepth: 0.037,
+  bevelWidth: 0.027,
+  frost: 1,
+  tiltFactor: 5,
+  tiltEase: 400,
+  magnify: 1.3,
+  interaction: 'fluid',
+  interactionStrength: 2.98,
+  interactionRadius: 0.9,
+  interactionViscosity: 0.5,
+}
+function isStrip({ width, height }: DOMRect) {
+  return height > 0 && height <= 160 && width >= 4 * height
+}
+function tint(slim: boolean) {
+  if (slim) return 'rgba(0,0,0,0.02)'
+  return stage.dataset.tone === 'dark' ? 'rgba(0, 0, 0, 0.32)' : 'rgba(255, 255, 255, 0.32)'
+}
+function updateMaterial(item: Lens, node: HTMLElement, slim: boolean, fixed: boolean, compact = false) {
+  const material = slim ? 'strip' : compact ? 'summary' : 'normal'
+  if (node.dataset.material === material) return
+  node.dataset.material = material
+  Object.assign(item.options, slim ? strip : compact ? summary : frost, {
+    reveal: compact ? 'fade' : 'none',
+  })
+  item.revealTypeIndex = compact ? 1 : 0
+  item._revealProgress = 1
+  item._fluid = null
+  item.setTint(tint(slim))
+  if (fixed) item.setTilt(!slim)
+  // Scroll shadows belong to the card, not the viewport. Do not call setShadow
+  // here: it allocates a detached, absolutely positioned shadow on the stage.
+  else item.options.shadow = slim || compact
 }
 const header = document.querySelector<HTMLElement>('header.lens')
 const proxy = document.createElement('span')
 proxy.className = 'hh-lens hh-header'
 let lens: Lens | undefined
-const slots: { proxy: HTMLElement; lens: Lens }[] = []
+type Slot = { proxy: HTMLElement; lens: Lens; source?: HTMLElement; fade?: number }
+const slots: Slot[] = []
+const shown = new WeakSet<HTMLElement>()
+// The built-in fade restarts every lens in the shared renderer. Drive only the
+// incoming summary and cancel its animation when its slot changes ownership.
+function syncReveal(slot: Slot, card?: HTMLElement) {
+  if (slot.source === card) return
+  slot.source = card
+  if (slot.fade !== undefined) cancelAnimationFrame(slot.fade)
+  slot.lens._revealProgress = 1
+  slot.lens._fluid = null
+  if (!card || shown.has(card)) return
+  shown.add(card)
+  const start = performance.now()
+  function fade() {
+    const value = Math.max(0.001, Math.min(1, (performance.now() - start) / 1000))
+    slot.lens._revealProgress = value
+    slot.fade = value < 1 ? requestAnimationFrame(fade) : undefined
+  }
+  fade()
+}
 let sheets: HTMLElement[] = []
 const sheetSizes = new ResizeObserver(alignSheets)
 function trackSheets() {
@@ -103,9 +181,8 @@ const sheetChanges = new MutationObserver((records) => {
   )
     trackSheets()
 })
-function createLens(target: string, fixed: boolean): Lens {
+function createLens(target: string, fixed: boolean, slim: boolean): Lens {
   const ticket = revision
-  const dim = stage.dataset.tone === 'dark'
   const created = liquidGL({
     target,
     snapshot: '.hh-sky',
@@ -116,9 +193,9 @@ function createLens(target: string, fixed: boolean): Lens {
     reveal: 'none',
     draggable: false,
     helper: false,
-    tint: dim ? 'rgba(0, 0, 0, 0.32)' : 'rgba(255, 255, 255, 0.32)',
-    ...frost,
-    tilt: fixed,
+    tint: tint(slim),
+    ...(slim ? strip : frost),
+    tilt: fixed && !slim,
     shadow: fixed,
     on: {
       init() {
@@ -136,16 +213,29 @@ function alignSheets() {
   const scale = stage.currentCSSZoom || 1
   const visible = sheets.flatMap((sheet) => {
     const r = sheet.getBoundingClientRect()
+    const slim = isStrip(r)
+    const compact =
+      !slim &&
+      r.width <= 480 &&
+      r.height <= 220 &&
+      sheet.matches('.overview-note, #selection:not(:has(table, button)), .directory-summary')
+    sheet.toggleAttribute('data-strip', slim)
+    sheet.toggleAttribute('data-summary', compact)
     const top = Math.max(r.top, viewport.top)
     const bottom = Math.min(r.bottom, viewport.bottom)
     if (bottom <= top || !r.width) return []
     return [
       {
-        left: r.left / scale + 'px',
-        top: top / scale + 'px',
-        width: r.width / scale + 'px',
-        height: (bottom - top) / scale + 'px',
-        borderRadius: getComputedStyle(sheet).borderTopLeftRadius,
+        slim,
+        compact,
+        sheet,
+        style: {
+          left: r.left / scale + 'px',
+          top: top / scale + 'px',
+          width: r.width / scale + 'px',
+          height: (bottom - top) / scale + 'px',
+          borderRadius: getComputedStyle(sheet).borderTopLeftRadius,
+        },
       },
     ]
   })
@@ -156,13 +246,15 @@ function alignSheets() {
         const node = document.createElement('span')
         node.className = 'hh-lens hh-sheet'
         node.dataset.slot = String(i)
-        Object.assign(node.style, shape)
+        Object.assign(node.style, shape.style)
         stage.append(node)
-        const card = createLens('.hh-optics > .hh-sheet[data-slot="' + i + '"]', false)
+        const card = createLens('.hh-optics > .hh-sheet[data-slot="' + i + '"]', false, shape.slim)
         slots.push({ proxy: node, lens: card })
       } else {
-        Object.assign(slots[i].proxy.style, shape || { width: '0px', height: '0px' })
+        Object.assign(slots[i].proxy.style, shape?.style || { width: '0px', height: '0px' })
       }
+      if (shape) updateMaterial(slots[i].lens, slots[i].proxy, shape.slim, false, shape.compact)
+      syncReveal(slots[i], shape?.compact ? shape.sheet : undefined)
     }
     lens.renderer.render()
   } catch {
@@ -184,8 +276,14 @@ function clear() {
   sheetChanges.disconnect()
   sheetSizes.disconnect()
   sheets = []
-  for (const slot of slots.splice(0)) slot.lens.destroy()
+  for (const slot of slots.splice(0)) {
+    syncReveal(slot)
+    slot.lens.destroy()
+  }
   header?.style.removeProperty('--lens-transform')
+  header?.removeAttribute('data-strip')
+  delete proxy.dataset.material
+  delete root.dataset.glassTone
   lens?.destroy()
   proxy.style.removeProperty('transform')
   lens = undefined
@@ -199,6 +297,9 @@ function align() {
   // Measure the resting box so the tilt never feeds back into lens geometry.
   header.style.removeProperty('--lens-transform')
   const rect = header.getBoundingClientRect()
+  const slim = isStrip(rect)
+  header.toggleAttribute('data-strip', slim)
+  if (lens) updateMaterial(lens, proxy, slim, true)
   syncTilt()
   Object.assign(proxy.style, {
     left: rect.x / scale + 'px',
@@ -229,7 +330,10 @@ function refresh() {
     align()
     const dim = night()
     stage.dataset.tone = dim ? 'dark' : 'light'
-    lens = createLens('.hh-optics > .hh-header', true)
+    root.dataset.glassTone = stage.dataset.tone
+    const slim = header.hasAttribute('data-strip')
+    proxy.dataset.material = slim ? 'strip' : 'normal'
+    lens = createLens('.hh-optics > .hh-header', true, slim)
     const canvas = stage.querySelector('canvas')
     if (!canvas || !lens) {
       clear()
@@ -250,6 +354,7 @@ function refresh() {
           const draw = backend.drawLens.bind(backend)
           backend.drawLens = (target, params) => {
             params.stackRegion = null
+            if (target !== lens) params.shadow = false
             draw(target, params)
           }
         }

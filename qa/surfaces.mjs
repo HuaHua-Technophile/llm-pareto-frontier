@@ -29,7 +29,38 @@ try {
   const canvas = await page.evaluateHandle(() => window.__liquidGLRenderer__.canvas)
   assert((await page.locator('.hh-sheet:visible').count()) >= 3)
   const header = page.locator('header.lens')
-  await page.mouse.move(240, 160)
+  const strip = await page.evaluate(
+    () => window.__liquidGLRenderer__.lenses.find((l) => l.el.matches('.hh-header')).options,
+  )
+  for (const [key, value] of Object.entries({
+    refraction: 0.007,
+    aberration: 0,
+    bevelDepth: 0.084,
+    bevelWidth: 0.108,
+    frost: 4.2,
+    shadow: true,
+    specular: true,
+    reveal: 'none',
+    tilt: false,
+    tiltFactor: 5,
+    tiltEase: 400,
+    draggable: false,
+    interaction: 'none',
+    interactionStrength: 5,
+    interactionRadius: 2.4,
+    interactionViscosity: 0.5,
+    magnify: 1.3,
+    tint: [0, 0, 0, 0.02],
+    helper: false,
+  }))
+    assert.deepEqual(strip[key], value, key)
+  await page.mouse.move(120, 14, { steps: 4 })
+  assert.equal(await header.evaluate((el) => getComputedStyle(el).transform), 'none')
+  await page.mouse.move(240, 260)
+  await header.evaluate((el) => (el.style.height = '161px'))
+  await page.waitForFunction(
+    () => window.__liquidGLRenderer__.lenses.find((l) => l.el.matches('.hh-header')).options.tilt,
+  )
   await page.mouse.move(120, 14, { steps: 4 })
   await page.waitForFunction(() => {
     const bar = document.querySelector('header.lens')
@@ -43,11 +74,15 @@ try {
       !!bar.style.getPropertyValue('--lens-transform')
     )
   })
-  await page.mouse.move(240, 160)
+  await page.mouse.move(240, 280)
   await page.waitForFunction(
     () =>
       document.querySelectorAll('.hh-optics canvas').length === 1 &&
       Math.abs(document.querySelector('header.lens').getBoundingClientRect().top - 4) < 0.1,
+  )
+  await header.evaluate((el) => el.style.removeProperty('height'))
+  await page.waitForFunction(
+    () => !window.__liquidGLRenderer__.lenses.find((l) => l.el.matches('.hh-header')).options.tilt,
   )
   assert.equal(await header.count(), 1)
   console.log('Header tilt, foreground sync and return OK')
@@ -77,7 +112,13 @@ try {
       if (!boxes.length || boxes.length !== active.length) return Infinity
       for (const [i, box] of boxes.entries()) {
         const item = active[i]
-        if (item.options.shadow || item.options.tilt) return Infinity
+        const slim = box.width >= box.height * 4 && box.height <= 160
+        if (
+          item.options.shadow !== slim ||
+          item.options.tilt ||
+          item.options.refraction !== (slim ? 0.007 : 0.008)
+        )
+          return Infinity
         const rect = item.rectPx
         worst = Math.max(
           worst,
@@ -137,6 +178,36 @@ try {
     assert(await canvas.evaluate((el) => el === window.__liquidGLRenderer__.canvas && el.isConnected))
     console.log(panel, 'CSS glass, closed without rebuilding the header')
   }
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.waitForTimeout(450)
+  await page.locator('.overview-note').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await page.waitForFunction(() =>
+    window.__liquidGLRenderer__?.lenses.some(
+      (l) => l.el.dataset.material === 'summary' && l.el.offsetWidth,
+    ),
+  )
+  const summary = await page.evaluate(
+    () =>
+      window.__liquidGLRenderer__.lenses.find(
+        (l) => l.el.dataset.material === 'summary' && l.el.offsetWidth,
+      ).options,
+  )
+  for (const [key, value] of Object.entries({
+    refraction: 0.1,
+    bevelDepth: 0.037,
+    bevelWidth: 0.027,
+    frost: 1,
+    shadow: true,
+    tilt: false,
+    reveal: 'fade',
+    interaction: 'fluid',
+    interactionStrength: 2.98,
+    interactionRadius: 0.9,
+    interactionViscosity: 0.5,
+    magnify: 1.3,
+  }))
+    assert.deepEqual(summary[key], value, key)
+  console.log('Small summary fluid settings OK')
   await page.emulateMedia({ forcedColors: 'active' })
   await page.waitForFunction(() => !document.querySelector('main.reader[data-overlayscrollbars]'))
   assert.equal(await main.evaluate((el) => getComputedStyle(el).overflowY), 'auto')

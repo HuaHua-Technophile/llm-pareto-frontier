@@ -29,10 +29,12 @@
 html:not([data-optics='liquid']) .lens {
   background: var(--panel, var(--surface));
 }
-/* liquidGL multiplies tint, so white is a no-op. Mix the rendered pixels
-   with 32% white in light mode, preserving alpha and untouched chart data. */
-html[data-optics='liquid'] .hh-optics[data-tone='light'] canvas {
-  filter: invert(1) brightness(0.68) invert(1);
+/* A global canvas filter would also tint the 2% black strips. */
+html[data-optics='liquid'][data-glass-tone='light'] header.lens:not([data-strip]) {
+  background: rgb(255 255 255 / 32%);
+}
+.hh-sheet {
+  box-shadow: none !important;
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .hh-sky,
@@ -110,6 +112,18 @@ body {
 html[data-optics='liquid'] .sheet {
   background: color-mix(in srgb, var(--surface-base) 30%, transparent);
   border-color: color-mix(in srgb, var(--surface-base) 52%, transparent);
+}
+html[data-optics='liquid'][data-glass-tone='light'] .sheet:not([data-strip]) {
+  /* Existing 30% white card over the original 32% white glass. */
+  background: rgb(255 255 255 / 52.4%);
+}
+html[data-optics='liquid'] .sheet[data-strip] {
+  background: transparent;
+}
+html[data-optics='liquid'] .sheet:is([data-strip], [data-summary]) {
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 10%),
+    0 0 0 0.5px rgb(0 0 0 / 5%);
 }
 html:has(main.reader) {
   overflow: hidden;
