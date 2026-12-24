@@ -1,4 +1,4 @@
-// The preview and the background share one deterministic square composition.
+// The gallery and full-size scenes share deterministic drawing routines.
 const palettes = [
   // Tidal silk
   [
@@ -99,6 +99,37 @@ function sceneColors(theme: number | string) {
   }
 }
 
+// A fixed, seamless grain breaks up colour banding without reading back the scene.
+let grain: HTMLCanvasElement | undefined
+function finishPaper(ctx: CanvasRenderingContext2D) {
+  const { width, height } = ctx.canvas
+  if (width < 400) return
+  if (!grain) {
+    const tile = document.createElement('canvas')
+    tile.width = tile.height = 192
+    const brush = tile.getContext('2d')
+    if (!brush) return
+    const pixels = brush.createImageData(tile.width, tile.height)
+    let seed = 7429
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+      const value = seed >>> 24
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value
+      pixels.data[i + 3] = 255
+    }
+    brush.putImageData(pixels, 0, 0)
+    grain = tile
+  }
+  const pattern = ctx.createPattern(grain, 'repeat')
+  if (!pattern) return
+  ctx.save()
+  ctx.resetTransform()
+  ctx.globalAlpha = 0.033
+  ctx.fillStyle = pattern
+  ctx.fillRect(0, 0, width, height)
+  ctx.restore()
+}
+
 export function drawArtwork(
   canvas: HTMLCanvasElement,
   index: number,
@@ -118,6 +149,7 @@ export function drawArtwork(
   if (style >= palettes.length) {
     paintScene(ctx, style, dark, w, h, pigment)
     ctx.restore()
+    finishPaper(ctx)
     return
   }
   const [paper, sky, ink, shadow, gold, light] = palettes[style][dark ? 1 : 0].map(pigment)
@@ -147,36 +179,62 @@ export function drawArtwork(
     glow(ctx, i % 2 ? 810 : 190, (i + 0.7) * step, 470, gold, dark ? 0.19 : 0.42)
   }
 
+  // Keep the fine detail anchored to the same points in previews and full scenes.
+  let state = 71803 + style
+  const sample = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0
+    return state / 4294967296
+  }
+  const gilt = pigment(dark ? '#ffdcac' : '#c27a48')
+  const deep = pigment(dark ? '#060c24' : '#466388')
   if (style === 0) {
     // Twisting ribbons with a pinched waist and fine engraved contours.
     for (let i = -1; i <= bands; i++) {
       ctx.save()
-      ctx.translate(i % 2 ? w : 0, (i + 0.48) * step)
-      ctx.scale(i % 2 ? -1 : 1, step / 520)
+      ctx.translate(i % 2 ? w : 0, (i + 0.42 + 0.13 * Math.sin(i * 2)) * step)
+      ctx.scale(i % 2 ? -1 : 1, step / (400 + 85 * Math.cos(i * 2)))
+      const lift = 190 * Math.sin(i * 2.4 + 0.45)
+      const fall = 145 * Math.cos(i * 2.4)
       const ribbon = ctx.createLinearGradient(0, 130, w, -180)
       ribbon.addColorStop(0, shadow)
       ribbon.addColorStop(0.36, ink)
+      ribbon.addColorStop(0.51, sky)
       ribbon.addColorStop(0.63, light)
+      ribbon.addColorStop(0.71, gold)
       ribbon.addColorStop(0.87, ink)
       ribbon.addColorStop(1, shadow)
       ctx.beginPath()
       ctx.moveTo(-50, 100)
-      ctx.bezierCurveTo(340, -440, 610, 370, 1050, -230)
+      ctx.bezierCurveTo(340, -440 + lift, 610, 370 + fall, 1050, -230)
       ctx.lineTo(1050, 55)
-      ctx.bezierCurveTo(580, 450, 370, -530, -50, 380)
+      ctx.bezierCurveTo(580, 450 + fall, 370, -530 + lift, -50, 380)
       ctx.closePath()
       ctx.globalAlpha = dark ? 0.37 : 0.58
       ctx.fillStyle = ribbon
       ctx.fill()
-      for (let j = 0; j <= 28; j++) {
-        const t = j / 28
+      for (let j = -6; j <= 64; j++) {
+        const t = j / 60 + 0.023 * Math.sin(j * 0.42)
         ctx.beginPath()
         ctx.moveTo(-50, 100 + 280 * t)
-        ctx.bezierCurveTo(340 + 30 * t, -440 - 90 * t, 610 - 30 * t, 370 + 80 * t, 1050, -230 + 285 * t)
-        ctx.strokeStyle = j % 7 ? light : j % 14 ? gold : light
-        ctx.globalAlpha = (j % 7 ? 0.25 : 0.75) * (dark ? 0.56 : 1)
-        ctx.lineWidth = j % 7 ? 0.9 : 2.8
+        ctx.bezierCurveTo(
+          340 + 30 * t,
+          -440 + lift - 90 * t,
+          610 - 30 * t,
+          370 + fall + 80 * t,
+          1050,
+          -230 + 285 * t,
+        )
+        ctx.strokeStyle = j % 15 === 0 ? gilt : j % 5 ? light : deep
+        ctx.globalAlpha = j % 15 ? 0.11 + sample() * 0.29 : 0.68
+        ctx.lineWidth = j % 15 ? 0.6 + sample() : 2
         ctx.stroke()
+        if (j % 15 === 0) {
+          ctx.setLineDash([1, 9, 2, 5])
+          ctx.lineWidth = 5
+          ctx.strokeStyle = light
+          ctx.stroke()
+          ctx.setLineDash([])
+        }
       }
       ctx.restore()
     }
@@ -184,12 +242,12 @@ export function drawArtwork(
     // Offset, translucent fans. Petals catch light along one folded edge.
     for (let i = 0; i < bands; i++) {
       ctx.save()
-      ctx.translate(i % 2 ? 1030 : -30, (i + 0.52) * step)
-      ctx.scale(i % 2 ? -1 : 1, step / 600)
+      ctx.translate(i % 2 ? 846 : 85, (i + 0.53) * step)
+      ctx.scale(i % 2 ? -1 : 1, step / 457)
       for (let j = 0; j < 7; j++) {
         ctx.save()
-        ctx.rotate((j - 3) * 0.245 + 0.09 * Math.sin(i * 2))
-        const reach = 685 + 155 * Math.cos(j * 1.3 + i)
+        ctx.rotate((j - 3) * 0.32 + 0.22 * Math.sin(i * 2))
+        const reach = 515 + 170 * Math.cos(j * 1.3 + i)
         const petal = ctx.createLinearGradient(0, -155, 60, 112)
         petal.addColorStop(0, light)
         petal.addColorStop(0.31, j % 2 ? ink : shadow)
@@ -199,34 +257,91 @@ export function drawArtwork(
         ctx.moveTo(0, 0)
         ctx.bezierCurveTo(reach * 0.26, -90, reach * 0.77, -264, reach, -61)
         ctx.bezierCurveTo(reach * 0.88, 166, reach * 0.43, 134, 0, 0)
-        ctx.globalAlpha = dark ? 0.33 : 0.54
+        ctx.globalAlpha = dark ? 0.58 : 0.72
         ctx.fillStyle = petal
         ctx.fill()
         ctx.strokeStyle = light
-        ctx.lineWidth = 1.5
+        ctx.lineWidth = 2
         ctx.stroke()
+        ctx.clip()
+        const vein = ctx.createLinearGradient(0, 0, reach, 0)
+        vein.addColorStop(0, gilt)
+        vein.addColorStop(0.48, light + '38')
+        vein.addColorStop(0.91, light)
+        vein.addColorStop(1, gold)
+        ctx.strokeStyle = vein
+        ctx.beginPath()
+        for (let n = -11; n <= 11; n++) {
+          ctx.moveTo(0, 0)
+          ctx.bezierCurveTo(reach * 0.3, n * 6, reach * 0.62, n * 22, reach, -61 + n * 3)
+        }
+        ctx.lineWidth = 0.95
+        ctx.stroke()
+        ctx.beginPath()
+        ctx.moveTo(0, 0)
+        ctx.bezierCurveTo(reach * 0.32, -12, reach * 0.69, 52, reach, -61)
+        ctx.quadraticCurveTo(reach * 0.74, 104, 0, 0)
+        ctx.fillStyle = vein
+        ctx.globalAlpha = 0.52
+        ctx.fill()
         ctx.restore()
+      }
+      glow(ctx, 0, 0, 177, gold, 0.56)
+      for (let n = 0; n < 44; n++) {
+        const a = (sample() - 0.5) * 3.8
+        const r = 36 + sample() * 117
+        const x = r * Math.cos(a),
+          y = r * Math.sin(a)
+        ctx.beginPath()
+        ctx.moveTo(0, 0)
+        ctx.quadraticCurveTo(x * 0.6, y * 0.35, x, y)
+        ctx.strokeStyle = gilt
+        ctx.globalAlpha = 0.48
+        ctx.stroke()
+        ctx.beginPath()
+        ctx.ellipse(x, y, 6, 3, a, 0, tau)
+        ctx.fillStyle = n % 2 ? light : gilt
+        ctx.globalAlpha = 0.82
+        ctx.fill()
       }
       ctx.restore()
     }
   } else if (style === 2) {
-    // A sequence of valleys, separated by atmospheric haze.
-    for (let i = 0; i < bands; i++) {
-      const y = step * (i + 0.38)
-      const sunX = i % 2 ? 730 : 270
-      const radius = Math.min(88, step * 0.13)
-      glow(ctx, sunX, y, radius * 2.7, gold, 0.48)
+    const sunX = 276,
+      sunY = step * 0.48,
+      radius = Math.min(88, step * 0.19)
+    glow(ctx, sunX, sunY, radius * 3.8, gold, 0.67)
+    ctx.beginPath()
+    ctx.arc(sunX, sunY, radius, 0, tau)
+    const disc = ctx.createLinearGradient(0, sunY - radius, 0, sunY + radius)
+    disc.addColorStop(0, light)
+    disc.addColorStop(1, gilt)
+    ctx.fillStyle = disc
+    ctx.globalAlpha = 0.91
+    ctx.fill()
+    for (let k = 0; k < 11; k++) {
+      const x = 460 + k * 26,
+        y = sunY - 70 + Math.abs(k - 6) * 11 + sample() * 33
+      const wing = 6 + sample() * 11
       ctx.beginPath()
-      ctx.arc(sunX, y, radius, 0, tau)
-      ctx.fillStyle = dark ? gold : light
-      ctx.globalAlpha = dark ? 0.54 : 0.88
-      ctx.fill()
+      ctx.moveTo(x - wing, y - wing * 0.42)
+      ctx.quadraticCurveTo(x - 3, y - wing * 0.56, x, y)
+      ctx.quadraticCurveTo(x + 4, y - wing * 0.75, x + wing, y - wing * 0.6)
+      ctx.strokeStyle = deep
+      ctx.lineWidth = 2.4
+      ctx.globalAlpha = 0.68
+      ctx.stroke()
+    }
+    for (let i = 0; i < bands; i++) {
+      const y = step * (i + 0.59)
       for (let j = 0; j < 4; j++) {
-        const mid = y + step * (0.038 + 0.112 * j)
-        const fog = ctx.createLinearGradient(0, mid - step * 0.13, 0, mid + step * 0.3)
-        fog.addColorStop(0, j % 2 ? ink : shadow)
-        fog.addColorStop(0.57, sky)
-        fog.addColorStop(1, paper + '00')
+        const mid = y + step * (0.07 + 0.212 * j)
+        const fog = ctx.createLinearGradient(0, mid - step * 0.21, 0, mid + step * 0.61)
+        fog.addColorStop(0, j % 2 ? deep : shadow)
+        fog.addColorStop(0.25, j % 2 ? shadow : ink)
+        fog.addColorStop(0.72, sky)
+        fog.addColorStop(1, paper)
+        const trees = new Path2D()
         ctx.beginPath()
         for (let x = 0; x <= w; x += 2) {
           const p = x * 0.006 + i * 2.1 + j * 1.76
@@ -236,23 +351,55 @@ export function drawArtwork(
             0.13 * Math.cos(p * 8.6) +
             0.044 * Math.sin(p * 23) +
             0.014 * Math.cos(p * 61)
-          ctx.lineTo(x, mid + step * 0.089 * ridge)
+          const top = mid + step * (0.14 + 0.041 * j) * ridge
+          ctx.lineTo(x, top)
+          if (j >= 1 && sample() < 0.36 + ridge * 0.14) {
+            const s = (3 + 2 * j) * (0.53 + sample() * 2.4)
+            trees.moveTo(x - s * 0.19, top + 4)
+            trees.lineTo(x, top - s)
+            trees.lineTo(x + s * 0.19, top + 4)
+          }
         }
-        ctx.lineTo(w, mid + step * 0.31)
-        ctx.lineTo(0, mid + step * 0.31)
+        ctx.lineTo(w, h)
+        ctx.lineTo(0, h)
         ctx.closePath()
-        ctx.globalAlpha = 0.45 + j * 0.1
+        ctx.globalAlpha = 0.56 + j * 0.12
         ctx.fillStyle = fog
         ctx.fill()
+        ctx.fill(trees)
+        ctx.save()
+        ctx.translate(sample() * w, mid + 0.13 * step)
+        ctx.scale(1, 0.11)
+        glow(ctx, 0, 0, 400, light, dark ? 0.19 : 0.53)
+        ctx.restore()
       }
     }
   } else {
-    // Wide orbital arcs around alternating off-centre vanishing points.
-    for (let i = 0; i < bands; i++) {
+    // Scatter stars behind the tilted ring system.
+    for (let i = 0; i < 520; i++) {
+      const x = sample() * w,
+        y = sample() * h,
+        r = 0.6 + sample() * 1.7
+      ctx.globalAlpha = sample() * 0.7 + 0.21
+      ctx.fillStyle = i % 6 ? light : gilt
+      ctx.beginPath()
+      ctx.arc(x, y, r, 0, tau)
+      ctx.fill()
+      if (i % 22 === 0) {
+        ctx.fillRect(x - 6, y - 0.5, 12, 1)
+        ctx.fillRect(x - 0.5, y - 9, 1, 18)
+        glow(ctx, x, y, 23, light, 0.48)
+      }
+    }
+    for (let i = 0; i < bands - 1; i++) {
       ctx.save()
-      ctx.translate(i % 2 ? 815 : 185, (i + 0.56) * step)
-      ctx.rotate((i % 2 ? 1 : -1) * 0.39)
-      ctx.scale(1, Math.min(0.85, step / 1050))
+      ctx.translate(i % 2 ? 833 : 275, ((i + 0.43) * h) / (bands - 1))
+      ctx.rotate(i % 2 ? 0.53 : -0.39)
+      const tilt = Math.min(0.63, step / 1150)
+      const radius = i % 2 ? 86 : 162
+      glow(ctx, 0, 0, radius * 1.8, gold, 0.54)
+      ctx.save()
+      ctx.scale(1, tilt)
       for (let j = 0; j < 4; j++) {
         const r = 235 + 158 * j
         const sheen = ctx.createLinearGradient(-r, 0, r, 0)
@@ -268,18 +415,52 @@ export function drawArtwork(
         ctx.globalAlpha = dark ? 0.29 : 0.52
         ctx.fillStyle = sheen
         ctx.fill('evenodd')
-        for (const offset of [0, 9, 16]) {
+        for (const offset of [-59, -46, -23, 0, 9, 16, 38]) {
           ctx.beginPath()
           ctx.arc(0, 0, r + offset, 0, tau)
-          ctx.lineWidth = offset ? 1 : 3
-          ctx.strokeStyle = offset ? light : sheen
+          ctx.lineWidth = offset ? 1.9 : 4
+          ctx.strokeStyle = offset === 9 ? gilt : offset ? light : sheen
+          ctx.globalAlpha = offset === 9 ? 0.83 : 0.5
           ctx.stroke()
         }
+      }
+      ctx.restore()
+      const globe = ctx.createRadialGradient(-radius * 0.42, -radius * 0.76, 0, 0, 0, radius)
+      globe.addColorStop(0, light)
+      globe.addColorStop(0.26, gold)
+      globe.addColorStop(0.58, shadow)
+      globe.addColorStop(0.94, deep)
+      globe.addColorStop(1, ink)
+      ctx.fillStyle = globe
+      ctx.globalAlpha = 0.95
+      ctx.beginPath()
+      ctx.arc(0, 0, radius, 0, tau)
+      ctx.fill()
+      ctx.strokeStyle = light
+      ctx.stroke()
+      ctx.clip()
+      for (let k = 0; k < 40; k++) {
+        ctx.beginPath()
+        ctx.ellipse(0, radius * (sample() * 2 - 1.33), radius * 1.24, radius * 0.32, 0, 0, Math.PI)
+        ctx.globalAlpha = sample() * 0.18
+        ctx.lineWidth = sample() * 7
+        ctx.strokeStyle = k % 2 ? gold : ink
+        ctx.stroke()
+      }
+      ctx.scale(1, tilt)
+      for (let k = 0; k < 6; k++) {
+        ctx.beginPath()
+        ctx.arc(0, 0, 178 + k * 17, 0, Math.PI)
+        ctx.globalAlpha = k === 4 ? 0.8 : 0.36
+        ctx.strokeStyle = k === 4 ? gilt : light
+        ctx.lineWidth = k < 3 ? 16 : 3
+        ctx.stroke()
       }
       ctx.restore()
     }
   }
   ctx.restore()
+  finishPaper(ctx)
 }
 
 // Work in equal units on both axes. The horizon fits within the first screen;
@@ -448,8 +629,25 @@ function paintScene(
           c.lineTo(side * (start + 73), -15)
           fill(snow, side > 0 ? 0.68 : 0.27)
         }
+        // Broken snow cornices and shadowed scree follow the slope.
+        for (let k = 0; k < 48; k++) {
+          const u = between(-176, 176),
+            v = Math.abs(u) * 0.87 + between(1, 95)
+          const run = between(7, 44) * Math.sign(u)
+          c.beginPath()
+          c.moveTo(u, v)
+          c.lineTo(u + run * 0.27, v + 15)
+          c.lineTo(u + run, v + between(27, 78))
+          c.lineTo(u + run * 0.18, v + 19)
+          fill(k % 3 ? snow : tone('#355369', '#020c20'), between(0.22, 0.66))
+        }
         c.restore()
       }
+      c.save()
+      c.translate(230 + 217 * z, ridge - 40)
+      c.scale(1, 0.14)
+      mist(0, 0, 675, snow, 0.42)
+      c.restore()
     }
     const rows = max(2, Math.ceil((h - skyLine) / 190))
     for (let k = 0; k < rows; k++) {
@@ -464,19 +662,45 @@ function paintScene(
       for (let x = 0; x < w; x += between(8, 23)) {
         const size = between(15, 60) * (1 + (0.65 * k) / rows),
           base = edge(x) + 10
-        for (let j = 0; j < 3; j++) {
-          const span = size * (0.095 + 0.039 * j)
-          c.beginPath()
-          c.moveTo(x, base - size * (1 - j * 0.23))
-          c.lineTo(x - span, base - size * (0.48 - j * 0.25))
-          c.lineTo(x + span, base - size * (0.48 - j * 0.25))
-          fill(pine, 0.88)
+        c.beginPath()
+        c.moveTo(x, base - size)
+        for (const side of [-1, 1]) {
+          c.moveTo(x, base - size)
+          for (let j = 1; j <= 9; j++) {
+            const spread = size * side * between(0.012, 0.024) * j
+            const bough = base - size * (0.84 - j * 0.094)
+            c.lineTo(x + spread, bough)
+            c.lineTo(x + spread * 0.37, bough - size * 0.046)
+          }
+          c.lineTo(x, base)
+          c.closePath()
+        }
+        fill(pine, 0.97)
+        if (size > 37) {
+          for (let j = 2; j <= 8; j += 2)
+            line(x, base - size * (0.93 - j * 0.094), size * j * 0.018, size * 0.083, snow, 0.49, 1.3)
         }
       }
+    }
+    for (let i = 0; i < area * 380; i++) {
+      const r = between(0.5, 2.5)
+      ellipse(rand() * w, rand() * h, r, r, snow, between(0.22, 0.86))
     }
   } else if (style === 17) {
     // Translucent jellyfish. Draw the filaments behind the fluted bell.
     wash(tone('#a0e8f0', '#104252'), tone('#98c2e2', '#0c1e40'), tone('#ddcff0', '#20123c'))
+    const caustic = tone('#fafffe', '#93ffe6')
+    const rays = gradient(0, h * 0.75, caustic, caustic + '00')
+    for (let j = 0; j < 17; j++) {
+      const x = (j * 79) % w,
+        drift = (x - 720) * 0.63
+      c.beginPath()
+      c.moveTo(x, 0)
+      c.lineTo(x + 6 + 45 * cos(j * 4) ** 2, 0)
+      c.lineTo(x + drift + 132, h * 0.75)
+      c.lineTo(x + drift, h * 0.75)
+      fill(rays, 0.07)
+    }
     for (let i = 0; i < 190 * area; i++) {
       const r = between(0.7, 4),
         x = rand() * w,
@@ -501,14 +725,40 @@ function paintScene(
             j * 13 * (1 - t * 0.58) + sin(t * 10 + j * 0.37) * 26 * t + sin(t * 26 + j) * 6,
             t * length,
           )
-        stroke(gradient(0, length, neon, neon + '00'), 0.72, j % 3 ? 2 : 7)
+        const thread = dark ? neon : j % 3 ? pigment('#6267ae') : pigment('#885f9c')
+        stroke(gradient(0, length, thread, thread + '00'), dark ? 0.72 : 0.57, j % 3 ? 2 : 7)
       }
+      for (let j = -2; j <= 2; j++) {
+        c.beginPath()
+        const length = 146 + 65 * cos(j * 4)
+        for (let k = 0; k <= 95; k++) {
+          const t = k / 95
+          const x = 26 * j + 12 * sin(11 * t + j) + 9 * cos(k * 1.1)
+          c.moveTo(x, length * t)
+          c.quadraticCurveTo(x - 8, length * t + 4, x + 16 * (1 - t), length * t + 12)
+        }
+        stroke(neon, 0.29, 1.2)
+      }
+      ellipse(0, 0, 134, 21, neon, 0.32)
       c.beginPath()
       c.moveTo(-138, 0)
       c.bezierCurveTo(-145, -193, 145, -193, 138, 0)
       for (let j = 0; j < 12; j++) c.quadraticCurveTo(126 - j * 23, 30, 115 - j * 23, 0)
       fill(gradient(-148, 18, tone('#ffffff', '#e6e6e6'), neon, tone('#8d7acc', '#40348c')), 0.65)
       stroke(tone('#f1ffff', '#d7e6e6'), 0.84, 3)
+      c.save()
+      c.clip()
+      mist(-47, -88, 113, caustic, 0.52)
+      for (let k = 0; k < 100; k++) {
+        const r = 0.8 + 2.2 * sin(k) ** 4
+        ellipse(129 * sin(k * 71), -66 + 69 * cos(k * 8.87), r, r, caustic, 0.61)
+      }
+      for (let k = 0; k < 4; k++) {
+        c.beginPath()
+        c.ellipse(0, -k * 5, 146, 55 + k * 4, 0, PI, tau)
+        stroke(neon, 0.51, 1.4)
+      }
+      c.restore()
       for (let j = -5; j <= 5; j++) {
         c.beginPath()
         c.moveTo(0, -142)
@@ -522,29 +772,74 @@ function paintScene(
     // Overlapping seigaiha fans with a gilt rim and a woven underprint.
     wash(tone('#def1f2', '#14213c'), tone('#b5c3d9', '#193e5b'), tone('#fff1ce', '#0d1d29'))
     const radius = 128
+    // Stamp the two fan colours at output resolution instead of tessellating
+    // hundreds of identical dashed arcs on the long mobile canvas.
+    const edge = 2 * Math.ceil(((radius + 2) * c.canvas.width) / w)
+    const fans = [tone('#91c5bd', '#234c5f'), tone('#a1b5d5', '#1e314b')].map((body) => {
+      const fan = document.createElement('canvas')
+      fan.width = edge
+      fan.height = edge / 2
+      const pen = fan.getContext('2d')
+      if (!pen) return null
+      const x = radius + 2,
+        y = x
+      pen.scale(edge / (2 * x), edge / (2 * x))
+      const trace = (color: Color, opacity: number, width: number) => {
+        pen.globalAlpha = opacity
+        pen.strokeStyle = color
+        pen.lineWidth = width
+        pen.stroke()
+      }
+      pen.beginPath()
+      pen.arc(x, y, radius, PI, tau)
+      pen.fillStyle = gradient(y - radius, y, body, tone('#edf5f0', '#0b1729'))
+      pen.globalAlpha = 0.9
+      pen.fill()
+      const rim = pen.createLinearGradient(x - radius, y, x + radius, y)
+      rim.addColorStop(0, tone('#b48445', '#956b44'))
+      rim.addColorStop(0.36, tone('#fff9c7', '#ffe6a7'))
+      rim.addColorStop(0.63, tone('#cb8e56', '#b6734d'))
+      rim.addColorStop(1, tone('#fff0bc', '#ffdba8'))
+      pen.beginPath()
+      for (let k = 1; k < 47; k++) {
+        const a = PI * (1 + k / 47)
+        pen.moveTo(x + 24 * cos(a), y + 24 * sin(a))
+        pen.lineTo(x + 121 * cos(a), y + 121 * sin(a))
+      }
+      trace(rim, 0.28, 1.1)
+      for (let band = 0; band < 8; band++) {
+        pen.beginPath()
+        pen.arc(x, y, radius - 3 - band * 15, PI, tau)
+        trace(tone('#376782', '#091a32'), 0.44, band ? 6 : 8)
+        trace(
+          band % 4 === 0 ? rim : tone('#ffffff', '#a7cbd5'),
+          band % 4 === 0 ? 0.96 : 0.63,
+          band === 0 ? 4 : 2.5,
+        )
+      }
+      pen.setLineDash([2, 5])
+      pen.beginPath()
+      pen.arc(x, y, 117, PI, tau)
+      pen.moveTo(x - 57, y)
+      pen.arc(x, y, 57, PI, tau)
+      trace(rim, 0.93, 3)
+      return fan
+    })
+    c.globalAlpha = 1
     for (let row = -1; row < h / 64 + 3; row++) {
       for (let j = -1; j < 5; j++) {
         const x = (2 * j + (row & 1)) * radius,
           y = row * 64
-        const body = rand() < 0.2 ? tone('#91c5bd', '#234c5f') : tone('#a1b5d5', '#1e314b')
-        c.beginPath()
-        c.arc(x, y, radius, PI, tau)
-        fill(gradient(y - radius, y, body, tone('#edf5f0', '#0b1729')), 0.9)
-        for (let band = 0; band < 8; band++) {
-          c.beginPath()
-          c.arc(x, y, radius - 3 - band * 15, PI, tau)
-          stroke(
-            band === 0 ? tone('#ffd48d', '#e6ba73') : tone('#ffffff', '#a7cbd5'),
-            band === 0 ? 0.85 : 0.46,
-            band === 0 ? 4 : 2.5,
-          )
-        }
+        const fan = fans[rand() < 0.2 ? 0 : 1]
+        if (fan) c.drawImage(fan, x - radius - 2, y - radius - 2, 2 * (radius + 2), radius + 2)
       }
     }
     for (let i = 0; i < area * 460; i++)
       line(rand() * w, rand() * h, between(2, 14), 0, tone('#ffedc6', '#e6d4ad'), 0.48, 1.2)
   } else if (style === 19) {
     wash(tone('#abd0ef', '#1d1e3d'), tone('#ffe0da', '#4f3b52'), tone('#fbeac5', '#163043'))
+    const honey = tone('#fff8ca', '#ffd493')
+    mist(128, h * 0.68, 442, honey, 0.51)
     if (dark) stars(h)
     for (let i = 0; i < 4 * area; i++) {
       const x = rand() * w,
@@ -572,6 +867,12 @@ function paintScene(
       c.lineTo(w, h + 90)
       c.lineTo(0, h + 90)
       fill(tone('#699f92', '#102034'), 0.22 + i * 0.12)
+      for (let j = 0; j < 65; j++) {
+        const x = 500 + 485 * sin(j * 7.5 + i)
+        const y =
+          ridge + (h - ridge) * i * 0.23 + unit * (56 * sin(x * 0.006 + i) + 24 * cos(x * 0.015 + i * 2))
+        line(x, y + 5 + 17 * sin(j * 23) ** 2, 4, 0, honey, 0.68, 2)
+      }
     }
     for (let i = 0; i < max(3, Math.ceil(h / 335)); i++) {
       const x = [640, 204, 882, 392][i % 4] + between(-54, 54),
@@ -587,6 +888,12 @@ function paintScene(
       c.fillRect(-15, 143, 30, 22)
       c.fillStyle = tone('#ffd7a7', '#e6bd8d')
       c.fillRect(-17, 143, 34, 4)
+      for (let j = -2; j <= 2; j++) {
+        line(j * 10, 103, -j * 3, 40, honey, 0.88, 1.1)
+        line(j * 5, 148, 0, 16, honey, 0.52, 1.3)
+      }
+      mist(0, 118, 64, honey, 0.87)
+      ellipse(0, 119, 4, 12, honey, 0.94)
       for (let j = 6; j > 0; j--) {
         const r = j * 17
         c.beginPath()
@@ -612,183 +919,418 @@ function paintScene(
               ),
           dark ? 0.71 : 0.99,
         )
+        stroke(honey, 0.75, 1.3)
+        if (j === 6) {
+          c.save()
+          c.clip()
+        }
       }
+      const shade = c.createRadialGradient(-43, -62, 5, 0, -27, 131)
+      shade.addColorStop(0, honey)
+      shade.addColorStop(0.52, honey + '00')
+      shade.addColorStop(0.88, tone('#62223d', '#2f1936'))
+      shade.addColorStop(1, honey)
+      c.globalAlpha = 0.52
+      c.fillStyle = shade
+      c.fillRect(-130, -120, 260, 240)
+      for (const y of [-65, -60, 16, 47, 52, 99]) {
+        c.beginPath()
+        c.moveTo(-123, y)
+        c.quadraticCurveTo(0, y + 38, 123, y)
+        stroke(honey, 0.86, 2)
+      }
+      for (let k = -5; k <= 5; k++) {
+        const x = k * 17,
+          y = 40 - x * x * 0.0012
+        c.beginPath()
+        c.moveTo(x, y - 12)
+        c.lineTo(x + 7, y)
+        c.lineTo(x, y + 12)
+        c.lineTo(x - 7, y)
+        c.closePath()
+        fill(k % 2 ? honey : tone('#a73255', '#944271'), 0.92)
+      }
+      c.restore()
       c.restore()
     }
   } else if (style === 4) {
-    wash(tone('#aec5e1', '#0f193d'), tone('#c5ebe8', '#0e3a4d'), tone('#f0ecfb', '#1d224c'))
-    stars(horizon)
+    const shore = min(h * 0.45, horizon * 1.8)
+    const coast = tone('#476384', '#071525')
+    const frost = tone('#f0ffff', '#9adeeb')
+    wash(tone('#7997d8', '#0c1238'), tone('#c3faee', '#125665'), tone('#8da5ca', '#171837'))
+    mist(600, shore, 480, tone('#fffdf0', '#377d9f'), 0.64)
+    stars(shore)
+    // Each curtain has a luminous hem, a veil and its own fragmented reflection.
     for (let i = 0; i < 3; i++) {
-      const hue = [tone('#84ffcb', '#6ae6b1'), tone('#bcb6ff', '#a29de6'), tone('#5ee9f9', '#44cfdf')][i]
-      const depth = min(450, horizon * 0.84)
+      const hue = [tone('#89ffce', '#56ffd0'), tone('#e5c2ff', '#b992ff'), tone('#5ee9f9', '#4ce8fe')][i]
       const phase = i * 2.1
       const edge = (x: number) =>
-        horizon * (0.42 + i * 0.14) +
-        depth * (0.18 * sin(x * 0.006 + phase) + 0.07 * cos(x * 0.011 - phase))
-      c.beginPath()
-      for (let x = 0; x <= w; x += 4) c.lineTo(x, edge(x))
-      for (let x = w; x >= 0; x -= 4) c.lineTo(x + depth * 0.15, edge(x) - depth * 0.65)
-      fill(gradient(horizon * 0.03, horizon * 0.82, hue + '00', hue + '22', hue + '99'), 0.66)
-      for (let x = 0; x <= w; x += 3) {
-        const y = edge(x),
-          dy = depth * between(0.29, 0.81)
-        line(x, y, dy * 0.18, -dy, gradient(y - dy, y, hue + '00', hue), between(0.05, 0.32), 2.6)
+        shore *
+        (0.41 +
+          i * 0.115 +
+          0.17 * sin(x * 0.006 + phase) +
+          0.063 * cos(x * 0.014 - phase) +
+          0.016 * sin(x * 0.038 + i))
+      const depth = min(500, shore)
+      for (const reflected of [false, true]) {
+        const base = (x: number) => (reflected ? shore * 2 - edge(x) : edge(x))
+        for (let j = 1; j <= 13; j++) {
+          const lift = depth * (j / 13) ** 1.65 * (reflected ? 1.4 : -0.67)
+          c.beginPath()
+          for (let x = -110; x <= w + 50; x += 5) c.lineTo(x, base(x))
+          for (let x = w + 50; x >= -110; x -= 5) {
+            c.lineTo(x - lift * 0.21, base(x) + lift * (1 + 0.18 * sin(x * 0.012 + i)))
+          }
+          fill(hue, reflected ? 0.018 : 0.049)
+        }
+      }
+      for (let x = -110; x <= w; x += between(1, 5)) {
+        const y = edge(x)
+        const dy = depth * (0.36 + 0.15 * sin(x * 0.029 + i) + rand() * 0.24)
+        const strength = 0.09 + 0.06 * sin(x * 0.017 + phase) + 0.11 * rand()
+        line(x, y, dy * 0.21, -dy, hue, strength, between(0.6, 3))
+        line(x, y, 3, -15, frost, strength * 0.76, 2)
       }
     }
-    const coast = tone('#7392b9', '#081628')
-    for (let i = 0; i < 3; i++) {
-      c.beginPath()
-      for (let x = 0; x <= w; x += 5) {
+    water(shore, 480, tone('#92d0dc', '#105e68'), frost)
+    for (let i = 0; i < 4; i++) {
+      const ridge = (x: number) => {
         const p = x * 0.018 + i * 2
-        const rise =
-          Math.abs(x / w - 0.54) * 0.48 + 0.045 * sin(p) + 0.02 * cos(p * 2.1) + 0.014 * rand()
-        c.lineTo(x, horizon * (0.88 + i * 0.06 - rise))
+        const rise = Math.abs(x / w - 0.54) * 0.62 + 0.06 * sin(p) + 0.023 * cos(p * 2.1)
+        return min(shore, shore * (0.88 + i * 0.098 - rise - 0.013 * sin(p * 7)))
       }
-      c.lineTo(w, horizon)
-      c.lineTo(0, horizon)
-      fill(coast, 0.4 + i * 0.17)
+      c.beginPath()
+      for (let x = 0; x <= w; x += 4) c.lineTo(x, ridge(x))
+      for (let x = w; x >= 0; x -= 4) c.lineTo(x, shore * 2 - ridge(x) + 3 * sin(x * 0.39))
+      fill(gradient(shore * 0.6, shore * 1.5, coast, coast, coast + '00'), 0.43 + i * 0.17)
+      for (let x = 0; x < w; x += between(3, 8)) {
+        const y = ridge(x)
+        if (y > shore - 1) continue
+        if (i < 2) {
+          line(x, y, 16, max(0, ridge(x + 16) - y) + rand() * 9, frost, rand() * 0.32, 2)
+        } else {
+          const size = between(4, 24) * unit
+          c.beginPath()
+          c.moveTo(x - size * 0.21, y + 3)
+          c.lineTo(x, y - size)
+          c.lineTo(x + size * 0.21, y + 3)
+          fill(coast, 0.85)
+        }
+      }
     }
-    water(horizon, 480, tone('#92d0dc', '#105e68'), tone('#bdffff', '#a4e6e6'))
-    for (let i = 0; i < 14 * area; i++) {
-      const x = rand() * w,
-        y = between(horizon, h)
-      ellipse(x, y, between(40, 180), between(2, 14), coast, 0.42)
+    for (let i = 0; i < 680 * area; i++) {
+      const t = rand(),
+        x = rand() * w,
+        y = shore + t * (h - shore)
+      const len = between(4, 37) * (0.6 + 2.3 * t)
+      ellipse(x, y, len, between(0.4, 1.7) * (1 + t), i % 3 ? coast : frost, between(0.05, 0.28))
     }
   } else if (style === 5) {
-    const pink = tone('#ffb5b8', '#7a365a'),
-      warm = tone('#ffda96', '#cf684a')
-    wash(tone('#d9d3f7', '#2d2245'), pink, tone('#9ddde8', '#224967'), tone('#c9eff2', '#162f4b'))
-    mist(710, horizon, 530, warm, 0.8)
-    moon(710, horizon * 0.76, min(102, horizon * 0.28), tone('#ffd59d', '#e6bb83'))
-    for (let i = 0; i < 24; i++) {
-      const x = rand() * w,
-        y = horizon * rand()
+    const pink = tone('#ffa698', '#a54258')
+    const warm = tone('#ffcf83', '#ff804a')
+    const light = tone('#fffde1', '#ffdcac')
+    const rock = tone('#716186', '#221d42')
+    const bay = min(h * 0.41, horizon * 1.46)
+    const sun = 688
+    wash(tone('#a7aadf', '#231d43'), pink, tone('#93d9e5', '#224967'))
+    c.fillStyle = gradient(0, bay, tone('#9da6dc', '#251e49'), pink, warm)
+    c.fillRect(0, 0, w, bay)
+    mist(sun, bay * 0.74, 425, warm, 0.86)
+    moon(sun, bay * 0.72, min(84, bay * 0.23), light)
+    // Wind-sheared cirrus with gold undersides.
+    for (let i = 0; i < 16; i++) {
+      const cx = between(-30, w + 30),
+        cy = bay * between(0.03, 0.91)
+      const span = between(58, 226)
+      for (let j = 0; j < 17; j++) {
+        const dx = (rand() + rand() - 1) * span
+        const y = cy - dx * 0.073 - rand() ** 2 * 0.09 * span
+        ellipse(
+          cx + dx,
+          y,
+          span * between(0.1, 0.54),
+          between(0.5, 5),
+          j % 3 ? pink : rock,
+          0.12,
+          -0.073,
+        )
+        if (j % 3 === 0) ellipse(cx + dx, y + 4, span * 0.29, 0.95, light, 0.46, -0.073)
+      }
+    }
+    c.fillStyle = gradient(bay, h, pink, tone('#9fc8dd', '#425178'), tone('#67b3c7', '#133655'))
+    c.globalAlpha = 1
+    c.fillRect(0, bay, w, h - bay)
+    mist(sun, bay, 250, warm, 0.54)
+    water(bay, sun, tone('#ffc5ad', '#732f57'), light)
+    for (let i = 0; i < 820 * area; i++) {
+      const depth = rand() ** 1.7
+      const x = sun + (rand() + rand() - 1) * (83 + 260 * depth)
+      const y = bay + depth * (h - bay)
       ellipse(
         x,
         y,
-        between(30, 220),
-        between(0.5, 5),
-        tone('#fff7e2', '#e6ddc9'),
-        between(0.08, 0.34),
-        -0.035,
+        between(1, 14) * (0.45 + depth),
+        between(0.44, 1.7),
+        i % 4 ? light : warm,
+        (1 - depth) * between(0.22, 0.99),
       )
     }
-    water(horizon, 710, tone('#a2d7e0', '#20294e'), tone('#fff2b3', '#e6d99a'))
-    for (let i = 0; i < 6 * area; i++) {
-      const y = between(horizon, h)
+    // Counterposed headlands and their broken reflections.
+    for (let i = 0; i < 5; i++) {
+      const dir = i % 2 ? -1 : 1
+      const base = bay + i ** 2 * 4 * unit
+      const span = [548, 230, 380, 155, 218][i]
       c.beginPath()
-      c.moveTo(-10, y)
-      c.bezierCurveTo(300, y - 88, 720, y + 74, 1030, y - 98)
-      c.lineTo(1030, y + 180)
-      c.lineTo(-10, y + 180)
-      fill(gradient(y - 90, y + 160, tone('#c2eeff', '#3d829a'), tone('#ffffff00', '#e6e6e600')), 0.46)
-      stroke(tone('#fff4e2', '#e6dbc9'), 0.45, 1.4)
-    }
-    for (let i = 0; i < 9; i++) {
-      const x = between(64, 455),
-        y = between(0.26, 0.78) * horizon,
-        r = between(6, 17)
-      c.beginPath()
-      c.moveTo(x - r, y - 4)
-      c.quadraticCurveTo(x - 4, y - 6, x, y)
-      c.quadraticCurveTo(x + 4, y - 9, x + r, y - 10)
-      stroke(tone('#986a7d', '#e5cab7'), 0.69, 1.6)
-    }
-  } else if (style === 6) {
-    wash(tone('#adc4e9', '#0a102c'), tone('#e9dbf9', '#301f46'), tone('#c6eaf8', '#10304a'))
-    stars(h)
-    const x = 670,
-      y = min(h * 0.25, 540)
-    mist(x, y, 580, tone('#fff0e1', '#776de1'), 0.42)
-    for (let i = 0; i < 420 * area; i++) {
-      const r = between(18, Math.hypot(700, h - y)),
-        start = rand() * tau,
-        arc = between(0.07, 1.6)
-      c.beginPath()
-      c.arc(x, y, r, start, start + arc)
-      stroke(
-        i % 5 ? tone('#edfcff', '#d4e3e6') : tone('#ffdea4', '#e6c48b'),
-        between(0.17, 0.85),
-        between(0.6, 2),
-      )
-      if (i % 6 === 0)
-        ellipse(x + r * cos(start), y + r * sin(start), 2, 2, tone('#ffffff', '#e6e6e6'), 0.91)
-    }
-  } else if (style === 7) {
-    wash(tone('#fef3dd', '#322544'), tone('#d2e9d7', '#1e3d44'), tone('#b4dbc7', '#0e2931'))
-    const stem = tone('#6a9a7f', '#60a77f')
-    for (let i = 0; i < 29 * area; i++) {
-      const x = rand() * w,
-        y = rand() * h
-      mist(
-        x,
-        y,
-        between(72, 150),
-        i % 2 ? tone('#fbd077', '#e1b75e') : tone('#fff5c8', '#e6dcaf'),
-        dark ? 0.08 : 0.3,
-      )
-    }
-    for (let i = 0; i < 135 * area; i++) {
-      const x = rand() * w,
-        y = rand() * h,
-        r = between(6, 31),
-        wind = 60 * sin(y * 0.008) + 50
-      c.beginPath()
-      c.moveTo(x, y)
-      c.quadraticCurveTo(x + wind, y + r * 3, x + wind * 0.5, y + r * 10)
-      stroke(stem, 0.47, r * 0.058)
-      ellipse(x + wind * 0.66, y + r * 4, r * 0.35, r * 1.32, stem, 0.4, 0.83)
-      const petal = [
-        tone('#fa9391', '#e07a78'),
-        tone('#fbf8ee', '#e1ded4'),
-        tone('#f3c36e', '#daa955'),
-        tone('#d7b5fb', '#bd9ce2'),
-      ][i % 4]
-      for (let j = 0; j < 6; j++) {
-        const a = (j * tau) / 6 + i
+      c.moveTo(dir > 0 ? 0 : w, base)
+      for (let j = 0; j <= span; j += 3) {
+        const x = dir > 0 ? j : w - j
+        const relief = 84 + 31 * cos(j * 0.034 + 2 * i) + 11 * sin(j * 0.074) + rand() * 6
+        const rise = unit * (1 - j / span) ** 0.65 * relief
+        c.lineTo(x, base - rise)
+      }
+      fill(gradient(base - 85, base, rock, tone('#a57491', '#3c2e50')), 0.44 + i * 0.13)
+      for (let j = 0; j < 100; j++) {
+        const x = rand() * span
         ellipse(
-          x + r * 0.57 * cos(a),
-          y + r * 0.4 * sin(a),
-          r * 0.52,
-          r * 0.31,
-          petal,
-          dark ? 0.48 : 0.78,
-          a,
+          dir > 0 ? x : w - x,
+          base + rand() ** 2 * (1 - x / span) * 88,
+          between(2, 30),
+          1.5,
+          rock,
+          0.26,
         )
       }
-      ellipse(x, y, r * 0.26, r * 0.19, tone('#b16e4c', '#975532'), 0.82)
-      ellipse(x - r * 0.06, y - r * 0.09, r * 0.14, r * 0.09, tone('#ffdc73', '#e6c259'), 0.92)
+    }
+    // Swells are open paths so the fill cannot leave rectangular seams.
+    const waves = Math.ceil(9 * area)
+    for (let i = 0; i < waves; i++) {
+      const t = (i + 0.5) / waves
+      const y = bay + (h - bay) * t ** 1.44
+      const a = rand() * tau
+      const crest = (x: number) =>
+        y + t * (45 * sin(x * 0.006 + a) + 14 * cos(x * 0.015 + a) + 2 * sin(x * 0.076))
+      c.beginPath()
+      for (let x = 0; x <= w; x += 4) c.lineTo(x, crest(x))
+      stroke(light, 0.56, 0.7 + t)
+      c.lineTo(w, y + 160)
+      c.lineTo(0, y + 160)
+      fill(gradient(y - 60, y + 135, tone('#beeaff', '#67aec8'), rock + '00'), 0.58)
+      for (let j = 0; j < 95; j++) {
+        const x = rand() * w
+        ellipse(
+          x,
+          crest(x) + t * rand() ** 3 * 22,
+          between(0.6, 5),
+          between(0.4, 1.6),
+          light,
+          rand() * 0.64,
+        )
+      }
+    }
+    for (let i = 0; i < 7; i++) {
+      const x = 252 + 37 * i,
+        y = bay * 0.32 + (i - 4) ** 2 * 3 + between(-14, 14),
+        r = between(6, 16)
+      c.beginPath()
+      c.moveTo(x - r, y - r * 0.44)
+      c.quadraticCurveTo(x - 4, y - 6, x, y)
+      c.quadraticCurveTo(x + 4, y - 9, x + r, y - r * 0.54)
+      stroke(rock, 0.82, 1.8)
+    }
+  } else if (style === 6) {
+    wash(tone('#7186bf', '#07102b'), tone('#b3a6d3', '#312047'), tone('#76adc8', '#08384b'))
+    const x = 655,
+      y = min(h * 0.28, 560)
+    const gold = tone('#ffefc2', '#ffd997')
+    const ice = tone('#f9ffff', '#d3f8ff')
+    const lavender = tone('#f7dffb', '#9e77f6')
+    // A dusty diagonal Milky Way behind the polar arcs.
+    for (let i = 0; i < 80 * area; i++) {
+      const cy = rand() * h
+      const cx = 860 - (730 * cy) / h + (rand() + rand() - 1) * 410
+      mist(cx, cy, between(26, 184), i % 3 ? lavender : ice, between(0.04, 0.19))
+      for (let j = 0; j < 12; j++) {
+        const size = between(0.2, 1.25)
+        ellipse(cx + between(-94, 94), cy + between(-76, 76), size, size, ice, between(0.24, 0.8))
+      }
+    }
+    stars(h)
+    mist(x, y, 235, tone('#fff0e1', '#776de1'), 0.56)
+    const distance = Math.hypot(x, h - y)
+    for (let i = 0; i < 440 * area; i++) {
+      const r = between(18, distance)
+      const start = rand() * tau
+      const arc = between(0.09, 1.42)
+      const sx = x + r * cos(start),
+        sy = y + r * sin(start)
+      const ex = x + r * cos(start + arc),
+        ey = y + r * sin(start + arc)
+      const hue = [gold, ice, ice, lavender, ice][i % 5]
+      const beam = c.createLinearGradient(sx, sy, ex, ey)
+      beam.addColorStop(0, hue)
+      beam.addColorStop(1, hue + '00')
+      c.beginPath()
+      c.arc(x, y, r, start, start + arc)
+      if (i % 7 === 0) stroke(beam, 0.1, 6)
+      stroke(beam, between(0.26, 0.94), between(0.6, 2.1))
+      if (i % 5 === 0) {
+        const size = between(0.9, 2.4)
+        mist(sx, sy, 8 * size, hue, 0.52)
+        ellipse(sx, sy, size, size, ice, 0.93)
+      }
+    }
+    mist(x, y, 52, gold, 0.8)
+    ellipse(x, y, 4, 4, ice, 1)
+    for (let i = 0; i < 8; i++) {
+      const len = i % 2 ? 13 : 36
+      line(x, y, len * cos((i * PI) / 4), len * sin((i * PI) / 4), ice, 0.77, 1.4)
+    }
+  } else if (style === 7) {
+    wash(tone('#fef3dd', '#322544'), tone('#c3dccb', '#1e3d44'), tone('#87b7a7', '#102731'))
+    const stem = tone('#48775f', '#408475')
+    const blade = tone('#9cb968', '#99ba73')
+    const pollen = tone('#fff5b1', '#ffe699')
+    const blush = tone('#fffdf3', '#ffe3cd')
+    const ochre = tone('#b16e4c', '#9c5943')
+    const petals = [
+      tone('#fc8272', '#f08780'),
+      tone('#fffdfa', '#fff4de'),
+      tone('#f6ac43', '#f5b355'),
+      tone('#ba92e8', '#bf94e6'),
+    ]
+    for (let i = 0; i < 32 * area; i++) {
+      const x = rand() * w,
+        y = rand() * h
+      mist(x, y, between(72, 164), pollen, dark ? 0.1 : 0.3)
+    }
+    // Layered sweeps of tapered grass organise the field along the wind.
+    for (let i = 0; i < 430 * area; i++) {
+      const x = between(-50, w + 90),
+        y = between(0, h + 120)
+      const lean = 76 + 48 * sin(y * 0.009 + x * 0.003)
+      const len = between(55, 214)
+      c.beginPath()
+      c.moveTo(x, y)
+      c.quadraticCurveTo(x - lean * 0.23, y - len * 0.69, x - lean, y - len)
+      c.quadraticCurveTo(x - lean * 0.36, y - len * 0.58, x - 8, y)
+      fill(i % 4 ? stem : blade, between(0.05, 0.29))
+    }
+    for (let i = 0; i < 99 * area; i++) {
+      const x = rand() * w,
+        y = rand() * h
+      const layer = i / (99 * area)
+      const r = between(7, 15) + 27 * layer ** 3
+      const wind = 84 + 56 * sin(y * 0.009 + x * 0.003)
+      c.beginPath()
+      c.moveTo(x, y)
+      c.quadraticCurveTo(x + wind, y + r * 3, x + wind * 0.65, y + r * 9)
+      stroke(gradient(y, y + r * 9, stem, stem, stem + '00'), 0.48 + layer * 0.33, r * 0.07)
+      for (const t of [0.28, 0.52]) {
+        const sx = x + wind * (2 * t - 1.35 * t * t)
+        const sy = y + r * (6 * t + 3 * t * t)
+        const dx = r * (t < 0.4 ? 1.4 : -1.96)
+        c.beginPath()
+        c.moveTo(sx, sy)
+        c.quadraticCurveTo(sx + dx * 0.16, sy - r * 1.7, sx + dx, sy - r * 1.9)
+        c.quadraticCurveTo(sx + dx * 0.7, sy - r * 0.42, sx, sy)
+        fill(gradient(sy - r * 2, sy, blade, stem), 0.68)
+        line(sx, sy, dx * 0.7, -r * 1.45, pollen, 0.31, 0.86)
+      }
+      const petal = petals[i % 4]
+      const count = [5, 10, 7, 6][i % 4]
+      c.save()
+      c.translate(x, y)
+      c.rotate(between(-0.68, 0.26))
+      c.scale(1, between(0.47, 0.96))
+      const colour = c.createRadialGradient(0, 0, r * 0.12, 0, 0, r * 1.18)
+      colour.addColorStop(0, ochre)
+      colour.addColorStop(0.44, petal)
+      colour.addColorStop(0.83, petal)
+      colour.addColorStop(1, blush)
+      for (let j = 0; j < count; j++) {
+        c.rotate(tau / count)
+        const len = r * between(0.9, 1.18)
+        const breadth = (r * 2.55) / count
+        c.beginPath()
+        c.moveTo(0, 0)
+        c.bezierCurveTo(len * 0.63, -breadth, len * 1.16, -breadth, len, 0)
+        c.bezierCurveTo(len * 1.14, breadth, len * 0.7, breadth, 0, 0)
+        fill(colour, 0.47 + layer * 0.45)
+        stroke(blush, 0.41, 0.85)
+        if (r > 18) line(0, 0, len * 0.81, 0, blush, 0.43, 0.86)
+      }
+      ellipse(0, 0, r * 0.26, r * 0.26, ochre, 0.87)
+      for (let k = 0; k < 11; k++) {
+        const a = k * 2.4,
+          radius = r * 0.071 * Math.sqrt(k)
+        ellipse(radius * cos(a), radius * sin(a), r * 0.044, r * 0.044, pollen, 0.89)
+      }
+      c.restore()
+    }
+    for (let i = 0; i < 140 * area; i++) {
+      const size = between(0.5, 2.4)
+      ellipse(rand() * w, rand() * h, size, size, pollen, between(0.22, 0.77))
     }
   } else if (style === 8) {
-    const sand = tone('#ffc98e', '#884d32'),
-      rose = tone('#de988a', '#683748')
-    wash(tone('#e6e1f9', '#2d2244'), tone('#ffe9c8', '#452b3c'), sand)
-    moon(323, horizon * 0.5, min(95, horizon * 0.31), tone('#fff1bd', '#e6d7a4'))
-    const n = max(4, Math.round(h / 198)),
-      step = h / n
+    const sand = tone('#ffc98e', '#b66a40')
+    const rose = tone('#d48077', '#823e4d')
+    const shade = tone('#9e6079', '#38213e')
+    const gold = tone('#fff4c4', '#f3bf83')
+    wash(tone('#cdc3ee', '#221b42'), tone('#ffdbaf', '#71384c'), sand)
+    const sunY = min(128, horizon * 0.5)
+    mist(323, sunY, 380, gold, 0.33)
+    if (dark) {
+      const duneSeed = seed
+      stars(horizon)
+      seed = duneSeed
+    }
+    moon(323, sunY, min(75, horizon * 0.29), tone('#fff1bd', '#e6d7a4'))
+    const n = max(4, Math.round(h / 172))
+    const sky = min(88, h * 0.046)
+    const step = (h - sky) / n
     for (let i = 0; i < n; i++) {
-      const y = (i + 1) * step,
-        a = between(0, tau)
-      for (let j = 0; j < 10; j++) {
+      const y = sky + (i + 1.15) * step
+      const peak = i % 2 ? between(60, 544) : between(548, 952)
+      const width = between(183, 430)
+      const phase = between(-0.45, 0.45)
+      const height = between(0.48, 0.82)
+      const crest = (x: number) => {
+        const p = (x - peak) / width
+        return (
+          y + step * (0.17 * sin(3 * p + phase) - height * Math.exp(-p * p) + 0.1 * cos(x * 0.007 + i))
+        )
+      }
+      c.beginPath()
+      for (let x = 0; x <= w; x += 5) c.lineTo(x, crest(x))
+      c.lineTo(w, h + step)
+      c.lineTo(0, h + step)
+      fill(gradient(y - step, y + step, sand, i % 2 ? rose : sand, shade), 1)
+      c.save()
+      c.clip()
+      // The slip face folds away from the sun. Wind ripples trace its shoulder.
+      const lip = peak - width * 0.13
+      const bend = between(0.08, 0.72) * width
+      c.beginPath()
+      c.moveTo(lip, crest(lip) - 3)
+      c.bezierCurveTo(lip + bend * 0.6, y, lip - bend * 2, y - 22, lip - bend * 3, y + step * 1.5)
+      c.lineTo(w, y + step * 1.5)
+      c.lineTo(w, y - step)
+      c.lineTo(lip, y - step)
+      fill(gradient(y - step, y + step, rose, shade, rose), 0.73)
+      for (let j = 0; j < 21; j++) {
+        const depth = (j / 20) ** 1.36
         c.beginPath()
-        for (let x = 0; x <= w; x += 5) {
-          const t = x * 0.004 + a
-          c.lineTo(x, y + step * (0.44 * sin(t) + 0.15 * cos(2 * t) + 0.033 * j + 0.02 * j * sin(t)))
+        for (let x = 0; x <= w; x += 6) {
+          const offset = 1 + depth * step * (0.93 + 0.37 * sin(x * 0.009 + i))
+          c.lineTo(x, crest(x + 104 * depth) + offset)
         }
-        if (j === 0) {
-          c.lineTo(w, h + step)
-          c.lineTo(0, h + step)
-          fill(
-            gradient(
-              y - step * 0.52,
-              y + step * 0.75,
-              i % 2 ? rose : sand,
-              tone('#ffefc3', '#5c3b52'),
-              i % 2 ? sand : rose,
-            ),
-            1,
-          )
-        } else stroke(tone('#fff2d3', '#e6d8b9'), 0.45 / j ** 0.65, j === 1 ? 2.1 : 1)
+        stroke(gold, j ? 0.29 * (1 - depth) : 0.94, j ? 0.9 : 2.6)
+      }
+      c.restore()
+      for (let j = 0; j < 128; j++) {
+        const x = lip + between(-222, 202)
+        const py = crest(x) - 35 * rand() ** 3
+        line(x, py, between(0.8, 4), -0.43, gold, between(0.12, 0.78), between(0.6, 1.8))
       }
     }
   } else if (style === 9 || style === 11) {
@@ -798,6 +1340,20 @@ function paintScene(
     const ink = ice ? tone('#6689af', '#19486b') : tone('#5b9394', '#407a78')
     const pearl = ice ? tone('#eeffff', '#d4e6e6') : tone('#edffec', '#d4e6d3')
     wash(tone('#daf1ec', '#10393f'), ink, tone('#b7e0dc', '#13273f'))
+    const seam = ice ? tone('#367693', '#06223d') : tone('#347675', '#133b41')
+    const gilt = tone('#ba8444', '#e5bf83')
+    mist(225, h * 0.27, 545, pearl, 0.36)
+    mist(895, h * 0.79, 560, seam, 0.52)
+    if (ice) {
+      // Fragments and ripples are submerged behind the larger drifting plates.
+      for (let n = 0; n < 520 * area; n++) {
+        const x = rand() * w,
+          y = rand() * h,
+          r = between(1, 6)
+        ellipse(x, y, r, r * 0.5, pearl, between(0.14, 0.71), sin(y * 0.02))
+        if (n % 4 === 0) line(x + 6, y, r * 5, -2, pearl, 0.23, 1)
+      }
+    }
     const pitch = ice ? 162 : 106
     const site = (x: number, y: number) => ({
       x: (x + rand() * 0.86) * pitch,
@@ -835,15 +1391,18 @@ function paintScene(
             }
             pts = cut
           }
-        const scale = ice ? between(0.52, 0.95) : 1
+        const scale = ice ? (rand() < 0.18 ? between(0.16, 0.36) : between(0.55, 0.94)) : 1
         const cell = (drop: number) => {
           c.beginPath()
           for (const [x, y] of pts) c.lineTo(p.x + x * scale, p.y + y * scale + drop)
           c.closePath()
         }
         if (ice) {
-          cell(11)
-          fill(tone('#70cad3', '#56b0b9'), 0.53)
+          cell(19 * scale)
+          fill(seam, 0.58)
+          cell(13 * scale)
+          fill(tone('#70cad3', '#56b0b9'), 0.72)
+          stroke(pearl, 0.32, 1.4)
         }
         cell(0)
         fill(
@@ -856,13 +1415,66 @@ function paintScene(
           (dark ? 0.35 : 0.85) * between(0.52, 1),
         )
         stroke(ice ? pearl : ink, ice ? 0.47 : 0.55, ice ? 2 : 1.7)
-        if (!ice) {
+        if (ice) {
+          for (let k = 0; k < pts.length; k++) {
+            const [a, b] = pts[k],
+              [u, v] = pts[(k + 1) % pts.length]
+            const x = p.x + a * scale,
+              y = p.y + b * scale
+            c.beginPath()
+            c.moveTo(x, y)
+            c.lineTo(p.x + u * scale, p.y + v * scale)
+            c.lineTo(p.x + (a + u) * scale * 0.28, p.y + (b + v) * scale * 0.28)
+            fill(b + v < 0 ? pearl : seam, between(0.11, 0.36))
+            line(x, y, (u - a) * scale, (v - b) * scale, pearl, 0.68, 1.6)
+          }
+          for (let n = 0; n < 13; n++) {
+            const [a, b] = pts[n % pts.length],
+              t = between(0.14, 0.85) * scale
+            ellipse(p.x + a * t, p.y + b * t, between(1, 6), 1.3, pearl, rand() * 0.65, -0.4)
+          }
+        } else {
           cell(2)
           stroke(pearl, 0.5, 0.76)
+          // Fine secondary fractures run between points on the fired glaze.
+          const [a, b] = pts[0],
+            [u, v] = pts[Math.floor(pts.length / 2)]
+          const x = p.x + (a + u) * 0.26,
+            y = p.y + (b + v) * 0.18
+          c.beginPath()
+          c.moveTo(p.x + a, p.y + b)
+          c.lineTo(x, y)
+          c.lineTo(p.x + u, p.y + v)
+          c.moveTo(x, y)
+          c.lineTo(p.x + pts[1][0], p.y + pts[1][1])
+          stroke(seam, 0.36, 0.9)
+          if (rand() < 0.15) {
+            cell(0)
+            stroke(gilt, 0.61, 1.7)
+            ellipse(p.x + a, p.y + b, 3, 2, gilt, 0.85)
+          }
+          for (let n = 0; n < 7; n++) {
+            const r = between(0.5, 2.1)
+            ellipse(p.x + between(-28, 28), p.y + between(-28, 28), r, r, pearl, 0.36)
+          }
         }
       }
+    if (!ice) {
+      mist(348, h * 0.31, 275, pearl, 0.34)
+      mist(716, h * 0.83, 438, ink, 0.31)
+    }
   } else if (style === 10) {
     wash(tone('#bed9e9', '#132335'), tone('#e0deee', '#2f2643'), tone('#9fc1db', '#0e1b2c'))
+    const gleam = tone('#ffffff', '#e6f6ff')
+    const shade = tone('#294368', '#061529')
+    for (let n = 0; n < 16; n++) {
+      const x = rand() * w,
+        y = rand() * h * 0.66,
+        r = between(20, 96)
+      c.globalAlpha = between(0.12, 0.39)
+      c.fillStyle = gradient(y, h, shade + '00', shade, shade + '00')
+      c.fillRect(x, y, r, h - y)
+    }
     for (let i = 0; i < 60 * area; i++) {
       const x = rand() * w,
         y = rand() * h,
@@ -874,28 +1486,37 @@ function paintScene(
         tone('#fe758e', '#e55c74'),
       ][i % 4]
       mist(x, y, r * 2, hue, 0.25)
-      ellipse(x, y, r, r, hue, dark ? 0.14 : 0.29)
+      const lens = c.createRadialGradient(x, y, 0, x, y, r)
+      lens.addColorStop(0, hue + '91')
+      lens.addColorStop(0.83, hue + 'd6')
+      lens.addColorStop(1, hue + '00')
+      ellipse(x, y, r, r, lens, dark ? 0.23 : 0.45)
       stroke(hue, 0.32, 1.1)
     }
     for (let i = 0; i < 240 * area; i++) {
       const x = rand() * w,
         y = rand() * h,
         l = between(12, 98)
-      line(x, y, -l * 0.28, l, tone('#dcf2ff', '#c2d8e6'), 0.36, 1.3)
-      const r = between(2, 11)
-      ellipse(
-        x,
-        y,
-        r * 0.82,
-        r * 1.15,
-        gradient(y - r, y + r, tone('#355a75', '#1c415c'), tone('#f5fdff', '#dce4e6')),
-        0.45,
-        0.31,
-      )
+      if (i % 3 === 0) line(x, y, l * 0.24, -l, gleam, 0.24, between(0.6, 2.1))
+      const r = i % 11 === 0 ? between(11, 19) : between(1.5, 8)
+      ellipse(x + r * 0.08, y + r * 0.16, r * 0.9, r * 1.19, shade, 0.28, 0.31)
+      ellipse(x, y, r * 0.82, r * 1.15, gradient(y - r, y + r, shade, shade + '24', gleam), 0.72, 0.31)
       ellipse(x - r * 0.25, y - r * 0.67, r * 0.32, r * 0.19, tone('#ffffff', '#e6e6e6'), 0.8, -0.4)
+      if (r > 6) {
+        c.beginPath()
+        c.ellipse(x, y, r * 0.69, r, 0.31, 0.18, 1.64)
+        stroke(gleam, 0.69, 1.2)
+        for (let n = 0; n < 4; n++) {
+          const d = between(1, 2.5)
+          ellipse(x + between(-19, 19), y - between(16, 44), d, d * 1.18, gleam, 0.38)
+        }
+      }
     }
   } else if (style === 12) {
     wash(tone('#a4dbd7', '#15404c'), tone('#d4d2ec', '#323256'), tone('#a5cdde', '#17374b'))
+    const glint = tone('#fff7cf', '#e8debc')
+    mist(365, h * 0.4, 401, glint, 0.32)
+    mist(846, h * 0.75, 434, tone('#277671', '#002434'), 0.58)
     const brush = [
       tone('#c6e2f5', '#adc9dc'),
       tone('#77b4bf', '#5e9ba6'),
@@ -914,38 +1535,80 @@ function paintScene(
         between(-0.16, 0.16),
       )
     }
-    for (let i = 0; i < 15 * area; i++) {
-      const x = rand() * w,
-        y = rand() * h,
-        r = between(34, 97)
+    for (let i = 0; i < 21 * area; i++) {
+      const y = ((i + rand()) * h) / Math.ceil(21 * area)
+      const x = 508 + sin(y * 0.013 + sin(i * 3.7) * 0.93) * 257 + between(-223, 223)
+      const r = between(39, 92) * (0.76 + (y * 0.54) / h)
+      const bloom = i % 4 === 2
+      if (bloom) {
+        for (let n = 1; n <= 3; n++) {
+          const radius = r * (1.3 + n * 0.43)
+          c.beginPath()
+          c.ellipse(x, y, radius, radius * 0.37, -0.045, -0.32 * n, 2.22 + n * 0.39)
+          stroke(glint, 0.64 - n * 0.12, 2)
+        }
+      }
       ellipse(x + 4, y + 8, r, r * 0.48, tone('#25565e', '#0c3c44'), 0.29)
+      const notch = between(0, tau),
+        tilt = between(-0.23, 0.21)
+      c.save()
+      c.translate(x, y)
+      c.rotate(tilt)
+      c.scale(1, 0.46)
       c.beginPath()
-      c.moveTo(x, y)
-      c.ellipse(x, y, r, r * 0.46, -0.19, 0.33, tau)
+      c.moveTo(0, 0)
+      c.arc(0, 0, r, notch + 0.34, notch + tau)
+      c.closePath()
       fill(
-        gradient(y - r * 0.46, y + r * 0.46, tone('#adce91', '#94b478'), tone('#308576', '#176b5d')),
-        0.82,
+        gradient(
+          -r,
+          r,
+          tone('#cce587', '#b0ce82'),
+          tone('#72ae77', '#42815e'),
+          tone('#308576', '#176b5d'),
+        ),
+        0.93,
       )
       stroke(tone('#e1f7aa', '#c8dd90'), 0.75, 1.4)
-      if (i % 3 === 0) {
-        for (let j = 0; j < 9; j++) {
-          const a = (j - 4) * 0.36
-          ellipse(
-            x + sin(a) * r * 0.31,
-            y - cos(a) * r * 0.29,
-            r * 0.125,
-            r * 0.36,
-            j % 2 ? tone('#f6b1cc', '#dd97b2') : tone('#ffedee', '#e6d4d4'),
-            dark ? 0.62 : 0.92,
-            a,
-          )
+      for (let a = notch + 0.55; a < notch + tau; a += 0.41) {
+        line(0, 0, cos(a) * r * 0.94, sin(a) * r * 0.94, glint, 0.32, 1.6)
+        const d = between(0.38, 0.75) * r
+        if (rand() < 0.23) ellipse(cos(a) * d, sin(a) * d, 2.3, 4, glint, 0.83)
+      }
+      c.restore()
+      if (bloom) {
+        const petal = tone('#ed7ca6', '#d76e9d')
+        const tip = tone('#fffdf3', '#ffebeb')
+        for (let j = 0; j < 15; j++) {
+          const a = j < 9 ? (j - 4) * 0.39 : (j - 11.5) * 0.47
+          const len = r * between(0.83, 1.05) * (j < 9 ? 1 : 0.63)
+          c.save()
+          c.translate(x, y)
+          c.rotate(a)
+          c.beginPath()
+          c.moveTo(0, 0)
+          c.quadraticCurveTo(-len * 0.38, -len * 0.5, 0, -len)
+          c.quadraticCurveTo(len * 0.42, -len * 0.31, 0, 0)
+          fill(gradient(-len, 0, tip, j % 2 ? tip : tone('#ffcbdd', '#e8adbd'), petal), 0.96)
+          stroke(tip, 0.88, 1.2)
+          c.restore()
         }
         ellipse(x, y, r * 0.15, r * 0.065, tone('#ffd87e', '#e6bf65'), 0.9)
+        for (let j = 0; j < 11; j++) {
+          line(x, y, between(-0.18, 0.18) * r, between(-0.18, -0.04) * r, glint, 0.91, 2)
+        }
       }
     }
   } else if (style === 13) {
     wash(tone('#b6b6eb', '#121530'), tone('#f8c5d4', '#452449'), tone('#9dc7f1', '#0e2843'))
+    const beacon = tone('#fff1d2', '#ffdfa0')
+    const truss = tone('#505c92', '#0d162d')
+    stars(horizon)
     moon(653, horizon * 0.48, min(115, horizon * 0.42), tone('#ff81aa', '#e66891'))
+    for (let n = 0; n < 12; n++) {
+      const y = between(horizon * 0.37, horizon * 0.85)
+      line(515, y, between(172, 320), 0, tone('#c676ac', '#722753'), 0.32, between(1, 5))
+    }
     water(horizon, 650, tone('#98b7e5', '#111732'), tone('#ffd4f6', '#e6badd'))
     for (let layer = 0; layer < 3; layer++) {
       for (let x = -10; x < w;) {
@@ -956,6 +1619,14 @@ function paintScene(
           (0.99 - layer * 0.18)
         const y = horizon - height
         const hue = rand() < 0.5 ? tone('#4cf3ff', '#32dae6') : tone('#ff74a7', '#e65a8d')
+        if (height > 85 && rand() < 0.48) {
+          const top = y - between(11, 37),
+            mid = x + width / 2
+          line(mid, y, 0, top - y, truss, 0.8, 2)
+          line(mid, y, 0, -9, truss, 0.8, width * 0.48)
+          mist(mid, top, 11, hue, 0.7)
+          ellipse(mid, top, 1.8, 1.8, beacon, 0.95)
+        }
         c.globalAlpha = 0.9
         c.fillStyle = gradient(y, horizon, tone('#878bc2', '#0e132a'), tone('#b9c8ea', '#2f3357'))
         c.fillRect(x, y, width, height)
@@ -973,7 +1644,7 @@ function paintScene(
             0,
             end - horizon,
             gradient(horizon, end, hue, hue + '00'),
-            0.29,
+            0.16,
             width * 0.66,
           )
           for (let i = 0; i < 32; i++)
@@ -982,62 +1653,176 @@ function paintScene(
         x += width + between(1, 6)
       }
     }
+    // Suspension lights and their reflections break across the harbour.
+    const deck = horizon + 13
+    for (const x of [175, 551, 927]) {
+      line(x, deck + 14, 0, -122, truss, 1, 9)
+      line(x + 4, deck, 0, -109, beacon, 0.84, 2)
+      mist(x, deck - 108, 20, beacon, 0.56)
+    }
+    for (let x = -13; x < w; x += 8) {
+      const y = deck - 11 - 87 * cos(((x - 175) * PI) / 376) ** 2
+      line(x, y, 0, deck - y, truss, 0.88, 1.6)
+      ellipse(x, y, 1.8, 1.8, beacon, 0.98)
+    }
+    line(0, deck, w, 0, truss, 1, 8)
+    line(0, deck - 4, w, 0, beacon, 0.93, 2)
+    for (let i = 0; i < 480 * area; i++) {
+      const t = rand(),
+        x = 650 + (rand() + rand() - 1) * (95 + 334 * t)
+      const y = deck + 12 + t * (h - deck)
+      line(
+        x,
+        y,
+        between(1, 9) + 19 * t,
+        0,
+        i % 3 ? tone('#ff7ca8', '#f565a0') : beacon,
+        between(0.12, 0.61) * (1 - 0.77 * t),
+        between(1, 3),
+      )
+    }
+    for (const [x, t, r] of [
+      [815, 0.26, 28],
+      [232, 0.69, 61],
+      [151, 0.43, 18],
+    ]) {
+      const y = deck + t * (h - deck)
+      line(x, y, 0, -r * 1.75, truss, 0.92, 2)
+      c.beginPath()
+      c.moveTo(x + 3, y - r * 1.68)
+      c.quadraticCurveTo(x + r * 0.5, y - r, x + r * 0.78, y - r * 0.16)
+      c.lineTo(x + 3, y - r * 0.26)
+      fill(gradient(y - r * 1.68, y, beacon, tone('#b65a89', '#ce74a8')), 0.96)
+      stroke(dark ? beacon : truss, 0.68, 1.6)
+      ellipse(x, y, r, r * 0.11, truss, 0.94)
+      mist(x - r * 0.44, y, r * 0.59, beacon, 0.36)
+      line(x - r * 0.68, y, r * 0.41, 0, beacon, 0.98, 3)
+      for (let i = 0; i < 15; i++)
+        line(x + between(-r, r * 0.6), y + between(0.16, 1.2) * r, r * 0.44, 0, beacon, 0.37, 1.4)
+    }
   } else if (style === 14) {
     wash(tone('#fbf9dc', '#102a2f'), tone('#d0eace', '#1f443a'), tone('#b6dcc5', '#152931'))
+    const sun = tone('#fffdd2', '#ddd778')
+    const leaf = tone('#8fb270', '#6a9455')
+    for (let i = 0; i < 21; i++) {
+      line(
+        rand() * w,
+        0,
+        between(-0.16, 0.16) * h,
+        h,
+        tone('#598961', '#061723'),
+        between(0.05, 0.23),
+        between(6, 32),
+      )
+    }
+    mist(715, h * 0.24, 392, sun, dark ? 0.24 : 0.78)
+    for (let i = 0; i < 9; i++) {
+      const a = between(560, 911),
+        b = a - h * between(0.46, 0.89)
+      c.beginPath()
+      c.moveTo(a, 0)
+      c.lineTo(a + between(4, 37), 0)
+      c.lineTo(b + between(32, 184), h)
+      c.lineTo(b, h)
+      fill(gradient(0, h, sun, sun + '00'), dark ? 0.08 : 0.32)
+    }
     for (let i = 0; i < 12; i++) {
-      const x = rand() * w,
+      const x = (i % 2 ? 0.65 : 0) * w + rand() * 0.38 * w,
         slope = between(-0.17, 0.17),
-        r = between(7, 24)
+        r = between(7, 13) + i * 1.8
       const trunk = tone('#579978', '#091f20')
       line(x, 0, h * slope, h, trunk, 0.28 + i * 0.044, r)
-      line(x - r * 0.28, 0, h * slope, h, tone('#d6ee9d', '#bcd483'), 0.27, r * 0.16)
+      const lit = x < 560 ? 1 : -1
+      line(x + lit * r * 0.25, 0, h * slope, h, leaf, 0.28, r * 0.34)
+      line(x + lit * r * 0.42, 0, h * slope, h, sun, 0.39, r * 0.066)
       for (let y = between(10, 180); y < h; y += between(156, 298)) {
         const left = x + slope * y,
           side = rand() < 0.5 ? -1 : 1
         line(left - r * 0.62, y, r * 1.24, 0, trunk, 0.88, 6)
         line(left - r * 0.61, y - 4, r * 1.22, 0, tone('#eaf1b2', '#d1d798'), 0.55, 2)
+        const span = between(118, 221),
+          rise = between(49, 133)
         c.beginPath()
         c.moveTo(left, y)
-        c.quadraticCurveTo(left + side * 68, y - 94, left + side * 203, y - 104)
+        c.quadraticCurveTo(left + side * span * 0.5, y - rise, left + side * span, y - rise)
         stroke(trunk, 0.64, 2.6)
         for (let j = 0; j < 9; j++) {
-          const angle = between(-1.33, 1.04),
-            reach = between(35, 123)
-          const a = left + side * (46 + j * 15),
-            b = y - 62 - j * 4.5
+          const t = 0.28 + j * 0.09
+          const angle = (j % 2 ? 1 : -1) * between(0.27, 1.23) - (1 - t) * 0.43
+          const reach = between(41, 108)
+          const a = left + side * span * t,
+            b = y - rise * (2 * t - t * t)
+          const dx = side * cos(angle) * reach,
+            dy = sin(angle) * reach
+          const bend = between(5, 18)
           c.beginPath()
           c.moveTo(a, b)
           c.quadraticCurveTo(
-            a + side * reach * 0.5,
-            b - 24,
-            a + side * cos(angle) * reach,
-            b + sin(angle) * reach,
+            a + dx * 0.5 + side * dy * 0.16,
+            b + dy * 0.5 - bend - side * dx * 0.16,
+            a + dx,
+            b + dy,
           )
-          c.quadraticCurveTo(a + side * reach * 0.47, b + 9, a, b)
-          fill(j % 3 ? trunk : tone('#8fb270', '#51794e'), between(0.4, 0.9))
+          c.quadraticCurveTo(
+            a + dx * 0.5 - side * dy * 0.16,
+            b + dy * 0.5 - bend + side * dx * 0.16,
+            a,
+            b,
+          )
+          fill(j % 3 ? trunk : leaf, between(0.54, 0.94))
+          c.beginPath()
+          c.moveTo(a, b)
+          c.quadraticCurveTo(a + dx * 0.5, b + dy * 0.5 - bend, a + dx, b + dy)
+          stroke(sun, 0.38, 0.93)
         }
       }
+    }
+    for (let i = 0; i < 137 * area; i++) {
+      const x = rand() * w,
+        y = rand() * h,
+        r = between(0.8, 3)
+      if (i % 7 === 0) mist(x, y, r * 10, sun, 0.38)
+      ellipse(x, y, r, r, sun, between(0.24, 0.91))
     }
   } else {
     wash(tone('#bfcef8', '#0e1629'), tone('#f4d9ed', '#473255'), tone('#c6ddfb', '#1d3861'))
     stars(h * 0.72)
-    moon(700, horizon * 0.54, 102 * unit, tone('#fceac5', '#e3d1ac'))
+    const moonY = horizon * 0.54,
+      moonR = 94 * unit
+    const halo = tone('#ffebcb', '#f3d8aa')
+    moon(700, moonY, moonR, tone('#fceac5', '#e3d1ac'))
+    for (let i = 0; i < 38; i++) {
+      const a = rand() * tau,
+        d = Math.sqrt(rand()) * moonR * 0.76,
+        r = between(1, 15) * unit
+      ellipse(700 + cos(a) * d, moonY + sin(a) * d, r, r * 0.88, tone('#c89c83', '#926e77'), 0.096)
+    }
+    for (const k of [1.11, 1.28, 1.58]) {
+      c.beginPath()
+      c.arc(700, moonY, moonR * k, 0, tau)
+      stroke(halo, 0.23, 1.2)
+    }
+    for (let i = 0; i < 12; i++) {
+      const x = between(318, 935),
+        y = moonY + between(0.28, 1.44) * moonR
+      ellipse(x, y, between(33, 182), between(1, 6), halo, between(0.07, 0.24), -0.048)
+    }
     const rows = max(2, Math.ceil(h / 225))
     for (let i = 0; i < rows; i++) {
-      const y = ((1.36 + i) * h) / rows
+      const y = ((1.41 + i * 0.91) * h) / rows
       const phase = i * 2.33
       const edge = tone('#fff9ee', '#9b8fb5')
-      const body = tone('#c6d8fb', '#243357')
+      const body = tone('#a5bce7', '#243357')
       // A single scalloped skyline per bank keeps the lower clouds in shade.
       const crest = (x: number) => y + sin(x * 0.006 + phase) * 68 + cos(x * 0.019 + phase) * 31
-      for (let j = 0; j < 27; j++) {
-        const x = rand() * w
-        mist(x, crest(x), between(46, 146), edge, 0.25)
+      for (let j = 0; j < 12; j++) {
+        const x = ((j + rand()) * w) / 12
+        mist(x, crest(x), between(72, 126), edge, 0.37)
       }
       c.beginPath()
       c.moveTo(-130, y)
       for (let x = -130; x < 1100;) {
-        const next = x + between(36, 122)
+        const next = x + between(29, 166)
         const ridge = min(crest(x), crest(next)) - between(6, 49)
         c.bezierCurveTo(x + 4, ridge, next - 14, ridge, next, crest(next))
         x = next
@@ -1045,13 +1830,28 @@ function paintScene(
       c.lineTo(1200, y + 270)
       c.lineTo(-130, y + 270)
       fill(gradient(y - 125, y + 260, edge, body, body + '00'), 0.88)
-      c.save()
-      c.clip()
-      for (let j = 0; j < 50; j++) {
-        const x = rand() * w
-        mist(x, crest(x) + between(15, 96), between(42, 132), j % 3 ? body : edge, 0.38)
+      const rim = c.createLinearGradient(0, 0, w, 0)
+      rim.addColorStop(0, edge + '22')
+      rim.addColorStop(0.7, halo)
+      rim.addColorStop(1, edge + '42')
+      stroke(rim, 0.63 / (1 + i * 0.48), 2.8)
+      // Let the soft inner glow taper away above the ridge without a path clip.
+      for (let j = 0; j < 13; j++) {
+        const x = ((j + rand()) * w) / 13,
+          r = between(18, 69),
+          top = crest(x) + r
+        const glow = c.createRadialGradient(x, top, r * 0.39, x, top, r)
+        glow.addColorStop(0, body + '00')
+        glow.addColorStop(0.88, edge)
+        glow.addColorStop(1, edge + '00')
+        c.beginPath()
+        c.arc(x, top, r, PI, tau)
+        fill(glow, between(0.08, 0.26))
       }
-      c.restore()
+      for (let j = 0; j < 24; j++) {
+        const x = ((j + rand()) * w) / 24
+        mist(x, crest(x) + between(28, 96), between(54, 117), j % 3 ? body : edge, 0.46)
+      }
     }
   }
 }
@@ -1101,38 +1901,26 @@ export function createArtSurface(surface: HTMLElement, canvas: HTMLCanvasElement
       return resolution
     }
     const scene = Number.isInteger(index) && index >= 0 && index < artCount ? index : 0
-    // A tall phone would lose roughly half of a cover-sized scene. Limit the
-    // original square to 118% of the viewport width and extend its colours beyond it.
-    const size = Math.min(pixels, Math.ceil(width * 1.18 * resolution))
+    // Keep liquidGL's square texture, but compose the whole height in portrait.
+    // The 9% gutters cover the 7% pan on either side, including rounding.
+    const size = Math.min(
+      pixels,
+      Math.max(Math.ceil(width * 1.18 * resolution), Math.ceil(pixels / 2.5)),
+    )
     if (size === pixels) {
       drawArtwork(canvas, scene, dark, tint)
-      return resolution
+    } else {
+      const print = document.createElement('canvas')
+      print.width = size
+      print.height = pixels
+      drawArtwork(print, scene, dark, tint)
+      const left = Math.floor((pixels - size) / 2)
+      const right = left + size
+      // Extend edge colours outside the pan range for refraction and live resizes.
+      ctx.drawImage(print, 0, 0, 1, pixels, 0, 0, left, pixels)
+      ctx.drawImage(print, size - 1, 0, 1, pixels, right, 0, pixels - right, pixels)
+      ctx.drawImage(print, left, 0)
     }
-    const print = document.createElement('canvas')
-    print.width = print.height = size
-    drawArtwork(print, scene, dark, tint)
-    // A low-resolution colour field continues the sky and foreground without
-    // stretching the detailed artwork or duplicating objects above/below it.
-    const field = document.createElement('canvas')
-    field.width = field.height = 12
-    const brush = field.getContext('2d')!
-    brush.imageSmoothingQuality = 'high'
-    brush.drawImage(print, 0, 0, 12, 12)
-    ctx.drawImage(field, 0, 0, pixels, pixels)
-    const pad = Math.floor((pixels - size) / 2)
-    const fade = Math.min(size * 0.09, pad)
-    if (fade > 0) {
-      const ink = print.getContext('2d')!
-      const mask = ink.createLinearGradient(0, 0, 0, size)
-      mask.addColorStop(0, 'transparent')
-      mask.addColorStop(fade / size, 'black')
-      mask.addColorStop(1 - fade / size, 'black')
-      mask.addColorStop(1, 'transparent')
-      ink.globalCompositeOperation = 'destination-in'
-      ink.fillStyle = mask
-      ink.fillRect(0, 0, size, size)
-    }
-    ctx.drawImage(print, pad, pad)
     return resolution
   }
   return { paint, position, layout }
