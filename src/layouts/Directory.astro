@@ -143,263 +143,267 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         </details>
       </nav>
     </header>
-    <main class="lens" tabindex="0">
-      <div class="crumb">
-        <a href={root}>LLM Pareto Frontier</a> /{' '}
-        {item && (
-          <>
-            <a href={root + section + '/'}>{t[section]}</a> /{' '}
-          </>
-        )}
-        {item || title}
-      </div>
-      <h1>{item || title}</h1>
-      <div class="stats">
-        <span>
-          {t.updated} · {snapshot}
-        </span>
-        {collection ? (
-          summary.map((s) => <span>{s}</span>)
-        ) : (
-          <>
-            <span>
-              {t.eligible} {baseline.n} / {baseline.total}
-            </span>
-            <span>
-              {t.formal} {baseline.formal}
-            </span>
-          </>
-        )}
-      </div>
-      <p>{intro}</p>
-      {collection && !showSources && (
-        <div class="scroll" tabindex="0" role="region" aria-label={title}>
-          <table class="index">
-            <thead>
-              <tr>
-                <th>{t[indexGroup]}</th>
-                <th>{bench ? t.sourceCount : indexGroup === 'models' ? t.providers : t.models}</th>
-                <th>{t.configs}</th>
-                <th>{bench ? t.domain : t.benchmarks}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {names(indexGroup, list).map((name) => {
-                const related = list.filter((row) => selectors[indexGroup](row) === name)
-                return (
-                  <tr>
-                    <th>
-                      <a href={link(indexGroup, name)}>{name}</a>
-                    </th>
-                    <td>
-                      {bench
-                        ? unique(related.map((r) => r.org)).join(', ')
-                        : indexGroup === 'models'
-                          ? names('providers', related).map((v) => (
-                              <a href={link('providers', v)}>{v}</a>
-                            ))
-                          : names('models', related).length}
-                    </td>
-                    <td>{configs(related)}</td>
-                    <td>
-                      {bench ? (
-                        unique(related.map((r) => tr(fields[r.domain]))).join(', ')
-                      ) : (
-                        <details class="tests">
-                          <summary>{names('benchmarks', related).length}</summary>
-                          <div>
-                            {names('benchmarks', related).map((b) => (
-                              <a class="tag" href={link('benchmarks', b)}>
-                                {b}
-                              </a>
-                            ))}
-                          </div>
-                        </details>
-                      )}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+    <main class="reader" tabindex="0">
+      <div class="sheet">
+        <div class="crumb">
+          <a href={root}>LLM Pareto Frontier</a> /{' '}
+          {item && (
+            <>
+              <a href={root + section + '/'}>{t[section]}</a> /{' '}
+            </>
+          )}
+          {item || title}
         </div>
-      )}
-      {(section === 'compare' || (item && section === 'models')) && (
-        <>
-          <h2>{t.default} · GPT-6.2 Sol medium = 1×</h2>
-          {item && <p>{t.prose[2]}</p>}
+        <h1>{item || title}</h1>
+        <div class="stats">
+          <span>
+            {t.updated} · {snapshot}
+          </span>
+          {collection ? (
+            summary.map((s) => <span>{s}</span>)
+          ) : (
+            <>
+              <span>
+                {t.eligible} {baseline.n} / {baseline.total}
+              </span>
+              <span>
+                {t.formal} {baseline.formal}
+              </span>
+            </>
+          )}
+        </div>
+        <p>{intro}</p>
+      </div>
+      <div class="sheet">
+        {collection && !showSources && (
           <div class="scroll" tabindex="0" role="region" aria-label={title}>
-            <table>
+            <table class="index">
               <thead>
                 <tr>
-                  <th>{t.models}</th>
-                  <th>{t.score}</th>
-                  <th>{t.cost}</th>
-                  <th>
-                    {t.coverage}
-                    <br />
-                    {t.score} / {t.cost}
-                  </th>
-                  <th>{t.grade}</th>
-                  <th>
-                    {t.front} · {budget}×
-                  </th>
+                  <th>{t[indexGroup]}</th>
+                  <th>{bench ? t.sourceCount : indexGroup === 'models' ? t.providers : t.models}</th>
+                  <th>{t.configs}</th>
+                  <th>{bench ? t.domain : t.benchmarks}</th>
                 </tr>
               </thead>
               <tbody>
-                {selected.map((p) => (
-                  <tr>
-                    <th>{item ? p.id : <a href={link('models', model(p))}>{p.id}</a>}</th>
-                    <td>{fmt(p.score)}</td>
-                    <td>
-                      {fmt(p.cost, 1, '×')}
-                      {p.estimated && p.cost != null ? ' *' : ''}
-                    </td>
-                    <td>
-                      {fmt(p.aCoverage, 100, '%')} / {fmt(p.cCoverage, 100, '%')}
-                    </td>
-                    <td>{p.grade}</td>
-                    <td>{flags(p.id) || '—'}</td>
-                  </tr>
-                ))}
+                {names(indexGroup, list).map((name) => {
+                  const related = list.filter((row) => selectors[indexGroup](row) === name)
+                  return (
+                    <tr>
+                      <th>
+                        <a href={link(indexGroup, name)}>{name}</a>
+                      </th>
+                      <td>
+                        {bench
+                          ? unique(related.map((r) => r.org)).join(', ')
+                          : indexGroup === 'models'
+                            ? names('providers', related).map((v) => (
+                                <a href={link('providers', v)}>{v}</a>
+                              ))
+                            : names('models', related).length}
+                      </td>
+                      <td>{configs(related)}</td>
+                      <td>
+                        {bench ? (
+                          unique(related.map((r) => tr(fields[r.domain]))).join(', ')
+                        ) : (
+                          <details class="tests">
+                            <summary>{names('benchmarks', related).length}</summary>
+                            <div>
+                              {names('benchmarks', related).map((b) => (
+                                <a class="tag" href={link('benchmarks', b)}>
+                                  {b}
+                                </a>
+                              ))}
+                            </div>
+                          </details>
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
-          <p>
-            * {t.estimates} · <a href={root + 'methodology/'}>{t.methodology}</a>
-          </p>
-        </>
-      )}
-      {showSources && (
-        <>
-          <h2>{t.source}</h2>
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
-            <table>
-              <thead>
-                <tr>
-                  <th>{t.models}</th>
-                  <th>{t.providers}</th>
-                  <th>{t.benchmarks}</th>
-                  <th>{t.domain}</th>
-                  <th>{t.sample}</th>
-                  {!bench && (
+        )}
+        {(section === 'compare' || (item && section === 'models')) && (
+          <>
+            <h2>{t.default} · GPT-6.2 Sol medium = 1×</h2>
+            {item && <p>{t.prose[2]}</p>}
+            <div class="scroll" tabindex="0" role="region" aria-label={title}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t.models}</th>
+                    <th>{t.score}</th>
+                    <th>{t.cost}</th>
                     <th>
-                      {t.scope}
+                      {t.coverage}
                       <br />
-                      0–100
+                      {t.score} / {t.cost}
                     </th>
-                  )}
-                  <th>{t.source}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((r) => (
-                  <tr>
-                    <th>{bench ? <a href={link('models', model(r))}>{r.id}</a> : r.id}</th>
-                    <td>
-                      <a href={link('providers', r.vendor)}>{r.vendor}</a>
-                    </td>
-                    <td>{bench ? r.version : <a href={link('benchmarks', r.bench)}>{r.bench}</a>}</td>
-                    <td>{tr(fields[r.domain])}</td>
-                    <td>{r.n ?? '—'}</td>
-                    {!bench && <td>{fmt(r.score)}</td>}
-                    <td>
-                      <a href={r.url} rel="external">
-                        {r.org} ↗
-                      </a>
-                    </td>
+                    <th>{t.grade}</th>
+                    <th>
+                      {t.front} · {budget}×
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <h2>{t.notes}</h2>
-          {unique(list.map((r) => r.notes)).map((note) => (
+                </thead>
+                <tbody>
+                  {selected.map((p) => (
+                    <tr>
+                      <th>{item ? p.id : <a href={link('models', model(p))}>{p.id}</a>}</th>
+                      <td>{fmt(p.score)}</td>
+                      <td>
+                        {fmt(p.cost, 1, '×')}
+                        {p.estimated && p.cost != null ? ' *' : ''}
+                      </td>
+                      <td>
+                        {fmt(p.aCoverage, 100, '%')} / {fmt(p.cCoverage, 100, '%')}
+                      </td>
+                      <td>{p.grade}</td>
+                      <td>{flags(p.id) || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p>
-              <strong>
-                {names(
-                  'benchmarks',
-                  list.filter((r) => r.notes === note),
-                ).join(' · ')}
-              </strong>{' '}
-              · {tr(note)}
+              * {t.estimates} · <a href={root + 'methodology/'}>{t.methodology}</a>
             </p>
-          ))}
-        </>
-      )}
-      {section === 'methodology' && (
-        <>
-          <h2>{t.default}</h2>
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
-            <table>
-              <thead>
-                <tr>
-                  <th>{t.domain}</th>
-                  <th>{t.score}</th>
-                  <th>{t.cost}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(Object.keys(audit.w.ability) as (keyof typeof audit.w.ability)[]).map((key) => (
+          </>
+        )}
+        {showSources && (
+          <>
+            <h2>{t.source}</h2>
+            <div class="scroll" tabindex="0" role="region" aria-label={title}>
+              <table>
+                <thead>
                   <tr>
-                    <th>{tr(fields[key])}</th>
-                    <td>{audit.w.ability[key]}%</td>
-                    <td>{audit.w.cost[key]}%</td>
+                    <th>{t.models}</th>
+                    <th>{t.providers}</th>
+                    <th>{t.benchmarks}</th>
+                    <th>{t.domain}</th>
+                    <th>{t.sample}</th>
+                    {!bench && (
+                      <th>
+                        {t.scope}
+                        <br />
+                        0–100
+                      </th>
+                    )}
+                    <th>{t.source}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>{t.prose[2]}</p>
-          <h2>
-            {t.front} · {t.knee}
-          </h2>
-          <p>{t.prose[4]}</p>
-          <a href={repo + 'METHOD.md'}>METHOD.md ↗</a>
-        </>
-      )}
-      {section === 'reports' && (
-        <>
-          <h2>
-            {t.default} · {budget}×
-          </h2>
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
-            <table>
-              <thead>
-                <tr>
-                  <th>{t.removed}</th>
-                  <th>{t.eligible}</th>
-                  <th>{t.best}</th>
-                  <th>{t.knee}</th>
-                  <th>Jaccard</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[baseline, ...audit.removed.filter((r) => r.name !== 'AA')].map((r) => (
-                  <tr>
-                    <th>{r === baseline ? '∅' : r.name}</th>
-                    <td>{r.n}</td>
-                    <td>{r.best.join(', ') || '—'}</td>
-                    <td>{r.knees.join(', ') || '—'}</td>
-                    <td>{fmt(r.jaccard)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <h2>{t.front}</h2>
-          <ol>
-            {baseline.front.map((id) => (
-              <li>
-                <a href={link('models', model(points.find((p) => p.id === id)!))}>{id}</a>
-              </li>
+                </thead>
+                <tbody>
+                  {list.map((r) => (
+                    <tr>
+                      <th>{bench ? <a href={link('models', model(r))}>{r.id}</a> : r.id}</th>
+                      <td>
+                        <a href={link('providers', r.vendor)}>{r.vendor}</a>
+                      </td>
+                      <td>{bench ? r.version : <a href={link('benchmarks', r.bench)}>{r.bench}</a>}</td>
+                      <td>{tr(fields[r.domain])}</td>
+                      <td>{r.n ?? '—'}</td>
+                      {!bench && <td>{fmt(r.score)}</td>}
+                      <td>
+                        <a href={r.url} rel="external">
+                          {r.org} ↗
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h2>{t.notes}</h2>
+            {unique(list.map((r) => r.notes)).map((note) => (
+              <p>
+                <strong>
+                  {names(
+                    'benchmarks',
+                    list.filter((r) => r.notes === note),
+                  ).join(' · ')}
+                </strong>{' '}
+                · {tr(note)}
+              </p>
             ))}
-          </ol>
-          <p>{t.prose[2]}</p>
-          <a href={repo + 'docs/audit.json'}>audit.json ↗</a>
-        </>
-      )}
-      <footer>
+          </>
+        )}
+        {section === 'methodology' && (
+          <>
+            <h2>{t.default}</h2>
+            <div class="scroll" tabindex="0" role="region" aria-label={title}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t.domain}</th>
+                    <th>{t.score}</th>
+                    <th>{t.cost}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(Object.keys(audit.w.ability) as (keyof typeof audit.w.ability)[]).map((key) => (
+                    <tr>
+                      <th>{tr(fields[key])}</th>
+                      <td>{audit.w.ability[key]}%</td>
+                      <td>{audit.w.cost[key]}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>{t.prose[2]}</p>
+            <h2>
+              {t.front} · {t.knee}
+            </h2>
+            <p>{t.prose[4]}</p>
+            <a href={repo + 'METHOD.md'}>METHOD.md ↗</a>
+          </>
+        )}
+        {section === 'reports' && (
+          <>
+            <h2>
+              {t.default} · {budget}×
+            </h2>
+            <div class="scroll" tabindex="0" role="region" aria-label={title}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t.removed}</th>
+                    <th>{t.eligible}</th>
+                    <th>{t.best}</th>
+                    <th>{t.knee}</th>
+                    <th>Jaccard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[baseline, ...audit.removed.filter((r) => r.name !== 'AA')].map((r) => (
+                    <tr>
+                      <th>{r === baseline ? '∅' : r.name}</th>
+                      <td>{r.n}</td>
+                      <td>{r.best.join(', ') || '—'}</td>
+                      <td>{r.knees.join(', ') || '—'}</td>
+                      <td>{fmt(r.jaccard)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h2>{t.front}</h2>
+            <ol>
+              {baseline.front.map((id) => (
+                <li>
+                  <a href={link('models', model(points.find((p) => p.id === id)!))}>{id}</a>
+                </li>
+              ))}
+            </ol>
+            <p>{t.prose[2]}</p>
+            <a href={repo + 'docs/audit.json'}>audit.json ↗</a>
+          </>
+        )}
+      </div>
+      <footer class="sheet">
         <h2>{t.related}</h2>
         <span id="directory-feedback" data-lang={lang}></span>
         <nav>

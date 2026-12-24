@@ -322,7 +322,7 @@ def interactions(browser):
     box = page.locator(".plot").bounding_box()
     x, y = xy(box["width"] / 2, box["height"] / 2)
     page.mouse.move(x, y)
-    scroll = page.locator("main.lens")
+    scroll = page.locator("main.reader")
     before = scroll.evaluate("el => el.scrollTop")
     page.mouse.wheel(0, -120)
     page.wait_for_timeout(300)
@@ -510,12 +510,14 @@ def optics(browser, fallback=False):
               const panels=visible('.lens'), proxies=visible('.hh-lens')
               const renderer=window.__liquidGLRenderer__
               const canvas=renderer?.canvas
-              const chart=proxies[panels.indexOf(document.querySelector('main.lens'))]
+              const sheets=visible('main.reader .sheet')
               return {a:rects(panels), b:rects(proxies), mode:document.documentElement.dataset.mode,
                ready:!!(document.documentElement.dataset.optics==='liquid' && renderer?.hasTexture &&
                 canvas.isConnected && canvas.width && canvas.height && getComputedStyle(canvas).opacity==='1'),
                tints:renderer?.lenses.map(l=>l.options.tint),
-               chart:renderer?.lenses.find(l=>l.el===chart)?.options.tilt,
+               segmented:panels.length===1 && panels[0].matches('header') && sheets.length>=5 &&
+                sheets.every(el=>getComputedStyle(el).backdropFilter==='none') &&
+                getComputedStyle(document.querySelector('main.reader')).backgroundColor==='rgba(0, 0, 0, 0)',
                filter:canvas && getComputedStyle(canvas).filter,
                oldFilters:panels.some(e=>getComputedStyle(e).backdropFilter!=='none'),
                canvases:document.querySelectorAll('canvas').length}
@@ -534,7 +536,7 @@ def optics(browser, fallback=False):
         else:
             raise AssertionError((name, geometry))
         assert geometry["ready"] and not geometry["oldFilters"], geometry
-        assert geometry["chart"] is False, geometry
+        assert geometry["segmented"], geometry
         assert geometry["mode"] in ("light", "dark", "oled"), geometry
         expected_filter = "invert(1) brightness(0.68) invert(1)" if light else "none"
         assert geometry["filter"] == expected_filter, geometry
@@ -545,8 +547,9 @@ def optics(browser, fallback=False):
     count = check("glass")
     page.locator(".art-trigger").click()
     popup = page.locator(".art-popup")
-    layer = popup.locator(":scope > canvas")
-    layer.wait_for(state="visible")
+    popup.wait_for(state="visible")
+    assert popup.locator(":scope > canvas").count()==0
+    assert popup.evaluate("el=>getComputedStyle(el).backdropFilter")=="blur(16px)"
     popup.evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
     anchor = popup.bounding_box()
     page.locator(".art-swatches button").nth(7).click()
@@ -554,12 +557,12 @@ def optics(browser, fallback=False):
     page.locator(".art-system").click()
     assert popup.bounding_box() == anchor
     page.keyboard.press("Escape")
-    layer.wait_for(state="detached")
+    popup.wait_for(state="hidden")
     page.mouse.move(0, 0)
     page.wait_for_timeout(650)
     def position():
         return page.evaluate("""() => {
-          const main=document.querySelector('main.lens')
+          const main=document.querySelector('main.reader')
           const bar=document.querySelector('header.lens')
           return {top:main.getBoundingClientRect().top, bar:bar.getBoundingClientRect().top,
                   y:main.scrollTop, sky:document.querySelector('.hh-sky').getBoundingClientRect().top,
@@ -576,7 +579,6 @@ def optics(browser, fallback=False):
     page.wait_for_timeout(450)
     box = drawer.bounding_box()
 
-    # The glass header tilts slightly when the pointer passes over it.
     def scroll_offsets():
         pos = position()
         return pos["y"], pos["sky"], pos["windowY"]
@@ -623,19 +625,19 @@ def optics(browser, fallback=False):
     # A notch over the bar should produce intermediate frames and move the
     # background with the content, while the page and the bar stay fixed.
     page.evaluate("""() => {
-      const m = document.querySelector("main.lens")
+      const m = document.querySelector("main.reader")
       window.wheelFrames = []
       m.addEventListener("scroll", () => window.wheelFrames.push(m.scrollTop))
     }""")
     page.mouse.move(35, initial["bar"] + 20)
     page.mouse.wheel(0, 120)
-    wait_until_true(page, "document.querySelector('main.lens').scrollTop===120")
+    wait_until_true(page, "document.querySelector('main.reader').scrollTop===120")
     assert page.evaluate("wheelFrames.some(y=>y>0 && y<120)")
     assert position()["sky"] < 0
     page.mouse.move(0, 0)
     page.wait_for_timeout(600)
     for i, scroll in enumerate([280, 1400, 0]):
-        page.locator("main.lens").evaluate("(el,y)=>el.scrollTo(0,y)", scroll)
+        page.locator("main.reader").evaluate("(el,y)=>el.scrollTo(0,y)", scroll)
         assert check("scroll" + str(i)) == count
         current = position()
         assert current["top"] == initial["top"] and current["bar"] == initial["bar"]
@@ -654,7 +656,7 @@ def optics(browser, fallback=False):
         r.left<=0 && r.right>=innerWidth && r.top===0
     }""")
     assert page.evaluate("""()=>document.querySelector('.tool-actions').getBoundingClientRect().top >=
-        document.querySelector('main.lens').getBoundingClientRect().bottom""")
+        document.querySelector('main.reader').getBoundingClientRect().bottom""")
     page.set_viewport_size(dict(width=844, height=390))
     check("landscape")
     page.set_viewport_size(dict(width=1440, height=900))

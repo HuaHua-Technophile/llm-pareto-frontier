@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { usePanelGlass } from './panel-glass'
 import Disclosure from './Disclosure.vue'
 import ThemeChoice from './ThemeChoice.vue'
 import './theme-choice.css'
@@ -70,9 +69,6 @@ const { state: s, view: v, page: current, card: c, selected, ev, rows, warning }
 const prefix = computed(() => (language.value === 'zh-CN' ? '' : language.value + '/'))
 const route = (i: number) => props.base + prefix.value + (i ? 'global.html' : '')
 const href = (i: number) => (standalone ? (i ? '#global' : '#gpt') : route(i))
-const filterGlass = usePanelGlass('.filters-panel')
-const weightGlass = usePanelGlass('.weights-panel')
-const shareGlass = usePanelGlass('.share-panel')
 const filters = ref(false),
   weights = ref(false),
   share = ref(false),
@@ -220,9 +216,9 @@ onMounted(() => {
         </ElButton>
       </div>
     </header>
-    <main class="lens" tabindex="0">
+    <main class="reader" tabindex="0">
       <article :id="'c' + current">
-        <div id="toolbar">
+        <div id="toolbar" class="sheet">
           <ElSelect
             filterable
             :aria-label="t('任务基准')"
@@ -284,7 +280,7 @@ onMounted(() => {
           </div>
         </div>
         <div class="work">
-          <section class="graph">
+          <section class="graph sheet">
             <div>
               <FrontierChart
                 :view="v"
@@ -306,7 +302,7 @@ onMounted(() => {
               </div>
             </div>
           </section>
-          <aside id="ranking">
+          <aside id="ranking" class="sheet">
             <div class="ranktop">
               <ElButton v-if="selected.size" class="compare-link" @click="go('selection')">
                 {{ t('对比') }} · {{ selected.size }}
@@ -346,7 +342,7 @@ onMounted(() => {
             </TransitionGroup>
           </aside>
         </div>
-        <div class="overview-note">
+        <div class="overview-note sheet">
           <div class="status" id="status" aria-live="polite">
             <div>
               <b>{{ t(s.mode) }}</b> · {{ t('综合正式') }}
@@ -411,7 +407,7 @@ onMounted(() => {
         </div>
       </article>
       <Analysis :review="review" @close="review = false" />
-      <Disclosure>
+      <Disclosure class="sheet">
         <template #summary>{{ t('方法与边界') }} · Pareto frontier</template>
         <p>{{ t('比较相同任务的能力与单次成本。越靠左上，花费越少、得分越高。') }}</p>
         <p v-for="note in notes" :key="note">{{ t(note) }}</p>
@@ -419,7 +415,7 @@ onMounted(() => {
           t('校准、等级和验证细节 ↗')
         }}</a>
       </Disclosure>
-      <footer>
+      <footer class="sheet">
         <Feedback :lang="language" />
         · Results by <a href="https://agents-last-exam.org/leaderboard">UC Berkeley RDI</a> and
         <a href="https://livebench.ai/">LiveBench</a> (sponsored by Abacus.AI) ·
@@ -447,8 +443,6 @@ onMounted(() => {
     </main>
     <ElDrawer
       class="filters-panel"
-      @opened="filterGlass.open"
-      @close="filterGlass.close"
       v-model="filters"
       :title="t('筛选')"
       size="min(420px,100vw)"
@@ -506,8 +500,6 @@ onMounted(() => {
     </ElDrawer>
     <ElDrawer
       class="weights-panel"
-      @opened="weightGlass.open"
-      @close="weightGlass.close"
       v-model="weights"
       :title="t('研究权重')"
       size="min(680px,100vw)"
@@ -517,8 +509,6 @@ onMounted(() => {
     <ElDialog
       append-to-body
       class="share-panel"
-      @opened="shareGlass.open"
-      @close="shareGlass.close"
       v-model="share"
       :title="t('分享配置')"
       width="min(540px,94vw)"

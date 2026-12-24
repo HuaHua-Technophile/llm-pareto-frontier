@@ -101,7 +101,19 @@ a:hover {
   text-decoration: underline;
 }
 main {
-  padding: 1.7em max(4%, calc((100% - 128em) / 2)) 3em;
+  padding: 0 max(0px, calc((100% - 128em) / 2)) 1em;
+}
+.sheet {
+  padding: clamp(10px, 2vw, 32px);
+}
+.sheet + .sheet {
+  margin-top: clamp(10px, 1vw, 20px);
+}
+.sheet > :first-child {
+  margin-top: 0;
+}
+.sheet > :last-child {
+  margin-bottom: 0;
 }
 h1,
 h2 {
@@ -169,10 +181,7 @@ tbody tr:hover > * {
   margin-right: 1.15em;
   white-space: normal;
 }
-footer {
-  margin-top: 2em;
-  border-top: 1px solid var(--edge);
-}
+
 @media (max-width: 860px) {
   .bar {
     font-size: 0.93em;

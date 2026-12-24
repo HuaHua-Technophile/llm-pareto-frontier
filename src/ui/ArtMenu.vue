@@ -226,7 +226,6 @@ function position() {
   if (!opened.value || !popup.value || !trigger.value) return
   const r = trigger.value.getBoundingClientRect()
   const p = popup.value
-  // Match liquidGL's viewport-sized canvas even when the host scales its content with CSS zoom.
   p.style.zoom = String(1 / (document.body.currentCSSZoom || 1))
   const zoom = p.currentCSSZoom || 1
   p.style.left =
@@ -286,99 +285,8 @@ function slideMarker(selector: string) {
 }
 watch(accent, () => slideMarker('.art-colors .art-marker'))
 watch(active, () => slideMarker('.art-gallery .art-marker'))
-// A modal lives in the browser's top layer. Its own lens samples the same
-// decorative canvas as the page; the scrolling controls never enter the snapshot.
-type PaletteLens = {
-  destroy(): void
-  renderer?: { captureSnapshot(): Promise<unknown>; _backendReady?: Promise<boolean> }
-}
-const lowTransparency = matchMedia('(prefers-reduced-transparency: reduce)')
-const forced = matchMedia('(forced-colors: active)')
-let lens: PaletteLens | undefined
-function releaseGlass() {
-  const old = lens
-  lens = undefined
-  if (popup.value) delete popup.value.dataset.glass
-  old?.destroy()
-}
-function syncGlass() {
-  const panel = popup.value
-  if (
-    !panel?.open ||
-    closing ||
-    oled.value ||
-    reduce.matches ||
-    lowTransparency.matches ||
-    forced.matches
-  ) {
-    releaseGlass()
-    return
-  }
-  const liquid = (window as Window & { liquidGL?: (options: object) => PaletteLens }).liquidGL
-  if (!liquid || root.dataset.optics !== 'liquid') return
-  if (lens) {
-    void lens.renderer?.captureSnapshot()
-    return
-  }
-  const sky = document.querySelector<HTMLCanvasElement>('.hh-sky canvas')
-  if (!sky) return
-  try {
-    const instance = liquid({
-      target: 'dialog.art-popup[open] > .art-pane',
-      snapshot: '.hh-sky',
-      resolution: Math.min(2, sky.width / Math.max(1, sky.clientWidth)),
-      zIndex: 1,
-      refraction: 0.008,
-      aberration: 0,
-      bevelDepth: 0.08,
-      bevelWidth: 0.15,
-      frost: 4,
-      shadow: false,
-      specular: !oled.value,
-      magnify: 1.15,
-      tilt: false,
-      interaction: 'none',
-      reveal: 'none',
-      tint: dim.value ? 'rgba(0,0,0,0.32)' : 'rgba(255,255,255,0.32)',
-      on: {
-        init(ready: PaletteLens) {
-          if (ready === lens && panel.open) panel.dataset.glass = 'liquid'
-        },
-      },
-    })
-    lens = instance
-    const layer = panel.querySelector(':scope > canvas')
-    if (!layer || !instance?.renderer) {
-      releaseGlass()
-      return
-    }
-    const failed = () => {
-      if (lens === instance) releaseGlass()
-    }
-    layer.setAttribute('aria-hidden', 'true')
-    layer.addEventListener('webglcontextlost', failed, { once: true })
-    void instance.renderer._backendReady?.then((ready) => {
-      if (!ready) failed()
-    }, failed)
-  } catch {
-    releaseGlass()
-  }
-}
-const optics = new MutationObserver(() => {
-  if (!popup.value?.open) return
-  if (root.dataset.optics === 'liquid') syncGlass()
-  else releaseGlass()
-})
-optics.observe(root, { attributes: true, attributeFilter: ['data-optics'] })
-const media = [reduce, lowTransparency, forced]
-for (const query of media) query.addEventListener('change', syncGlass)
-watch([dim, oled], () => {
-  releaseGlass()
-  void nextTick(syncGlass)
-})
 function onClose() {
   if (popup.value?.open) return
-  releaseGlass()
   opened.value = false
 }
 async function open() {
@@ -389,7 +297,6 @@ async function open() {
   update()
   position()
   previews()
-  syncGlass()
   if (!reduce.matches)
     entrance = panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
 }
@@ -422,9 +329,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('custom-accent', forgetColor)
   window.removeEventListener('focus', update)
   document.removeEventListener('visibilitychange', update)
-  optics.disconnect()
-  for (const query of media) query.removeEventListener('change', syncGlass)
-  releaseGlass()
   observer.disconnect()
   system.removeEventListener('change', update)
   window.removeEventListener('resize', position)
@@ -472,7 +376,6 @@ onBeforeUnmount(() => {
       @cancel.prevent="closeMenu"
       @close="onClose"
     >
-      <div class="art-pane" aria-hidden="true"></div>
       <ElScrollbar
         v-if="opened"
         class="art-scroll"
@@ -590,23 +493,6 @@ dialog.art-popup {
   color: #182738;
   box-shadow: 0 14px 60px #08152542;
   overflow: clip;
-}
-.art-pane {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.art-popup > canvas {
-  visibility: hidden;
-  max-width: none;
-  max-height: none;
-}
-.art-popup[data-glass='liquid'] > canvas {
-  visibility: visible;
-}
-.art-popup[data-glass='liquid']:not(.art-dim) > canvas {
-  filter: invert(1) brightness(0.68) invert(1);
 }
 .art-popup .art-scroll {
   position: relative;

@@ -192,13 +192,13 @@ export const useSession = defineStore('research', () => {
       state.value.theme = mode
       document.body.className = mode
       root.classList.toggle('dark', mode !== 'light')
-      root.dataset.mode = mode
+      if (root.dataset.mode !== mode) root.dataset.mode = mode
       root.style.setProperty(
         '--accent',
         activeAccent.value || (mode === 'light' ? '#007665' : '#5de0be'),
       )
       root.style.setProperty('--custom', background.value)
-      root.dataset.background = background.value
+      if (root.dataset.background !== background.value) root.dataset.background = background.value
       write('theme', theme.value)
       write('accent', accent.value)
       write('background', background.value)

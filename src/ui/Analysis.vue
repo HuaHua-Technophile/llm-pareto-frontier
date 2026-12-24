@@ -192,7 +192,7 @@ const sources = computed(() =>
 </script>
 <template>
   <Transition name="analysis-panel">
-    <section v-if="review" id="review">
+    <section v-if="review" id="review" class="sheet">
       <ElButton @click="$emit('close')">{{ t('关闭') }} ×</ElButton>
       <h2>{{ t('来源审阅') }} · {{ reviews.length }}</h2>
       <p>
@@ -219,7 +219,7 @@ const sources = computed(() =>
     </section>
   </Transition>
   <Transition name="analysis-panel">
-    <section v-if="v.aa" id="aa-note">
+    <section v-if="v.aa" id="aa-note" class="sheet">
       <h2>
         <a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a>
       </h2>
@@ -250,7 +250,7 @@ const sources = computed(() =>
     <template #summary>{{ t('能力记录') }} {{ caps.length }} {{ t('项，含缺可比费用的配置') }}</template>
     <Grid :titles="['配置', '单榜得分', '成本坐标', '来源']" :data="caps" />
   </Disclosure>
-  <section id="selection">
+  <section id="selection" class="sheet">
     <h2>
       {{ t('对比') }} · {{ comparison.length }} / {{ selected.size }}
       <ElButton v-if="selected.size" @click="selected.clear()">{{ t('清空') }}</ElButton>
@@ -263,7 +263,7 @@ const sources = computed(() =>
     />
     <p v-else>{{ t('选择名称加入对比。') }}</p>
   </section>
-  <div id="more">
+  <div id="more" class="sheet">
     <Disclosure id="rank">
       <template #summary>
         {{ v.aa ? aaTitle + ' · ' + aaDate + ' · ' : '' }}{{ t('排名、边际收益与更优替代') }}

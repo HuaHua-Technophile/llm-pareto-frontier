@@ -4,7 +4,7 @@ import 'overlayscrollbars/overlayscrollbars.css'
 // Keep the same scroll owner for anchors, background position, chart pointer
 // coordinates and sticky table cells. Element Plus already manages its lists.
 const targets =
-  'main.lens,.directory-links,.ranklist,.scroll,.plot-scroll,.plot-legend,.choices,.el-drawer__body,.el-dialog'
+  'main.reader,.directory-links,.ranklist,.scroll,.plot-scroll,.plot-legend,.choices,.el-drawer__body,.el-dialog'
 export function enhanceScrollers() {
   const forced = matchMedia('(forced-colors: active)')
   const instances = new Map<HTMLElement, OverlayScrollbars>()

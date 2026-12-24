@@ -9,7 +9,6 @@ import ArtMenu from './ArtMenu.vue'
 
 // Only a decorative bitmap and empty, inert geometry are sent to the renderer.
 type Lens = {
-  el: HTMLElement
   renderer?: { _backendReady?: Promise<boolean> }
   destroy(): void
   updateMetrics(): void
@@ -35,7 +34,7 @@ function night() {
   return scheme === 'dark' || (scheme !== 'light' && dark.matches)
 }
 
-const reader = document.querySelector<HTMLElement>('main.lens')!
+const reader = document.querySelector<HTMLElement>('main.reader')!
 const artwork = createArtSurface(surface, sky)
 let resolution = 2
 function oled() {
@@ -58,7 +57,7 @@ function paint() {
   positionArtwork()
 }
 
-// One renderer and one background texture serve all materials. Never snapshot
+// Only the fixed header uses a lens. Never snapshot
 // the table, chart, user settings, or the overlay itself.
 const stage = document.createElement('div')
 stage.className = 'hh-optics'
@@ -72,64 +71,40 @@ const frost = {
   bevelWidth: 0.15,
   frost: 4,
   shadow: true,
-  tilt: true,
-  tiltFactor: 1,
-  tiltEase: 500,
+  // Tilt creates a second full-viewport mirror canvas on pointer entry.
+  tilt: false,
   magnify: 1.15,
   interaction: 'none',
 }
-const presets = {
-  bar: { ...frost, tiltFactor: 0.5 },
-  // Keep the chart hit area, keyboard anchors, and mobile dock fixed.
-  stationary: { ...frost, tilt: false },
-}
-
-const lenses = new Map<HTMLElement, Lens>()
-const panels = new Map<HTMLElement, HTMLElement>()
-const resize = new ResizeObserver(schedule)
-const transforms = new MutationObserver((records) => {
-  for (const proxy of new Set(records.map((record) => record.target as HTMLElement))) {
-    panels.get(proxy)?.style.setProperty('--lens-transform', proxy.style.transform)
-  }
-})
+const header = document.querySelector<HTMLElement>('header.lens')
+const proxy = document.createElement('span')
+proxy.className = 'hh-lens'
+let lens: Lens | undefined
+if (header) new ResizeObserver(schedule).observe(header)
 let revision = 0
 let frame = 0
 let settle: ReturnType<typeof setTimeout>
 function clear() {
   revision++
   root.dataset.optics = 'frost'
-  transforms.disconnect()
-  resize.disconnect()
-  panels.forEach((panel) => panel.style.removeProperty('--lens-transform'))
-  panels.clear()
-  lenses.forEach((lens) => lens.destroy())
-  lenses.clear()
+  lens?.destroy()
+  lens = undefined
   stage.replaceChildren()
 }
 
 function align() {
   frame = 0
-  // Undo the foreground perspective during measurement to avoid feeding a
-  // tilted bounding box back into the next frame's untransformed geometry.
-  panels.forEach((panel) => panel.style.removeProperty('--lens-transform'))
+  if (!header || !stage.contains(proxy)) return
   const scale = stage.currentCSSZoom || 1
-  const geometry = Array.from(panels, ([proxy, panel]) => ({
-    panel,
-    proxy,
-    rect: panel.getBoundingClientRect(),
-    radius: getComputedStyle(panel).borderTopLeftRadius,
-  }))
-  for (const { panel, proxy, rect, radius } of geometry) {
-    if (proxy.style.transform) panel.style.setProperty('--lens-transform', proxy.style.transform)
-    Object.assign(proxy.style, {
-      left: rect.x / scale + 'px',
-      top: rect.y / scale + 'px',
-      width: rect.width / scale + 'px',
-      height: rect.height / scale + 'px',
-      borderRadius: radius,
-    })
-    lenses.get(proxy)?.updateMetrics()
-  }
+  const rect = header.getBoundingClientRect()
+  Object.assign(proxy.style, {
+    left: rect.x / scale + 'px',
+    top: rect.y / scale + 'px',
+    width: rect.width / scale + 'px',
+    height: rect.height / scale + 'px',
+    borderRadius: getComputedStyle(header).borderTopLeftRadius,
+  })
+  lens?.updateMetrics()
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(align)
@@ -144,67 +119,47 @@ function refresh() {
   paint()
   if (oled() || reduce.matches || opaque.matches || contrast.matches) return
   const ticket = revision
-  for (const panel of document.querySelectorAll<HTMLElement>('.lens')) {
-    const proxy = document.createElement('span')
-    proxy.className = 'hh-lens'
-    proxy.dataset.preset = panel === reader ? 'stationary' : 'bar'
-    panels.set(proxy, panel)
-    resize.observe(panel)
-    stage.append(proxy)
-  }
-  if (!panels.size) return
+  if (!header) return
+  stage.append(proxy)
   try {
     align()
     const dim = night()
     stage.dataset.tone = dim ? 'dark' : 'light'
     const tint = dim ? 'rgba(0, 0, 0, 0.32)' : 'rgba(255, 255, 255, 0.32)'
-    for (const [preset, options] of Object.entries(presets)) {
-      const target = `.hh-optics > .hh-lens[data-preset="${preset}"]`
-      if (!stage.querySelector(target)) continue
-      const created = liquidGL({
-        target,
-        snapshot: '.hh-sky',
-        zIndex: 1,
-        resolution,
-        aberration: 0,
-        specular: !oled(),
-        reveal: 'none',
-        draggable: false,
-        helper: false,
-        tint,
-        ...options,
-        on: {
-          init() {
-            if (ticket === revision) root.dataset.optics = 'liquid'
-          },
+    const target = '.hh-optics > .hh-lens'
+    const created = liquidGL({
+      target,
+      snapshot: '.hh-sky',
+      zIndex: 1,
+      resolution,
+      aberration: 0,
+      specular: !oled(),
+      reveal: 'none',
+      draggable: false,
+      helper: false,
+      tint,
+      ...frost,
+      on: {
+        init() {
+          if (ticket === revision) root.dataset.optics = 'liquid'
         },
-      })
-      for (const lens of Array.isArray(created) ? created : created ? [created] : [])
-        lenses.set(lens.el, lens)
-    }
+      },
+    })
+    lens = Array.isArray(created) ? created[0] : created
     const canvas = stage.querySelector('canvas')
-    if (!canvas || lenses.size !== panels.size) {
+    if (!canvas || !lens) {
       clear()
       return
     }
-    // liquid-gl 3.0.0 can resolve backend selection after returning the
-    // lenses, e.g. when a browser exposes WebGPU but has no usable adapter.
-    lenses
-      .values()
-      .next()
-      .value?.renderer?._backendReady?.then((ready) => {
-        if (!ready && ticket === revision) clear()
+    const failed = () => {
+      if (ticket === revision) clear()
+    }
+    lens.renderer?._backendReady
+      ?.then((ready) => {
+        if (!ready) failed()
       })
-    canvas.addEventListener(
-      'webglcontextlost',
-      () => {
-        if (ticket === revision) clear()
-      },
-      { once: true },
-    )
-    panels.forEach((_, proxy) =>
-      transforms.observe(proxy, { attributes: true, attributeFilter: ['style'] }),
-    )
+      .catch(failed)
+    canvas.addEventListener('webglcontextlost', failed, { once: true })
     schedule()
   } catch {
     clear()

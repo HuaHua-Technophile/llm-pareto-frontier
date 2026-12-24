@@ -17,8 +17,15 @@ try {
     if (r.resourceType() === 'font') errors.push(r.url())
   })
   await page.goto(url, { waitUntil: 'domcontentloaded' })
-  await page.waitForSelector('html[data-optics=liquid] main.lens[data-overlayscrollbars]')
-  const main = page.locator('main.lens')
+  await page.waitForSelector('html[data-optics=liquid] main.reader[data-overlayscrollbars]')
+  const main = page.locator('main.reader')
+  assert.equal(await page.locator('.hh-lens').count(), 1)
+  assert.equal(await page.locator('main.reader .lens').count(), 0)
+  assert.equal(
+    await page.locator('#toolbar.sheet,.graph.sheet,#ranking.sheet,.overview-note.sheet').count(),
+    4,
+  )
+  const canvas = await page.locator('.hh-optics canvas').elementHandle()
   for (const scroller of [main, page.locator('.ranklist')]) {
     assert.equal(await scroller.locator(':scope > .os-scrollbar-vertical').count(), 1)
     assert(
@@ -48,21 +55,11 @@ try {
     ['.feedback-link', '.feedback-dialog'],
   ]) {
     await page.locator(button).click()
-    const popup = page.locator(panel + '[data-optical-panel=ready]')
+    const popup = page.locator(panel)
     await popup.waitFor()
-    await page.waitForFunction((s) => {
-      const el = document.querySelector(s)
-      const stage = el?.closest('.el-overlay')?.querySelector('.panel-optics')
-      const canvas = stage?.querySelector('canvas')
-      const a = el?.getBoundingClientRect(),
-        b = stage?.querySelector('.hh-lens')?.getBoundingClientRect()
-      return (
-        canvas &&
-        getComputedStyle(canvas).visibility === 'visible' &&
-        getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' &&
-        ['x', 'y', 'width', 'height'].every((k) => Math.abs(a[k] - b[k]) <= 1)
-      )
-    }, panel)
+    assert.equal(await popup.evaluate((el) => getComputedStyle(el).backdropFilter), 'blur(16px)')
+    assert.equal(await page.locator('.panel-optics').count(), 0)
+    assert.equal(await page.locator('.hh-lens').count(), 1)
     if (button === '#weights-open') {
       const [download] = await Promise.all([
         page.waitForEvent('download'),
@@ -82,10 +79,11 @@ try {
     await page.keyboard.press('Escape')
     await page.locator(panel).waitFor({ state: 'hidden' })
     assert.equal(await page.locator('.panel-optics').count(), 0)
-    console.log(panel, 'aligned, closed and released')
+    assert(await canvas.evaluate((el) => el === document.querySelector('.hh-optics canvas')))
+    console.log(panel, 'CSS glass, closed without rebuilding the header')
   }
   await page.emulateMedia({ forcedColors: 'active' })
-  await page.waitForFunction(() => !document.querySelector('main.lens[data-overlayscrollbars]'))
+  await page.waitForFunction(() => !document.querySelector('main.reader[data-overlayscrollbars]'))
   assert.equal(await main.evaluate((el) => getComputedStyle(el).overflowY), 'auto')
   assert.deepEqual(errors, [])
 } finally {

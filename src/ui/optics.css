@@ -24,7 +24,6 @@
 }
 .lens {
   border-radius: var(--radius, 0);
-  transform: var(--lens-transform, none);
 }
 html:not([data-optics='liquid']) .lens {
   background: var(--panel, var(--surface));
@@ -85,12 +84,33 @@ body {
   }
 }
 
-/* The same two fixed surfaces frame both the app and static directory. */
-html:has(main.lens) {
+/* The reader is transparent. Its content groups move as ordinary painted
+   surfaces, without live filters or containing blocks for the mobile dock. */
+.sheet {
+  background: var(--surface-base);
+  border: 1px solid var(--line, var(--edge));
+  border-radius: var(--radius);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
+    html:not([data-mode='oled'], [data-theme='oled']) .sheet {
+      background: color-mix(in srgb, var(--surface-base) 84%, transparent);
+      border-color: color-mix(in srgb, var(--surface-base) 62%, transparent);
+    }
+  }
+}
+@media (forced-colors: active) {
+  .sheet {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}
+
+html:has(main.reader) {
   overflow: hidden;
 }
 .desk,
-body:has(> main.lens) {
+body:has(> main.reader) {
   position: fixed;
   inset: 0;
   display: grid;
@@ -100,7 +120,7 @@ body:has(> main.lens) {
   padding: calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right))
     calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));
 }
-main.lens {
+main.reader {
   min-width: 0;
   min-height: 0;
   overflow: auto;
@@ -108,7 +128,7 @@ main.lens {
   scrollbar-width: thin;
   scroll-padding: 1em;
 }
-main.lens:focus-visible {
+main.reader:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
@@ -116,29 +136,12 @@ html:is([data-theme='oled'], [data-mode='oled']) body {
   background: #000;
 }
 
-/* Fixed overlays render only the shared artwork. Keep an opaque fallback
-   while a renderer is unavailable or still initializing. */
+/* Transient overlays use CSS throughout their entrance and exit. */
 body .el-overlay .el-drawer {
   transition-property: transform, opacity;
 }
 body .el-overlay :is(.el-drawer, .el-dialog) {
   box-shadow: none;
-}
-.panel-optics {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-.panel-optics[data-tone='light'] canvas {
-  filter: invert(1) brightness(0.68) invert(1);
-}
-body .el-overlay :is(.el-drawer, .el-dialog)[data-optical-panel='ready'] {
-  background: transparent;
-  box-shadow: none;
-}
-body .el-overlay :is(.el-drawer, .el-dialog):not([data-optical-panel]) {
   background: var(--surface-base);
 }
 body :is(.el-select__popper.el-popper, .color-options.el-popper, .lang div, .frontier-chart .choices) {
@@ -217,11 +220,8 @@ body .el-select__wrapper.is-focused input:focus-visible {
   @media not all and (prefers-reduced-transparency: reduce) {
     @media (forced-colors: none) {
       html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid']) .lens,
-      html:not([data-mode='oled'], [data-theme='oled']) body dialog.art-popup:not([data-glass]),
-      html:not([data-mode='oled'], [data-theme='oled'])
-        body
-        .el-overlay
-        :is(.el-drawer, .el-dialog):not([data-optical-panel]) {
+      html:not([data-mode='oled'], [data-theme='oled']) body dialog.art-popup,
+      html:not([data-mode='oled'], [data-theme='oled']) body .el-overlay :is(.el-drawer, .el-dialog) {
         background: color-mix(in srgb, var(--surface-base) 82%, transparent);
         -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);

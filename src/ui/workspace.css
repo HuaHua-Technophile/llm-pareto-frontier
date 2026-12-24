@@ -44,28 +44,11 @@ body
   font-family: var(--font);
 }
 .desk > main {
-  padding: 0 clamp(6px, 1vw, 18px) var(--gap);
+  padding-bottom: var(--gap);
 }
 .desk > header {
   position: relative;
   z-index: 2;
-}
-.work > #ranking {
-  border-inline-start: 1px solid var(--line);
-}
-@media (max-width: 1050px) {
-  .work > #ranking {
-    border-inline-start: none;
-    border-top: 1px solid var(--line);
-  }
-}
-.overview-note,
-#review,
-#selection,
-#more,
-#aa-note,
-main > details {
-  border-top: 1px solid var(--line);
 }
 .desk a {
   color: var(--accent);
@@ -177,7 +160,7 @@ main > details {
   gap: 6px;
 }
 #toolbar {
-  margin: var(--gap) 0;
+  margin: 0 0 var(--gap);
   padding: 10px 14px;
   gap: clamp(8px, 1.1vw, 24px);
   min-height: 54px;
@@ -617,9 +600,7 @@ main footer {
   .desk {
     padding-bottom: calc(var(--dock-height, 46px) + max(10px, env(safe-area-inset-bottom)) + 6px);
   }
-  .desk > main {
-    padding: 0 0 var(--gap);
-  }
+
   .desk header {
     padding: 6px 9px;
     gap: 6px;

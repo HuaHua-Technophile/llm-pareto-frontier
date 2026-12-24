@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { usePanelGlass } from './panel-glass'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { ElButton, ElDialog, ElInput } from 'element-plus'
 import { MessageSquarePlus, Send, CheckCircle2 } from '@lucide/vue'
@@ -14,7 +13,6 @@ import { feedbackCopy } from '../platform/feedback'
 
 const props = defineProps<{ lang: string }>()
 const copy = computed(() => feedbackCopy(props.lang))
-const feedbackGlass = usePanelGlass('.feedback-dialog')
 const visible = ref(false)
 const draft = ref('')
 // Match the server's validBody rune count without truncating pasted text or IME composition.
@@ -89,7 +87,6 @@ const sizeLabel = computed(() => sizeLabels[props.lang.split('-')[0]] ?? sizeLab
 const heightPercent = ref(0)
 let observer: ResizeObserver | undefined
 function readyToWrite() {
-  feedbackGlass.open()
   field.value?.focus()
   const message = field.value?.textarea
   if (!message) return
@@ -103,7 +100,6 @@ function readyToWrite() {
   observer.observe(message)
 }
 function closePanel() {
-  feedbackGlass.close()
   observer?.disconnect()
 }
 onBeforeUnmount(closePanel)
