@@ -24,6 +24,7 @@
 }
 .lens {
   border-radius: var(--radius, 0);
+  transform: var(--lens-transform, none);
 }
 html:not([data-optics='liquid']) .lens {
   background: var(--panel, var(--surface));
@@ -84,8 +85,8 @@ body {
   }
 }
 
-/* The reader is transparent. Its content groups move as ordinary painted
-   surfaces, without live filters or containing blocks for the mobile dock. */
+/* Card borders and contrast stay with the scroll content. Only decorative
+   pixels enter the fixed renderer below the reader. */
 .sheet {
   background: var(--surface-base);
   border: 1px solid var(--line, var(--edge));
@@ -93,7 +94,7 @@ body {
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
-    html:not([data-mode='oled'], [data-theme='oled']) .sheet {
+    html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid']) .sheet {
       background: color-mix(in srgb, var(--surface-base) 84%, transparent);
       border-color: color-mix(in srgb, var(--surface-base) 62%, transparent);
     }
@@ -106,6 +107,10 @@ body {
   }
 }
 
+html[data-optics='liquid'] .sheet {
+  background: color-mix(in srgb, var(--surface-base) 30%, transparent);
+  border-color: color-mix(in srgb, var(--surface-base) 52%, transparent);
+}
 html:has(main.reader) {
   overflow: hidden;
 }

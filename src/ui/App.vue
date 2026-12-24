@@ -145,7 +145,10 @@ onMounted(() => {
   // Both the online Astro footer and offline license disclosure are
   // siblings of the Vue root until hydration. Keep them in reading order.
   const supplement = document.querySelector(standalone ? 'body > details' : '#platform-footer')
-  if (supplement) document.querySelector('.desk > main')?.append(supplement)
+  if (supplement) {
+    supplement.classList.add('sheet')
+    document.querySelector('.desk > main')?.append(supplement)
+  }
   syncRoute()
   if (!standalone && current.value !== props.page)
     history.replaceState(null, '', route(current.value) + location.hash)

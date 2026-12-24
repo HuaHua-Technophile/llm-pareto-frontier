@@ -19,13 +19,38 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   await page.waitForSelector('html[data-optics=liquid] main.reader[data-overlayscrollbars]')
   const main = page.locator('main.reader')
-  assert.equal(await page.locator('.hh-lens').count(), 1)
+  assert.equal(await page.locator('.hh-header').count(), 1)
   assert.equal(await page.locator('main.reader .lens').count(), 0)
   assert.equal(
     await page.locator('#toolbar.sheet,.graph.sheet,#ranking.sheet,.overview-note.sheet').count(),
     4,
   )
-  const canvas = await page.locator('.hh-optics canvas').elementHandle()
+  // Pointer entry temporarily inserts a mirror before the actual renderer.
+  const canvas = await page.evaluateHandle(() => window.__liquidGLRenderer__.canvas)
+  assert((await page.locator('.hh-sheet:visible').count()) >= 3)
+  const header = page.locator('header.lens')
+  await page.mouse.move(240, 160)
+  await page.mouse.move(120, 14, { steps: 4 })
+  await page.waitForFunction(() => {
+    const bar = document.querySelector('header.lens')
+    const lens = document.querySelector('.hh-header')
+    const transform = getComputedStyle(lens).transform
+    return (
+      transform !== 'none' &&
+      lens.style.transform === bar.style.getPropertyValue('--lens-transform') &&
+      getComputedStyle(bar).transform !== 'none' &&
+      !!lens.style.transform &&
+      !!bar.style.getPropertyValue('--lens-transform')
+    )
+  })
+  await page.mouse.move(240, 160)
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll('.hh-optics canvas').length === 1 &&
+      Math.abs(document.querySelector('header.lens').getBoundingClientRect().top - 4) < 0.1,
+  )
+  assert.equal(await header.count(), 1)
+  console.log('Header tilt, foreground sync and return OK')
   for (const scroller of [main, page.locator('.ranklist')]) {
     assert.equal(await scroller.locator(':scope > .os-scrollbar-vertical').count(), 1)
     assert(
@@ -37,6 +62,36 @@ try {
       }),
     )
   }
+  const delta = await main.evaluate(async (reader) => {
+    const viewport = reader.getBoundingClientRect()
+    let worst = 0
+    for (const offset of [40, 240, 640, reader.scrollHeight, 150, 0]) {
+      reader.scrollTop = offset
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      const boxes = [...reader.querySelectorAll('.sheet')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width && r.bottom > viewport.top && r.top < viewport.bottom)
+      const active = window.__liquidGLRenderer__.lenses.filter(
+        (l) => l.el.matches('.hh-sheet') && l.el.offsetWidth,
+      )
+      if (!boxes.length || boxes.length !== active.length) return Infinity
+      for (const [i, box] of boxes.entries()) {
+        const item = active[i]
+        if (item.options.shadow || item.options.tilt) return Infinity
+        const rect = item.rectPx
+        worst = Math.max(
+          worst,
+          Math.abs(rect.left - box.left),
+          Math.abs(rect.width - box.width),
+          Math.abs(rect.top - Math.max(box.top, viewport.top)),
+          Math.abs(rect.top + rect.height - Math.min(box.bottom, viewport.bottom)),
+        )
+      }
+    }
+    return worst
+  })
+  assert(delta < 1, 'Card lens geometry error: ' + delta)
+  console.log('Maximum card drift (px)', delta)
   await page.locator('.language-select').click()
   const menu = page.locator('.el-select__popper:visible')
   assert.deepEqual(
@@ -59,7 +114,7 @@ try {
     await popup.waitFor()
     assert.equal(await popup.evaluate((el) => getComputedStyle(el).backdropFilter), 'blur(16px)')
     assert.equal(await page.locator('.panel-optics').count(), 0)
-    assert.equal(await page.locator('.hh-lens').count(), 1)
+    assert.equal(await page.locator('.hh-header').count(), 1)
     if (button === '#weights-open') {
       const [download] = await Promise.all([
         page.waitForEvent('download'),
@@ -79,7 +134,7 @@ try {
     await page.keyboard.press('Escape')
     await page.locator(panel).waitFor({ state: 'hidden' })
     assert.equal(await page.locator('.panel-optics').count(), 0)
-    assert(await canvas.evaluate((el) => el === document.querySelector('.hh-optics canvas')))
+    assert(await canvas.evaluate((el) => el === window.__liquidGLRenderer__.canvas && el.isConnected))
     console.log(panel, 'CSS glass, closed without rebuilding the header')
   }
   await page.emulateMedia({ forcedColors: 'active' })

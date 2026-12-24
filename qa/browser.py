@@ -507,15 +507,15 @@ def optics(browser, fallback=False):
               const visible = selector => [...document.querySelectorAll(selector)].filter(e=>e.offsetWidth)
               const rects = els => els.map(e=>{
                 const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})
-              const panels=visible('.lens'), proxies=visible('.hh-lens')
+              const panels=visible('.lens'), proxies=visible('.hh-header')
               const renderer=window.__liquidGLRenderer__
               const canvas=renderer?.canvas
               const sheets=visible('main.reader .sheet')
               return {a:rects(panels), b:rects(proxies), mode:document.documentElement.dataset.mode,
                ready:!!(document.documentElement.dataset.optics==='liquid' && renderer?.hasTexture &&
                 canvas.isConnected && canvas.width && canvas.height && getComputedStyle(canvas).opacity==='1'),
-               tints:renderer?.lenses.map(l=>l.options.tint),
-               segmented:panels.length===1 && panels[0].matches('header') && sheets.length>=5 &&
+               tints:renderer?.lenses.filter(l=>l.el.matches('.hh-header')).map(l=>l.options.tint),
+               segmented:visible('.hh-sheet').length>0 && panels.length===1 && panels[0].matches('header') && sheets.length>=5 &&
                 sheets.every(el=>getComputedStyle(el).backdropFilter==='none') &&
                 getComputedStyle(document.querySelector('main.reader')).backgroundColor==='rgba(0, 0, 0, 0)',
                filter:canvas && getComputedStyle(canvas).filter,

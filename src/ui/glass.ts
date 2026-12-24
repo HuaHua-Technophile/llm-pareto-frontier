@@ -9,7 +9,11 @@ import ArtMenu from './ArtMenu.vue'
 
 // Only a decorative bitmap and empty, inert geometry are sent to the renderer.
 type Lens = {
-  renderer?: { _backendReady?: Promise<boolean> }
+  renderer?: {
+    _backendReady?: Promise<boolean>
+    backend?: { drawLens(lens: Lens, params: { stackRegion: unknown }): void }
+    render(): void
+  }
   destroy(): void
   updateMetrics(): void
 }
@@ -57,7 +61,7 @@ function paint() {
   positionArtwork()
 }
 
-// Only the fixed header uses a lens. Never snapshot
+// Reuse a single renderer for the header and the visible portions of cards. Never snapshot
 // the table, chart, user settings, or the overlay itself.
 const stage = document.createElement('div')
 stage.className = 'hh-optics'
@@ -70,16 +74,105 @@ const frost = {
   bevelDepth: 0.08,
   bevelWidth: 0.15,
   frost: 4,
-  shadow: true,
-  // Tilt creates a second full-viewport mirror canvas on pointer entry.
-  tilt: false,
+  tiltFactor: 0.5,
+  tiltEase: 500,
   magnify: 1.15,
   interaction: 'none',
 }
 const header = document.querySelector<HTMLElement>('header.lens')
 const proxy = document.createElement('span')
-proxy.className = 'hh-lens'
+proxy.className = 'hh-lens hh-header'
 let lens: Lens | undefined
+const slots: { proxy: HTMLElement; lens: Lens }[] = []
+let sheets: HTMLElement[] = []
+const sheetSizes = new ResizeObserver(alignSheets)
+function trackSheets() {
+  sheetSizes.disconnect()
+  sheets = Array.from(reader.querySelectorAll<HTMLElement>('.sheet'))
+  for (const sheet of sheets) sheetSizes.observe(sheet)
+  sheetSizes.observe(reader)
+  alignSheets()
+}
+const sheetChanges = new MutationObserver((records) => {
+  if (
+    records.some((r) =>
+      [...r.addedNodes, ...r.removedNodes].some(
+        (n) => n instanceof HTMLElement && (n.matches('.sheet') || n.querySelector('.sheet')),
+      ),
+    )
+  )
+    trackSheets()
+})
+function createLens(target: string, fixed: boolean): Lens {
+  const ticket = revision
+  const dim = stage.dataset.tone === 'dark'
+  const created = liquidGL({
+    target,
+    snapshot: '.hh-sky',
+    zIndex: 1,
+    resolution,
+    aberration: 0,
+    specular: true,
+    reveal: 'none',
+    draggable: false,
+    helper: false,
+    tint: dim ? 'rgba(0, 0, 0, 0.32)' : 'rgba(255, 255, 255, 0.32)',
+    ...frost,
+    tilt: fixed,
+    shadow: fixed,
+    on: {
+      init() {
+        if (fixed && ticket === revision) root.dataset.optics = 'liquid'
+      },
+    },
+  })
+  return Array.isArray(created) ? created[0] : created
+}
+// Scroll events already run before paint. Update all proxies, including vacated
+// slots, before the renderer clears its transparent buffer and draws this frame.
+function alignSheets() {
+  if (!lens?.renderer) return
+  const viewport = reader.getBoundingClientRect()
+  const scale = stage.currentCSSZoom || 1
+  const visible = sheets.flatMap((sheet) => {
+    const r = sheet.getBoundingClientRect()
+    const top = Math.max(r.top, viewport.top)
+    const bottom = Math.min(r.bottom, viewport.bottom)
+    if (bottom <= top || !r.width) return []
+    return [
+      {
+        left: r.left / scale + 'px',
+        top: top / scale + 'px',
+        width: r.width / scale + 'px',
+        height: (bottom - top) / scale + 'px',
+        borderRadius: getComputedStyle(sheet).borderTopLeftRadius,
+      },
+    ]
+  })
+  try {
+    for (let i = 0; i < Math.max(visible.length, slots.length); i++) {
+      const shape = visible[i]
+      if (!slots[i]) {
+        const node = document.createElement('span')
+        node.className = 'hh-lens hh-sheet'
+        node.dataset.slot = String(i)
+        Object.assign(node.style, shape)
+        stage.append(node)
+        const card = createLens('.hh-optics > .hh-sheet[data-slot="' + i + '"]', false)
+        slots.push({ proxy: node, lens: card })
+      } else {
+        Object.assign(slots[i].proxy.style, shape || { width: '0px', height: '0px' })
+      }
+    }
+    lens.renderer.render()
+  } catch {
+    clear()
+  }
+}
+function syncTilt() {
+  header?.style.setProperty('--lens-transform', proxy.style.transform)
+}
+const transforms = new MutationObserver(syncTilt)
 if (header) new ResizeObserver(schedule).observe(header)
 let revision = 0
 let frame = 0
@@ -87,7 +180,14 @@ let settle: ReturnType<typeof setTimeout>
 function clear() {
   revision++
   root.dataset.optics = 'frost'
+  transforms.disconnect()
+  sheetChanges.disconnect()
+  sheetSizes.disconnect()
+  sheets = []
+  for (const slot of slots.splice(0)) slot.lens.destroy()
+  header?.style.removeProperty('--lens-transform')
   lens?.destroy()
+  proxy.style.removeProperty('transform')
   lens = undefined
   stage.replaceChildren()
 }
@@ -96,7 +196,10 @@ function align() {
   frame = 0
   if (!header || !stage.contains(proxy)) return
   const scale = stage.currentCSSZoom || 1
+  // Measure the resting box so the tilt never feeds back into lens geometry.
+  header.style.removeProperty('--lens-transform')
   const rect = header.getBoundingClientRect()
+  syncTilt()
   Object.assign(proxy.style, {
     left: rect.x / scale + 'px',
     top: rect.y / scale + 'px',
@@ -105,6 +208,7 @@ function align() {
     borderRadius: getComputedStyle(header).borderTopLeftRadius,
   })
   lens?.updateMetrics()
+  alignSheets()
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(align)
@@ -125,27 +229,7 @@ function refresh() {
     align()
     const dim = night()
     stage.dataset.tone = dim ? 'dark' : 'light'
-    const tint = dim ? 'rgba(0, 0, 0, 0.32)' : 'rgba(255, 255, 255, 0.32)'
-    const target = '.hh-optics > .hh-lens'
-    const created = liquidGL({
-      target,
-      snapshot: '.hh-sky',
-      zIndex: 1,
-      resolution,
-      aberration: 0,
-      specular: !oled(),
-      reveal: 'none',
-      draggable: false,
-      helper: false,
-      tint,
-      ...frost,
-      on: {
-        init() {
-          if (ticket === revision) root.dataset.optics = 'liquid'
-        },
-      },
-    })
-    lens = Array.isArray(created) ? created[0] : created
+    lens = createLens('.hh-optics > .hh-header', true)
     const canvas = stage.querySelector('canvas')
     if (!canvas || !lens) {
       clear()
@@ -156,10 +240,25 @@ function refresh() {
     }
     lens.renderer?._backendReady
       ?.then((ready) => {
-        if (!ready) failed()
+        if (!ready) return failed()
+        if (ticket !== revision) return
+        // liquid-gl 3.0.0 expands the sample region beyond each lens and
+        // copies its neighbours, even for disjoint cards. All our lenses are
+        // siblings, so sample the artwork only, on both WebGL and WebGPU.
+        const backend = lens?.renderer?.backend
+        if (backend?.drawLens) {
+          const draw = backend.drawLens.bind(backend)
+          backend.drawLens = (target, params) => {
+            params.stackRegion = null
+            draw(target, params)
+          }
+        }
       })
       .catch(failed)
     canvas.addEventListener('webglcontextlost', failed, { once: true })
+    transforms.observe(proxy, { attributes: true, attributeFilter: ['style'] })
+    trackSheets()
+    sheetChanges.observe(reader, { subtree: true, childList: true })
     schedule()
   } catch {
     clear()
@@ -174,7 +273,14 @@ if (dock) {
   new ResizeObserver(sizeDock).observe(dock)
   sizeDock()
 }
-reader.addEventListener('scroll', positionArtwork, { passive: true })
+reader.addEventListener(
+  'scroll',
+  () => {
+    positionArtwork()
+    alignSheets()
+  },
+  { passive: true },
+)
 const extent = new ResizeObserver(positionArtwork)
 for (const child of reader.children) extent.observe(child)
 new MutationObserver((records) => {
