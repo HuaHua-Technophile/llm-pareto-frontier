@@ -90,6 +90,15 @@ export function restore(raw, rows) {
     for (const k of Object.keys(d.w[g])) d.w[g][k] = s.w[g][k] ?? d.w[g][k]
   }
   for (const k of ['estimates', 'strict']) if (typeof s.w[k] !== 'boolean') throw Error(k)
+  // Keep custom weights from links saved before the source audit.
+  for (const c of s.cards) {
+    if (c?.bench === 'Terminal-Bench 4.1') Object.assign(c, { bench: '综合', usd: false })
+  }
+  if (s.remember && typeof s.remember === 'object') {
+    for (const key of Object.keys(s.remember)) {
+      if (key.endsWith('/Terminal-Bench') || key.endsWith('/Terminal-Bench 4.1')) delete s.remember[key]
+    }
+  }
   for (const c of s.cards)
     if (
       !number(c.budget) ||

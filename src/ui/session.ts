@@ -4,7 +4,6 @@ import { makeView, initial, restore, presets, vector, dimensions, unique } from 
 import { evaluate, analyze } from '../engine.js'
 import { aaView, aaTitle, aaRef } from '../aa.js'
 import { records } from './data'
-import { licensed } from './io.js'
 import { language, languages } from './language'
 
 export const pinia = createPinia()
@@ -118,7 +117,7 @@ export const useSession = defineStore('research', () => {
     const tasks: Record<string, string[]> = {
       综合均衡: ['综合', '综合'],
       编程开发: ['VB v4', 'LiveBench Coding'],
-      Agent: ['ALE 1.1', 'Terminal-Bench 4.1'],
+      Agent: ['ALE 1.1', 'LiveBench Agentic'],
       数理研究: ['LiveBench Reasoning', 'LiveBench Reasoning'],
       商业办公: ['Finance Agent v2.1', 'EMB v1.1'],
     }
@@ -139,14 +138,7 @@ export const useSession = defineStore('research', () => {
     selected.value.clear()
     warning.value = ''
   }
-  function load(raw: string, aa = false, shared = false) {
-    if (aa) {
-      const list = licensed(raw)
-      evaluate(list, initial(list).w)
-      rows.value = list
-      reset()
-      return
-    }
+  function load(raw: string, shared = false) {
     const next = restore(raw, rows.value)
     const chosen = Array.isArray(next.selected) ? next.selected.filter((id: string) => ids.has(id)) : []
     delete next.selected
@@ -175,7 +167,7 @@ export const useSession = defineStore('research', () => {
     const pref = read('theme')
     try {
       if (hash === '#aa') task(aaTitle)
-      else if (hash.startsWith('#s=')) load(decodeURIComponent(hash.slice(3)), false, true)
+      else if (hash.startsWith('#s=')) load(decodeURIComponent(hash.slice(3)), true)
       else if (read('v2')) load(read('v2')!)
       else if (!hash && read('v1')) {
         load(read('v1')!)

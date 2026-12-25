@@ -12,100 +12,100 @@
     "name": "Vals AI",
     "url": "https://www.vals.ai/benchmarks/vals_index",
     "access": "原页",
-    "ability": "12 月 12 日 Vals Index 的全量 Astra 档位图从 low 的 56.283 到 max 的 71.74。Sol 的总榜 65.00 未在该图给出逐档对照。",
-    "cost": "Astra medium 全量每题 3.311336 美元，包含代码迁移。其他型号档位图采用固定子集，不能与全量金额拼接。",
-    "decision": "指数与编程、金融及法律原题重复，只核验量级。未核实整表再发布许可。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "HELM",
     "url": "https://crfm.stanford.edu/helm/capabilities/latest/",
     "access": "原页",
-    "ability": "Stanford HELM Capabilities 的 latest 配置指向 v1.15.0，summary.json 日期为 2025-11-24，早于四款 GPT。",
-    "cost": "发布摘要和场景组文件不能给出目标档位的实测成本。",
-    "decision": "保留版本线索，未借用其他 HELM 专题或旧模型结果。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Humanity’s Last Exam",
     "url": "https://lastexam.ai/",
     "access": "原页",
-    "ability": "CAIS 项目页区分定稿 2,500 题、滚动修订和 Diamond。题库公开不等于有四款 GPT 逐档原始跑分。",
-    "cost": "项目介绍与数据集入口没有可核实的目标型号分档账单。",
-    "decision": "沿用原版与 Diamond 的题库关联，避免将重叠题目算作两份独立证据。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "HLE-Diamond",
     "url": "https://labs.scale.com/leaderboard/hle-diamond",
     "access": "原页",
-    "ability": "Scale Labs 与 CAIS 的 1,000 题结果区分知识和推理。Claude Opus 5.5 总分 55%，未标具体档位。公布的 GPT 版本与本项目不同。",
-    "cost": "主结果表没有对应的单次任务费用或用量。",
-    "decision": "保留未标档位的查证记录，不把总分和两个分项重复计票。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "GPQA Diamond",
     "url": "https://epoch.ai/benchmarks/gpqa-diamond",
     "access": "原页",
-    "ability": "Rein 等人原论文含 448 道选择题。Epoch AI 用 Diamond 子集 198 题，随机基线 25%，格式解析失败会影响得分。复核 Sol 模型对照页，未列出该项逐档成绩。",
-    "cost": "方法页未能匹配同一轮配置的每题开销。",
-    "decision": "需取得带版本、解析方式和推理档位的原始记录。不得用其他机构的同题结果替代。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Epoch AI",
     "url": "https://epoch.ai/eci?tab=leaderboard",
     "access": "原页",
-    "ability": "ECI 允许混用开发方、题库方与 Epoch AI 结果。其逻辑曲线反映试题饱和，锚定分数不是成功率。",
-    "cost": "ECI 指数没有统一任务成本分母，无法由指数倒推费用。",
-    "decision": "原站按署名许可发布指数，仅参考饱和度分析。取原题可避免复合指数重复加权。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "FrontierMath",
     "url": "https://epoch.ai/benchmarks/frontiermath-tier-4-v2",
     "access": "原页",
-    "ability": "Epoch AI 的 Tier 4 v2 共 43 题，2 题公开，默认报告私有集表现。Sol 模型对照页列 Sol 95%、Terra 93%，未列档位。",
-    "cost": "本次可读方法页中的资源限制无法替代对应模型的实际用量。",
-    "decision": "仅作未标档位的核验。对照页另列 Erdős 任务，两者不能混用。未将 43 题全库当作私有集分母。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "ARC-AGI-2",
     "url": "https://arcprize.org/results/openai-gpt-6-2-sol",
     "access": "原页",
-    "ability": "核对 ARC Prize 半私有集和分档页。Sol medium 约 82.9%，high、xhigh、max 约 85.8%，Luna 也有五档。",
-    "cost": "官方 v2 JSON 的 Sol medium 每题约 0.1032 美元。模型页提示存在未完成任务，费用只计已记录用量。",
-    "decision": "网站条款将内容用途限定于个人非商业或内部业务等范围。未获得公开转发榜单授权，仅链接核查。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "ARC-AGI-3",
     "url": "https://arcprize.org/results/openai-gpt-6-2-sol",
     "access": "原页",
-    "ability": "Sol medium 的 Standard 约 22.1%，Provider Adapter 约 84.8%。两种状态保留方式差别很大。",
-    "cost": "官方 v3 JSON 提供总费用，两个环境的 medium 合计各约 9,574 和 6,999 美元。漏测与计费覆盖尚未解决。",
-    "decision": "原页与两种工具配置均已复核。遵守 ARC Prize 使用条款，不转发数据表，不将两种工具合并。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "CritPt",
     "url": "https://critpt.com/",
     "access": "原页",
-    "ability": "项目站当前部署 v2，按 70 个挑战、5 轮统计。Claude Opus 5.5 为 77.7%，未标档位，官网所列 GPT 不是指定版本。",
-    "cost": "Opus 同组 350 次作答总额 133.16 美元，均摊约 0.38 美元。部分型号无定价。",
-    "decision": "未核清计价端点与档位。仅留算例，后续 AA 监测与该题库共用上限。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "MakoBench",
     "url": "https://www.laserlloyd.com/makobench/",
     "access": "原页",
-    "ability": "4.5 版的 122 项测试涵盖代码和聊天。Sol 24.0 分含加分包，标准测验和加分包量纲不同。四款 GPT 的 CSV 无档位列。",
-    "cost": "Sol 全套约 5.06 美元，Terra 约 3.58 美元。没有足够证据把默认设置当作 medium。",
-    "decision": "榜单数据采用 MIT-0。原文仅说明 Astra 以默认档测试，其他档位也未能核实，先不评分。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "AI BENCHY",
@@ -120,28 +120,28 @@
     "name": "AllBenched",
     "url": "https://www.allbenched.com/models/gpt-6-2-sol",
     "access": "原页",
-    "ability": "Sol 的跨档综合 64.3 来自各题择优。分档页 medium 为 63.1，两者不代表同一配置。",
-    "cost": "medium 每题 0.61 美元，来源是 Agents’ Last Exam 严格通过组，不是整份能力指数的账单。",
-    "decision": "作为转载线索。沿用实际测评方和原题库的来源归属，不叠加榜单权重。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "UnifyBench",
     "url": "https://unifybench.ai/",
     "access": "原页",
-    "ability": "Sol max 的 87.4 标为暂定估算，覆盖 23 个题库家族、5 个方向。来源包括 ARC 与 Terminal-Bench。",
-    "cost": "数据页将计价和工作负载输入分列，不能认作自己执行全部原题产生的独立成本。",
-    "decision": "许可允许署名并链接到对应日期后使用其原创汇总。仅核查来源，避免再次使用同题证据。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "BenchLM",
     "url": "https://benchlm.ai/",
     "access": "原页",
-    "ability": "BenchAlign 的 Sol 为 85.6，整合 31 个有排名来源，展示区间 81.3 至 89.9。该行没有独立逐档实测环境。",
-    "cost": "价格比较采用输出费率，不能代表每个任务的完整账单。",
-    "decision": "数据访问页明确单独约定原始数据再分发。只记录核查结论，不复制数据流。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "LMArena",

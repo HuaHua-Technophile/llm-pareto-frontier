@@ -12,99 +12,99 @@
     "name": "GDPval",
     "url": "https://openai.com/index/gdpval/",
     "access": "原页",
-    "ability": "OpenAI 早期报告覆盖 44 个职业、1,320 题，其中 220 题公开。原站榜单已停用，报告中的专家胜负比较没有目标四款同档结果。",
-    "cost": "报告对比人类工作开销，未给这四款逐档同任务账单。",
-    "decision": "原站引向第三方 GDPval-AA。公开题集与成绩转载权限分开看，保留原始研究链接。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "GDPval-AA",
     "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
     "access": "原页",
-    "ability": "AA v2.1 在 GDPval 的 220 题上另行评测。可见 Claude Opus 5.5 Max 含默认回退，按 Elo 排序。",
-    "cost": "该页另列任务成本。不能把测试费用归给原版 GDPval，也无法确认所有失败费用。",
-    "decision": "AA 网站条款限制再发布。保留链接，与 GDPval 共享题库上限。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Tau-Bench 系列",
     "url": "https://taubench.com/leaderboard",
     "access": "原页",
-    "ability": "Sierra τ³-Banking 榜上 Qwen 3.8 Max xhigh 使用 alltools，Pass¹ 为 55.2%。τ² 多语言文本、语音版与银行检索场景各有任务设置。",
-    "cost": "银行榜列有用户模拟器与检索配置，未见包含两端调用的同题美元均费。",
-    "decision": "代码库为 MIT。公开提交者不同，需核对执行方、用户模拟器和工具权限再比较。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Toolathlon",
     "url": "https://toolathlon.xyz/",
     "access": "原页",
-    "ability": "HKUST-NLP 公开 108 个任务、604 款工具。主页 GLM 5.3 Flash max 在默认 Agent 上 Pass@1 为 78.4，标示误差 1.9。",
-    "cost": "榜表展示轮数和工具调用数，未见对应账单或足以还原费用的完整用量。",
-    "decision": "代码库标注 MIT。保留能力对照，区分 Pass@3 与连续三次通过，暂缺可配对的费用。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "AutomationBench",
     "url": "https://zapier.com/benchmarks",
     "access": "原页",
-    "ability": "Zapier 1.5.3 测 100 题，每题 5 轮。Astra low 至 max 五档的五次全过率依次为 12%、31%、40%、45%、45%。",
-    "cost": "Astra xhigh 与 max 每题分别估计 0.89 和 1.18 美元。1.5.3 尚无 Sol，不能用 1.0.6 的成本作参照。",
-    "decision": "仅摘录研究对照。仓库 MIT 覆盖 Zapier 原创材料，未确认网站正式榜数据的再发布许可。公开的 30 题与正式榜分开。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "BrowseComp",
     "url": "https://openai.com/index/browsecomp/",
     "access": "原页",
-    "ability": "OpenAI 原文测 1,266 道题，Deep Research 达 51.5%。作者披露模型接受过专项训练，结果不代表通用浏览能力。",
-    "cost": "论文展示测试时计算量变化，没有目标四款的逐题搜索和推理费用。",
-    "decision": "厂商原始报告仅作背景。缺当前四款的档位与工具版本，未转载题目。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "SRE Bench",
     "url": "https://www.vals.ai/benchmarks/srebench",
     "access": "原页",
-    "ability": "Vals AI 主表覆盖 262 个实例。Astra 为 82.06%，Luna 为 2.67%。整例完成与 1,572 个子项的得分口径不同。",
-    "cost": "原页 Astra 每例 8.59 美元，Luna 每例 1.55 美元。两项均未核实服务端档位和全部开销。",
-    "decision": "未核明思考档，不能推定 max。保留原榜链接，不与 DAPLab 的其他样本量混算，未见明确整表转载许可。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "OSWorld",
     "url": "https://osworld-v2.xlang.ai/",
     "access": "原页",
-    "ability": "实看 v2.1 动态榜。Claude Opus 5 在 Batch tool、Max 下二元完成率 44.33%，部分得分 77.67%。",
-    "cost": "该行费用为空。早期版本的部分行披露美元均费，不能移到 v2.1。",
-    "decision": "原版站点标 CC BY-SA 4.0。新版成绩授权范围另核。当前记录缺配对费用，108 题不可与旧版 369 题合计。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "WebArena",
     "url": "https://webarena.dev/og/",
     "access": "原页",
-    "ability": "原站链接至 X-WebArena 共用表。2026 年 9 月 Narada AI Code 列成功率 86.1%，未能识别底层模型和思考档。",
-    "cost": "表内有结果出处与轨迹链接，没有同任务美元、支付端点或成本基线列。",
-    "decision": "原网站标注 CC BY-SA 4.0，各团队提交来源不同。仅作系统级结果核查，不向底层模型分配分数。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "GDP.pdf",
     "url": "https://surgehq.ai/leaderboards/gdp-pdf",
     "access": "原页",
-    "ability": "Surge AI 原榜 100 题，Astra max 为 55.3%，Sol max 为 48.8%。Epoch AI 标明转引 Surge AI。",
-    "cost": "原榜列任务得分，未见两款同档每题完整费用。不能套用 AA 的另一次运行成本。",
-    "decision": "按 Surge AI 原始结果核查一次。网站未见整表开放许可，保留单项统计与来源。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "AA-Briefcase",
     "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
     "access": "原页",
-    "ability": "AA v1.1 围绕四个项目共 91 题，任务独立运行。原页区分 Astra max 和 xhigh 并列出 Elo 区间。",
-    "cost": "页面提供 Elo 与每题费用关系图。该图不能视为用户实际账单。",
-    "decision": "受 AA 网站再发布条款限制，保留证据入口，避免和包含该项的综合指数重复计权。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   }
 ]

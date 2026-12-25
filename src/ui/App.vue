@@ -160,7 +160,7 @@ onMounted(() => {
     if (hash === '#sources') sources()
     if (hash.startsWith('#s='))
       try {
-        store.load(decodeURIComponent(hash.slice(3)), false, true)
+        store.load(decodeURIComponent(hash.slice(3)), true)
       } catch {
         warning.value = '未识别保存的配置，已载入公开默认值。'
       }
@@ -410,10 +410,10 @@ onMounted(() => {
         </div>
       </article>
       <section v-if="current" id="flash" class="sheet overview-note">
-        <strong>{{ t('新模型评测 · 指标不同，未计入排名') }}</strong> · 2026-12-25
+        <strong>{{ t('独立评测 · 单独对照') }}</strong> · 2026-12-25
         <div class="flash-results">
           <div>
-            <a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi K3.2 Flash ↗</a> · Max
+            <a href="https://artificialanalysis.ai/models/kimi-k3-2-flash">Kimi K3.2 Flash ↗</a> · Max
             <div>
               <a href="https://artificialanalysis.ai/leaderboards/models/"
                 >Artificial Analysis Intelligence Index v5.1.1 ↗</a
@@ -423,10 +423,13 @@ onMounted(() => {
             <div>Kimi K3.1 Pro · Max · 43 · US$4.55</div>
           </div>
           <div>
-            <a href="https://hunyuan.tencent.com/model/hy-model/update-log">Tencent Hy4.1 Flash ↗</a>
-            <div>OSWorld 2.1 · Tencent</div>
-            <b>74.9%</b>
-            <div>Hy4 Flash · 74.9% − 6.8 pp = 68.1%</div>
+            <a
+              href="https://artificialanalysis.ai/models/comparisons/kimi-k3-2-flash-vs-deepseek-v4-1-flash"
+              >DeepSeek V4.1 Flash 1214 ↗</a
+            >
+            · Max
+            <div>Artificial Analysis Intelligence Index v5.1.1</div>
+            <b>40</b> · {{ t('任务成本') }} <b>US$1.17</b>
           </div>
         </div>
       </section>
@@ -536,7 +539,7 @@ onMounted(() => {
       v-model="share"
       :title="t('分享配置')"
       width="min(540px,94vw)"
-      ><p>{{ t('复制链接即可恢复当前设置。私有数据需另行载入。') }}</p>
+      ><p>{{ t('复制链接即可恢复当前设置') }}</p>
       <ElInput
         type="textarea"
         :rows="6"

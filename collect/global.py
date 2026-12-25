@@ -12,8 +12,6 @@ from pathlib import Path
 
 LB = "https://livebench.ai/"
 RELEASE = "20261106"
-TB = "https://www.tbench.ai/?efforts=all"
-TB_ID = "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a"
 GPT = {"GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"}
 SUITES = {
     "coding": ("Coding", "code"),
@@ -92,39 +90,8 @@ def livebench():
                        notes="单次均分。按标价含缓存折算，不含初始状态与辅助调用。时间仅计推理，批次与题数不符时留空。")
 
 
-def terminal():
-    # Selected configurations only. Use published aggregate counts, not traces.
-    page = fetch(TB).replace(r'\"', '"')
-    assert '"title":"Terminal-Bench 4.1"' in page
-    chosen = GPT | {"Opus 5.5", "Fable 5.2", "Gemini 4 Neon", "Hy4", "Hy4 Flash",
-                    "Kimi K3.1 Pro", "Grok 4.7", "Qwen4 Max", "GLM 5.4",
-                    "MiMo V2.6 Flash", "Muse Wonder", "DeepSeek V4.1 Flash 1017",
-                    "Mistral Large 4"}
-    for match in re.finditer(r'\{"id":"[^"]+","leaderboard_id":"' + TB_ID + '"', page):
-        row = json.JSONDecoder().raw_decode(page[match.start():])[0]
-        md, m = row["metadata"], row["metrics"]
-        label = md["model_display"]["label"]
-        if label not in chosen:
-            continue
-        vendor = md["model_org"]["label"].replace("Z.ai", "Z.AI")
-        effort = md["reasoning_effort"]
-        if vendor == "OpenAI" and effort != "max":
-            continue
-        tool = md["agent_display"]["label"]
-        name = ("Claude " if vendor == "Anthropic" else "") + label
-        trials = m["n_trials"]
-        assert trials == 330 and abs(100*m["successes"]/trials - m["accuracy"]) < .01
-        yield dict(model=name+" / "+tool, vendor=vendor, modelId=label, effort=effort,
-                   org="Terminal-Bench", bench="Terminal-Bench 4.1", domain="agent",
-                   raw=100*m["successes"]/trials, n=66, repeats=5, success=m["successes"],
-                   usd=m["total_cost_usd"]/trials, minutes=m["avg_trial_duration_sec"]/60,
-                   url=TB, version="4.1 / " + row["updated_at"][:10], tool=tool,
-                   ci95HalfWidth=m["accuracy_ci95_half_width"],
-                   notes="官方榜单。执行方未逐项确认。成功次数除以 330，费用及耗时按尝试均摊，计费细项未知。")
-
-
 def snapshot():
-    result = [*livebench(), *terminal()]
+    result = list(livebench())
     ids = set()
     for r in result:
         r.update(id=r["model"] + " · " + r["effort"], region=REGION[r["vendor"]],
@@ -138,10 +105,7 @@ def snapshot():
         selected = [r for r in result if r.get("sourceKey") == suite]
         if len(selected) != 29 or any(r["n"] != n for r in selected):
             raise ValueError("Review the changed LiveBench cohort or task counts")
-    if sum(r["org"] == "Terminal-Bench" for r in result) != 17:
-        raise ValueError("Review changed Terminal-Bench coverage")
-    for source in ("Terminal-Bench", "LiveBench"):
-        assert GPT <= {r["model"].split(" / ")[0] for r in result if r["org"] == source}
+    assert GPT <= {r["model"].split(" / ")[0] for r in result}
     return result
 
 

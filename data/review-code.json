@@ -3,55 +3,55 @@
     "name": "AA Coding Agent Index",
     "url": "https://artificialanalysis.ai/agents/coding-agents",
     "access": "原页",
-    "ability": "AA v2.1 将同一模型放入不同开发工具。榜上有 GPT-6 Luna max 的跨工具比较，不能把工具差异当作档位差。",
-    "cost": "单列每题 API 均费、Token 和执行时间。该页图表没有提供本次可再发布的逐配置账单。",
-    "decision": "按 AA 引用规则只指向原榜。综合指数与其任务子项不能同时计分。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Terminal-Bench",
     "url": "https://www.tbench.ai/?efforts=all",
     "access": "原页",
-    "ability": "4.1 官方榜的 Codex max 下，Astra、Sol、Terra、Luna 依次解决 68.18%、61.52%、53.33%、15.15%。每档 66 题、330 次尝试。",
-    "cost": "同一批记录的总费用除以 330，单次约 5.009、1.058、2.650、0.219 美元。工具费用明细未知。",
-    "decision": "全球任务视图保留 17 项统计，未取得原始轨迹再发布许可。无 Sol medium，不换算倍数。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "无法逐条确认评测执行方，已排除官网榜单的 17 条记录。",
+    "date": "2026-12-25"
   },
   {
     "name": "Terminal-Bench Science",
     "url": "https://snorkel.ai/leaderboard/terminal-bench-science/",
     "access": "原页",
-    "ability": "Snorkel AI 的 0.1 版共 70 题。Claude Opus 5.5 配 Claude Code max 的解决率为 63.3%。没有查到四款目标 GPT 的匹配记录。",
-    "cost": "该行列出 4,874 美元总额。需要核对计费的尝试次数和重试范围，不能直接除以题量。",
-    "decision": "仅引用原榜。科学任务与常规 Terminal-Bench 分开，暂不将整榜费用、日志或模型记录搬入项目。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "SWE-bench Pro",
     "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
     "access": "原页",
-    "ability": "Scale 公共 V2 剔除 89 道无效题，余 642 题。Gemini 4 Argon 配 mini-swe-agent high 得 92.16 分。",
-    "cost": "页面区分 50 轮封顶与 250 轮设置，费用上限无法替代每道题的实际支出。",
-    "decision": "Scale 保留版权。暂引结果说明版本变化，不拼接 731 题旧版或不同轮次。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "SWE-bench Verified",
     "url": "https://www.swebench.com/verified.html",
     "access": "原页",
-    "ability": "项目组与 OpenAI 人审筛选 500 题。另查榜单数据，未定位四款目标 GPT 与指定档位匹配的条目。",
-    "cost": "榜单以解决率为主，未取得目标配置同轮的完整美元和失败费用。",
-    "decision": "链接原榜与版本说明。缺目标记录，未转载任务或提交内容。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "SWE-Atlas",
     "url": "https://labs.scale.com/leaderboard/swe-atlas",
     "access": "原页",
-    "ability": "Scale 总榜上 Codex max 的 Sol 为 60.48，Terra 为 57.69，Luna 为 50.80。总榜涵盖问答、测试编写和重构。",
-    "cost": "未找到与这些分数绑定的任务均费。不能借用 Codex 在其他题库的用量。",
-    "decision": "可查能力。Scale 保留版权，仅在此引用摘要，避免总分与三个子项重复。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "ProgramBench",
@@ -66,10 +66,10 @@
     "name": "FrontierCode",
     "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "access": "原页",
-    "ability": "Cognition 开发题库，AA 独立运行 2.0 的 132 道私有任务。Claude Fable 5.2 high 配 Default Fallback 得 49.1%。",
-    "cost": "AA 给出每题均费及可拆分的缓存、推理与答案费用。显示为零的四舍五入结果无法取对数。",
-    "decision": "依 AA 引用规则仅摘录单项。归属 AA，不能把出题方再计作独立评测机构，也不合并 1.1。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Bug Hunt Bench",
@@ -93,28 +93,28 @@
     "name": "LiveCodeBench",
     "url": "https://livecodebench.github.io/leaderboard.html",
     "access": "原页",
-    "ability": "原站默认代码生成数据含 28 个模型，未见四款目标 GPT。另查 Vals AI 复测，Claude Fable 5.1 为 90.52%。",
-    "cost": "原始逐题文件提供 pass@1，未附任务账单。Vals AI 表面板的输入输出单价不能直接当作每题费用。",
-    "decision": "不将较早版本填入当前型号。仅引用结果，未分发题目或代码。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "TestSuiteBench",
     "url": "https://logicstar.ai/blog/testsuitebench",
     "access": "原页",
-    "ability": "ETH SRI 与 LogicStar 团队用 165 个应用检查生成测试。Claude Opus 5 默认设置的变异得分为 55.5%，测试有效率 96.1%。",
-    "cost": "每个应用生成测试耗费 10.56 美元，平均 37 分钟。这个费用只对应测试生成阶段。",
-    "decision": "原文默认设置没有对应目标 GPT 档位。题目取自 ProgramBench，未来联合评分需共用题库上限。仅引用论文团队公开表格。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Multi-SWE-bench",
     "url": "https://multi-swe-bench.github.io/",
     "access": "原页",
-    "ability": "官方前端读取的多语言榜中，Python Verified 的 MopenHands 配 Claude 3.7 Sonnet 解决 261 题，解决率 52.2%。未见目标 GPT 四款。",
-    "cost": "结果文件区分难度和解决数，该行缺账单、轨迹及可核对的用量。",
-    "decision": "仅提供来源。Python Verified 与 SWE-bench Verified 存在重叠，不能再按独立题库加权。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Codex Radar",

@@ -22,7 +22,7 @@ Which model and reasoning effort fit your workload and budget? This interactive 
 
 [Artificial Analysis comparison](https://pareto.hua31.com/en/?lang=en#aa) · [50 source reviews](https://pareto.hua31.com/en/?lang=en#sources)
 
-The app includes 380 observations across 19 task suites, 25 quarantined results and a separate comparison of 12 published Artificial Analysis configurations. Of 111 ordinary configurations, 56 have exploratory coordinates. By default 20 qualify for the multi-source view. Uncheck **Multiple sources only** to inspect the rest. Single-source results can exaggerate apparent value when other tasks are missing.
+The app includes 363 observations across 18 task suites, 25 quarantined results and a separate comparison of 12 published Artificial Analysis configurations. Of 94 ordinary configurations, 56 have exploratory coordinates. By default 20 qualify for the multi-source view. Uncheck **Multiple sources only** to inspect the rest. Single-source results can exaggerate apparent value when other tasks are missing.
 
 ## 🎯 Try a decision
 
@@ -44,7 +44,7 @@ Formal admission requires full selected coverage, verified measurements, at most
 ## 📚 Data and limits
 
 - [Coding and visual tasks](data/core.md) cover VulcanBench Frontier v4 code quality and Codex Radar's four-task round. The current combined comparison uses 10 common settings across five independent boards. Each task keeps its own run environment. Unknown subagent charges limit ultra to a small separate comparison.
-- [Global evidence](data/global.md) covers seven LiveBench suites and Terminal-Bench 4.1. Both lack the medium reference. ByteDance lacks matching cost and quality data in this release.
+- [LiveBench 2.0 × 7](data/global.md) · USD
 - [Bug Hunt Bench](data/bughunt.md), [Agents' Last Exam](data/ale.md) and [AI BENCHY](data/reason.md) add coding, agent and mixed-task evidence. [Vals AI](data/vals.md) contributes six independent task views from one publisher.
 - [Source permissions](DATA.md) explain the separate Artificial Analysis Intelligence Index v5.0.2 comparison. The public AA reference does not enter custom domain weights. Compare four axis combinations on eight matched model-effort labels in the sensitivity panel.
 

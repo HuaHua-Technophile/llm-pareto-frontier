@@ -20,7 +20,6 @@
       "Codex Radar": 100,
       "VulcanBench": 100,
       "LiveBench": 100,
-      "Terminal-Bench": 100,
       "Bug Hunt Bench": 100,
       "Berkeley RDI": 100,
       "Vals AI": 100,
@@ -31,7 +30,6 @@
       "Codex Radar": 100,
       "VulcanBench": 100,
       "LiveBench": 100,
-      "Terminal-Bench": 100,
       "Bug Hunt Bench": 100,
       "Berkeley RDI": 100,
       "Vals AI": 100,
@@ -48,7 +46,6 @@
       "LiveBench Research": 100,
       "LiveBench Design": 100,
       "LiveBench Data Analysis": 100,
-      "Terminal-Bench 4.1": 100,
       "Bug Hunt Bench": 100,
       "ALE 1.1": 100,
       "ProgramBench": 100,
@@ -70,7 +67,6 @@
       "LiveBench Research": 100,
       "LiveBench Design": 100,
       "LiveBench Data Analysis": 100,
-      "Terminal-Bench 4.1": 100,
       "Bug Hunt Bench": 100,
       "ALE 1.1": 100,
       "ProgramBench": 100,
@@ -241,20 +237,6 @@
       "ceiling": 0,
       "floor": 0,
       "spread": 33.4,
-      "effortRange": null,
-      "noise": null,
-      "quality": 1
-    },
-    {
-      "org": "Terminal-Bench",
-      "bench": "Terminal-Bench 4.1",
-      "n": 17,
-      "anchors": 0,
-      "mae": null,
-      "mode": "仅单榜",
-      "ceiling": 0,
-      "floor": 0,
-      "spread": 56.36363636363637,
       "effortRange": null,
       "noise": null,
       "quality": 1
@@ -3549,550 +3531,6 @@
       "cCoverage": 0
     },
     {
-      "id": "GPT-6.3 Astra / Codex · max",
-      "model": "GPT-6.3 Astra / Codex",
-      "vendor": "OpenAI",
-      "region": "美国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 7.346755555555556
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Claude Opus 5.5 / Claude Code · max",
-      "model": "Claude Opus 5.5 / Claude Code",
-      "vendor": "Anthropic",
-      "region": "美国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 21.744930875576035
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Claude Fable 5.2 / Claude Code · max",
-      "model": "Claude Fable 5.2 / Claude Code",
-      "vendor": "Anthropic",
-      "region": "美国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 76.00350230414746
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "GPT-6.2 Sol / Codex · max",
-      "model": "GPT-6.2 Sol / Codex",
-      "vendor": "OpenAI",
-      "region": "美国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 1.7200000000000002
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Gemini 4 Neon / Antigravity CLI · xhigh",
-      "model": "Gemini 4 Neon / Antigravity CLI",
-      "vendor": "Google",
-      "region": "美国",
-      "effort": "xhigh",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 9.516039603960397
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Kimi K3.1 Pro / Claude Code · max",
-      "model": "Kimi K3.1 Pro / Claude Code",
-      "vendor": "Moonshot AI",
-      "region": "中国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 5.516040609137057
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "GPT-6.1 Terra / Codex · max",
-      "model": "GPT-6.1 Terra / Codex",
-      "vendor": "OpenAI",
-      "region": "美国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 4.968409090909091
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Muse Wonder / Muse Code · xhigh",
-      "model": "Muse Wonder / Muse Code",
-      "vendor": "Meta",
-      "region": "美国",
-      "effort": "xhigh",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 15.821354838709677
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Qwen4 Max / mini-swe-agent · xhigh",
-      "model": "Qwen4 Max / mini-swe-agent",
-      "vendor": "Alibaba",
-      "region": "中国",
-      "effort": "xhigh",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 8.634362416107383
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "GLM 5.4 / Claude Code · max",
-      "model": "GLM 5.4 / Claude Code",
-      "vendor": "Z.AI",
-      "region": "中国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 10.396027397260273
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Grok 4.7 / Grok Build · xhigh",
-      "model": "Grok 4.7 / Grok Build",
-      "vendor": "xAI",
-      "region": "美国",
-      "effort": "xhigh",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 28.775680828125
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "DeepSeek V4.1 Flash 1017 / Claude Code · max",
-      "model": "DeepSeek V4.1 Flash 1017 / Claude Code",
-      "vendor": "DeepSeek",
-      "region": "中国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 1.4558267716535434
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Hy4 / Claude Code · max",
-      "model": "Hy4 / Claude Code",
-      "vendor": "Tencent",
-      "region": "中国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 2.7808
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Mistral Large 4 / Claude Code · max",
-      "model": "Mistral Large 4 / Claude Code",
-      "vendor": "Mistral AI",
-      "region": "法国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 7.894505494505493
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "MiMo V2.6 Flash / mini-swe-agent · none",
-      "model": "MiMo V2.6 Flash / mini-swe-agent",
-      "vendor": "Xiaomi",
-      "region": "中国",
-      "effort": "none",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 3.6716981132075475
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "GPT-6 Luna / Codex · max",
-      "model": "GPT-6 Luna / Codex",
-      "vendor": "OpenAI",
-      "region": "美国",
-      "effort": "max",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 1.4428
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
-      "id": "Hy4 Flash / mini-swe-agent · none",
-      "model": "Hy4 Flash / mini-swe-agent",
-      "vendor": "Tencent",
-      "region": "中国",
-      "effort": "none",
-      "score": null,
-      "cost": null,
-      "grade": "N/A",
-      "formal": false,
-      "estimated": false,
-      "reasons": [
-        "能力缺测或未校准 code, agent, office, general, math, vision",
-        "费用缺测或缺同榜参照 code, agent, office, general, math, vision",
-        "成本来源不足两家"
-      ],
-      "domains": {},
-      "successCost": {
-        "Terminal-Bench 4.1": 0.3966666666666667
-      },
-      "family": {},
-      "aw": {},
-      "cw": {},
-      "aOrg": {},
-      "cOrg": {},
-      "aHHI": null,
-      "cHHI": null,
-      "aEffective": null,
-      "cEffective": null,
-      "aCoverage": 0,
-      "cCoverage": 0
-    },
-    {
       "id": "Gemini 4 Neon / BHB · xhigh",
       "model": "Gemini 4 Neon / BHB",
       "vendor": "Google",
@@ -5528,8 +4966,8 @@
   "baseline": {
     "name": "基准",
     "n": 20,
-    "total": 111,
-    "coverage": 0.18018018018018017,
+    "total": 94,
+    "coverage": 0.2127659574468085,
     "formal": 0,
     "ranking": [
       "GPT-6.3 Astra · high",
@@ -5581,8 +5019,8 @@
     {
       "name": "Codex Radar",
       "n": 18,
-      "total": 111,
-      "coverage": 0.16216216216216217,
+      "total": 94,
+      "coverage": 0.19148936170212766,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -5632,8 +5070,8 @@
     {
       "name": "VulcanBench",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -5684,60 +5122,8 @@
     {
       "name": "LiveBench",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.2 Sol · low",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 1,
-      "kendall": 1,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "Terminal-Bench",
-      "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -5788,8 +5174,8 @@
     {
       "name": "Bug Hunt Bench",
       "n": 18,
-      "total": 111,
-      "coverage": 0.16216216216216217,
+      "total": 94,
+      "coverage": 0.19148936170212766,
       "formal": 0,
       "ranking": [
         "GPT-6.2 Sol · xhigh",
@@ -5835,8 +5221,8 @@
     {
       "name": "Berkeley RDI",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -5888,8 +5274,8 @@
     {
       "name": "Vals AI",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -5940,8 +5326,8 @@
     {
       "name": "AI BENCHY",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -5994,8 +5380,8 @@
     {
       "name": "AA",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6048,8 +5434,8 @@
     {
       "name": "AA × AA",
       "n": 8,
-      "total": 115,
-      "coverage": 0.10434782608695652,
+      "total": 98,
+      "coverage": 0.12244897959183673,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · max",
@@ -6086,8 +5472,8 @@
     {
       "name": "AA × 综合",
       "n": 8,
-      "total": 115,
-      "coverage": 0.06956521739130435,
+      "total": 98,
+      "coverage": 0.08163265306122448,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · max",
@@ -6125,8 +5511,8 @@
     {
       "name": "综合 × AA",
       "n": 8,
-      "total": 115,
-      "coverage": 0.06956521739130435,
+      "total": 98,
+      "coverage": 0.08163265306122448,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · max",
@@ -6164,8 +5550,8 @@
     {
       "name": "综合 × 综合",
       "n": 8,
-      "total": 115,
-      "coverage": 0.17391304347826086,
+      "total": 98,
+      "coverage": 0.20408163265306123,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · max",
@@ -6204,8 +5590,8 @@
     {
       "name": "ability · code × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6256,8 +5642,8 @@
     {
       "name": "ability · code × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6308,8 +5694,8 @@
     {
       "name": "ability · agent × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6360,8 +5746,8 @@
     {
       "name": "ability · agent × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6412,8 +5798,8 @@
     {
       "name": "ability · office × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6464,8 +5850,8 @@
     {
       "name": "ability · office × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6516,8 +5902,8 @@
     {
       "name": "ability · general × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6568,8 +5954,8 @@
     {
       "name": "ability · general × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6620,8 +6006,8 @@
     {
       "name": "ability · math × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6672,8 +6058,8 @@
     {
       "name": "ability · math × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6724,8 +6110,8 @@
     {
       "name": "ability · vision × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6776,8 +6162,8 @@
     {
       "name": "ability · vision × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6828,8 +6214,8 @@
     {
       "name": "cost · code × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6880,8 +6266,8 @@
     {
       "name": "cost · code × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6932,8 +6318,8 @@
     {
       "name": "cost · agent × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -6984,8 +6370,8 @@
     {
       "name": "cost · agent × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7036,8 +6422,8 @@
     {
       "name": "cost · office × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7088,8 +6474,8 @@
     {
       "name": "cost · office × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7140,8 +6526,8 @@
     {
       "name": "cost · general × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7192,8 +6578,8 @@
     {
       "name": "cost · general × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7244,8 +6630,8 @@
     {
       "name": "cost · math × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7296,8 +6682,8 @@
     {
       "name": "cost · math × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7348,8 +6734,8 @@
     {
       "name": "cost · vision × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7400,8 +6786,8 @@
     {
       "name": "cost · vision × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7452,8 +6838,8 @@
     {
       "name": "ab · Radar 4 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7504,8 +6890,8 @@
     {
       "name": "ab · Radar 4 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7556,8 +6942,8 @@
     {
       "name": "ab · VB v4 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7608,8 +6994,8 @@
     {
       "name": "ab · VB v4 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7660,8 +7046,8 @@
     {
       "name": "ab · LiveBench Coding × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7712,8 +7098,8 @@
     {
       "name": "ab · LiveBench Coding × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7764,8 +7150,8 @@
     {
       "name": "ab · LiveBench Agentic × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7816,8 +7202,8 @@
     {
       "name": "ab · LiveBench Agentic × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7868,8 +7254,8 @@
     {
       "name": "ab · LiveBench Browser × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7920,8 +7306,8 @@
     {
       "name": "ab · LiveBench Browser × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -7972,8 +7358,8 @@
     {
       "name": "ab · LiveBench Reasoning × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8024,8 +7410,8 @@
     {
       "name": "ab · LiveBench Reasoning × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8076,8 +7462,8 @@
     {
       "name": "ab · LiveBench Research × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8128,8 +7514,8 @@
     {
       "name": "ab · LiveBench Research × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8180,8 +7566,8 @@
     {
       "name": "ab · LiveBench Design × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8232,8 +7618,8 @@
     {
       "name": "ab · LiveBench Design × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8284,8 +7670,8 @@
     {
       "name": "ab · LiveBench Data Analysis × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8336,112 +7722,8 @@
     {
       "name": "ab · LiveBench Data Analysis × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.2 Sol · low",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 1,
-      "kendall": 1,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "ab · Terminal-Bench 4.1 × 0.8",
-      "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.2 Sol · low",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 1,
-      "kendall": 1,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "ab · Terminal-Bench 4.1 × 1.2",
-      "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8492,8 +7774,8 @@
     {
       "name": "ab · Bug Hunt Bench × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8544,8 +7826,8 @@
     {
       "name": "ab · Bug Hunt Bench × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8596,8 +7878,8 @@
     {
       "name": "ab · ALE 1.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8648,8 +7930,8 @@
     {
       "name": "ab · ALE 1.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8700,8 +7982,8 @@
     {
       "name": "ab · ProgramBench × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8752,8 +8034,8 @@
     {
       "name": "ab · ProgramBench × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8804,8 +8086,8 @@
     {
       "name": "ab · Finance Agent v2.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8856,8 +8138,8 @@
     {
       "name": "ab · Finance Agent v2.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8908,8 +8190,8 @@
     {
       "name": "ab · EMB v1.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -8960,8 +8242,8 @@
     {
       "name": "ab · EMB v1.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9012,8 +8294,8 @@
     {
       "name": "ab · Legal Research Bench v2 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9064,8 +8346,8 @@
     {
       "name": "ab · Legal Research Bench v2 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9116,8 +8398,8 @@
     {
       "name": "ab · Tax Agent Bench × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9168,8 +8450,8 @@
     {
       "name": "ab · Tax Agent Bench × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9220,8 +8502,8 @@
     {
       "name": "ab · Code Migration v1.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9272,8 +8554,8 @@
     {
       "name": "ab · Code Migration v1.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9324,8 +8606,8 @@
     {
       "name": "ab · AI BENCHY 23 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9376,8 +8658,8 @@
     {
       "name": "ab · AI BENCHY 23 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9428,8 +8710,8 @@
     {
       "name": "cb · Radar 4 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9480,8 +8762,8 @@
     {
       "name": "cb · Radar 4 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9532,8 +8814,8 @@
     {
       "name": "cb · VB v4 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9584,8 +8866,8 @@
     {
       "name": "cb · VB v4 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9636,8 +8918,8 @@
     {
       "name": "cb · LiveBench Coding × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9688,8 +8970,8 @@
     {
       "name": "cb · LiveBench Coding × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9740,8 +9022,8 @@
     {
       "name": "cb · LiveBench Agentic × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9792,8 +9074,8 @@
     {
       "name": "cb · LiveBench Agentic × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9844,8 +9126,8 @@
     {
       "name": "cb · LiveBench Browser × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9896,8 +9178,8 @@
     {
       "name": "cb · LiveBench Browser × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -9948,8 +9230,8 @@
     {
       "name": "cb · LiveBench Reasoning × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10000,8 +9282,8 @@
     {
       "name": "cb · LiveBench Reasoning × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10052,8 +9334,8 @@
     {
       "name": "cb · LiveBench Research × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10104,8 +9386,8 @@
     {
       "name": "cb · LiveBench Research × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10156,8 +9438,8 @@
     {
       "name": "cb · LiveBench Design × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10208,8 +9490,8 @@
     {
       "name": "cb · LiveBench Design × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10260,8 +9542,8 @@
     {
       "name": "cb · LiveBench Data Analysis × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10312,112 +9594,8 @@
     {
       "name": "cb · LiveBench Data Analysis × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.2 Sol · low",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 1,
-      "kendall": 1,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "cb · Terminal-Bench 4.1 × 0.8",
-      "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.2 Sol · low",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 1,
-      "kendall": 1,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "cb · Terminal-Bench 4.1 × 1.2",
-      "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10468,8 +9646,8 @@
     {
       "name": "cb · Bug Hunt Bench × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10520,8 +9698,8 @@
     {
       "name": "cb · Bug Hunt Bench × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10572,8 +9750,8 @@
     {
       "name": "cb · ALE 1.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10624,8 +9802,8 @@
     {
       "name": "cb · ALE 1.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10676,8 +9854,8 @@
     {
       "name": "cb · ProgramBench × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10728,8 +9906,8 @@
     {
       "name": "cb · ProgramBench × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10780,8 +9958,8 @@
     {
       "name": "cb · Finance Agent v2.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10832,8 +10010,8 @@
     {
       "name": "cb · Finance Agent v2.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10884,8 +10062,8 @@
     {
       "name": "cb · EMB v1.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10936,8 +10114,8 @@
     {
       "name": "cb · EMB v1.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -10988,8 +10166,8 @@
     {
       "name": "cb · Legal Research Bench v2 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11040,8 +10218,8 @@
     {
       "name": "cb · Legal Research Bench v2 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11092,8 +10270,8 @@
     {
       "name": "cb · Tax Agent Bench × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11144,8 +10322,8 @@
     {
       "name": "cb · Tax Agent Bench × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11196,8 +10374,8 @@
     {
       "name": "cb · Code Migration v1.1 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11248,8 +10426,8 @@
     {
       "name": "cb · Code Migration v1.1 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11300,8 +10478,8 @@
     {
       "name": "cb · AI BENCHY 23 × 0.8",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11352,8 +10530,8 @@
     {
       "name": "cb · AI BENCHY 23 × 1.2",
       "n": 20,
-      "total": 111,
-      "coverage": 0.18018018018018017,
+      "total": 94,
+      "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11406,8 +10584,8 @@
     {
       "name": "去端点 GPT-6 Luna · medium",
       "n": 19,
-      "total": 111,
-      "coverage": 0.17117117117117117,
+      "total": 94,
+      "coverage": 0.20212765957446807,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · high",
@@ -11458,8 +10636,8 @@
     {
       "name": "去端点 GPT-6.3 Astra · high",
       "n": 19,
-      "total": 111,
-      "coverage": 0.17117117117117117,
+      "total": 94,
+      "coverage": 0.20212765957446807,
       "formal": 0,
       "ranking": [
         "GPT-6.3 Astra · xhigh",
@@ -11528,12 +10706,6 @@
         "max": 0
       },
       {
-        "org": "Terminal-Bench",
-        "min": 0,
-        "avg": 0,
-        "max": 0
-      },
-      {
         "org": "Bug Hunt Bench",
         "min": 0.2,
         "avg": 0.4023809523809524,
@@ -11579,12 +10751,6 @@
       },
       {
         "org": "LiveBench",
-        "min": 0,
-        "avg": 0,
-        "max": 0
-      },
-      {
-        "org": "Terminal-Bench",
         "min": 0,
         "avg": 0,
         "max": 0

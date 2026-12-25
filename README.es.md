@@ -22,7 +22,7 @@ Instantánea del 15 de diciembre de 2026. Ninguna configuración califica para l
 
 [Artificial Analysis](https://pareto.hua31.com/es/?lang=es#aa) · [50 reseñas de fuentes](https://pareto.hua31.com/es/?lang=es#sources)
 
-La aplicación incluye 380 observaciones en 19 conjuntos de tareas, 25 resultados en cuarentena y una comparación separada de 12 configuraciones de Artificial Analysis publicadas. De 111 configuraciones ordinarias, 56 tienen coordenadas exploratorias. De forma predeterminada, 20 califican para la vista de fuentes múltiples. Desmarque el filtro de múltiples fuentes para inspeccionar el resto. Los resultados de una única fuente pueden exagerar el valor aparente cuando faltan otras tareas.
+La aplicación incluye 363 observaciones en 18 conjuntos de tareas, 25 resultados en cuarentena y una comparación separada de 12 configuraciones de Artificial Analysis publicadas. De 94 configuraciones ordinarias, 56 tienen coordenadas exploratorias. De forma predeterminada, 20 califican para la vista de fuentes múltiples. Desmarque el filtro de múltiples fuentes para inspeccionar el resto. Los resultados de una única fuente pueden exagerar el valor aparente cuando faltan otras tareas.
 
 ## 🎯 Cómo elegir un modelo
 
@@ -44,7 +44,7 @@ La admisión formal requiere una cobertura completa seleccionada, mediciones ver
 ## 📚 Datos y límites
 
 - Las tareas visuales y de codificación cubren la calidad del código VulcanBench Frontier v4 y la ronda de cuatro tareas de Codex Radar. La comparación combinada actual utiliza 10 configuraciones comunes en cinco tableros independientes. Cada tarea mantiene su propio entorno de ejecución. Los cargos de subagente desconocidos limitan a ultra a una pequeña comparación separada. [core](data/core.md)
-- La evidencia global cubre siete suites LiveBench y Terminal-Bench 4.1. Ambos carecen de la referencia media. ByteDance carece de datos coincidentes sobre costos y calidad en esta versión. [global](data/global.md)
+- [LiveBench 2.0 × 7](data/global.md) · USD
 - Bug Hunt Bench, Agents' Last Exam y AI BENCHY agregan evidencia de codificación, agentes y tareas mixtas. Vals AI aporta seis vistas de tareas independientes de un editor. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - Los permisos de fuente explican la comparación separada del Índice de Inteligencia de Artificial Analysis v5.0.2. La referencia pública AA no ingresa pesos de dominio personalizados. Compare cuatro combinaciones de ejes en ocho etiquetas de esfuerzo de modelo coincidentes en el panel de sensibilidad. [DATA.md](DATA.md)
 

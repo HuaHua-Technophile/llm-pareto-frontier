@@ -52,7 +52,7 @@ function orgs(type: number, only?: string) {
   edited('ao')
 }
 const sum = (g: string) => (Object.values(state.value.w[g]) as number[]).reduce((x, y) => x + y, 0)
-function upload(aa: boolean) {
+function upload() {
   const input = document.createElement('input')
   input.type = 'file'
   input.accept = '.json'
@@ -61,7 +61,7 @@ function upload(aa: boolean) {
       const file = input.files?.[0]
       if (!file) return
       if (file.size > 16 * 1024 * 1024) throw Error('16 MiB')
-      store.load(await file.text(), aa)
+      store.load(await file.text())
     } catch (e) {
       ElMessage.error(
         t('导入失败') + ' · ' + t(e instanceof SyntaxError ? 'JSON' : String((e as Error).message)),
@@ -82,9 +82,9 @@ function upload(aa: boolean) {
       >
         {{ t('导出设置') }}
       </ElButton>
-      <ElButton @click="upload(false)">{{ t('导入设置') }}</ElButton><ElButton @click="upload(true)">
-        {{ t('导入授权 AA') }}</ElButton
-      ><ElButton @click="store.reset">{{ t('全部重置') }}</ElButton>
+      <ElButton @click="upload()">{{ t('导入设置') }}</ElButton><ElButton @click="store.reset">{{
+        t('全部重置')
+      }}</ElButton>
     </div>
     <p>{{ t('同时关闭两个轴的机构记录') }}</p>
     <div class="row">
@@ -92,9 +92,7 @@ function upload(aa: boolean) {
     </div>
     <p>
       {{
-        t(
-          '公开版已引用 AA 指数对照。额外导入需自行授权。开关同时作用于能力和成本，单榜图只使用所选任务。切到综合查看跨榜权重。',
-        )
+        t('只采纳独立第三方实测或公开投票。排除厂商自报和执行方不明的数据。切到综合排名可调整各项权重。')
       }}
     </p>
     <ElCheckbox v-model="state.linked" @change="edited('ability')">{{ t('成本随能力联动') }}</ElCheckbox>

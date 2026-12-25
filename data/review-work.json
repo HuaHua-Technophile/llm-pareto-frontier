@@ -12,10 +12,10 @@
     "name": "Vals Index",
     "url": "https://www.vals.ai/benchmarks/vals_index",
     "access": "原页",
-    "ability": "按美国 GDP 加权，涵盖八项工作测试。Sol 的 65.00% 是指数成绩，不能当作金融代理得分。",
-    "cost": "Sol 的 $3.172 是指数每测试成本，不能替代单项费用。",
-    "decision": "优先使用可核实的五个分项，避免与总指数、Terminal-Bench 重复。",
-    "date": "2026-12-15"
+    "ability": "—",
+    "cost": "—",
+    "decision": "只保留来源链接，成绩和费用不参与计算。",
+    "date": "2026-12-25"
   },
   {
     "name": "Finance Agent Bench",

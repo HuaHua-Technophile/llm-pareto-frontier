@@ -316,7 +316,7 @@ async function save(format: 'png' | 'svg') {
     <p v-else>
       {{
         t(
-          '暂无可比坐标。请检查所选领域和多源限制。综合缺跨机构共同配置时，请切到 VB v4、LiveBench Coding 或 Terminal-Bench 4.1 查看单榜。缺 Sol medium 时可选原榜美元。正式集要求完整覆盖与多源验证。',
+          '暂无可比坐标。请检查所选领域和多源限制。综合缺跨机构共同配置时，请切到 VB v4、LiveBench Coding 或 LiveBench Agentic 查看单榜。缺 Sol medium 时可选原榜美元。正式集要求完整覆盖与多源验证。',
         )
       }}
     </p>

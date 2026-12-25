@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.30.3",
   "scripts": {
-    "build": "astro build && node build.js && node scripts/platform-check.mjs",
+    "build": "node scripts/check-evidence.mjs && astro build && node build.js && node scripts/platform-check.mjs",
     "test": "node --test \"test/*.test.js\" && vitest run src",
     "report": "node report.js",
     "dev": "astro dev",
