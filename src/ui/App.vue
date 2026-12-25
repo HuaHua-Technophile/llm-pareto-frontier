@@ -409,6 +409,27 @@ onMounted(() => {
           </div>
         </div>
       </article>
+      <section v-if="current" id="flash" class="sheet overview-note">
+        <strong>{{ t('新模型评测 · 指标不同，未计入排名') }}</strong> · 2026-12-25
+        <div class="flash-results">
+          <div>
+            <a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi K3.2 Flash ↗</a> · Max
+            <div>
+              <a href="https://artificialanalysis.ai/leaderboards/models/"
+                >Artificial Analysis Intelligence Index v5.1.1 ↗</a
+              >
+            </div>
+            <b>44</b> · {{ t('任务成本') }} <b>US$1.64</b>
+            <div>Kimi K3.1 Pro · Max · 43 · US$4.55</div>
+          </div>
+          <div>
+            <a href="https://hunyuan.tencent.com/model/hy-model/update-log">Tencent Hy4.1 Flash ↗</a>
+            <div>OSWorld 2.1 · Tencent</div>
+            <b>74.9%</b>
+            <div>Hy4 Flash · 74.9% − 6.8 pp = 68.1%</div>
+          </div>
+        </div>
+      </section>
       <Analysis :review="review" @close="review = false" />
       <Disclosure class="sheet">
         <template #summary>{{ t('方法与边界') }} · Pareto frontier</template>
