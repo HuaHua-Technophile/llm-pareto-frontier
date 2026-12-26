@@ -66,6 +66,8 @@ try {
     await page.waitForSelector('.art-trigger')
     await page.click('.directory-locale')
     await page.waitForSelector('.el-popper.directory-locales:visible')
+    const item = page.locator('.directory-locales.el-popper li').first()
+    assert.notEqual(await item.evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
     assert.equal(await page.locator('.directory-locales.el-popper li').count(), 7)
     assert(await page.locator('.directory-locales.el-popper').evaluate((el) => el.offsetWidth >= 150))
     await page.keyboard.press('Escape')
@@ -78,6 +80,14 @@ try {
     await tests.locator('summary').click()
     await page.waitForTimeout(360)
     assert.equal(await tests.evaluate((el) => el.offsetHeight), height)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.click('.directory-locale')
+    await item.waitFor()
+    for (const control of [item, page.locator('.directory-locale .el-select__wrapper')]) {
+      assert.equal(await control.evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
+    }
+    await page.keyboard.press('Escape')
+    await item.waitFor({ state: 'hidden' })
   }
   assert.deepEqual(errors, [])
   console.log('Disclosures, keyboard, interrupted transitions, ranking and reduced motion OK', base)

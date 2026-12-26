@@ -710,15 +710,6 @@ main footer {
     padding: 12px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
-
 @media (min-width: 1051px) {
   .ranklist {
     flex: 1 1 0px;

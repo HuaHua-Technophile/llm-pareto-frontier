@@ -110,8 +110,8 @@ const summary = {
   tiltEase: 400,
   magnify: 1.3,
   interaction: 'fluid',
-  interactionStrength: 2.98,
-  interactionRadius: 0.9,
+  interactionStrength: 0.18,
+  interactionRadius: 0.48,
   interactionViscosity: 0.5,
 }
 function isStrip({ width, height }: DOMRect) {
