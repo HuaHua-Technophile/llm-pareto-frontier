@@ -10,7 +10,8 @@ test('all localized READMEs link to the other six languages and the matching sit
   for (const lang of languages) {
     const md = read(readme(lang))
     assert.ok(md.includes('/?lang=' + lang + ')'))
-    assert.ok(md.includes('(docs/banner.svg)'))
+    assert.ok(existsSync('docs/banner.svg'))
+    assert.equal(md.match(/^!\[[^\n]+\]\(([^)]+)\)/)?.[1], 'https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/banner.svg')
     for (const other of languages)
       if (other !== lang) assert.ok(md.includes('(' + readme(other) + ')'))
     for (const [, path] of md.matchAll(/\]\(([^)]+)\)/g))
