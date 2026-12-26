@@ -14,23 +14,29 @@
 
 </div>
 
-<table>
-<tr><td>
-
 <div align="center">
 
 [🚀 Démo en ligne](https://pareto.hua31.com/fr/?lang=fr) · [Modèles du monde entier](https://pareto.hua31.com/fr/global.html?lang=fr) · [⬇ HTML hors ligne](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/fr/?lang=fr#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=fr)<br>[Modèles](https://pareto.hua31.com/fr/models/) · [Fournisseurs](https://pareto.hua31.com/fr/providers/) · [Tests](https://pareto.hua31.com/fr/benchmarks/) · [Comparer](https://pareto.hua31.com/fr/compare/) · [Méthodologie](https://pareto.hua31.com/fr/methodology/) · [Rapports](https://pareto.hua31.com/fr/reports/)
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 Recherchez un modèle dans le classement et sélectionnez plusieurs configurations. Sur mobile, zoomez avec deux doigts. Le rapport publié utilise un budget fixe de 1×. Modifier le budget du graphique affecte uniquement votre analyse.
 
+</div>
+
+<div align="center">
+
 Quel modèle et quel effort de raisonnement correspondent à votre charge de travail et à votre budget ? Cette comparaison interactive de modèles d'IA trace les scores de référence LLM par rapport au coût par tâche. Comparez les paramètres GPT sur un graphique et les modèles internationaux sur un autre. Le site Web et le fichier hors ligne prennent en charge sept langues.
 
-![GPT · 简体中文](docs/preview.png)
+</div>
+
+<div align="center">
+
+[![GPT · 简体中文](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)
+
+</div>
 
 Instantané du 15 décembre 2026. Aucune configuration ne se qualifie pour la frontière formelle. Les pages GPT et globales commencent toutes deux par la référence composite et le coût relatif. Chaque page affiche un graphique. Le filtre multi-source conserve initialement uniquement les configurations GPT dans cet instantané. Utilisez l’option source unique de la page globale pour voir d’autres fournisseurs. La page hors ligne s'exécute localement dans un navigateur moderne.
 

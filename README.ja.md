@@ -14,23 +14,29 @@
 
 </div>
 
-<table>
-<tr><td>
-
 <div align="center">
 
 [🚀 オンライン版](https://pareto.hua31.com/ja/?lang=ja) · [世界のモデル](https://pareto.hua31.com/ja/global.html?lang=ja) · [⬇ オフライン版 HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [出典](https://pareto.hua31.com/ja/?lang=ja#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja)<br>[モデル](https://pareto.hua31.com/ja/models/) · [提供元](https://pareto.hua31.com/ja/providers/) · [ベンチマーク](https://pareto.hua31.com/ja/benchmarks/) · [比較](https://pareto.hua31.com/ja/compare/) · [計算方法](https://pareto.hua31.com/ja/methodology/) · [評価レポート](https://pareto.hua31.com/ja/reports/)
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 ランキングからモデルを検索し、複数の設定を選んで比較できます。スマートフォンでは指2本でグラフを拡大できます。公開レポートの予算は1倍で固定しており、グラフの予算変更は手元の分析にだけ反映されます。
 
+</div>
+
+<div align="center">
+
 どのモデルと推論レベルがあなたのワークロードと予算に適合しますか?このインタラクティブな AI モデルの比較では、LLM ベンチマーク スコアをタスクあたりのコストに対してプロットします。あるチャートで GPT 設定を比較し、別のチャートで国際モデルを比較します。 Web サイトとオフライン ファイルは 7 つの言語をサポートしています。
 
-![GPT · 简体中文](docs/preview.png)
+</div>
+
+<div align="center">
+
+[![GPT · 简体中文](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)
+
+</div>
 
 2026 年 12 月 15 日のスナップショット。正式なフロンティアに該当する構成はありません。 GPT ページとグローバル ページは両方とも、複合ベンチマークと相対コストから始まります。各ページには 1 つのグラフが表示されます。マルチソース フィルターは、最初はこのスナップショットに GPT 構成のみを保持します。他のプロバイダーを表示するには、グローバル ページの単一ソース オプションを使用します。オフライン ページは、最新のブラウザーでローカルに実行されます。
 

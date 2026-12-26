@@ -14,23 +14,29 @@
 
 </div>
 
-<table>
-<tr><td>
-
 <div align="center">
 
 [🚀 Demonstração](https://pareto.hua31.com/pt/?lang=pt) · [Modelos globais](https://pareto.hua31.com/pt/global.html?lang=pt) · [⬇ HTML offline](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Fontes](https://pareto.hua31.com/pt/?lang=pt#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=pt)<br>[Modelos](https://pareto.hua31.com/pt/models/) · [Fornecedores](https://pareto.hua31.com/pt/providers/) · [Testes](https://pareto.hua31.com/pt/benchmarks/) · [Comparar](https://pareto.hua31.com/pt/compare/) · [Metodologia](https://pareto.hua31.com/pt/methodology/) · [Relatórios](https://pareto.hua31.com/pt/reports/)
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 Pesquise na classificação e selecione várias configurações para comparar. No celular, use dois dedos para ampliar o gráfico. O relatório usa um orçamento fixo de 1×. Alterações no orçamento afetam apenas sua análise.
 
+</div>
+
+<div align="center">
+
 Qual modelo e esforço de raciocínio se adequam à sua carga de trabalho e orçamento? Esta comparação interativa de modelos de IA traça pontuações de benchmark LLM em relação ao custo por tarefa. Compare as configurações de GPT em um gráfico e os modelos internacionais em outro. O site e o arquivo offline suportam sete idiomas.
 
-![GPT · 简体中文](docs/preview.png)
+</div>
+
+<div align="center">
+
+[![GPT · 简体中文](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)
+
+</div>
 
 Instantâneo de 15 de dezembro de 2026. Nenhuma configuração se qualifica para a fronteira formal. As páginas GPT e globais começam com o benchmark composto e o custo relativo. Cada página mostra um gráfico. O filtro de várias fontes inicialmente retém apenas configurações de GPT neste instantâneo. Use a opção de fonte única da página global para ver outros provedores. A página offline é executada localmente em um navegador moderno.
 

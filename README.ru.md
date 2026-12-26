@@ -14,23 +14,29 @@
 
 </div>
 
-<table>
-<tr><td>
-
 <div align="center">
 
 [🚀 Открыть сайт](https://pareto.hua31.com/ru/?lang=ru) · [Модели мира](https://pareto.hua31.com/ru/global.html?lang=ru) · [⬇ Автономный HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Источники](https://pareto.hua31.com/ru/?lang=ru#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru)<br>[Модели](https://pareto.hua31.com/ru/models/) · [Поставщики](https://pareto.hua31.com/ru/providers/) · [Тесты](https://pareto.hua31.com/ru/benchmarks/) · [Сравнение](https://pareto.hua31.com/ru/compare/) · [Методика](https://pareto.hua31.com/ru/methodology/) · [Отчёты](https://pareto.hua31.com/ru/reports/)
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 Найдите модель в рейтинге и выберите несколько конфигураций для сравнения. На телефоне меняйте масштаб двумя пальцами. В отчёте бюджет зафиксирован на уровне 1×. Изменения на графике влияют только на ваш анализ.
 
+</div>
+
+<div align="center">
+
 Какая модель и рассуждения соответствуют вашей рабочей нагрузке и бюджету? В этом интерактивном сравнении моделей искусственного интеллекта результаты тестов LLM сравниваются с затратами на выполнение задачи. Сравните настройки GPT на одной диаграмме и международные модели на другой. Веб-сайт и офлайн-файл поддерживают семь языков.
 
-![GPT · 简体中文](docs/preview.png)
+</div>
+
+<div align="center">
+
+[![GPT · 简体中文](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)
+
+</div>
 
 Снимок от 15 декабря 2026 года. Ни одна конфигурация не соответствует формальной границе. И GPT, и глобальные страницы начинаются с составного эталонного показателя и относительной стоимости. На каждой странице отображается одна диаграмма. Фильтр нескольких источников изначально сохраняет в этом снимке только конфигурации GPT. Используйте опцию единого источника на глобальной странице, чтобы увидеть других поставщиков. Офлайн-страница запускается локально в современном браузере.
 

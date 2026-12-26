@@ -14,23 +14,29 @@
 
 </div>
 
-<table>
-<tr><td>
-
 <div align="center">
 
 [🚀 在线使用](https://pareto.hua31.com/?lang=zh-CN) · [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) · [⬇ 下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [数据来源](https://pareto.hua31.com/?lang=zh-CN#sources)<br>**v2.0.3** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN)<br>[模型库](https://pareto.hua31.com/models/) · [厂商](https://pareto.hua31.com/providers/) · [评测基准](https://pareto.hua31.com/benchmarks/) · [模型对比](https://pareto.hua31.com/compare/) · [计算方法](https://pareto.hua31.com/methodology/) · [评测报告](https://pareto.hua31.com/reports/)
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 在排名里搜索模型，点选多个配置对比。手机上可用双指缩放图表。评测报告固定用 1× 预算，调整图表预算只影响当前分析。
 
+</div>
+
+<div align="center">
+
 写代码、跑 Agent 或做调研时，预算能买到怎样的表现？选一组任务，看看哪些模型在同样花费下得分更高。点选模型就能查到它用了哪个档位、做了多少题。来源链接旁列出了费用涵盖的项目。
 
-![GPT 系列综合前沿](docs/preview.png)
+</div>
+
+<div align="center">
+
+[![GPT 系列综合前沿](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)
+
+</div>
 
 2026 年 12 月 15 日采集，12 月 25 日复核。剔除 17 条无法确认执行方的记录后，保留 7 家第三方的 363 条记录，覆盖 18 个评测项目。**正式前沿为空。** 94 个常规配置中有 56 个能计算探索坐标，默认显示能力和费用各有至少两家来源的 20 个配置。取消「综合限多源」可看其他点。[GPT 系列](https://pareto.hua31.com/?lang=zh-CN) 和 [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) 分页展示，首次打开都选「综合」，横轴用费用倍数。当前满足多源条件的配置都来自 OpenAI。全球页可一键查看含单源的其他厂商。
 

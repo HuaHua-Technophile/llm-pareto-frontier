@@ -14,23 +14,29 @@
 
 </div>
 
-<table>
-<tr><td>
-
 <div align="center">
 
 [🚀 Live demo](https://pareto.hua31.com/en/?lang=en) · [Global models](https://pareto.hua31.com/en/global.html?lang=en) · [⬇ Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/en/?lang=en#sources)<br>**v2.0.3** · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en)<br>[Models](https://pareto.hua31.com/en/models/) · [Providers](https://pareto.hua31.com/en/providers/) · [Benchmarks](https://pareto.hua31.com/en/benchmarks/) · [Compare](https://pareto.hua31.com/en/compare/) · [Methodology](https://pareto.hua31.com/en/methodology/) · [Reports](https://pareto.hua31.com/en/reports/)
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 Search the ranking and select several configurations to compare. Pinch to zoom on mobile. The published report uses a fixed 1× budget. Changing the chart budget affects only your analysis.
 
+</div>
+
+<div align="center">
+
 Which model and reasoning effort fit your workload and budget? This interactive AI model comparison plots LLM benchmark scores against cost per task. Compare GPT settings on one chart and international models on another. The site and offline file support seven languages.
 
-![GPT composite comparison in the Chinese interface](docs/preview.png)
+</div>
+
+<div align="center">
+
+[![GPT composite comparison in the Chinese interface](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/preview.png)
+
+</div>
 
 **15 December 2026 snapshot.** No configuration qualifies for the formal frontier. The [GPT](https://pareto.hua31.com/en/?lang=en) and [global](https://pareto.hua31.com/en/global.html?lang=en) pages both start with the composite benchmark and relative cost. Each page shows one chart. The multi-source filter initially retains only GPT configurations in this snapshot. Use the global page’s single-source option to see other providers. The offline page runs locally in a modern browser.
 
