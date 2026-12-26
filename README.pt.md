@@ -1,14 +1,30 @@
 ![LLM Pareto Frontier](docs/banner.svg)
 
-# LLM Pareto Frontier
+<h1 align="center"><a name="llm-pareto-frontier"></a>📈 LLM Pareto Frontier</h1>
+
+<div align="center">
+  <a href="#guide-2"><img alt="LLM" src="https://img.shields.io/badge/LLM-6252ac?style=flat-square"></a>
+  <a href="#guide-3"><img alt="Pareto" src="https://img.shields.io/badge/Pareto-087c90?style=flat-square"></a>
+  <a href="#guide-5"><img alt="HTML" src="https://img.shields.io/badge/HTML-7250bd?style=flat-square"></a>
+</div>
+
+<div align="center">
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · **Português** · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 Demonstração](https://pareto.hua31.com/pt/?lang=pt) · [Modelos globais](https://pareto.hua31.com/pt/global.html?lang=pt) · [⬇ HTML offline](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Fontes](https://pareto.hua31.com/pt/?lang=pt#sources)
+</div>
 
-**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=pt)
+<table>
+<tr><td>
 
-[Modelos](https://pareto.hua31.com/pt/models/) · [Fornecedores](https://pareto.hua31.com/pt/providers/) · [Testes](https://pareto.hua31.com/pt/benchmarks/) · [Comparar](https://pareto.hua31.com/pt/compare/) · [Metodologia](https://pareto.hua31.com/pt/methodology/) · [Relatórios](https://pareto.hua31.com/pt/reports/)
+<div align="center">
+
+[🚀 Demonstração](https://pareto.hua31.com/pt/?lang=pt) · [Modelos globais](https://pareto.hua31.com/pt/global.html?lang=pt) · [⬇ HTML offline](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Fontes](https://pareto.hua31.com/pt/?lang=pt#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=pt)<br>[Modelos](https://pareto.hua31.com/pt/models/) · [Fornecedores](https://pareto.hua31.com/pt/providers/) · [Testes](https://pareto.hua31.com/pt/benchmarks/) · [Comparar](https://pareto.hua31.com/pt/compare/) · [Metodologia](https://pareto.hua31.com/pt/methodology/) · [Relatórios](https://pareto.hua31.com/pt/reports/)
+
+</div>
+
+</td></tr>
+</table>
 
 Pesquise na classificação e selecione várias configurações para comparar. No celular, use dois dedos para ampliar o gráfico. O relatório usa um orçamento fixo de 1×. Alterações no orçamento afetam apenas sua análise.
 
@@ -24,12 +40,16 @@ Instantâneo de 15 de dezembro de 2026. Nenhuma configuração se qualifica para
 
 O aplicativo inclui 363 observações em 18 conjuntos de tarefas, 25 resultados em quarentena e uma comparação separada de 12 configurações de Artificial Analysis publicadas. Das 94 configurações comuns, 56 possuem coordenadas exploratórias. Por padrão, 20 se qualificam para a visualização de múltiplas fontes. Desmarque o filtro multifonte para inspecionar o resto. Os resultados de uma única fonte podem exagerar o valor aparente quando outras tarefas estão faltando.
 
+<a name="guide-2"></a>
+
 ## 🎯 Como escolher um modelo
 
 1. Selecione Radar 4 com um orçamento de 1×. A referência é GPT-6.2 Sol medium nessas quatro tarefas. Mude para o VB v4 para inspecionar o desempenho da codificação em relação à sua própria referência.
 2. Na barra de ferramentas superior selecione Codificação. Isso exige 70% de codificação e 30% de trabalho do agente. Um modelo com apenas evidências de codificação cobre 70% da solicitação. Qualquer pontuação baseada nesse subconjunto é exploratória.
 3. Escolha Índice composto em qualquer gráfico para evidências entre suítes. Para a predefinição 70/30, Sol e Terra têm engenharia de software e evidências de agentes. A combinação de custos pode seguir a capacidade ou utilizar insumos independentes. Desative uma fonte para reajustar a calibração. Limpe um eixo para suspendê-lo. Os filtros de modelo comuns afetam apenas o conjunto de candidatos.
 4. Verifique a contagem de tarefas, as ações efetivas e as evidências faltantes antes de aceitar um resultado orçamentário. Salve seus pesos ou use as configurações de compartilhamento para reproduzir a visualização com o mesmo instantâneo.
+
+<a name="guide-3"></a>
 
 ## 📊 O que os eixos medem
 
@@ -47,6 +67,8 @@ A admissão formal requer cobertura completa selecionada, medidas verificadas, n
 - [LiveBench 2.0 × 7](data/global.md) · USD
 - Bug Hunt Bench, Agents' Last Exam e AI BENCHY adicionam evidências de codificação, agente e tarefas mistas. Vals AI contribui com seis visualizações de tarefas independentes de um editor. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - As permissões de origem explicam a comparação separada do Índice de Inteligência de Artificial Analysis v5.0.2. A referência pública de AA não insere pesos de domínio personalizados. Compare combinações de quatro eixos em oito rótulos de esforço de modelo correspondentes no painel de sensibilidade. [DATA.md](DATA.md)
+
+<a name="guide-5"></a>
 
 ## 🛠 Reproduzir v2.0.3
 

@@ -1,14 +1,30 @@
 ![LLM Pareto Frontier](docs/banner.svg)
 
-# LLM Pareto Frontier
+<h1 align="center"><a name="llm-pareto-frontier"></a>📈 LLM Pareto Frontier</h1>
+
+<div align="center">
+  <a href="#guide-2"><img alt="LLM" src="https://img.shields.io/badge/LLM-6252ac?style=flat-square"></a>
+  <a href="#guide-3"><img alt="Pareto" src="https://img.shields.io/badge/Pareto-087c90?style=flat-square"></a>
+  <a href="#guide-5"><img alt="HTML" src="https://img.shields.io/badge/HTML-7250bd?style=flat-square"></a>
+</div>
+
+<div align="center">
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · **日本語** · [Русский](README.ru.md)
 
-[🚀 オンライン版](https://pareto.hua31.com/ja/?lang=ja) · [世界のモデル](https://pareto.hua31.com/ja/global.html?lang=ja) · [⬇ オフライン版 HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [出典](https://pareto.hua31.com/ja/?lang=ja#sources)
+</div>
 
-**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja)
+<table>
+<tr><td>
 
-[モデル](https://pareto.hua31.com/ja/models/) · [提供元](https://pareto.hua31.com/ja/providers/) · [ベンチマーク](https://pareto.hua31.com/ja/benchmarks/) · [比較](https://pareto.hua31.com/ja/compare/) · [計算方法](https://pareto.hua31.com/ja/methodology/) · [評価レポート](https://pareto.hua31.com/ja/reports/)
+<div align="center">
+
+[🚀 オンライン版](https://pareto.hua31.com/ja/?lang=ja) · [世界のモデル](https://pareto.hua31.com/ja/global.html?lang=ja) · [⬇ オフライン版 HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [出典](https://pareto.hua31.com/ja/?lang=ja#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ja)<br>[モデル](https://pareto.hua31.com/ja/models/) · [提供元](https://pareto.hua31.com/ja/providers/) · [ベンチマーク](https://pareto.hua31.com/ja/benchmarks/) · [比較](https://pareto.hua31.com/ja/compare/) · [計算方法](https://pareto.hua31.com/ja/methodology/) · [評価レポート](https://pareto.hua31.com/ja/reports/)
+
+</div>
+
+</td></tr>
+</table>
 
 ランキングからモデルを検索し、複数の設定を選んで比較できます。スマートフォンでは指2本でグラフを拡大できます。公開レポートの予算は1倍で固定しており、グラフの予算変更は手元の分析にだけ反映されます。
 
@@ -24,12 +40,16 @@
 
 このアプリには、18 のタスク スイートにわたる 363 の観察結果、25 の隔離された結果、および 12 の公開されたArtificial Analysis構成の個別の比較が含まれています。 94 の通常の構成のうち、56 に探索座標があります。デフォルトでは、20 がマルチソース ビューの対象となります。マルチソース フィルターのチェックを外して残りを検査します。他のタスクが欠けている場合、単一ソースの結果は見かけの価値を誇張する可能性があります。
 
+<a name="guide-2"></a>
+
 ## 🎯 モデルの選び方
 
 1. 1 倍の予算を持つ Radar 4 を選択します。これら 4 つのタスクに関するリファレンスは GPT-6.2 Sol mediumです。 VB v4 に切り替えて、独自の基準と比較してコーディング パフォーマンスを検査します。
 2. 上部のツールバーで「コーディング」を選択します。これには、70% のコーディングと 30% のエージェント作業が必要になります。コーディング証拠のみを含むモデルは、リクエストの 70% をカバーします。そのサブセットに基づくスコアはすべて探索的なものです。
 3. クロススイートの証拠については、いずれかのチャートで 「総合」 を選択します。 70/30 プリセットの場合、Sol と Terra はソフトウェア エンジニアリングとエージェントの証拠の両方を持っています。コスト構成は能力に従う場合もあれば、独立したインプットを使用する場合もあります。校正を再調整するにはソースを無効にします。軸をクリアして一時停止します。通常のモデル フィルターは候補セットのみに影響します。
 4. 予算結果を受け入れる前に、タスク数、有効シェア、不足している証拠を確認します。ウェイトを保存するか、共有設定を使用して、同じスナップショットでビューを再現します。
+
+<a name="guide-3"></a>
 
 ## 📊 軸が測定するもの
 
@@ -47,6 +67,8 @@
 - [LiveBench 2.0 × 7](data/global.md) · USD
 - Bug Hunt Bench、Agents' Last Exam、AI BENCHY により、コーディング、エージェントおよび混合タスクの証拠が追加されます。 Vals AI は、1 つのパブリッシャーから 6 つの独立したタスク ビューを提供します。 [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - ソース権限では、Artificial Analysis Intelligence Index v5.0.2 の個別の比較について説明します。パブリック AA リファレンスには、カスタム ドメインの重みが入力されません。感度パネル内の 8 つの一致するモデルエフォート ラベルで 4 つの軸の組み合わせを比較します。 [DATA.md](DATA.md)
+
+<a name="guide-5"></a>
 
 ## 🛠 v2.0.3 を再現します
 

@@ -1,14 +1,30 @@
 ![LLM Pareto Frontier](docs/banner.svg)
 
-# LLM Pareto Frontier
+<h1 align="center"><a name="llm-pareto-frontier"></a>📈 LLM Pareto Frontier</h1>
+
+<div align="center">
+  <a href="#guide-2"><img alt="LLM" src="https://img.shields.io/badge/LLM-6252ac?style=flat-square"></a>
+  <a href="#guide-3"><img alt="Pareto" src="https://img.shields.io/badge/Pareto-087c90?style=flat-square"></a>
+  <a href="#guide-5"><img alt="HTML" src="https://img.shields.io/badge/HTML-7250bd?style=flat-square"></a>
+</div>
+
+<div align="center">
 
 🌐 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · **Русский**
 
-[🚀 Открыть сайт](https://pareto.hua31.com/ru/?lang=ru) · [Модели мира](https://pareto.hua31.com/ru/global.html?lang=ru) · [⬇ Автономный HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Источники](https://pareto.hua31.com/ru/?lang=ru#sources)
+</div>
 
-**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru)
+<table>
+<tr><td>
 
-[Модели](https://pareto.hua31.com/ru/models/) · [Поставщики](https://pareto.hua31.com/ru/providers/) · [Тесты](https://pareto.hua31.com/ru/benchmarks/) · [Сравнение](https://pareto.hua31.com/ru/compare/) · [Методика](https://pareto.hua31.com/ru/methodology/) · [Отчёты](https://pareto.hua31.com/ru/reports/)
+<div align="center">
+
+[🚀 Открыть сайт](https://pareto.hua31.com/ru/?lang=ru) · [Модели мира](https://pareto.hua31.com/ru/global.html?lang=ru) · [⬇ Автономный HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Источники](https://pareto.hua31.com/ru/?lang=ru#sources)<br>**v2.0.3** · [HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=ru)<br>[Модели](https://pareto.hua31.com/ru/models/) · [Поставщики](https://pareto.hua31.com/ru/providers/) · [Тесты](https://pareto.hua31.com/ru/benchmarks/) · [Сравнение](https://pareto.hua31.com/ru/compare/) · [Методика](https://pareto.hua31.com/ru/methodology/) · [Отчёты](https://pareto.hua31.com/ru/reports/)
+
+</div>
+
+</td></tr>
+</table>
 
 Найдите модель в рейтинге и выберите несколько конфигураций для сравнения. На телефоне меняйте масштаб двумя пальцами. В отчёте бюджет зафиксирован на уровне 1×. Изменения на графике влияют только на ваш анализ.
 
@@ -24,12 +40,16 @@
 
 Приложение включает в себя 363 наблюдений по 18 наборам задач, 25 результатов, помещенных в карантин, и отдельное сравнение 12 опубликованных конфигураций Artificial Analysis. Из 94 обычных конфигураций 56 имеют исследовательские координаты. По умолчанию 20 подходят для просмотра с несколькими источниками. Снимите флажок с фильтра нескольких источников, чтобы проверить остальные. Результаты из одного источника могут преувеличивать очевидную ценность, когда другие задачи отсутствуют.
 
+<a name="guide-2"></a>
+
 ## 🎯 Как выбрать модель
 
 1. Выберите Radar 4 с бюджетом 1×. Для этих четырех задач эталоном является GPT-6.2 Sol medium. Переключитесь на VB v4, чтобы проверить производительность кодирования по собственному эталону.
 2. На верхней панели инструментов выберите Кодирование. Это требует 70% кодирования и 30% работы агента. Модель, содержащая только доказательства кодирования, покрывает 70% запроса. Любая оценка, основанная на этом подмножестве, является исследовательской.
 3. Выберите «Сводный индекс» на любой диаграмме для получения данных из разных наборов. Что касается предустановки 70/30, для Sol и Terra доступны результаты тестов по программированию и работе агентов. Состав затрат может зависеть от способностей или использовать независимые ресурсы. Отключите источник для повторной калибровки. Очистите ось, чтобы приостановить ее. Обычные фильтры модели влияют только на набор кандидатов.
 4. Проверьте количество задач, эффективные доли и недостающие доказательства, прежде чем принять результат бюджета. Сохраните свои веса или используйте настройки общего доступа, чтобы воспроизвести представление с тем же снимком.
+
+<a name="guide-3"></a>
 
 ## 📊 Что измеряют оси
 
@@ -47,6 +67,8 @@
 - [LiveBench 2.0 × 7](data/global.md) · USD
 - Bug Hunt Bench, Agents' Last Exam и AI BENCHY добавляют доказательства кодирования, агентов и смешанных задач. Vals AI предоставляет шесть независимых представлений задач от одного издателя. [bughunt](data/bughunt.md) · [ale](data/ale.md) · [reason](data/reason.md) · [vals](data/vals.md)
 - Разрешения источника объясняют отдельное сравнение индекса Artificial Analysis интеллекта v5.0.2. В общедоступной ссылке AA не указаны веса пользовательского домена. Сравните четыре комбинации осей на восьми совпадающих метках модели и усилий на панели чувствительности. [DATA.md](DATA.md)
+
+<a name="guide-5"></a>
 
 ## 🛠 Воспроизвести v2.0.3
 

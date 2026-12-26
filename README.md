@@ -1,14 +1,30 @@
 ![LLM Pareto Frontier](docs/banner.svg)
 
-# LLM Pareto Frontier
+<h1 align="center"><a name="llm-pareto-frontier"></a>📈 LLM Pareto Frontier</h1>
+
+<div align="center">
+  <a href="#guide-2"><img alt="LLM" src="https://img.shields.io/badge/LLM-6252ac?style=flat-square"></a>
+  <a href="#guide-3"><img alt="Pareto" src="https://img.shields.io/badge/Pareto-087c90?style=flat-square"></a>
+  <a href="#guide-5"><img alt="HTML" src="https://img.shields.io/badge/HTML-7250bd?style=flat-square"></a>
+</div>
+
+<div align="center">
 
 🌐 [简体中文](README.zh-CN.md) · **English** · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 Live demo](https://pareto.hua31.com/en/?lang=en) · [Global models](https://pareto.hua31.com/en/global.html?lang=en) · [⬇ Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/en/?lang=en#sources)
+</div>
 
-**v2.0.3** · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en)
+<table>
+<tr><td>
 
-[Models](https://pareto.hua31.com/en/models/) · [Providers](https://pareto.hua31.com/en/providers/) · [Benchmarks](https://pareto.hua31.com/en/benchmarks/) · [Compare](https://pareto.hua31.com/en/compare/) · [Methodology](https://pareto.hua31.com/en/methodology/) · [Reports](https://pareto.hua31.com/en/reports/)
+<div align="center">
+
+[🚀 Live demo](https://pareto.hua31.com/en/?lang=en) · [Global models](https://pareto.hua31.com/en/global.html?lang=en) · [⬇ Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [Sources](https://pareto.hua31.com/en/?lang=en#sources)<br>**v2.0.3** · [Download offline HTML](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [SHA-256](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=en)<br>[Models](https://pareto.hua31.com/en/models/) · [Providers](https://pareto.hua31.com/en/providers/) · [Benchmarks](https://pareto.hua31.com/en/benchmarks/) · [Compare](https://pareto.hua31.com/en/compare/) · [Methodology](https://pareto.hua31.com/en/methodology/) · [Reports](https://pareto.hua31.com/en/reports/)
+
+</div>
+
+</td></tr>
+</table>
 
 Search the ranking and select several configurations to compare. Pinch to zoom on mobile. The published report uses a fixed 1× budget. Changing the chart budget affects only your analysis.
 
@@ -24,12 +40,16 @@ Which model and reasoning effort fit your workload and budget? This interactive 
 
 The app includes 363 observations across 18 task suites, 25 quarantined results and a separate comparison of 12 published Artificial Analysis configurations. Of 94 ordinary configurations, 56 have exploratory coordinates. By default 20 qualify for the multi-source view. Uncheck **Multiple sources only** to inspect the rest. Single-source results can exaggerate apparent value when other tasks are missing.
 
+<a name="guide-2"></a>
+
 ## 🎯 Try a decision
 
 1. Select Radar 4 with a 1× budget. The reference is GPT-6.2 Sol medium on those four tasks. Switch to VB v4 to inspect coding performance against its own reference.
 2. In the top toolbar select **Coding**. This requests 70% coding and 30% agent work. A model with only coding evidence covers 70% of the request. Any score based on that subset is exploratory.
 3. Choose **Composite** in either chart for cross-suite evidence. For the 70/30 preset, Sol and Terra have both software engineering and agent evidence. The cost mix may follow ability or use independent inputs. Disable a source to refit calibration. Clear an axis to suspend it. Ordinary model filters affect the candidate set only.
 4. Check the task count, effective shares and missing evidence before accepting a budget result. Save your weights or use **Share settings** to reproduce the view with the same snapshot.
+
+<a name="guide-3"></a>
 
 ## 📊 What the axes measure
 
@@ -47,6 +67,8 @@ Formal admission requires full selected coverage, verified measurements, at most
 - [LiveBench 2.0 × 7](data/global.md) · USD
 - [Bug Hunt Bench](data/bughunt.md), [Agents' Last Exam](data/ale.md) and [AI BENCHY](data/reason.md) add coding, agent and mixed-task evidence. [Vals AI](data/vals.md) contributes six independent task views from one publisher.
 - [Source permissions](DATA.md) explain the separate Artificial Analysis Intelligence Index v5.0.2 comparison. The public AA reference does not enter custom domain weights. Compare four axis combinations on eight matched model-effort labels in the sensitivity panel.
+
+<a name="guide-5"></a>
 
 ## 🛠 Reproduce v2.0.3
 

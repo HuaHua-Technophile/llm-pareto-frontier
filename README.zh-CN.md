@@ -1,14 +1,30 @@
 ![LLM Pareto Frontier](docs/banner.svg)
 
-# 大模型性价比前沿
+<h1 align="center"><a name="大模型性价比前沿"></a>📈 大模型性价比前沿</h1>
+
+<div align="center">
+  <a href="#guide-1"><img alt="LLM" src="https://img.shields.io/badge/LLM-6252ac?style=flat-square"></a>
+  <a href="#guide-2"><img alt="Pareto" src="https://img.shields.io/badge/Pareto-087c90?style=flat-square"></a>
+  <a href="#guide-3"><img alt="HTML" src="https://img.shields.io/badge/HTML-7250bd?style=flat-square"></a>
+</div>
+
+<div align="center">
 
 🌐 **简体中文** · [English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[🚀 在线使用](https://pareto.hua31.com/?lang=zh-CN) · [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) · [⬇ 下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [数据来源](https://pareto.hua31.com/?lang=zh-CN#sources)
+</div>
 
-**v2.0.3** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN)
+<table>
+<tr><td>
 
-[模型库](https://pareto.hua31.com/models/) · [厂商](https://pareto.hua31.com/providers/) · [评测基准](https://pareto.hua31.com/benchmarks/) · [模型对比](https://pareto.hua31.com/compare/) · [计算方法](https://pareto.hua31.com/methodology/) · [评测报告](https://pareto.hua31.com/reports/)
+<div align="center">
+
+[🚀 在线使用](https://pareto.hua31.com/?lang=zh-CN) · [全球模型](https://pareto.hua31.com/global.html?lang=zh-CN) · [⬇ 下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [数据来源](https://pareto.hua31.com/?lang=zh-CN#sources)<br>**v2.0.3** · [下载离线版](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/llm-pareto-frontier.html) · [校验值](https://github.com/HuaHua-Technophile/llm-pareto-frontier/releases/download/v2.0.3/SHA256SUMS) · [GitHub Pages](https://huahua-technophile.github.io/llm-pareto-frontier/?lang=zh-CN)<br>[模型库](https://pareto.hua31.com/models/) · [厂商](https://pareto.hua31.com/providers/) · [评测基准](https://pareto.hua31.com/benchmarks/) · [模型对比](https://pareto.hua31.com/compare/) · [计算方法](https://pareto.hua31.com/methodology/) · [评测报告](https://pareto.hua31.com/reports/)
+
+</div>
+
+</td></tr>
+</table>
 
 在排名里搜索模型，点选多个配置对比。手机上可用双指缩放图表。评测报告固定用 1× 预算，调整图表预算只影响当前分析。
 
@@ -22,6 +38,8 @@
 
 AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence Index v5.0.2。每个配置都能查到原指数和任务均费。与综合结果匹配的八个配置均为 GPT。只看这八个配置时，1× 预算下四种组合都选 Sol medium。换用 AA 的成本或能力，前沿上的其他配置会变。
 
+<a name="guide-1"></a>
+
 ## 🎯 按自己的工作分配权重
 
 以编程占七成、Agent 占三成为例，在顶部选择「编程开发」。打开「调整权重」，可以看到编程为 70、Agent 为 30。取消勾选后该项归零，再勾选会恢复原值。要单独设置费用组合，取消成本联动。机构和题库也能按能力、成本分别开关。
@@ -29,6 +47,8 @@ AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence In
 只测过编程的配置覆盖了需求的 70%，无法参与正式排名。选「综合」后可查看 Sol 和 Terra 的跨任务表现。想看每题费用，可分别切到 VB v4、Bug Hunt Bench 和 ALE 1.1。
 
 例如预算为 1×，默认综合探索选择 GPT-6.2 Sol medium。预算基准来自各任务中这个配置的平均花费。换题库、覆盖范围或计费条件，选择就会变化。分享链接只保存设置和所选配置。
+
+<a name="guide-2"></a>
 
 ## 📊 怎么读数据
 
@@ -41,6 +61,8 @@ AA 对照引用了 2026 年 12 月 15 日的 Artificial Analysis Intelligence In
 同任务费用比 R 为每题平均费用除以参照的每题平均费用。综合倍数使用 exp(Σw ln R / Σw)，只对正数计算。每次成功成本用包含失败的总费用除以真实成功次数。费用为来源披露范围内的折算值，未核验完整账单。
 
 一个配置花费不高于另一配置，得分不低于对方，且至少一项更优，就支配对方。完全重合的点全部保留。拐点取归一化对数成本和得分平面上高于端点连线最远的点。详见[计算方法](METHOD.md)和[逐机构剔除与扰动复算](docs/audit.json)。
+
+<a name="guide-3"></a>
 
 ## 🛠 本地复现
 
