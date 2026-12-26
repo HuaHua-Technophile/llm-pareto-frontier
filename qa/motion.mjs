@@ -11,6 +11,47 @@ try {
   page.setDefaultTimeout(15000)
   await page.goto(base, { timeout: 60000 })
   await page.waitForSelector('.plot svg')
+  async function checkPalette() {
+    const trigger = page.locator('.art-trigger')
+    await trigger.focus()
+    await page.evaluate(() => {
+      const animate = Element.prototype.animate
+      window.paused = []
+      Element.prototype.animate = function (...args) {
+        const animation = animate.apply(this, args)
+        if (this.matches('.art-popup,.art-marker')) {
+          animation.pause()
+          window.paused.push(animation)
+        }
+        return animation
+      }
+      window.restoreAnimate = () => { Element.prototype.animate = animate }
+    })
+    await trigger.press('Enter')
+    await page.waitForFunction(() => window.paused.length === 1)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => window.paused[0].playState === 'idle')
+    assert.equal(await page.locator('.art-popup').evaluate((el) => getComputedStyle(el).opacity), '1')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    assert.equal(await page.evaluate(() => {
+      const observer = new MutationObserver(() => {})
+      observer.observe(document.documentElement, { attributeFilter: ['data-artwork'] })
+      document.querySelector('.art-gallery [aria-pressed=true]').click()
+      const count = observer.takeRecords().length
+      observer.disconnect()
+      return count
+    }), 0)
+    await page.locator('.art-gallery [aria-pressed=false]').first().click()
+    await page.waitForFunction(() => window.paused.length >= 2)
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(() => window.paused.length >= 3)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => window.paused.every((a) => a.playState === 'idle'))
+    await page.waitForSelector('.art-trigger:focus')
+    await page.evaluate(() => window.restoreAnimate())
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+  }
+  await checkPalette()
   const rank = page.locator('#rank')
   const summary = page.locator('#rank > summary')
   // Capture transitions at the point of creation, even on slow renderers.
@@ -64,6 +105,7 @@ try {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(new URL('models/', base).href)
     await page.waitForSelector('.art-trigger')
+    await checkPalette()
     await page.click('.directory-locale')
     await page.waitForSelector('.el-popper.directory-locales:visible')
     const item = page.locator('.directory-locales.el-popper li').first()

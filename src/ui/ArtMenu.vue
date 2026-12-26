@@ -200,6 +200,7 @@ function chooseColor(i: number) {
   window.dispatchEvent(new Event('art-color'))
 }
 function chooseArt(i: number) {
+  if (active.value === i && root.dataset.artwork === String(i)) return
   active.value = i
   root.dataset.artwork = String(i)
   save('journal-art', i)
@@ -241,6 +242,21 @@ const motion = [
 ]
 let entrance: Animation | undefined
 let closing = false
+const running = new Set<Animation>()
+function track(animation: Animation) {
+  running.add(animation)
+  const remove = () => running.delete(animation)
+  void animation.finished.then(remove, remove)
+  return animation
+}
+function cancelMotion() {
+  for (const animation of running) animation.cancel()
+  running.clear()
+}
+function motionChanged() {
+  if (reduce.matches) cancelMotion()
+}
+reduce.addEventListener('change', motionChanged)
 async function closeMenu() {
   const panel = popup.value
   if (!panel?.open || closing) return
@@ -249,9 +265,9 @@ async function closeMenu() {
   if (!reduce.matches) {
     const { opacity, transform } = getComputedStyle(panel)
     entrance?.cancel()
-    await panel
-      .animate([{ opacity, transform }, motion[0]], { duration: 145, easing: 'ease-in' })
-      .finished.catch(() => {})
+    await track(
+      panel.animate([{ opacity, transform }, motion[0]], { duration: 145, easing: 'ease-in' }),
+    ).finished.catch(() => {})
   }
   panel.close()
   panel.classList.remove('art-closing')
@@ -265,21 +281,23 @@ function slideMarker(selector: string) {
   if (!previous) return
   void nextTick(() => {
     const marker = panel.querySelector<HTMLElement>(selector)
-    if (!marker || !panel.open) return
+    if (!marker || !panel.open || closing || reduce.matches) return
     const target = marker.getBoundingClientRect()
     if (!target.width || !target.height) return
     const x = previous.left - target.left
     const y = previous.top - target.top
-    marker.animate(
-      [
-        {
-          transform: 'translate(' + x + 'px,' + y + 'px)',
-          width: previous.width + 'px',
-          height: previous.height + 'px',
-        },
-        { transform: 'translate(0,0)', width: target.width + 'px', height: target.height + 'px' },
-      ],
-      { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    track(
+      marker.animate(
+        [
+          {
+            transform: 'translate(' + x + 'px,' + y + 'px)',
+            width: previous.width + 'px',
+            height: previous.height + 'px',
+          },
+          { transform: 'translate(0,0)', width: target.width + 'px', height: target.height + 'px' },
+        ],
+        { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' },
+      ),
     )
   })
 }
@@ -287,7 +305,9 @@ watch(accent, () => slideMarker('.art-colors .art-marker'))
 watch(active, () => slideMarker('.art-gallery .art-marker'))
 function onClose() {
   if (popup.value?.open) return
+  cancelMotion()
   opened.value = false
+  if (document.activeElement === document.body) trigger.value?.focus({ preventScroll: true })
 }
 async function open() {
   opened.value = true
@@ -298,7 +318,7 @@ async function open() {
   position()
   previews()
   if (!reduce.matches)
-    entrance = panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
+    entrance = track(panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' }))
 }
 function scrollHeader({ scrollTop }: { scrollTop: number }) {
   popup.value?.querySelector('.art-options')?.classList.toggle('art-scrolled', scrollTop > 0)
@@ -326,6 +346,8 @@ window.addEventListener('focus', update)
 document.addEventListener('visibilitychange', update)
 window.addEventListener('resize', position)
 onBeforeUnmount(() => {
+  reduce.removeEventListener('change', motionChanged)
+  cancelMotion()
   window.removeEventListener('custom-accent', forgetColor)
   window.removeEventListener('focus', update)
   document.removeEventListener('visibilitychange', update)
