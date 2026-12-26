@@ -1,4 +1,4 @@
-![LLM Pareto Frontier](docs/banner.svg)
+![LLM Pareto Frontier](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/banner.svg)
 
 <h1 align="center"><a name="llm-pareto-frontier"></a>📈 LLM Pareto Frontier</h1>
 

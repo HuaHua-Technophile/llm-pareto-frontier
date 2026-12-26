@@ -1,4 +1,4 @@
-![LLM Pareto Frontier](docs/banner.svg)
+![LLM Pareto Frontier](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/llm-pareto-frontier@main/docs/banner.svg)
 
 <h1 align="center"><a name="大模型性价比前沿"></a>📈 大模型性价比前沿</h1>
 
