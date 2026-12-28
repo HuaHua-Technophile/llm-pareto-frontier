@@ -1,11 +1,7 @@
-import { chromium } from '@playwright/test'
+import { launchChrome, chartURL as base } from './browser.mjs'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
 
-const base = process.argv[2] || pathToFileURL('dist/llm-pareto-frontier.html').href
-const browser = await chromium.launch({
-  channel: process.env.CHROME_CHANNEL || 'chrome',
-})
+const browser = await launchChrome()
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   const errors = []

@@ -4,21 +4,26 @@ Uses the existing standard-library collectors. Separate from the scored snapshot
 never pool toolchains, new releases, subgrades or partial measurements.
 """
 from datetime import datetime, timedelta, timezone
-import csv
-import io
 import json
 import re
 import sys
 from pathlib import Path
 
-import vals
+from importlib import import_module
 
-lb = __import__("global")
+if __package__:
+    from . import vals
+    from .common import GPT, write_json
+else:
+    import vals
+    from common import GPT, write_json
+
+lb = import_module(".global", __package__) if __package__ else import_module("global")
 DATE = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
 RELEASE = "20261216"
 BASE = lb.LB + "data/" + RELEASE + "/"
 VALS = "https://www.vals.ai"
-MODELS = {k: v for k, v in vals.MODELS.items() if v in lb.GPT}
+MODELS = {k: v for k, v in vals.MODELS.items() if v in GPT.values()}
 SOURCES = {}
 SUITES = {
     **vals.SUITES,
@@ -43,30 +48,21 @@ SCIENCE = {"life_sciences": 19, "physical_sciences": 17, "mathematical_sciences"
 
 
 def identity(model, mid, effort, suffix):
-    if model not in lb.GPT or effort not in ("max", "medium"):
+    if model not in GPT.values() or effort not in ("max", "medium"):
         raise ValueError((model, effort))
     return dict(id=f"{model} / {suffix} · {effort}", baseId=f"{model} · {effort}",
                 model=model, modelId=mid, effort=effort, date=DATE, evidenceOnly=True,
                 max=100, scoreUnit="%", fullCost=None, wallMinutes=None, success=None)
 
 
-def table(url):
-    rows = list(csv.DictReader(io.StringIO(lb.fetch(url))))
-    keyed = {r["model"]: r for r in rows}
-    if len(rows) != len(keyed):
-        raise ValueError("Duplicate rows: " + url)
-    return keyed
-
-
 def livebench():
-    script = lb.LB + re.search(r'src="\./(static/js/main\.[\w.]+js)"', lb.fetch(lb.LB))[1]
-    js = lb.fetch(script)
-    if RELEASE not in js or "creativecommons.org/licenses/by/4.0/" not in js:
-        raise ValueError("Review LiveBench release and license")
+    script, js = lb.metadata()
+    if RELEASE not in js:
+        raise ValueError("Review LiveBench release")
     urls = {k: BASE + k + ".csv" for k in ("table", "cost", "llm_time")}
     urls.update(breakdown=BASE + "breakdown.json", notes=BASE + "notes.json", metadata=script)
     SOURCES["LiveBench"] = urls
-    scores, costs, times = [table(urls[k]) for k in ("table", "cost", "llm_time")]
+    scores, costs, times = [lb.table(urls[k]) for k in ("table", "cost", "llm_time")]
     breakdown = json.loads(lb.fetch(urls["breakdown"]))
     if "not comparable" not in lb.fetch(urls["notes"]):
         raise ValueError("Review changed release notes")
@@ -108,16 +104,13 @@ def livebench():
 def figure(slug):
     url = VALS + "/benchmarks/" + slug
     page = lb.fetch(url)
-    charts = vals.Charts()
-    charts.figures = []
-    charts.feed(page)
-    links = set(re.findall(r'href="(/_astro/benchmark_view_[\w.-]+\.json)"', page))
+    figures = vals.Charts(page).figures
     SOURCES[slug] = {"page": url}
-    if not charts.figures:
-        link, = links
+    if not figures:
+        link, = set(re.findall(r'href="(/_astro/benchmark_view_[\w.-]+\.json)"', page))
         SOURCES[slug]["figure"] = VALS + link
-        charts.figures.append(json.loads(lb.fetch(VALS + link)))
-    view = charts.figures[0]
+        figures.append(json.loads(lb.fetch(VALS + link)))
+    view = figures[0]
     meta = view["metadata"]
     if meta["slug"] != slug or meta["runner"] != "external":
         raise ValueError(slug)
@@ -196,9 +189,7 @@ def main(path):
             raise ValueError(row["id"])
         if row["parts"] and sum(p["n"] for p in row["parts"]) != row["n"]:
             raise ValueError(row["bench"])
-    with path.open("x", encoding="utf-8", newline="\n") as out:
-        json.dump(dict(date=DATE, sources=SOURCES, rows=rows), out, indent=2, ensure_ascii=False, allow_nan=False)
-        out.write("\n")
+    write_json(path, dict(date=DATE, sources=SOURCES, rows=rows))
 
 
 if __name__ == "__main__":

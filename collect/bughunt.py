@@ -8,8 +8,12 @@ import statistics
 from pathlib import Path
 from urllib.request import urlopen
 
+if __package__:
+    from .common import GPT, write_json
+else:
+    from common import GPT, write_json
+
 ROOT = 'https://bughunt.productcompass.pm/'
-GPT = {'GPT-6.3 Astra', 'GPT-6.2 Sol', 'GPT-6.1 Terra', 'GPT-6 Luna'}
 EFFORT = {'low', 'medium', 'high', 'xhigh', 'max'}
 
 
@@ -19,7 +23,7 @@ def derive(board, runs, date):
             continue
         model, vendor, effort = item['model'], item['vendor'], item['effort']
         if vendor == 'OpenAI':
-            if model not in GPT or effort not in EFFORT or item['harness'] != 'Codex CLI':
+            if model not in GPT.values() or effort not in EFFORT or item['harness'] != 'Codex CLI':
                 continue
         elif item['featured'] and item['cost_kind'] in {'list', 'bill'}:
             model = ('Claude ' if vendor == 'Anthropic' else '') + model + ' / BHB'
@@ -66,8 +70,6 @@ if __name__ == '__main__':
         data[1].decode('utf-8-sig')))), args.date))
     assert len({r['id'] for r in rows}) == len(rows)
     assert {(r['model'], r['effort']) for r in rows if r['vendor']=='OpenAI'} == {
-        (g, e) for g in GPT for e in EFFORT}
-    with args.output.open('x', encoding='utf8', newline='\n') as out:
-        json.dump(rows, out, ensure_ascii=False, indent=2)
-        out.write('\n')
+        (g, e) for g in GPT.values() for e in EFFORT}
+    write_json(args.output, rows)
     print(len(rows), 'configurations')

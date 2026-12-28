@@ -56,6 +56,7 @@ watch(
 )
 const { plot } = usePlot(
   (c, width) => {
+    const base = basic(c)
     const narrow = width < 700
     const axis = { type: 'category', axisTick: { show: false }, axisLine: { show: false } }
     const text = {
@@ -71,12 +72,13 @@ const { plot } = usePlot(
     const columnWidth = Math.max(44, (width - left - right) / Math.max(1, shown.value.length) - 8)
     const cells = batch.value
     const { names, columns } = props
-    const coordinates = new Set(cells.map((cell) => `${cell.x - first.value}:${cell.y - start.value}`))
+    const data = cells.map((cell) => [cell.x - first.value, cell.y - start.value, cell.value])
+    const coordinates = new Set(data.map(([x, y]) => `${x}:${y}`))
     const missing = visible.value.flatMap((_, y) =>
       shown.value.flatMap((_, x) => (coordinates.has(`${x}:${y}`) ? [] : [[x, y, 0]])),
     )
     return {
-      ...basic(c),
+      ...base,
       grid: { left, right, top: 62, bottom: 8, outerBoundsMode: 'none' },
       xAxis: {
         ...axis,
@@ -116,7 +118,7 @@ const { plot } = usePlot(
         },
       ],
       tooltip: {
-        ...basic(c).tooltip,
+        ...base.tooltip,
         formatter: ({ dataIndex }: { dataIndex: number }) => {
           const cell = cells[dataIndex]
           return cell ? [names[cell.y], columns[cell.x], cell.label].join('\n') : ''
@@ -134,7 +136,7 @@ const { plot } = usePlot(
             formatter: ({ dataIndex }: { dataIndex: number }) =>
               cells[dataIndex]?.label.replace(' / ', '\n') ?? '',
           },
-          data: cells.map((cell) => [cell.x - first.value, cell.y - start.value, cell.value]),
+          data,
         },
         {
           type: 'heatmap',

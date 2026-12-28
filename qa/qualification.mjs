@@ -1,26 +1,22 @@
-import { chromium } from '@playwright/test'
+import { launchChrome, openOffline, capture } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
-import { tmpdir } from 'node:os'
 
 const base = process.env.PARETO_DIR || process.cwd()
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const errors = []
 try {
-  const page = await browser.newPage({
-    offline: true,
-    viewport: { width: 1440, height: 960 },
-    colorScheme: 'dark',
-    reducedMotion: 'reduce',
-  })
-  page.setDefaultTimeout(7000)
-  page.on('request', (r) => {
-    if (/^https?:/.test(r.url())) errors.push(r.url())
-  })
-  page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto(pathToFileURL(join(base, 'dist/llm-pareto-frontier.html')).href)
+  const page = await openOffline(
+    browser,
+    errors,
+    7000,
+    {
+      viewport: { width: 1440, height: 960 },
+      colorScheme: 'dark',
+    },
+    base,
+  )
   const panel = page.locator('#qualification')
   const card = panel.locator('.gate-result')
   const budget = page.locator('.budget input')
@@ -32,7 +28,6 @@ try {
     ])
     return JSON.parse(await readFile(await file.path(), 'utf8'))
   }
-  await page.locator('#plot0 svg').waitFor()
   await page.locator('.ranklist button').filter({ hasText: sol }).click()
   assert.equal(await card.getAttribute('data-id'), sol)
   const expected = JSON.parse(
@@ -45,8 +40,7 @@ try {
     assert.ok((await cell.innerText()).includes(check.value), check.key)
     if (!check.pass) assert.ok((await cell.innerText()).includes(check.need))
   }
-  if (process.env.PARETO_CAPTURE)
-    await page.screenshot({ path: join(tmpdir(), 'pareto-qualification.png') })
+  await capture(page, 'qualification')
   await panel.locator('#gate-runs summary').click()
   assert.equal(await panel.locator('.task-table tbody tr').count(), 41)
   assert.equal(await panel.locator('.task-table a[href^="https://"]').count(), 41)

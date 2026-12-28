@@ -1,10 +1,9 @@
+import { launchChrome, siteURL as base } from './browser.mjs'
 import assert from 'node:assert/strict'
-import { chromium } from '@playwright/test'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const base = process.argv[2] || 'http://127.0.0.1:18595/'
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const langs = ['', 'en/', 'es/', 'fr/', 'pt/', 'ru/', 'ja/']
 const sections = ['models/', 'providers/', 'benchmarks/', 'compare/', 'methodology/', 'reports/']
 const themes = ['light', 'dark', 'oled']

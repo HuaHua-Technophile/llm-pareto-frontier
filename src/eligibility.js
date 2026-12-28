@@ -1,9 +1,9 @@
 // Explain the active point without re-fitting calibration or counting drilldowns as new evidence.
-import { fields } from './state.js'
+import { validEstimate } from './engine.js'
+import { fields, unique } from './state.js'
 
 const pct = (x) => (Number.isFinite(x) ? (100 * x).toFixed(2) + '%' : '—')
-const names = (rows) => [...new Set(rows.map((r) => r.bench))].join('、')
-const unique = (values) => [...new Set(values)]
+const names = (rows) => unique(rows.map((r) => r.bench)).join('、')
 
 export function inspectPoint(p, view, w) {
   const checks = []
@@ -86,9 +86,7 @@ export function inspectPoint(p, view, w) {
     '提供候选和参照的同口径实付记录。估算不能进入正式集',
   )
   if (estimated.length) {
-    const invalid = estimated.filter(
-      (r) => !(r.holdoutN >= 10 && Number.isFinite(r.mape) && r.mape >= 0 && r.mape <= 0.2),
-    )
+    const invalid = estimated.filter((r) => !validEstimate(r))
     add(
       'validation',
       '估算留出验证',

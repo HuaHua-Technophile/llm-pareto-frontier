@@ -1,10 +1,8 @@
+import { launchChrome, chartURL as base } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
-import { chromium } from '@playwright/test'
 
-const base = process.argv[2] || pathToFileURL('dist/llm-pareto-frontier.html').href
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const errors = []
 try {
   for (const width of [320, 390, 1440]) {

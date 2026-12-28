@@ -1,8 +1,11 @@
+import type { TitleComponentOption } from 'echarts/components'
 import { basic, font, type Theme } from './core'
 import {
   limits,
   group,
   groupsFor,
+  visiblePoints,
+  matches,
   coordinate,
   display,
   success,
@@ -71,12 +74,14 @@ export function options(
   exporting = false,
 ): import('echarts/core').EChartsCoreOption {
   const { view: v, state: s, t } = props
-  const pts = s.only ? v.front : v.eligible
+  const pts = visiblePoints(props)
   const base = basic(c)
   if (!pts.length) return { ...base, series: [] }
   const dark = s.theme === 'dark' || s.theme === 'oled'
   const gold = dark ? '#ffc85a' : '#be7300'
-  const groups = groupsFor(props)
+  const groups = groupsFor(props, pts)
+  const selected = pts.filter((p) => props.selected.has(p.id))
+  const highlighted = pts.filter((p) => matches(p, props.highlight))
   const color = (p: Point) => groups.get(group(p, props.global))
   const front = new Set(v.front.map((p) => p.id))
   const small = width < 600
@@ -169,8 +174,14 @@ export function options(
         xTitleWidth,
     ),
   )
-  const frame = { ...grid(width, !!v.aa), bottom: 48 + (xTitleLines - 1) * (fs + 3) }
-  const titles = [
+  const frame = {
+    left: small ? 46 : 58,
+    right: small ? 21 : 34,
+    top: small && v.aa ? 54 : 36,
+    bottom: 48 + (xTitleLines - 1) * (fs + 3),
+    outerBoundsMode: 'none',
+  }
+  const titles: TitleComponentOption[] = [
     {
       text: heading,
       left: 0,
@@ -207,12 +218,8 @@ export function options(
       '{front|━ ◎} ' + t('前沿 / 双圈拐点'),
       ...(v.c.budget > 0 ? ['{budget|┆ ○} ' + t('虚线预算 / 金圈最优')] : []),
       ...(pts.some((p) => p.estimated) ? ['◆ ' + t('估算费用')] : []),
-      ...(pts.some((p) => props.selected.has(p.id)) ? ['{front|○} ' + t('已选')] : []),
-      ...(pts.some((p) =>
-        Array.isArray(props.highlight) ? props.highlight.includes(p.id) : p.id === props.highlight,
-      )
-        ? ['◯ ' + t('搜索匹配')]
-        : []),
+      ...(selected.length ? ['{front|○} ' + t('已选')] : []),
+      ...(highlighted.length ? ['◯ ' + t('搜索匹配')] : []),
       ...Array.from(groups, ([name], i) => `{group${i}|●} ${name}`),
     ]
     const legendRows: string[][] = [[]]
@@ -239,48 +246,23 @@ export function options(
     }
     const captionLines = Math.max(1, Math.ceil((caption.length * fs * 0.82) / width))
     const legendHeight = legendRows.length * (fs + 6)
-    return {
-      ...options(props, c, width, zoom, mobile),
-      backgroundColor: c.panel,
-      title: [
-        ...titles,
-        {
-          bottom: legendHeight + 6,
-          left: 0,
-          text: caption,
-          textStyle: {
-            color: c.muted,
-            fontFamily: font,
-            fontWeight: 400,
-            fontSize: fs,
-            width: width - 16,
-            overflow: 'break',
-          },
-        },
-        {
-          bottom: 0,
-          left: 0,
-          text: legend,
-          textStyle: {
-            color: c.muted,
-            fontFamily: font,
-            fontWeight: 400,
-            fontSize: fs,
-            width: width - 16,
-            overflow: 'break',
-            lineHeight: fs + 6,
-            rich,
-          },
-        },
-      ],
-      grid: {
-        ...frame,
-        bottom: frame.bottom + 14 + captionLines * (fs + 6) + legendHeight,
-      },
+    const footer: TitleComponentOption['textStyle'] = {
+      color: c.muted,
+      fontFamily: font,
+      fontWeight: 400,
+      fontSize: fs,
+      width: width - 16,
+      overflow: 'break',
     }
+    titles.push(
+      { bottom: legendHeight + 6, left: 0, text: caption, textStyle: footer },
+      { bottom: 0, left: 0, text: legend, textStyle: { ...footer, lineHeight: fs + 6, rich } },
+    )
+    frame.bottom += 14 + captionLines * (fs + 6) + legendHeight
   }
   return {
     ...base,
+    ...(exporting && { backgroundColor: c.panel }),
     title: titles,
     grid: frame,
     tooltip: {
@@ -415,27 +397,8 @@ export function options(
       rings(v.knees, 20, c.accent),
       rings(v.knees, 26, c.accent),
       rings(v.best, 20, gold),
-      rings(
-        pts.filter((p) =>
-          Array.isArray(props.highlight) ? props.highlight.includes(p.id) : p.id === props.highlight,
-        ),
-        38,
-        c.text,
-      ),
-      rings(
-        pts.filter((p) => props.selected.has(p.id)),
-        32,
-        c.accent,
-      ),
+      rings(highlighted, 38, c.text),
+      rings(selected, 32, c.accent),
     ],
-  }
-}
-function grid(width: number, aa: boolean) {
-  return {
-    left: width < 600 ? 46 : 58,
-    right: width < 600 ? 21 : 34,
-    top: width < 600 && aa ? 54 : 36,
-    bottom: 48,
-    outerBoundsMode: 'none',
   }
 }

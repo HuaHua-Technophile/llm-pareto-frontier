@@ -1,11 +1,10 @@
+import { offlineURL, siteURL as root } from './browser.mjs'
 import { chromium } from '@playwright/test'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version
-const root = process.argv[2] || 'http://127.0.0.1:18595/'
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' })
@@ -31,7 +30,7 @@ try {
   for (const [i, lang] of [...langs, 'zh-CN', 'zh-CN'].entries()) {
     const offline = i === 8
     const url = offline
-      ? pathToFileURL('dist/llm-pareto-frontier.html').href
+      ? offlineURL()
       : root + (lang === 'zh-CN' ? '' : lang + '/') + (i % 2 ? 'models/' : '') + '?lang=' + lang
     const mode = ['light', 'dark', 'oled'][i % 3]
     if (i === 0)

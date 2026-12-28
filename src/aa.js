@@ -1,4 +1,4 @@
-import { matchesEvidence } from './state.js'
+import { matchesCard } from './state.js'
 // Limited, attributed figure citations, transcribed at leaderboard display precision.
 // Kept outside the calibration pool, raw exports and benchmark source arrays.
 export const aaTitle = 'Artificial Analysis Intelligence Index v5.0.2'
@@ -43,15 +43,16 @@ export const aaRef = [
   estimated: true,
   success: null,
 }))
+const byId = new Map(aaRef.map((r) => [r.id, r]))
+const ref = byId.get('GPT-6.2 Sol · medium')
 export function aaPoints(w, usd = false) {
-  const ref = aaRef.find((r) => r.id === 'GPT-6.2 Sol · medium').usd
   const enabled = (axis, org) => !w.strict && w[org].AA > 0 && Object.values(w[axis]).some((v) => v > 0)
   const a = enabled('ability', 'ao') && w.ab[aaTitle] > 0,
     c = enabled('cost', 'co') && w.cb[aaTitle] > 0 && w.estimates
   return aaRef.map((r) => ({
     ...r,
     score: a ? r.score : null,
-    cost: c ? r.usd / (usd ? 1 : ref) : null,
+    cost: c ? r.usd / (usd ? 1 : ref.usd) : null,
     grade: a && c ? 'D' : 'N/A',
     formal: false,
     domains: {},
@@ -69,18 +70,12 @@ export function aaPoints(w, usd = false) {
 export function aaView(s, i, analyze) {
   const c = s.cards[i],
     usd = c.usd
-  const points = aaPoints(s.w, usd).filter(
-    (p) =>
-      matchesEvidence(p, c) &&
-      (i || p.vendor === 'OpenAI') &&
-      ['vendor', 'model', 'region', 'effort', 'grade'].every((k) => !c[k] || c[k] === p[k]),
-  )
+  const points = aaPoints(s.w, usd).filter((p) => matchesCard(p, c, i))
   // AA reports a fixed composite. Its pricing evidence is inspectable but
   // cannot be assigned to individual domains or used to infer ability gates.
-  const ref = aaRef.find((r) => r.id === 'GPT-6.2 Sol · medium')
   const evidenceById = new Map(
     points.map((p) => {
-      const row = aaRef.find((r) => r.id === p.id)
+      const row = byId.get(p.id)
       const costs = p.cost > 0 ? (usd || row === ref ? [row] : [row, ref]) : []
       return [p.id, { ability: [], costs }]
     }),

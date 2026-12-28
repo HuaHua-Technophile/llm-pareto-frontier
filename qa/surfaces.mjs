@@ -1,9 +1,8 @@
+import { chartURL as url } from './browser.mjs'
 import { chromium } from '@playwright/test'
 import { strict as assert } from 'node:assert'
-import { pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
 
-const url = process.argv[2] || pathToFileURL('dist/llm-pareto-frontier.html').href
 const browser = await chromium.launch({
   channel: 'chrome',
   args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],

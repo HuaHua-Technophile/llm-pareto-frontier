@@ -1,9 +1,6 @@
-import { chromium } from '@playwright/test'
-import { pathToFileURL } from 'node:url'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { launchChrome, openOffline, capture } from './browser.mjs'
 import assert from 'node:assert/strict'
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const errors = []
 try {
   for (const [width, height, mode] of [
@@ -13,19 +10,10 @@ try {
     [3840, 2160, 'oled'],
     [320, 700, 'dark'],
   ]) {
-    const page = await browser.newPage({
+    const page = await openOffline(browser, errors, 8000, {
       viewport: { width, height },
-      offline: true,
       hasTouch: width < 500,
-      reducedMotion: 'reduce',
     })
-    page.setDefaultTimeout(8000)
-    page.on('pageerror', (e) => errors.push(e.message))
-    page.on('request', (r) => {
-      if (/^https?:/.test(r.url())) errors.push(r.url())
-    })
-    await page.goto(pathToFileURL('dist/llm-pareto-frontier.html').href)
-    await page.locator('#plot0 svg').waitFor()
     if (width > 760)
       await page.locator('.hh-choice label').nth(['light', 'dark', 'oled'].indexOf(mode)).click()
     else
@@ -59,8 +47,7 @@ try {
       }),
     }))
     console.log(width, JSON.stringify(result))
-    if (process.env.PARETO_CAPTURE)
-      await page.screenshot({ path: join(tmpdir(), 'pareto-paired-' + width + '.png') })
+    await capture(page, `paired-${width}`)
     const [a, b] = result.panels
     assert.equal(result.theme, mode)
     assert.ok(result.overflow <= 0)

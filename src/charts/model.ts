@@ -78,10 +78,11 @@ const modelOrder = [...new Set<string>(records.filter((r) => r.vendor === 'OpenA
   .sort()
   .sort((a, b) => Number(a.includes(' / ')) - Number(b.includes(' / ')))
 const vendorOrder = [...new Set<string>(records.map((r) => r.vendor))].sort()
-export function groupsFor({ global, view, state }: ChartProps) {
-  const names = [
-    ...new Set((state.only ? view.front : view.eligible).map((p) => group(p, global))),
-  ].sort()
+export const visiblePoints = ({ state, view }: ChartProps) => (state.only ? view.front : view.eligible)
+export const matches = (p: Point, highlight: ChartProps['highlight']) =>
+  Array.isArray(highlight) ? highlight.includes(p.id) : p.id === highlight
+export function groupsFor({ global }: ChartProps, points: Point[]) {
+  const names = [...new Set(points.map((p) => group(p, global)))].sort()
   const order = global ? vendorOrder : modelOrder
   return new Map(
     names.map((name) => {

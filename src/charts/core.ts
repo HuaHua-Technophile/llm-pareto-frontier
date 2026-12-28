@@ -53,30 +53,24 @@ export function basic(c: Theme) {
   }
 }
 export function usePlot(
-  option: (theme: Theme, width: number, chart: ECharts) => EChartsCoreOption,
+  option: (theme: Theme, width: number) => EChartsCoreOption,
   setup?: (chart: ECharts) => void,
   after?: (chart: ECharts) => void,
   renderer: 'svg' | 'canvas' = 'canvas',
 ) {
   const plot = ref<HTMLElement>()
   let instance: ECharts | undefined
-  let observer: ResizeObserver
-  let mutations: MutationObserver
-  let stop: (() => void) | undefined
-  let frame: number | undefined
-  let surface = ''
-  let pixelRatio = 0
-  const rev = ref(0)
-  const media =
-    typeof window === 'undefined'
-      ? []
-      : [
-          matchMedia('(pointer: coarse)'),
-          matchMedia('(prefers-color-scheme: dark)'),
-          matchMedia('(forced-colors: active)'),
-        ]
   onMounted(() => {
     const el = plot.value!
+    let frame: number | undefined
+    let surface = ''
+    let pixelRatio = 0
+    const rev = ref(0)
+    const media = [
+      matchMedia('(pointer: coarse)'),
+      matchMedia('(prefers-color-scheme: dark)'),
+      matchMedia('(forced-colors: active)'),
+    ]
     const signature = (colors: Theme) =>
       JSON.stringify([
         el.clientWidth,
@@ -94,18 +88,18 @@ export function usePlot(
         if (signature(theme(el)) !== surface) rev.value++
       })
     }
-    observer = new ResizeObserver(refresh)
+    const observer = new ResizeObserver(refresh)
     observer.observe(el)
     window.addEventListener('resize', refresh)
     for (const query of media) query.addEventListener('change', refresh)
-    mutations = new MutationObserver(refresh)
+    const mutations = new MutationObserver(refresh)
     for (let parent: HTMLElement | null = el.parentElement; parent; parent = parent.parentElement) {
       mutations.observe(parent, {
         attributes: true,
         attributeFilter: ['class', 'style', 'lang', 'data-theme', 'data-mode', 'data-darkreader-scheme'],
       })
     }
-    stop = watchEffect(
+    const stop = watchEffect(
       () => {
         void rev.value
         const colors = theme(el)
@@ -122,7 +116,7 @@ export function usePlot(
         } else if (instance.getWidth() !== el.clientWidth || instance.getHeight() !== el.clientHeight) {
           instance.resize()
         }
-        instance.setOption(option(colors, el.clientWidth, instance), {
+        instance.setOption(option(colors, el.clientWidth), {
           notMerge: true,
           silent: true,
         })
@@ -133,15 +127,13 @@ export function usePlot(
     onBeforeUnmount(() => {
       window.removeEventListener('resize', refresh)
       for (const query of media) query.removeEventListener('change', refresh)
+      if (frame !== undefined) cancelAnimationFrame(frame)
+      stop()
+      mutations.disconnect()
+      observer.disconnect()
+      instance?.dispose()
+      instance = undefined
     })
-  })
-  onBeforeUnmount(() => {
-    if (frame !== undefined) cancelAnimationFrame(frame)
-    stop?.()
-    mutations?.disconnect()
-    observer?.disconnect()
-    instance?.dispose()
-    instance = undefined
   })
   return { plot, chart: () => instance }
 }

@@ -10,6 +10,11 @@ import sys
 from urllib.request import urlopen
 from time import sleep
 
+if __package__:
+    from .common import GPT, write_json
+else:
+    from common import GPT, write_json
+
 SUITES = {
     'programbench': ('ProgramBench', 200, 200),
     'fabv2-1': ('Finance Agent v2.1', 449, 449),
@@ -19,10 +24,7 @@ SUITES = {
     'code-migration-v1-1': ('Code Migration v1.1', 40, 130),
 }
 MODELS = {
-    'openai/gpt-6.3-astra': 'GPT-6.3 Astra',
-    'openai/gpt-6.2-sol': 'GPT-6.2 Sol',
-    'openai/gpt-6.1-terra': 'GPT-6.1 Terra',
-    'openai/gpt-6-luna': 'GPT-6 Luna',
+    **{"openai/" + mid: name for mid, name in GPT.items()},
     'anthropic/claude-fable-5-2': 'Claude Fable 5.2',
     'google/gemini-4-neon': 'Gemini 4 Neon',
     'minimax/MiniMax-M4': 'MiniMax-M4',
@@ -37,6 +39,11 @@ def unpack(x):
     return x
 
 class Charts(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.figures = []
+        self.feed(page)
+
     def handle_starttag(self,tag,attrs):
         props=dict(attrs).get('props') or ''
         if tag=='astro-island' and 'reasoning_effort' in props:
@@ -47,8 +54,6 @@ class Charts(HTMLParser):
 def collect(slug):
     name,n,expected=SUITES[slug]
     url='https://www.vals.ai/benchmarks/'+slug
-    chart=Charts()
-    chart.figures=[]
     for retry in range(4):
         try:
             with urlopen(url,timeout=20) as response:
@@ -56,14 +61,13 @@ def collect(slug):
                 if slug=='programbench':
                     source=re.search(r'href="(/_astro/benchmark_view_programbench\.[\w-]+\.json)"',body)
                     with urlopen('https://www.vals.ai'+source[1],timeout=20) as stream:
-                        chart.figures.append(json.load(stream))
+                        view=json.load(stream)
                 else:
-                    chart.feed(body)
+                    view=Charts(body).figures[0]
             break
         except OSError:
             if retry==3: raise
             sleep(1)
-    view=chart.figures[0]
     meta=view['metadata']
     assert meta['benchmark']==name and meta['slug']==slug
     for mid,label in MODELS.items():
@@ -93,6 +97,4 @@ def collect(slug):
 if __name__=='__main__':
     records=[row for slug in SUITES for row in collect(slug)]
     assert len(records)==40
-    with Path(sys.argv[1]).open('x',encoding='utf-8',newline='\n') as output:
-        json.dump(records,output,ensure_ascii=False,indent=2)
-        output.write('\n')
+    write_json(Path(sys.argv[1]), records)

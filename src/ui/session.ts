@@ -25,7 +25,8 @@ const write = (key: string, value: string) => {
 export const standalone =
   location.protocol === 'file:' || location.pathname.endsWith('/llm-pareto-frontier.html')
 const validColor = (value: string) => (/^#[\da-f]{6}$/i.test(value) ? value : '')
-const ids = new Set([...records, ...aaRef].map((r) => r.id))
+const publicRows = [...records, ...aaRef]
+const ids = new Set(publicRows.map((r) => r.id))
 export const filterNames: Record<string, string> = {
   region: '地区',
   vendor: '厂商',
@@ -50,7 +51,7 @@ export function publicState(s: any, selection: Set<string>) {
         !filterNames[key] ||
         !card[key] ||
         (key === 'grade' && ['A', 'B', 'C', 'D', 'N/A'].includes(card[key])) ||
-        [...records, ...aaRef].some((r) => r[key] === card[key])
+        publicRows.some((r) => r[key] === card[key])
       )
         c[key] = card[key]
   }
@@ -76,21 +77,12 @@ export const useSession = defineStore('research', () => {
   }
   const page = computed<number>(() => state.value.tab),
     card = computed<any>(() => state.value.cards[page.value])
-  const view = computed<any>(() =>
-    card.value.bench === aaTitle
-      ? aaView(state.value, page.value, analyze)
-      : makeView(rows.value, state.value, page.value, evaluate, analyze),
-  )
-  // Compute the second chart lazily for paired display, export or audit.
-  const views = computed<any[]>(() =>
-    [0, 1].map((i) =>
-      i === page.value
-        ? view.value
-        : state.value.cards[i].bench === aaTitle
-          ? aaView(state.value, i, analyze)
-          : makeView(rows.value, state.value, i, evaluate, analyze),
-    ),
-  )
+  const viewFor = (i: number) =>
+    state.value.cards[i].bench === aaTitle
+      ? aaView(state.value, i, analyze)
+      : makeView(rows.value, state.value, i, evaluate, analyze)
+  const view = computed<any>(() => viewFor(page.value))
+  const views = computed<any[]>(() => [0, 1].map((i) => (i === page.value ? view.value : viewFor(i))))
   const ev = computed<any>(() =>
     evaluate(
       rows.value.filter((r) => r.effort !== 'ultra'),

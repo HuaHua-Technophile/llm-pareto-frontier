@@ -1,3 +1,4 @@
+import translations from '../ui/dictionaries'
 import { records } from '../ui/data'
 import { fields } from '../state.js'
 import audit from '../../docs/audit.json'
@@ -21,10 +22,6 @@ export type Row = {
   usd: number | null
 }
 export const rows: Row[] = records.filter((row: Row) => row.effort !== 'ultra')
-const translations = import.meta.glob<Record<string, string>>('../locales/*.json', {
-  eager: true,
-  import: 'default',
-})
 export const translate = (lang: Language, key: string) =>
   lang === 'zh' ? key : (translations['../locales/' + lang + '.json']?.[key] ?? key)
 export const snapshot = rows

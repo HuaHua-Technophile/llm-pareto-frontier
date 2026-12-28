@@ -2,7 +2,6 @@
 import argparse
 import csv
 import io
-import json
 import re
 import ssl
 import time
@@ -10,9 +9,13 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
+if __package__:
+    from .common import GPT, write_json
+else:
+    from common import GPT, write_json
+
 LB = "https://livebench.ai/"
 RELEASE = "20261106"
-GPT = {"GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"}
 SUITES = {
     "coding": ("Coding", "code"),
     "long_agentic": ("Agentic", "agent"),
@@ -42,23 +45,29 @@ def fetch(url):
             time.sleep(2 ** retry)
 
 
-def table(name):
-    rows = csv.DictReader(io.StringIO(fetch(f"{LB}data/{RELEASE}/{name}.csv")))
+def table(url):
     result = {}
-    for row in rows:
-        assert row["model"] not in result
+    for row in csv.DictReader(io.StringIO(fetch(url))):
+        if row["model"] in result:
+            raise ValueError("Duplicate rows: " + url)
         result[row["model"]] = row
     return result
 
 
-def livebench():
-    path = re.search(r'src="\./(static/js/main\.[\w.]+js)"', fetch(LB))[1]
-    js = fetch(LB + path)
+def metadata():
+    script = LB + re.search(r'src="\./(static/js/main\.[\w.]+js)"', fetch(LB))[1]
+    js = fetch(script)
     if "creativecommons.org/licenses/by/4.0/" not in js:
         raise ValueError("Recheck results license")
-    costs, times = table("cost"), table("llm_time")
-    for key, scores in table("table").items():
-        if key.startswith("gpt-") and key not in {g.lower().replace(" ", "-") for g in GPT}:
+    return script, js
+
+
+def livebench():
+    _, js = metadata()
+    base = f"{LB}data/{RELEASE}/"
+    costs, times = table(base + "cost.csv"), table(base + "llm_time.csv")
+    for key, scores in table(base + "table.csv").items():
+        if key.startswith("gpt-") and key not in GPT:
             continue
         if key.startswith(("claude-fable-5.1", "gemini-3", "grok-4.6", "gemma-", "qwen3.")) or key in {"kimi-k3", "mistral-large-4"}:
             continue
@@ -70,7 +79,7 @@ def livebench():
         effort = labels.get("effort", "未标注")
         model = labels["displayName"].removesuffix(f" ({effort})")
         if vendor == "OpenAI":
-            assert model in GPT and effort == "max"
+            assert model in GPT.values() and effort == "max"
         for field, (suite, domain) in SUITES.items():
             if scores[field] in {"", "n/a"}:
                 continue
@@ -105,14 +114,11 @@ def snapshot():
         selected = [r for r in result if r.get("sourceKey") == suite]
         if len(selected) != 29 or any(r["n"] != n for r in selected):
             raise ValueError("Review the changed LiveBench cohort or task counts")
-    assert GPT <= {r["model"].split(" / ")[0] for r in result}
+    assert set(GPT.values()) <= {r["model"].split(" / ")[0] for r in result}
     return result
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("output", type=Path, help="New JSON file for review")
-    data = snapshot()
-    with cli.parse_args().output.open("x", encoding="utf8", newline="\n") as stream:
-        json.dump(data, stream, ensure_ascii=False, indent=2)
-        stream.write("\n")
+    write_json(cli.parse_args().output, snapshot())

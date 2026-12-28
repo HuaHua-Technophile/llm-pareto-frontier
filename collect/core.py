@@ -8,13 +8,15 @@ from pathlib import Path
 from urllib.request import urlopen
 from statistics import mean
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+if __package__:
+    from .common import DATA, GPT, write_json
+else:
+    from common import DATA, GPT, write_json
+
 RADAR = "https://codexradar.com/data/codex-four-task-results.json"
 VB = "https://vulcanbench.com/"
 BOARD = VB + "assets/data/swe-v4-board.csv"
 REPORT = VB + "benchmarks/swe-v4-gpt62-sol-v331.html"
-GPT = {s.lower().replace(" ", "-"): s for s in
-       ["GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"]}
 LEVELS = {"low", "medium", "high", "xhigh", "max", "ultra"}
 ALTERNATE = {"Fable 5.2", "Muse Wonder Full", "Grok 4.7", "DeepSeek V4.1 Flash"}
 
@@ -103,11 +105,13 @@ def main():
     parser.add_argument("--files", nargs=3, type=Path, metavar=("RADAR", "BOARD", "REPORT"))
     parser.add_argument("--date", required=True)
     args = parser.parse_args()
+    urls = (RADAR, BOARD, REPORT)
     inputs = ([p.read_bytes() for p in args.files] if args.files else
-              [urlopen(url, timeout=45).read() for url in (RADAR, BOARD, REPORT)])
-    for url, payload in zip((RADAR, BOARD, REPORT), inputs):
-        print(hashlib.sha256(payload).hexdigest(), url)
-    if tuple(hashlib.sha256(b).hexdigest() for b in inputs[:2]) != INPUTS:
+              [urlopen(url, timeout=45).read() for url in urls])
+    hashes = tuple(hashlib.sha256(b).hexdigest() for b in inputs)
+    for url, digest in zip(urls, hashes):
+        print(digest, url)
+    if hashes[:2] != INPUTS:
         raise ValueError("Publisher data changed. Review rounds, protocols and hashes before updating.")
     rows = [*radar(json.loads(inputs[0])), *frontier(*(s.decode("utf-8-sig") for s in inputs[1:]))]
     assert len(rows) == 74
@@ -118,7 +122,7 @@ def main():
     for name, excluded in [("core", False), ("core-extra", True)]:
         selected = [r for r in rows if r.get("excluded", False)==excluded]
         print(name, len(selected))
-        (DATA / (name+".json")).write_bytes((json.dumps(selected, ensure_ascii=False, indent=2)+"\n").encode())
+        write_json(DATA / (name + ".json"), selected, replace=True)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,11 @@ import json
 from pathlib import Path
 from urllib.request import urlopen
 
+if __package__:
+    from .common import DATA, write_json
+else:
+    from common import DATA, write_json
+
 URL = "https://agents-last-exam.org/api/demo/leaderboard/v1.1"
 MODELS = {
     "gpt-6.2-sol": ("OpenAI", "GPT-6.2 Sol"),
@@ -54,5 +59,4 @@ if __name__ == "__main__":
     result = list(extract(json.loads(payload)))
     if len(result) != len({r["id"] for r in result}) or len(result) != 19:
         raise ValueError("Review changed configuration list first")
-    output = Path(__file__).resolve().parents[1] / "data" / "ale.json"
-    output.write_bytes((json.dumps(result, ensure_ascii=False, indent=2)+"\n").encode())
+    write_json(DATA / "ale.json", result, replace=True)

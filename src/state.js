@@ -135,6 +135,13 @@ export function matchesEvidence(p, c) {
     p.missingC.length > 0
   )
 }
+export function matchesCard(p, c, i) {
+  return (
+    matchesEvidence(p, c) &&
+    (i || p.vendor === 'OpenAI') &&
+    ['model', 'vendor', 'region', 'effort', 'grade'].every((k) => !c[k] || c[k] === p[k])
+  )
+}
 export function makeView(rows, s, i, evaluate, analyze) {
   const c = s.cards[i],
     w = s.w,
@@ -142,12 +149,7 @@ export function makeView(rows, s, i, evaluate, analyze) {
   const subset = rows.filter((r) => r.effort !== 'ultra' && (!single || r.bench === c.bench))
   const usd = single && c.usd
   const ev = evaluate(subset, w, usd)
-  const points = ev.points.filter(
-    (p) =>
-      matchesEvidence(p, c) &&
-      (i || p.vendor === 'OpenAI') &&
-      ['model', 'vendor', 'region', 'effort', 'grade'].every((k) => !c[k] || c[k] === p[k]),
-  )
+  const points = ev.points.filter((p) => matchesCard(p, c, i))
   const eligible = points
     .filter(
       (p) =>

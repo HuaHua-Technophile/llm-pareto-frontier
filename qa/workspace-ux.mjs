@@ -1,10 +1,7 @@
-import { chromium } from '@playwright/test'
+import { launchChrome, capture, siteURL as base } from './browser.mjs'
 import assert from 'node:assert/strict'
-import { join } from 'node:path'
-import { tmpdir } from 'node:os'
 
-const base = process.argv[2] || 'http://127.0.0.1:18595/'
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const errors = []
 try {
   const page = await browser.newPage({
@@ -55,10 +52,7 @@ try {
       assert.equal(bounds.page, width, label)
       assert.deepEqual(bounds.violations, [], label)
       if (width <= 760) assert.ok(bounds.header <= 72, label)
-      if (process.env.PARETO_CAPTURE && [390, 1440].includes(width))
-        await page.screenshot({
-          path: join(tmpdir(), 'pareto-workspace-' + width + '-' + language + '.png'),
-        })
+      if ([390, 1440].includes(width)) await capture(page, `workspace-${width}-${language}`)
       checks++
     }
   }
@@ -88,8 +82,7 @@ try {
     const drawer = page.locator(panel)
     await drawer.waitFor()
     assert.equal(await drawer.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), true)
-    if (process.env.PARETO_CAPTURE)
-      await drawer.screenshot({ path: join(tmpdir(), 'pareto-workspace-' + panel.slice(1) + '.png') })
+    await capture(drawer, `workspace-${panel.slice(1)}`)
     await page.keyboard.press('Escape')
     await drawer.waitFor({ state: 'hidden' })
   }

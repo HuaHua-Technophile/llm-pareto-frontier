@@ -8,7 +8,11 @@ from pathlib import Path
 from statistics import mean
 from urllib.request import urlopen
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+if __package__:
+    from .common import DATA, write_json
+else:
+    from common import DATA, write_json
+
 PINS = {
     "gpt6-luna-v316": "52a5aaf87d02911c19d18878244b21f1f1d8d8625d76033b9543bf7353d6d7a9",
     "gpt61-terra-v329": "675280d82beeceeb5b2f6111190feb8dbce2651cc3352a758c9464f8a676a0d1",
@@ -74,7 +78,5 @@ def build():
 
 if __name__ == "__main__":
     result = build()
-    with Path(sys.argv[1]).open("x", encoding="utf8", newline="\n") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    write_json(Path(sys.argv[1]), result)
     print(len(result["rows"]))

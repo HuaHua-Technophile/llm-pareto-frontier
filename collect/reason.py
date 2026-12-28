@@ -5,15 +5,17 @@ import json
 import re
 from pathlib import Path
 
-URL = 'https://aibenchy.com/model/openai-gpt-6-2-sol-medium/'
+if __package__:
+    from .common import GPT, write_json
+else:
+    from common import GPT, write_json
+
 EFFORT = ('low', 'medium', 'high', 'xhigh', 'max')
-MODELS = ('GPT-6.3 Astra', 'GPT-6.2 Sol', 'GPT-6.1 Terra', 'GPT-6 Luna')
 
 
 def tabulate(page, date):
     source = html.unescape(page)
-    for model in MODELS:
-        mid = model.lower().replace(' ', '-')
+    for mid, model in GPT.items():
         for effort in EFFORT[:3] if model == 'GPT-6 Luna' else EFFORT:
             marker = '{"id":"openai/' + mid + '::' + effort + '"'
             matches = [json.JSONDecoder().raw_decode(source[m.start():])[0]
@@ -45,7 +47,4 @@ if __name__ == '__main__':
     cli.add_argument('output', type=Path)
     args = cli.parse_args()
     body = args.source.read_text(encoding='utf8')
-    result = list(tabulate(body, args.date))
-    with args.output.open('x', encoding='utf8', newline='\n') as f:
-        json.dump(result, f, indent=2, ensure_ascii=False)
-        f.write('\n')
+    write_json(args.output, list(tabulate(body, args.date)))

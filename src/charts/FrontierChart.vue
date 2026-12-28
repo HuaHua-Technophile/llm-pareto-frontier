@@ -4,25 +4,23 @@ import { Minus, Plus, Scan, RotateCcw, Maximize, Minimize, Download, X } from '@
 import type { ECharts } from 'echarts/core'
 import { usePlot, type Theme } from './core'
 import { options, label, xWindow } from './options'
-import { groupsFor, hits, coordinate, display, type ChartProps, type Point } from './model'
+import {
+  visiblePoints,
+  matches,
+  groupsFor,
+  hits,
+  coordinate,
+  display,
+  type ChartProps,
+  type Point,
+} from './model'
 
-const props = defineProps<{
-  global: boolean
-  highlight?: string | string[]
-  selected: Set<string>
-  view: ChartProps['view']
-  state: ChartProps['state']
-  t: (key: string) => string
-}>()
+const props = defineProps<ChartProps>()
 const emit = defineEmits<{ pick: [id: string]; add: [ids: string[]] }>()
-const points = computed(() => (props.state.only ? props.view.front : props.view.eligible))
-const groups = computed(() => groupsFor(props))
+const points = computed(() => visiblePoints(props))
+const groups = computed(() => groupsFor(props, points.value))
 const estimated = computed(() => points.value.some((p) => p.estimated))
-const highlighted = computed(() =>
-  points.value.some((p) =>
-    Array.isArray(props.highlight) ? props.highlight.includes(p.id) : props.highlight === p.id,
-  ),
-)
+const highlighted = computed(() => points.value.some((p) => matches(p, props.highlight)))
 const selectedPoints = computed(() => points.value.some((p) => props.selected.has(p.id)))
 const section = ref<HTMLElement>()
 const choices = shallowRef<Point[]>([])
@@ -112,7 +110,7 @@ function setup(instance: ECharts) {
       instance.dispatchAction({ type: 'dataZoom', batch })
     }
   })
-  instance.getZr().on('click', (e) => {
+  zr.on('click', (e) => {
     if (boxing.value || !points.value.length) return
     const near = hits(
       points.value,

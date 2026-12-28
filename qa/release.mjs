@@ -1,19 +1,17 @@
 // Run on either production root, a Pages subdirectory or the offline file.
-import { chromium } from '@playwright/test'
+import { launchChrome, chartURL as root } from './browser.mjs'
 import { strict as assert } from 'node:assert'
-import { pathToFileURL } from 'node:url'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { initial, makeView } from '../src/state.js'
 import { records } from '../catalog.js'
 import { evaluate, analyze } from '../src/engine.js'
-const root = process.argv[2] || pathToFileURL('dist/llm-pareto-frontier.html').href
 const online = root.startsWith('http'),
   shots = mkdtempSync(join(tmpdir(), 'frontier-matrix-'))
 const defaults = initial(records)
 const expected = makeView(records, defaults, 0, evaluate, analyze).eligible.map((p) => p.id)
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const problems = []
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light', offline: !online })

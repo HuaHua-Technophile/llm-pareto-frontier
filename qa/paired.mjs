@@ -1,10 +1,9 @@
 // Run with node qa/paired.mjs after building the standalone HTML.
+import { launchChrome, openOffline } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
-import { chromium } from '@playwright/test'
 
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await launchChrome()
 const names = ['GPT', '全球']
 const reference = 'GPT-6.2 Sol · medium'
 const errors = []
@@ -75,19 +74,10 @@ function axis(values, pixels, direction) {
 }
 
 try {
-  const page = await browser.newPage({
-    offline: true,
+  const page = await openOffline(browser, errors, 10000, {
     locale: 'zh-CN',
-    reducedMotion: 'reduce',
     viewport: { width: 1920, height: 1080 },
   })
-  page.setDefaultTimeout(10000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('request', (r) => {
-    if (/^https?:/.test(r.url())) errors.push(r.url())
-  })
-  await page.goto(pathToFileURL('dist/llm-pareto-frontier.html').href)
-  await page.locator('#plot0 svg').waitFor()
   const graph = (i) => page.locator('.graph[data-chart="' + i + '"]')
   const tab = (i) => page.locator('#tabs a').nth(i).click()
   const toggle = () => page.locator('#paired').click()

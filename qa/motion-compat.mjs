@@ -1,7 +1,6 @@
+import { offlineURL, siteURL as base } from './browser.mjs'
 import { firefox, webkit } from '@playwright/test'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
-const base = process.argv[2] || 'http://127.0.0.1:18595/'
 for (const [name, engine] of [
   ['Firefox', firefox],
   ['WebKit', webkit],
@@ -60,7 +59,7 @@ for (const [name, engine] of [
     await detail.locator('summary').click()
     await page.waitForTimeout(300)
     assert.equal(await detail.evaluate((e) => e.offsetHeight), closed)
-    await page.goto(pathToFileURL('dist/llm-pareto-frontier.html').href)
+    await page.goto(offlineURL())
     await page.locator('.plot svg').first().waitFor()
     await page.locator('#rank > summary').click()
     await page.locator('#rank table').waitFor()

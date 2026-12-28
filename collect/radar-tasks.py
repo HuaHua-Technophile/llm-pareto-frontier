@@ -9,7 +9,12 @@ from datetime import datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from core import DATA, INPUTS, RADAR, radar
+if __package__:
+    from .common import DATA, write_json
+    from .core import INPUTS, RADAR, radar
+else:
+    from common import DATA, write_json
+    from core import INPUTS, RADAR, radar
 
 FIELDS = {"combined": "score", "pompeii": "score100", "pelican": "score", "candy": "correct"}
 
@@ -70,5 +75,5 @@ if __name__ == "__main__":
         if snapshot != json.loads(path.read_bytes()):
             raise ValueError("Task snapshot mismatch")
     else:
-        path.write_bytes((json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n").encode())
+        write_json(path, snapshot, replace=True)
     print(len(snapshot["rows"]), snapshot["round"], snapshot["sha256"])
