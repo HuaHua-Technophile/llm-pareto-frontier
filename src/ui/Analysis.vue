@@ -5,8 +5,11 @@ import { ElButton, ElInput } from 'element-plus'
 import { storeToRefs } from 'pinia'
 import { aaTitle, aaRef, aaDate, aaPoints, aaSource } from '../aa.js'
 import { fields, unique } from '../state.js'
-import { sensitivity } from '../engine.js'
+import { sensitivity, ratioCost } from '../engine.js'
 import { extra, reviews } from './data'
+import sourceCheck from '../../docs/source-check.json'
+import { save } from './io.js'
+import { details } from './evidence.js'
 import { useSession, pinia } from './session'
 import { translate as t } from './language'
 import Grid from './Grid.vue'
@@ -24,8 +27,8 @@ const fraction = (obj: Record<string, number>) =>
   Object.entries(obj)
     .map(([k, x]) => t((fields as any)[k] || k) + ' ' + pct(x))
     .join(' · ') || '—'
-const cost = (p: any) =>
-  p.cost ? (v.value.usd ? '$' + fmt(p.cost, 3) : fmt(p.cost, 3) + '×') : t('未计入')
+const cost = (p: any, usd = v.value.usd) =>
+  p.cost ? (usd ? '$' + fmt(p.cost, 3) : fmt(p.cost, 3) + '×') : t('未计入')
 const success = (r: any) =>
   r.success == null
     ? t('未知')
@@ -53,20 +56,22 @@ const ranked = computed(() =>
   }),
 )
 const comparison = computed(() =>
-  v.value.eligible
-    .filter((p: any) => selected.value.has(p.id))
-    .map((p: any) => [
-      p.id,
-      v.value.c.bench,
-      fmt(p.score),
-      cost(p),
-      p.grade + ' · ' + t(v.value.front.includes(p) ? '前沿' : '被支配'),
-      fraction(p.aw),
-      fraction(p.cw),
-      v.value.subset
-        .filter((r: any) => r.id === p.id)
-        .map((r: any) => ({ ...r, info: fmt(r.minutes) + ' min · ' + success(r) })),
-    ]),
+  (s.value.paired ? store.views : [v.value]).flatMap((view: any, i: number) =>
+    view.eligible
+      .filter((p: any) => selected.value.has(p.id))
+      .map((p: any) => [
+        p.id,
+        (s.value.paired ? t(i ? '全球模型' : 'GPT 系列') + ' · ' : '') + t(view.c.bench),
+        fmt(p.score),
+        cost(p, view.usd),
+        p.grade + ' · ' + t(view.front.includes(p) ? '前沿' : '被支配'),
+        fraction(p.aw),
+        fraction(p.cw),
+        view.subset
+          .filter((r: any) => r.id === p.id)
+          .map((r: any) => ({ ...r, info: fmt(r.minutes) + ' min · ' + success(r) })),
+      ]),
+  ),
 )
 const audit = computed(() =>
   v.value.points.map((p: any) => [
@@ -168,14 +173,10 @@ const raw = (list: any[]) =>
     r.bench,
     [r],
     fmt(r.raw) + ' / ' + (r.max ?? '—'),
-    r.n + ' × ' + r.repeats,
+    (r.n ?? '—') + ' × ' + (r.repeats ?? '—'),
     success(r),
     fmt(r.usd, 5),
-    r.success === 0
-      ? t('无成功样本')
-      : r.success && !r.excluded && !r.excludesFailures
-        ? fmt((r.totalUsd ?? r.usd * r.n * r.repeats) / r.success, 4)
-        : t('未知'),
+    r.success === 0 ? t('无成功样本') : ratioCost(r) != null ? fmt(ratioCost(r)!, 4) : t('未知'),
     fmt(r.minutes),
     r.tool,
     r.version,
@@ -191,12 +192,23 @@ const sources = computed(() =>
 )
 </script>
 <template>
-  <Transition name="analysis-panel">
-    <section v-if="review" id="review" class="sheet">
+  <Transition
+    name="analysis-panel"
+    @before-leave="(el) => el.setAttribute('inert', '')"
+    @before-enter="(el) => el.removeAttribute('inert')"
+  >
+    <section v-if="review" id="review" class="sheet" tabindex="-1">
       <ElButton @click="$emit('close')">{{ t('关闭') }} ×</ElButton>
-      <h2>{{ t('来源审阅') }} · {{ reviews.length }}</h2>
+      <h2>
+        {{ t('来源审阅') }} · {{ reviews.length }}
+        <ElButton
+          id="source-check"
+          @click="save('source-check.json', JSON.stringify(sourceCheck, null, 2))"
+          >{{ t('来源') }} · {{ sourceCheck.checkedAt.slice(0, 10) }} UTC ↓ JSON</ElButton
+        >
+      </h2>
       <p>
-        2026-12-25 ·
+        2026-12-15 – 2026-12-27 ·
         {{
           t(
             '只采纳独立第三方实测或公开投票。排除厂商自报和执行方不明的数据。切到综合排名可调整各项权重。',
@@ -226,7 +238,11 @@ const sources = computed(() =>
       />
     </section>
   </Transition>
-  <Transition name="analysis-panel">
+  <Transition
+    name="analysis-panel"
+    @before-leave="(el) => el.setAttribute('inert', '')"
+    @before-enter="(el) => el.removeAttribute('inert')"
+  >
     <section v-if="v.aa" id="aa-note" class="sheet">
       <h2>
         <a :href="aaSource">{{ aaTitle }} · {{ aaDate }} ↗</a>
@@ -260,7 +276,7 @@ const sources = computed(() =>
   </Disclosure>
   <section id="selection" class="sheet">
     <h2>
-      {{ t('对比') }} · {{ comparison.length }} / {{ selected.size }}
+      {{ t('对比') }} · {{ new Set(comparison.map((row: any[]) => row[0])).size }} / {{ selected.size }}
       <ElButton v-if="selected.size" @click="selected.clear()">{{ t('清空') }}</ElButton>
     </h2>
     <Grid
@@ -330,7 +346,7 @@ const sources = computed(() =>
     </Disclosure>
     <Disclosure id="heat">
       <template #summary>{{ t('跨榜热力图与证据覆盖矩阵') }}</template>
-      <p>{{ t('各格为单榜原分 / 每题美元。空格表示缺测。不同列不能直接相减。') }}</p>
+      <p>{{ t('各格为单榜原分 / 每题美元。— 表示缺测。不同列不能直接相减。') }}</p>
       <Heatmap :rows="rows" :t="t" @pick="store.pick" />
     </Disclosure>
     <Disclosure id="cal">
@@ -411,6 +427,22 @@ const sources = computed(() =>
       <Grid
         :titles="titles"
         :data="raw(rows.filter((r) => r.bench === 'Radar 4' && ['ultra', 'max'].includes(r.effort)))"
+      />
+      <Grid
+        :titles="['配置', '基准', '原分 / 满分', 'USD', 's', '日期', '来源']"
+        :data="
+          details.radar.rows
+            .filter((r) => ['ultra', 'max'].includes(r.effort))
+            .map((r) => [
+              r.id,
+              r.task,
+              String(r.raw) + ' / ' + r.max,
+              r.usd,
+              r.seconds,
+              r.startedAt,
+              [{ org: details.radar.org, url: details.radar.url }],
+            ])
+        "
       />
     </Disclosure>
   </div>

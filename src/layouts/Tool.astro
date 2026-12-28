@@ -21,9 +21,9 @@ const title = page ? t.global : t.gpt
     <script is:inline set:html={startup}></script>
   </head>
   <body style="margin:0">
-    <div style="min-height:100vh">
+    <div class="tool-host">
       <App client:only="vue" {lang} {page} {base}>
-        <section slot="fallback">
+        <section slot="fallback" class="tool-fallback">
           <h1>{title} · LLM Pareto Frontier</h1>
           <p>{t.prose[0]}</p>
         </section>
@@ -103,6 +103,57 @@ const title = page ? t.global : t.gpt
     </script>
   </body>
 </html>
+<style>
+  .tool-host {
+    min-height: 100vh;
+  }
+  .tool-host:has(.tool-fallback) {
+    min-height: 0;
+  }
+  .tool-fallback,
+  .tool-host:has(.tool-fallback) + #platform-footer {
+    max-width: 72ch;
+    margin: clamp(12px, 4vw, 48px) auto 0;
+    padding: clamp(14px, 3vw, 28px);
+    border-radius: 16px;
+    border: 1px solid light-dark(#d7dfe8, #344251);
+    background: light-dark(#f8fafc, #121d28);
+    color: light-dark(#182738, #e8f0fa);
+    font-family: var(--font, system-ui, sans-serif);
+  }
+  .tool-fallback h1 {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    line-height: 1.35;
+    margin: 0 0 0.75rem;
+  }
+  .tool-fallback p,
+  .tool-host:has(.tool-fallback) + #platform-footer p {
+    line-height: 1.65;
+    margin: 0;
+  }
+  .tool-host:has(.tool-fallback) + #platform-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 1rem;
+  }
+  .tool-host:has(.tool-fallback) + #platform-footer a {
+    color: light-dark(#00685c, #79e0c3);
+    padding-block: 4px;
+  }
+  @media (max-width: 760px) {
+    .tool-fallback,
+    .tool-host:has(.tool-fallback) + #platform-footer {
+      margin-inline: 12px;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-mode]):has(.tool-fallback)) {
+      color-scheme: only dark !important;
+      background: #0b141e;
+    }
+  }
+</style>
 <style>
   footer,
   section {

@@ -45,6 +45,9 @@ html[data-optics='liquid'][data-glass-tone='light'] header.lens:not([data-strip]
     background: var(--panel, var(--surface));
   }
 }
+html:is([data-mode='oled'], [data-theme='oled']) :is(.hh-sky, .hh-optics) {
+  display: none;
+}
 
 /* Keep controls on the glass lighter than floating layers over text.
    Declare on body so teleported dialogs and directory pages share the palette. */
@@ -95,10 +98,23 @@ body {
   border-radius: var(--radius);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
-    html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid']) .sheet {
-      background: color-mix(in srgb, var(--surface-base) 84%, transparent);
-      border-color: color-mix(in srgb, var(--surface-base) 62%, transparent);
+  @media not all and (prefers-reduced-transparency: reduce) {
+    @media (forced-colors: none) {
+      html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid'])
+        .sheet:not(:has(.frontier-chart.full)) {
+        background: color-mix(in srgb, var(--surface-base) 84%, transparent);
+        border-color: color-mix(in srgb, var(--surface-base) 62%, transparent);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+      @media (max-width: 760px) {
+        /* A backdrop filter would contain the fixed action dock inside the scrolling toolbar. */
+        html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid']) #toolbar.sheet {
+          background: var(--surface-base);
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+      }
     }
   }
 }
@@ -119,6 +135,11 @@ html[data-optics='liquid'][data-glass-tone='light'] .sheet:not([data-strip]) {
 }
 html[data-optics='liquid'] .sheet[data-strip] {
   background: transparent;
+}
+/* A custom solid color can be opposite to the selected theme. Retain the lens
+   while keeping text and controls on a readable, theme-colored surface. */
+html[data-optics='liquid'][data-background]:not([data-background='']) :is(.sheet, header.lens) {
+  background: color-mix(in srgb, var(--surface-base) 94%, transparent);
 }
 html[data-optics='liquid'] .sheet:is([data-strip], [data-summary]) {
   box-shadow:

@@ -1,0 +1,2111 @@
+{
+  "collected": "2026-12-26T20:43:10.617Z",
+  "sources": [
+    {
+      "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-medium/",
+      "sha256": "958cac1311d58acb418b7705ef00b279dda95eeddd765b2fa56dc04ef08b5851"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips",
+      "sha256": "ea9398789414bab8e0d301ac7dac5b897a8bc1f6528189ceaf84e14c3ebbfb09"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-agentic",
+      "sha256": "cf17a5f2dfc417d0a0e661ba1eaeed99f48f8972d5916b8c410c469c82f17d5b"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-anti-ai-tricks",
+      "sha256": "14b81f7d3283c35854adeef85c83e7da82618f74c79e2a3edc6aada1650ed952"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-coding",
+      "sha256": "cda02a1930ce1d80547a8166bc28edd8502241699ea70f5b3e4feb925c37bf44"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-combined",
+      "sha256": "19d1b726b5b7bc89221e73f936e506bc6cdd00658d65a32a98fe5c4320a9467e"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-data-parsing-and-extraction",
+      "sha256": "37dd5fce4fec9367068b61008a4a4539dc086ff579bf3ed622596dcc7d868f30"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-domain-specific",
+      "sha256": "6d168401560ef7c48f844da7b536a9cd22cb25424784831e059bc12e21e5544b"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-general-intelligence",
+      "sha256": "ebf5ac59fc81fe771d162c0bb0ae2f5cb5b6e93b169ec991cd318ded8fd280ea"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-instructions-following",
+      "sha256": "b525c198ea66fcd38c2192243afb22e643a163b6feb017d1731fc6a166bc0984"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-puzzle-solving",
+      "sha256": "dc05285154c80d4faabeec716d7dfa70217e1df53a239fc1ec59893bcdbe90b1"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-tool-calling",
+      "sha256": "34fb75df047b2f265d06bd83ad964615348dec12a84fc87e510861113ec8d1dc"
+    },
+    {
+      "url": "https://aibenchy.com/site-data.php?lang=en&v=3b3aeb73dcff&k=tips-cat-trivia",
+      "sha256": "d105ccda3ba3395cafc51f8862e5895e346b10c0fcb160378acb3f2f250e1d27"
+    }
+  ],
+  "rows": [
+    {
+      "id": "GPT-6.3 Astra · low",
+      "modelId": "openai/gpt-6.3-astra",
+      "effort": "low",
+      "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-low/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 1.430736,
+      "avgMs": 4472,
+      "totalMs": 102846,
+      "input": 147747,
+      "completion": 6219,
+      "reasoning": 1163,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 40680,
+          "totalMs": 40680
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 8.667,
+          "stability": 7.9,
+          "total": 4,
+          "wrong": 1,
+          "avgMs": 1609,
+          "totalMs": 6435
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 1770,
+          "totalMs": 5311
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 9057,
+          "totalMs": 18114
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1621,
+          "totalMs": 3241
+        },
+        {
+          "name": "domain-specific",
+          "score": 5.817,
+          "stability": 4.4,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 3895,
+          "totalMs": 11686
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 1853,
+          "totalMs": 1853
+        },
+        {
+          "name": "instructions-following",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1439,
+          "totalMs": 2878
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 1741,
+          "totalMs": 5222
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 4566,
+          "totalMs": 4566
+        },
+        {
+          "name": "trivia",
+          "score": 2.783,
+          "stability": 1.6,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 2860,
+          "totalMs": 2860
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · medium",
+      "modelId": "openai/gpt-6.3-astra",
+      "effort": "medium",
+      "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-medium/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 1.571024,
+      "avgMs": 5641,
+      "totalMs": 129752,
+      "input": 149258,
+      "completion": 9424,
+      "reasoning": 4001,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 39594,
+          "totalMs": 39594
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 1509,
+          "totalMs": 6034
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 3435,
+          "totalMs": 10306
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 10123,
+          "totalMs": 20246
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1587,
+          "totalMs": 3174
+        },
+        {
+          "name": "domain-specific",
+          "score": 8.222,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 9730,
+          "totalMs": 29189
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 2961,
+          "totalMs": 2961
+        },
+        {
+          "name": "instructions-following",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1546,
+          "totalMs": 3091
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 2539,
+          "totalMs": 7618
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 4539,
+          "totalMs": 4539
+        },
+        {
+          "name": "trivia",
+          "score": 2.783,
+          "stability": 1.6,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 3000,
+          "totalMs": 3000
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · high",
+      "modelId": "openai/gpt-6.3-astra",
+      "effort": "high",
+      "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-high/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 1.856912,
+      "avgMs": 6515,
+      "totalMs": 149844,
+      "input": 160894,
+      "completion": 14244,
+      "reasoning": 8651,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 41552,
+          "totalMs": 41552
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 1826,
+          "totalMs": 7303
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 3619,
+          "totalMs": 10858
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 10733,
+          "totalMs": 21466
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1474,
+          "totalMs": 2947
+        },
+        {
+          "name": "domain-specific",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 14927,
+          "totalMs": 44782
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 2124,
+          "totalMs": 2124
+        },
+        {
+          "name": "instructions-following",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1717,
+          "totalMs": 3434
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 2304,
+          "totalMs": 6911
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 5241,
+          "totalMs": 5241
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 3226,
+          "totalMs": 3226
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · xhigh",
+      "modelId": "openai/gpt-6.3-astra",
+      "effort": "xhigh",
+      "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-xhigh/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 2.685968,
+      "avgMs": 11880,
+      "totalMs": 273248,
+      "input": 169671,
+      "completion": 33215,
+      "reasoning": 27870,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 40813,
+          "totalMs": 40813
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 1957,
+          "totalMs": 7826
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 4048,
+          "totalMs": 12143
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 16643,
+          "totalMs": 33285
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1765,
+          "totalMs": 3530
+        },
+        {
+          "name": "domain-specific",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 49490,
+          "totalMs": 148469
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 3941,
+          "totalMs": 3941
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.534,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 2191,
+          "totalMs": 4382
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 2696,
+          "totalMs": 8087
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 5977,
+          "totalMs": 5977
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 4795,
+          "totalMs": 4795
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · max",
+      "modelId": "openai/gpt-6.3-astra",
+      "effort": "max",
+      "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-max/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 5.6626,
+      "avgMs": 31576,
+      "totalMs": 726241,
+      "input": 175675,
+      "completion": 106430,
+      "reasoning": 100947,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 42696,
+          "totalMs": 42696
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 2913,
+          "totalMs": 11651
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 5939,
+          "totalMs": 17816
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 37435,
+          "totalMs": 74870
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 2763,
+          "totalMs": 5526
+        },
+        {
+          "name": "domain-specific",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 174748,
+          "totalMs": 524244
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 6250,
+          "totalMs": 6250
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.25,
+          "stability": 10,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 3287,
+          "totalMs": 6573
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 4416,
+          "totalMs": 13249
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 13373,
+          "totalMs": 13373
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 9993,
+          "totalMs": 9993
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · low",
+      "modelId": "openai/gpt-6.2-sol",
+      "effort": "low",
+      "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-low/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.353242,
+      "avgMs": 4435,
+      "totalMs": 102015,
+      "input": 147521,
+      "completion": 5820,
+      "reasoning": 1168,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 42857,
+          "totalMs": 42857
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 1400,
+          "totalMs": 5598
+        },
+        {
+          "name": "coding",
+          "score": 5.411,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 1652,
+          "totalMs": 4956
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 9038,
+          "totalMs": 18076
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1726,
+          "totalMs": 3452
+        },
+        {
+          "name": "domain-specific",
+          "score": 5.817,
+          "stability": 4.4,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 2868,
+          "totalMs": 8605
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 1519,
+          "totalMs": 1519
+        },
+        {
+          "name": "instructions-following",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1521,
+          "totalMs": 3041
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 1491,
+          "totalMs": 4473
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 7499,
+          "totalMs": 7499
+        },
+        {
+          "name": "trivia",
+          "score": 3,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 1939,
+          "totalMs": 1939
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · medium",
+      "modelId": "openai/gpt-6.2-sol",
+      "effort": "medium",
+      "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-medium/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.445816,
+      "avgMs": 5792,
+      "totalMs": 133217,
+      "input": 158328,
+      "completion": 12916,
+      "reasoning": 7613,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 45157,
+          "totalMs": 45157
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 1901,
+          "totalMs": 7604
+        },
+        {
+          "name": "coding",
+          "score": 8.372,
+          "stability": 7.4,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 3362,
+          "totalMs": 10086
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 10788,
+          "totalMs": 21575
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1598,
+          "totalMs": 3195
+        },
+        {
+          "name": "domain-specific",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 8320,
+          "totalMs": 24961
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 2205,
+          "totalMs": 2205
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.534,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 1609,
+          "totalMs": 3217
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 1479,
+          "totalMs": 4437
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 7927,
+          "totalMs": 7927
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 2853,
+          "totalMs": 2853
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · high",
+      "modelId": "openai/gpt-6.2-sol",
+      "effort": "high",
+      "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-high/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.725438,
+      "avgMs": 10485,
+      "totalMs": 241153,
+      "input": 158484,
+      "completion": 40847,
+      "reasoning": 35272,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 44478,
+          "totalMs": 44478
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 1623,
+          "totalMs": 6493
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 5865,
+          "totalMs": 17595
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 18997,
+          "totalMs": 37994
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1494,
+          "totalMs": 2988
+        },
+        {
+          "name": "domain-specific",
+          "score": 8.222,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 36310,
+          "totalMs": 108929
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 1451,
+          "totalMs": 1451
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.534,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 1747,
+          "totalMs": 3493
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 1990,
+          "totalMs": 5971
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 6796,
+          "totalMs": 6796
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 4965,
+          "totalMs": 4965
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · xhigh",
+      "modelId": "openai/gpt-6.2-sol",
+      "effort": "xhigh",
+      "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-xhigh/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 1.090864,
+      "avgMs": 17422,
+      "totalMs": 400703,
+      "input": 179297,
+      "completion": 73227,
+      "reasoning": 67535,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 45623,
+          "totalMs": 45623
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 9106,
+          "totalMs": 36424
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 6821,
+          "totalMs": 20464
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 25908,
+          "totalMs": 51816
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1806,
+          "totalMs": 3612
+        },
+        {
+          "name": "domain-specific",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 65157,
+          "totalMs": 195471
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 5454,
+          "totalMs": 5454
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.534,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 3618,
+          "totalMs": 7236
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 4024,
+          "totalMs": 12073
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 16540,
+          "totalMs": 16540
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 5990,
+          "totalMs": 5990
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · max",
+      "modelId": "openai/gpt-6.2-sol",
+      "effort": "max",
+      "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-max/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 1.912974,
+      "avgMs": 28897,
+      "totalMs": 664634,
+      "input": 182132,
+      "completion": 154871,
+      "reasoning": 149214,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 47680,
+          "totalMs": 47680
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 6282,
+          "totalMs": 25127
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 13049,
+          "totalMs": 39148
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 37156,
+          "totalMs": 74312
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 3072,
+          "totalMs": 6144
+        },
+        {
+          "name": "domain-specific",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 138943,
+          "totalMs": 416830
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 10063,
+          "totalMs": 10063
+        },
+        {
+          "name": "instructions-following",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 4125,
+          "totalMs": 8250
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 5087,
+          "totalMs": 15262
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 10743,
+          "totalMs": 10743
+        },
+        {
+          "name": "trivia",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 11075,
+          "totalMs": 11075
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · low",
+      "modelId": "openai/gpt-6.1-terra",
+      "effort": "low",
+      "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-low/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.220743,
+      "avgMs": 6053,
+      "totalMs": 139212,
+      "input": 157463,
+      "completion": 12656,
+      "reasoning": 7777,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 43497,
+          "totalMs": 43497
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 2591,
+          "totalMs": 10365
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 3513,
+          "totalMs": 10540
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 10225,
+          "totalMs": 20450
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 1904,
+          "totalMs": 3808
+        },
+        {
+          "name": "domain-specific",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 9055,
+          "totalMs": 27164
+        },
+        {
+          "name": "general-intelligence",
+          "score": 6.092,
+          "stability": 3.1,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 3194,
+          "totalMs": 3194
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.25,
+          "stability": 10,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 2244,
+          "totalMs": 4488
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 2352,
+          "totalMs": 7057
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 5381,
+          "totalMs": 5381
+        },
+        {
+          "name": "trivia",
+          "score": 3,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 3268,
+          "totalMs": 3268
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · medium",
+      "modelId": "openai/gpt-6.1-terra",
+      "effort": "medium",
+      "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-medium/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.290245,
+      "avgMs": 7991,
+      "totalMs": 183792,
+      "input": 167830,
+      "completion": 24483,
+      "reasoning": 19191,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 44913,
+          "totalMs": 44913
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 2647,
+          "totalMs": 10587
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 5319,
+          "totalMs": 15957
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 12762,
+          "totalMs": 25523
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 2099,
+          "totalMs": 4197
+        },
+        {
+          "name": "domain-specific",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 17350,
+          "totalMs": 52051
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 4866,
+          "totalMs": 4866
+        },
+        {
+          "name": "instructions-following",
+          "score": 7.967,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 2774,
+          "totalMs": 5548
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 2931,
+          "totalMs": 8792
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 6883,
+          "totalMs": 6883
+        },
+        {
+          "name": "trivia",
+          "score": 4.667,
+          "stability": 1.6,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 4475,
+          "totalMs": 4475
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · high",
+      "modelId": "openai/gpt-6.1-terra",
+      "effort": "high",
+      "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-high/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.395765,
+      "avgMs": 11178,
+      "totalMs": 257095,
+      "input": 173620,
+      "completion": 44429,
+      "reasoning": 38973,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 45691,
+          "totalMs": 45691
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 3029,
+          "totalMs": 12116
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 7245,
+          "totalMs": 21736
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 19921,
+          "totalMs": 39841
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 2506,
+          "totalMs": 5012
+        },
+        {
+          "name": "domain-specific",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 32165,
+          "totalMs": 96495
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 5394,
+          "totalMs": 5394
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.25,
+          "stability": 10,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 2598,
+          "totalMs": 5196
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 3713,
+          "totalMs": 11140
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 6944,
+          "totalMs": 6944
+        },
+        {
+          "name": "trivia",
+          "score": 2.783,
+          "stability": 1.6,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 7530,
+          "totalMs": 7530
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · xhigh",
+      "modelId": "openai/gpt-6.1-terra",
+      "effort": "xhigh",
+      "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-xhigh/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.788067,
+      "avgMs": 23646,
+      "totalMs": 543855,
+      "input": 183057,
+      "completion": 121002,
+      "reasoning": 115512,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 47939,
+          "totalMs": 47939
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 3872,
+          "totalMs": 15489
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 15908,
+          "totalMs": 47724
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 27685,
+          "totalMs": 55369
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 2706,
+          "totalMs": 5412
+        },
+        {
+          "name": "domain-specific",
+          "score": 5.817,
+          "stability": 4.4,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 97632,
+          "totalMs": 292896
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 7468,
+          "totalMs": 7468
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.534,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 2952,
+          "totalMs": 5903
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 8.222,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 5283,
+          "totalMs": 15850
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 9936,
+          "totalMs": 9936
+        },
+        {
+          "name": "trivia",
+          "score": 3,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 39869,
+          "totalMs": 39869
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · max",
+      "modelId": "openai/gpt-6.1-terra",
+      "effort": "max",
+      "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-max/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 2.208194,
+      "avgMs": 66417,
+      "totalMs": 1527584,
+      "input": 250989,
+      "completion": 391441,
+      "reasoning": 385831,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 49689,
+          "totalMs": 49689
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 4492,
+          "totalMs": 17969
+        },
+        {
+          "name": "coding",
+          "score": 10,
+          "stability": 10,
+          "total": 3,
+          "wrong": 0,
+          "avgMs": 44316,
+          "totalMs": 132948
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 88341,
+          "totalMs": 176681
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 3798,
+          "totalMs": 7595
+        },
+        {
+          "name": "domain-specific",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 306110,
+          "totalMs": 918330
+        },
+        {
+          "name": "general-intelligence",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 16257,
+          "totalMs": 16257
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.534,
+          "stability": 6.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 4203,
+          "totalMs": 8405
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 8.222,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 9210,
+          "totalMs": 27630
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 15859,
+          "totalMs": 15859
+        },
+        {
+          "name": "trivia",
+          "score": 2.783,
+          "stability": 1.6,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 156221,
+          "totalMs": 156221
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · low",
+      "modelId": "openai/gpt-6-luna",
+      "effort": "low",
+      "url": "https://aibenchy.com/model/openai-gpt-6-luna-low/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.0320328,
+      "avgMs": 23227,
+      "totalMs": 534222,
+      "input": 195928,
+      "completion": 24880,
+      "reasoning": 19152,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 51033,
+          "totalMs": 51033
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 6.942,
+          "stability": 7.9,
+          "total": 4,
+          "wrong": 2,
+          "avgMs": 11001,
+          "totalMs": 44002
+        },
+        {
+          "name": "coding",
+          "score": 6.039,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 15388,
+          "totalMs": 46163
+        },
+        {
+          "name": "combined",
+          "score": 7.334,
+          "stability": 5.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 49769,
+          "totalMs": 99538
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 9944,
+          "totalMs": 19887
+        },
+        {
+          "name": "domain-specific",
+          "score": 5.333,
+          "stability": 10,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 18093,
+          "totalMs": 54280
+        },
+        {
+          "name": "general-intelligence",
+          "score": 4.425,
+          "stability": 9.9,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 1457,
+          "totalMs": 1457
+        },
+        {
+          "name": "instructions-following",
+          "score": 7.134,
+          "stability": 5.8,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 17381,
+          "totalMs": 34762
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 27452,
+          "totalMs": 82356
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 71646,
+          "totalMs": 71646
+        },
+        {
+          "name": "trivia",
+          "score": 3,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 29098,
+          "totalMs": 29098
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · medium",
+      "modelId": "openai/gpt-6-luna",
+      "effort": "medium",
+      "url": "https://aibenchy.com/model/openai-gpt-6-luna-medium/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.0468998,
+      "avgMs": 18066,
+      "totalMs": 415526,
+      "input": 203193,
+      "completion": 53161,
+      "reasoning": 47410,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 66437,
+          "totalMs": 66437
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 8.275,
+          "stability": 10,
+          "total": 4,
+          "wrong": 1,
+          "avgMs": 4319,
+          "totalMs": 17274
+        },
+        {
+          "name": "coding",
+          "score": 6.594,
+          "stability": 4.6,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 23627,
+          "totalMs": 70880
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 22652,
+          "totalMs": 45303
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 26088,
+          "totalMs": 52175
+        },
+        {
+          "name": "domain-specific",
+          "score": 5.889,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 22714,
+          "totalMs": 68141
+        },
+        {
+          "name": "general-intelligence",
+          "score": 4.425,
+          "stability": 9.9,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 28253,
+          "totalMs": 28253
+        },
+        {
+          "name": "instructions-following",
+          "score": 9.8,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 13241,
+          "totalMs": 26481
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 7.667,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 9783,
+          "totalMs": 29350
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 4842,
+          "totalMs": 4842
+        },
+        {
+          "name": "trivia",
+          "score": 3,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 6390,
+          "totalMs": 6390
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · high",
+      "modelId": "openai/gpt-6-luna",
+      "effort": "high",
+      "url": "https://aibenchy.com/model/openai-gpt-6-luna-high/",
+      "version": "23 tests / 2026-12-14",
+      "usdSuite": 0.0737921,
+      "avgMs": 20370,
+      "totalMs": 468515,
+      "input": 229986,
+      "completion": 101587,
+      "reasoning": 95550,
+      "breakdown": [
+        {
+          "name": "agentic",
+          "score": 5.183,
+          "stability": 3.2,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 82780,
+          "totalMs": 82780
+        },
+        {
+          "name": "anti-ai-tricks",
+          "score": 10,
+          "stability": 10,
+          "total": 4,
+          "wrong": 0,
+          "avgMs": 2641,
+          "totalMs": 10563
+        },
+        {
+          "name": "coding",
+          "score": 7.794,
+          "stability": 7.4,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 24690,
+          "totalMs": 74069
+        },
+        {
+          "name": "combined",
+          "score": 10,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 21533,
+          "totalMs": 43065
+        },
+        {
+          "name": "data-parsing-and-extraction",
+          "score": 9.95,
+          "stability": 10,
+          "total": 2,
+          "wrong": 0,
+          "avgMs": 24496,
+          "totalMs": 48992
+        },
+        {
+          "name": "domain-specific",
+          "score": 5.889,
+          "stability": 7.2,
+          "total": 3,
+          "wrong": 2,
+          "avgMs": 51138,
+          "totalMs": 153414
+        },
+        {
+          "name": "general-intelligence",
+          "score": 5.1,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 17395,
+          "totalMs": 17395
+        },
+        {
+          "name": "instructions-following",
+          "score": 8.408,
+          "stability": 6.9,
+          "total": 2,
+          "wrong": 1,
+          "avgMs": 1922,
+          "totalMs": 3844
+        },
+        {
+          "name": "puzzle-solving",
+          "score": 7.767,
+          "stability": 10,
+          "total": 3,
+          "wrong": 1,
+          "avgMs": 7509,
+          "totalMs": 22527
+        },
+        {
+          "name": "tool-calling",
+          "score": 10,
+          "stability": 10,
+          "total": 1,
+          "wrong": 0,
+          "avgMs": 6962,
+          "totalMs": 6962
+        },
+        {
+          "name": "trivia",
+          "score": 3,
+          "stability": 10,
+          "total": 1,
+          "wrong": 1,
+          "avgMs": 4904,
+          "totalMs": 4904
+        }
+      ]
+    }
+  ]
+}

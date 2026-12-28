@@ -17,6 +17,13 @@ const props = defineProps<{
 const emit = defineEmits<{ pick: [id: string]; add: [ids: string[]] }>()
 const points = computed(() => (props.state.only ? props.view.front : props.view.eligible))
 const groups = computed(() => groupsFor(props))
+const estimated = computed(() => points.value.some((p) => p.estimated))
+const highlighted = computed(() =>
+  points.value.some((p) =>
+    Array.isArray(props.highlight) ? props.highlight.includes(p.id) : props.highlight === p.id,
+  ),
+)
+const selectedPoints = computed(() => points.value.some((p) => props.selected.has(p.id)))
 const section = ref<HTMLElement>()
 const choices = shallowRef<Point[]>([])
 const positions = shallowRef<number[][]>([])
@@ -55,7 +62,8 @@ function positionsFor(instance: ECharts) {
   positions.value = points.value.map((p) => project(instance, p))
 }
 function readZoom(instance: ECharts) {
-  choices.value = []
+  if (!points.value.length) return
+  closeChoices()
   zoom = (instance.getOption().dataZoom as typeof zoom).map(({ start, end }) => ({ start, end }))
   if (props.state.log) {
     const [min, max] = xWindow(points.value, true, zoom[0])
@@ -87,6 +95,9 @@ function setup(instance: ECharts) {
     drag = { x: e.offsetX, y: e.offsetY, window: zoom }
   })
   zr.on('mouseup', () => {
+    drag = undefined
+  })
+  zr.on('globalout', () => {
     drag = undefined
   })
   zr.on('mousemove', (e) => {
@@ -142,7 +153,7 @@ const { plot, chart } = usePlot(
     if (signature !== previous) {
       previous = signature
       zoom = initial()
-      choices.value = []
+      closeChoices()
     }
     return options(props, theme, width, zoom, mobile())
   },
@@ -170,7 +181,7 @@ function activateBrush(active: boolean) {
 }
 function brush(active: boolean) {
   boxing.value = active
-  choices.value = []
+  closeChoices()
   if (!active) chart()?.dispatchAction({ type: 'brush', areas: [] })
   activateBrush(active)
 }
@@ -181,10 +192,15 @@ function reset() {
 }
 function key(event: KeyboardEvent) {
   if (event.key === 'Escape') {
-    if (choices.value.length) choices.value = []
+    if (choices.value.length) closeChoices()
     else if (boxing.value) brush(false)
     else if (full.value) toggleFull()
   }
+}
+function closeChoices() {
+  if (section.value?.querySelector('.choices')?.contains(document.activeElement))
+    plot.value?.focus({ preventScroll: true })
+  choices.value = []
 }
 function syncFullscreen() {
   full.value = document.fullscreenElement === section.value
@@ -210,9 +226,13 @@ onBeforeUnmount(() => {
 })
 function keyboard(i: number) {
   const instance = chart()
-  if (!instance) return
-  if (!instance.containPixel({ gridIndex: 0 }, project(instance, points.value[i]))) reset()
-  nextTick(() => instance.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: i }))
+  const point = points.value[i]
+  if (!instance || !point) return
+  if (!instance.containPixel({ gridIndex: 0 }, project(instance, point))) reset()
+  nextTick(() => {
+    if (chart() === instance && point === points.value[i])
+      instance.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: i })
+  })
 }
 async function save(format: 'png' | 'svg') {
   if (!chart()) return
@@ -234,8 +254,12 @@ async function save(format: 'png' | 'svg') {
 <template>
   <section ref="section" class="frontier-chart" :class="{ full }">
     <div v-if="points.length" class="plot-actions">
-      <button data-action="zoom-in" aria-label="+" @click="scale(0.72)"><Plus /></button>
-      <button data-action="zoom-out" aria-label="−" @click="scale(1.4)"><Minus /></button>
+      <button data-action="zoom-in" :aria-label="t('放大')" :title="t('放大')" @click="scale(0.72)">
+        <Plus />
+      </button>
+      <button data-action="zoom-out" :aria-label="t('缩小')" :title="t('缩小')" @click="scale(1.4)">
+        <Minus />
+      </button>
       <button
         data-action="brush"
         :title="t('框选')"
@@ -262,6 +286,7 @@ async function save(format: 'png' | 'svg') {
         ref="plot"
         :id="global ? 'plot1' : 'plot0'"
         class="plot"
+        tabindex="-1"
         :class="{ boxing }"
         @pointerdown.capture="
           (e) => {
@@ -287,7 +312,7 @@ async function save(format: 'png' | 'svg') {
       />
       <Transition name="point-menu">
         <div v-if="choices.length" class="choices" role="group" :aria-label="t('配置')">
-          <button :aria-label="t('关闭')" @click="choices = []"><X /></button>
+          <button :aria-label="t('关闭')" @click="closeChoices"><X /></button>
           <button
             v-for="p of choices"
             :key="p.id"
@@ -302,13 +327,13 @@ async function save(format: 'png' | 'svg') {
       </Transition>
     </div>
     <div v-if="points.length" class="plot-legend">
-      <span class="symbols" :style="{ color: 'var(--accent)' }">{{ t('━ 前沿 / 双圈拐点') }}</span>
-      <span
-        v-if="view.c.budget > 0"
-        class="symbols"
-        :style="{ color: state.theme === 'light' ? '#996000' : '#ffca61' }"
-        >{{ t('虚线预算 / 金圈最优') }}</span
+      <span class="symbols"><b class="front-symbol">━ ◎</b>{{ t('前沿 / 双圈拐点') }}</span>
+      <span v-if="view.c.budget > 0" class="symbols budget-symbol"
+        ><b>┆ ○</b>{{ t('虚线预算 / 金圈最优') }}</span
       >
+      <span v-if="estimated" class="symbols"><b>◆</b>{{ t('估算费用') }}</span>
+      <span v-if="selectedPoints" class="symbols"><b class="selected-symbol">○</b>{{ t('已选') }}</span>
+      <span v-if="highlighted" class="symbols"><b>◯</b>{{ t('搜索匹配') }}</span>
       <span v-for="[name, color] in groups" :key="name"
         ><i :style="{ backgroundColor: color }" />{{ name }}</span
       >
@@ -329,6 +354,7 @@ async function save(format: 'png' | 'svg') {
   flex-direction: column;
   gap: 6px;
   color: var(--text);
+  container-type: inline-size;
 }
 .plot-stage {
   position: relative;
@@ -352,19 +378,37 @@ async function save(format: 'png' | 'svg') {
 .plot-legend {
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: 18px;
-  row-gap: 6px;
+  column-gap: 14px;
+  row-gap: 3px;
   font-size: 12px;
   color: var(--muted);
-  max-height: 88px;
-  overflow: auto;
+}
+.plot-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.symbols b {
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text);
+  flex: none;
+}
+.symbols .front-symbol,
+.symbols .selected-symbol {
+  color: var(--accent);
+}
+.budget-symbol b {
+  color: light-dark(#996000, #ffca61);
 }
 .plot-legend i {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  margin-right: 6px;
+  flex: none;
 }
 .frontier-chart button {
   margin: 0;
@@ -382,10 +426,16 @@ async function save(format: 'png' | 'svg') {
   color: var(--muted);
   cursor: pointer;
 }
-.frontier-chart button:hover,
+.frontier-chart button:focus-visible,
 button[aria-pressed='true'] {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .frontier-chart button:enabled:hover {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
 }
 .frontier-chart svg {
   width: 16px;
@@ -400,9 +450,11 @@ button[aria-pressed='true'] {
   font-size: 11px;
   margin-right: 8px;
 }
-@media (min-width: 1400px) and (pointer: fine) {
-  .instructions {
-    display: block;
+@media (pointer: fine) {
+  @container (min-width: 850px) {
+    .instructions {
+      display: block;
+    }
   }
 }
 .frontier-chart .key-point {
@@ -495,12 +547,13 @@ button[aria-pressed='true'] {
   flex: 1;
   min-height: 0;
 }
+.full .plot-legend {
+  max-height: 30dvh;
+  overflow: auto;
+}
 @media (max-width: 600px) {
   .plot-stage {
     height: clamp(315px, 45svh, 470px);
-  }
-  .plot-actions {
-    gap: 0;
   }
   .frontier-chart button {
     padding: 0 5px;
@@ -514,8 +567,35 @@ button[aria-pressed='true'] {
 }
 /* Send both fingers to the same ZRender target even across paths and labels. */
 @media (pointer: coarse) {
+  .frontier-chart button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .frontier-chart .plot-actions button {
+    min-height: 44px;
+  }
   .plot :deep(svg *) {
     pointer-events: none;
+  }
+}
+@container (max-width: 480px) {
+  .plot-actions {
+    gap: 0;
+  }
+  .plot-actions .spacer {
+    display: none;
+  }
+  .plot-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 2px;
+  }
+  .plot-actions [data-action='png'] svg {
+    display: none;
+  }
+  .plot-legend {
+    justify-content: flex-start;
+    column-gap: 10px;
   }
 }
 </style>

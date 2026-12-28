@@ -20,14 +20,16 @@ ALTERNATE = {"Fable 5.2", "Muse Wonder Full", "Grok 4.7", "DeepSeek V4.1 Flash"}
 
 
 INPUTS = (
-    "3d0ebafdd5e5eb600742e7905066d9ef8fc5c4ad1b8a61962d7e6f766e1c489c",
-    "fe2e49425842906f3e618b928d9920919b78882eb3d09119c9e61b0a4d42deae",
+    "2642b83d3e1cb96ea7cb9c38e485c899e25d0b4b45f0dbe8913d838f45b157dc",
+    "94d9c9b0929b8c30d48722a921badd9e2d90856d608abec5992c4349f3695611",
 )
 
 
 def radar(source):
     assert source["protocol"] == "codex-four-weighted-150-v2"
-    assert source["round_id"] == "codex-four-repeat-oauth-20261214"
+    assert source["round_id"] == "codex-four-repeat-oauth-20261226"
+    assert source["publication_status"] == "complete" and source["all_graded"]
+    assert source["judge"]["model"] == "gpt-6.3-astra" and source["judge"]["effort"] == "max"
     assert source["task_weights"] == dict(combined=60, pompeii=45, pelican=22.5, candy=22.5)
     for r in source["rows"]:
         mid, effort = r["model"], r["effort"]
@@ -109,6 +111,7 @@ def main():
         raise ValueError("Publisher data changed. Review rounds, protocols and hashes before updating.")
     rows = [*radar(json.loads(inputs[0])), *frontier(*(s.decode("utf-8-sig") for s in inputs[1:]))]
     assert len(rows) == 74
+    assert sum(r["org"] == "Codex Radar" for r in rows) == 23
     assert len({(r["id"], r["bench"]) for r in rows}) == len(rows)
     for row in rows:
         row["date"] = args.date

@@ -73,7 +73,8 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             .first.inner_text()
         )
         assert js("views[state.tab].eligible.length") == 20
-        assert "并排对照" not in page.locator("body").inner_text()
+        assert page.locator("#paired").get_attribute("aria-pressed") == "false"
+        assert page.locator(".graph").count() == 1
 
     check_screen(0)
     js("""const old=JSON.parse(localStorage.getItem('frontier.v2'))
@@ -145,7 +146,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert js("views[1].eligible.length===4")
     page.click("#share")
     link = page.locator("textarea").input_value()
-    assert "global.html#s=" in link
+    assert ("global.html#s=" if online else url + "#s=") in link
     page.goto(
         (url + "global.html" if online else url) + "#" + link.split("#")[1],
         timeout=60000,

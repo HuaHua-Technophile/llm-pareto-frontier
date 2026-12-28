@@ -1,19 +1,19 @@
 {
   "w": {
     "ability": {
-      "code": 30,
-      "agent": 30,
+      "code": 25,
+      "agent": 20,
       "office": 15,
-      "general": 10,
-      "math": 10,
+      "general": 15,
+      "math": 20,
       "vision": 5
     },
     "cost": {
-      "code": 30,
-      "agent": 30,
+      "code": 25,
+      "agent": 20,
       "office": 15,
-      "general": 10,
-      "math": 10,
+      "general": 15,
+      "math": 20,
       "vision": 5
     },
     "ao": {
@@ -79,6 +79,7 @@
       "Artificial Analysis Intelligence Index v5.0.2": 100
     },
     "estimates": true,
+    "strict": false,
     "multi": true
   },
   "budget": 1,
@@ -88,12 +89,12 @@
       "bench": "Radar 4",
       "n": 20,
       "anchors": 10,
-      "mae": 15.555555555555554,
+      "mae": 20.000000000000007,
       "mode": "共同样本百分位",
       "ceiling": 0,
       "floor": 0,
-      "spread": 55.099999999999994,
-      "effortRange": 19.402367999999996,
+      "spread": 56.766175999999994,
+      "effortRange": 18.87448975,
       "noise": null,
       "quality": 1,
       "reference": [
@@ -118,7 +119,7 @@
       "bench": "VB v4",
       "n": 26,
       "anchors": 10,
-      "mae": 15.555555555555554,
+      "mae": 20.000000000000007,
       "mode": "共同样本百分位",
       "ceiling": 0,
       "floor": 0,
@@ -246,7 +247,7 @@
       "bench": "Bug Hunt Bench",
       "n": 34,
       "anchors": 10,
-      "mae": 13.333333333333334,
+      "mae": 9.999999999999998,
       "mode": "共同样本百分位",
       "ceiling": 0,
       "floor": 0,
@@ -276,7 +277,7 @@
       "bench": "ALE 1.1",
       "n": 19,
       "anchors": 10,
-      "mae": 19.999999999999996,
+      "mae": 16.111111111111107,
       "mode": "共同样本百分位",
       "ceiling": 0,
       "floor": 0,
@@ -390,7 +391,7 @@
       "bench": "AI BENCHY 23",
       "n": 18,
       "anchors": 10,
-      "mae": 23.333333333333336,
+      "mae": 19.444444444444443,
       "mode": "共同样本百分位",
       "ceiling": 0.2222222222222222,
       "floor": 0,
@@ -423,8 +424,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "low",
-      "score": 77.77777777777779,
-      "cost": 2.5860424937993938,
+      "score": 71.66666666666667,
+      "cost": 2.6411243223036287,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -440,7 +441,7 @@
       "domains": {
         "code": 90,
         "general": 55.00000000000001,
-        "vision": 50
+        "vision": 30
       },
       "successCost": {
         "Radar 4": null,
@@ -448,36 +449,46 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.5061728395061729,
-      "cHHI": 0.5061728395061729,
-      "aEffective": 1.975609756097561,
-      "cEffective": 1.975609756097561,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.4320987654320988,
+      "cHHI": 0.4320987654320988,
+      "aEffective": 2.314285714285714,
+      "cEffective": 2.314285714285714,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6.3 Astra · medium",
@@ -485,8 +496,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "medium",
-      "score": 82.77777777777777,
-      "cost": 3.343573592088062,
+      "score": 80,
+      "cost": 3.302685730458721,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -502,7 +513,7 @@
       "domains": {
         "code": 90,
         "general": 70,
-        "vision": 65
+        "vision": 60
       },
       "successCost": {
         "Radar 4": null,
@@ -510,36 +521,46 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.5061728395061729,
-      "cHHI": 0.5061728395061729,
-      "aEffective": 1.975609756097561,
-      "cEffective": 1.975609756097561,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.4320987654320988,
+      "cHHI": 0.4320987654320988,
+      "aEffective": 2.314285714285714,
+      "cEffective": 2.314285714285714,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6.3 Astra · high",
@@ -547,8 +568,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "high",
-      "score": 93.33333333333333,
-      "cost": 5.519309644208513,
+      "score": 93.8888888888889,
+      "cost": 5.263699891173163,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -562,9 +583,9 @@
         "样本不足 30"
       ],
       "domains": {
-        "code": 99.99999999999999,
+        "code": 100,
         "general": 95,
-        "vision": 50
+        "vision": 60
       },
       "successCost": {
         "Radar 4": null,
@@ -572,36 +593,46 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.5061728395061729,
-      "cHHI": 0.5061728395061729,
-      "aEffective": 1.975609756097561,
-      "cEffective": 1.975609756097561,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.4320987654320988,
+      "cHHI": 0.4320987654320988,
+      "aEffective": 2.314285714285714,
+      "cEffective": 2.314285714285714,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6.3 Astra · xhigh",
@@ -609,8 +640,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "xhigh",
-      "score": 91.1111111111111,
-      "cost": 7.2429222094599375,
+      "score": 90.55555555555556,
+      "cost": 7.164984456368925,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -624,9 +655,9 @@
         "样本不足 30"
       ],
       "domains": {
-        "code": 99.99999999999999,
+        "code": 100,
         "general": 85,
-        "vision": 50
+        "vision": 60
       },
       "successCost": {
         "Radar 4": null,
@@ -634,36 +665,46 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.5061728395061729,
-      "cHHI": 0.5061728395061729,
-      "aEffective": 1.975609756097561,
-      "cEffective": 1.975609756097561,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.4320987654320988,
+      "cHHI": 0.4320987654320988,
+      "aEffective": 2.314285714285714,
+      "cEffective": 2.314285714285714,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6.3 Astra · max",
@@ -672,7 +713,7 @@
       "region": "美国",
       "effort": "max",
       "score": 87.77777777777777,
-      "cost": 9.793912830842535,
+      "cost": 10.117608124626198,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -686,9 +727,9 @@
         "样本不足 30"
       ],
       "domains": {
-        "code": 99.99999999999999,
+        "code": 100,
         "general": 70,
-        "vision": 50
+        "vision": 80
       },
       "successCost": {
         "Radar 4": null,
@@ -696,36 +737,46 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.6666666666666666,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "Bug Hunt Bench": 0.5555555555555556,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.5061728395061729,
-      "cHHI": 0.5061728395061729,
-      "aEffective": 1.975609756097561,
-      "cEffective": 1.975609756097561,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.4320987654320988,
+      "cHHI": 0.4320987654320988,
+      "aEffective": 2.314285714285714,
+      "cEffective": 2.314285714285714,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6.2 Sol · low",
@@ -733,8 +784,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "low",
-      "score": 33.66666666666667,
-      "cost": 0.5963776576299693,
+      "score": 30.769230769230766,
+      "cost": 0.6023433107426144,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -761,46 +812,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.2 Sol · medium",
@@ -808,7 +867,7 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "medium",
-      "score": 63.666666666666664,
+      "score": 63.07692307692308,
       "cost": 1,
       "grade": "D",
       "formal": false,
@@ -826,7 +885,7 @@
         "code": 70,
         "agent": 55.00000000000001,
         "general": 65,
-        "vision": 75
+        "vision": 55.00000000000001
       },
       "successCost": {
         "Radar 4": null,
@@ -836,46 +895,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.2 Sol · high",
@@ -883,8 +950,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "high",
-      "score": 76.33333333333333,
-      "cost": 1.3042001618718078,
+      "score": 76.53846153846153,
+      "cost": 1.3434566672456207,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -898,7 +965,7 @@
         "样本不足 30"
       ],
       "domains": {
-        "code": 75,
+        "code": 74.99999999999999,
         "agent": 75,
         "general": 75,
         "vision": 95
@@ -911,46 +978,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.2 Sol · xhigh",
@@ -958,8 +1033,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "xhigh",
-      "score": 81,
-      "cost": 1.5461231337706574,
+      "score": 81.92307692307692,
+      "cost": 1.622001678453021,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -976,7 +1051,7 @@
         "code": 80,
         "agent": 85,
         "general": 85,
-        "vision": 55.00000000000001
+        "vision": 70
       },
       "successCost": {
         "Radar 4": null,
@@ -986,46 +1061,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.2 Sol · max",
@@ -1033,8 +1116,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "max",
-      "score": 85,
-      "cost": 2.3711295805642005,
+      "score": 86.53846153846153,
+      "cost": 2.5179959924211928,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1050,8 +1133,8 @@
       "domains": {
         "code": 75,
         "agent": 95,
-        "general": 95,
-        "vision": 65
+        "general": 95.00000000000001,
+        "vision": 85
       },
       "successCost": {
         "Radar 4": null,
@@ -1061,46 +1144,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.1 Terra · low",
@@ -1108,8 +1199,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "low",
-      "score": 15,
-      "cost": 0.22873519521882218,
+      "score": 14.23076923076923,
+      "cost": 0.24420029242798655,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1136,46 +1227,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.1 Terra · medium",
@@ -1183,8 +1282,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "medium",
-      "score": 21.000000000000004,
-      "cost": 0.3042303960758053,
+      "score": 25,
+      "cost": 0.3163305876124345,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1198,7 +1297,7 @@
         "样本不足 30"
       ],
       "domains": {
-        "code": 15,
+        "code": 14.999999999999998,
         "agent": 15,
         "general": 55.00000000000001,
         "vision": 25
@@ -1211,46 +1310,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.1 Terra · high",
@@ -1258,8 +1365,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "high",
-      "score": 16.333333333333332,
-      "cost": 0.3829394033507654,
+      "score": 18.46153846153846,
+      "cost": 0.4069265984857762,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1286,46 +1393,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.1 Terra · xhigh",
@@ -1333,8 +1448,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "xhigh",
-      "score": 48.333333333333336,
-      "cost": 0.6501968315996786,
+      "score": 45,
+      "cost": 0.7071224356084256,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1361,46 +1476,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6.1 Terra · max",
@@ -1408,8 +1531,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "max",
-      "score": 59.666666666666664,
-      "cost": 1.5310634699360772,
+      "score": 58.46153846153847,
+      "cost": 1.734955612907907,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1426,7 +1549,7 @@
         "code": 75,
         "agent": 45,
         "general": 45,
-        "vision": 85
+        "vision": 70
       },
       "successCost": {
         "Radar 4": null,
@@ -1436,46 +1559,54 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "cw": {
-        "VB v4": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "ALE 1.1": 0.4,
-        "AI BENCHY 23": 0.13333333333333333,
-        "Radar 4": 0.06666666666666667
+        "VB v4": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "ALE 1.1": 0.3076923076923077,
+        "AI BENCHY 23": 0.23076923076923075,
+        "Radar 4": 0.07692307692307693
       },
       "aOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
       "cOrg": {
-        "VulcanBench": 0.2,
-        "Bug Hunt Bench": 0.2,
-        "Berkeley RDI": 0.4,
-        "AI BENCHY": 0.13333333333333333,
-        "Codex Radar": 0.06666666666666667
+        "VulcanBench": 0.1923076923076923,
+        "Bug Hunt Bench": 0.1923076923076923,
+        "Berkeley RDI": 0.3076923076923077,
+        "AI BENCHY": 0.23076923076923075,
+        "Codex Radar": 0.07692307692307693
       },
-      "aHHI": 0.26222222222222225,
-      "cHHI": 0.26222222222222225,
-      "aEffective": 3.813559322033898,
-      "cEffective": 3.813559322033898,
-      "aCoverage": 0.75,
-      "cCoverage": 0.75
+      "aHHI": 0.22781065088757396,
+      "cHHI": 0.22781065088757396,
+      "aEffective": 4.3896103896103895,
+      "cEffective": 4.3896103896103895,
+      "missingA": [
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.65,
+      "cCoverage": 0.65
     },
     {
       "id": "GPT-6 Luna · low",
@@ -1484,7 +1615,7 @@
       "region": "美国",
       "effort": "low",
       "score": 0,
-      "cost": 0.0637147542175125,
+      "cost": 0.06486221277895084,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1509,41 +1640,51 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "VulcanBench": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "VulcanBench": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "VulcanBench": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "VulcanBench": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.2839506172839506,
-      "cHHI": 0.2839506172839506,
-      "aEffective": 3.5217391304347827,
-      "cEffective": 3.5217391304347827,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.2777777777777778,
+      "cHHI": 0.2777777777777778,
+      "aEffective": 3.5999999999999996,
+      "cEffective": 3.5999999999999996,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6 Luna · medium",
@@ -1551,8 +1692,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "medium",
-      "score": 6.666666666666666,
-      "cost": 0.033884373015737004,
+      "score": 5.555555555555555,
+      "cost": 0.03968288724432283,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1577,41 +1718,51 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "VulcanBench": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "VulcanBench": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "VulcanBench": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "VulcanBench": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.2839506172839506,
-      "cHHI": 0.2839506172839506,
-      "aEffective": 3.5217391304347827,
-      "cEffective": 3.5217391304347827,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.2777777777777778,
+      "cHHI": 0.2777777777777778,
+      "aEffective": 3.5999999999999996,
+      "cEffective": 3.5999999999999996,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6 Luna · high",
@@ -1619,8 +1770,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "high",
-      "score": 6.666666666666666,
-      "cost": 0.08597723954749747,
+      "score": 5.555555555555555,
+      "cost": 0.08798696195230364,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1645,41 +1796,51 @@
         "AI BENCHY 23": null
       },
       "family": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aw": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "cw": {
-        "VB v4": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY 23": 0.2222222222222222,
-        "Radar 4": 0.1111111111111111
+        "VB v4": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY 23": 0.3333333333333333,
+        "Radar 4": 0.11111111111111112
       },
       "aOrg": {
-        "VulcanBench": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "VulcanBench": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
       "cOrg": {
-        "VulcanBench": 0.3333333333333333,
-        "Bug Hunt Bench": 0.3333333333333333,
-        "AI BENCHY": 0.2222222222222222,
-        "Codex Radar": 0.1111111111111111
+        "VulcanBench": 0.2777777777777778,
+        "Bug Hunt Bench": 0.2777777777777778,
+        "AI BENCHY": 0.3333333333333333,
+        "Codex Radar": 0.11111111111111112
       },
-      "aHHI": 0.2839506172839506,
-      "cHHI": 0.2839506172839506,
-      "aEffective": 3.5217391304347827,
-      "cEffective": 3.5217391304347827,
-      "aCoverage": 0.44999999999999996,
-      "cCoverage": 0.44999999999999996
+      "aHHI": 0.2777777777777778,
+      "cHHI": 0.2777777777777778,
+      "aEffective": 3.5999999999999996,
+      "cEffective": 3.5999999999999996,
+      "missingA": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "math"
+      ],
+      "aCoverage": 0.45,
+      "cCoverage": 0.45
     },
     {
       "id": "GPT-6 Luna · xhigh",
@@ -1687,8 +1848,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "xhigh",
-      "score": 34.285714285714285,
-      "cost": 0.13087820808259104,
+      "score": 33.333333333333336,
+      "cost": 0.11874951225891507,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1710,31 +1871,43 @@
         "Bug Hunt Bench": null
       },
       "family": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Radar 4": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Radar 4": 0.16666666666666669
       },
       "aw": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Radar 4": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Radar 4": 0.16666666666666669
       },
       "cw": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Radar 4": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Radar 4": 0.16666666666666669
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Codex Radar": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Codex Radar": 0.16666666666666669
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Codex Radar": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Codex Radar": 0.16666666666666669
       },
-      "aHHI": 0.7551020408163265,
-      "cHHI": 0.7551020408163265,
-      "aEffective": 1.3243243243243243,
-      "cEffective": 1.3243243243243243,
-      "aCoverage": 0.35,
-      "cCoverage": 0.35
+      "aHHI": 0.7222222222222223,
+      "cHHI": 0.7222222222222223,
+      "aEffective": 1.3846153846153844,
+      "cEffective": 1.3846153846153844,
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math"
+      ],
+      "aCoverage": 0.3,
+      "cCoverage": 0.3
     },
     {
       "id": "GPT-6 Luna · max",
@@ -1742,8 +1915,8 @@
       "vendor": "OpenAI",
       "region": "美国",
       "effort": "max",
-      "score": 37.14285714285714,
-      "cost": 0.1520678211762553,
+      "score": 33.333333333333336,
+      "cost": 0.1326276724539596,
       "grade": "D",
       "formal": false,
       "estimated": true,
@@ -1758,38 +1931,50 @@
       ],
       "domains": {
         "code": 40,
-        "vision": 20
+        "vision": 0
       },
       "successCost": {
         "Radar 4": null,
         "Bug Hunt Bench": null
       },
       "family": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Radar 4": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Radar 4": 0.16666666666666669
       },
       "aw": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Radar 4": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Radar 4": 0.16666666666666669
       },
       "cw": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Radar 4": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Radar 4": 0.16666666666666669
       },
       "aOrg": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Codex Radar": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Codex Radar": 0.16666666666666669
       },
       "cOrg": {
-        "Bug Hunt Bench": 0.8571428571428571,
-        "Codex Radar": 0.14285714285714285
+        "Bug Hunt Bench": 0.8333333333333334,
+        "Codex Radar": 0.16666666666666669
       },
-      "aHHI": 0.7551020408163265,
-      "cHHI": 0.7551020408163265,
-      "aEffective": 1.3243243243243243,
-      "cEffective": 1.3243243243243243,
-      "aCoverage": 0.35,
-      "cCoverage": 0.35
+      "aHHI": 0.7222222222222223,
+      "cHHI": 0.7222222222222223,
+      "aEffective": 1.3846153846153844,
+      "cEffective": 1.3846153846153844,
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math"
+      ],
+      "aCoverage": 0.3,
+      "cCoverage": 0.3
     },
     {
       "id": "Claude Sonnet 5.5 · max",
@@ -1837,8 +2022,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Opus 5.5 · medium",
@@ -1886,8 +2085,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Opus 5.5 · extra-high",
@@ -1935,8 +2148,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Opus 5.5 · max",
@@ -1984,8 +2211,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Sonnet 5.5 · extra-high",
@@ -2033,8 +2274,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Haiku 5.5 · high",
@@ -2082,8 +2337,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Gemini 4 Neon · high",
@@ -2131,8 +2400,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Gemini 4 Neon · medium",
@@ -2180,8 +2463,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Sonnet 5.5 · high",
@@ -2229,8 +2526,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Opus 5.5 · low",
@@ -2278,8 +2589,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Haiku 5.5 · low",
@@ -2327,8 +2652,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Sonnet 5.5 · medium",
@@ -2376,8 +2715,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Sonnet 5.5 · low",
@@ -2425,8 +2778,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Fable 5.2 / LB · xhigh",
@@ -2463,6 +2830,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2501,6 +2884,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2539,6 +2938,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2577,6 +2992,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2615,6 +3046,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2653,6 +3100,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2691,6 +3154,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2729,6 +3208,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2767,6 +3262,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2805,6 +3316,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2843,6 +3370,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2881,6 +3424,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2919,6 +3478,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2957,6 +3532,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -2995,6 +3586,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3033,6 +3640,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3071,6 +3694,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3109,6 +3748,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3147,6 +3802,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3185,6 +3856,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3223,6 +3910,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3261,6 +3964,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3299,6 +4018,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3337,6 +4072,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3375,6 +4126,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3413,6 +4180,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3451,6 +4234,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3489,6 +4288,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3527,6 +4342,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -3576,8 +4407,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Fable 5.2 / BHB · max",
@@ -3625,8 +4470,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Gemini 4 Neon / BHB · high",
@@ -3674,8 +4533,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Gemini 4 Carbon / BHB · high",
@@ -3723,8 +4596,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Sonnet 5.5 / BHB · max",
@@ -3772,8 +4659,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "DeepSeek V4.1 Flash 1214 / BHB · max",
@@ -3787,6 +4688,7 @@
       "formal": false,
       "estimated": true,
       "reasons": [
+        "费用估算缺合格留出验证",
         "能力缺测或未校准 agent, office, general, math, vision",
         "费用缺测或缺同榜参照 agent, office, general, math, vision",
         "评测机构超过 25%",
@@ -3820,8 +4722,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Fable 5.2 / BHB · xhigh",
@@ -3869,8 +4785,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "DeepSeek V4.1 Flash 1214 / BHB · high",
@@ -3884,6 +4814,7 @@
       "formal": false,
       "estimated": true,
       "reasons": [
+        "费用估算缺合格留出验证",
         "能力缺测或未校准 agent, office, general, math, vision",
         "费用缺测或缺同榜参照 agent, office, general, math, vision",
         "评测机构超过 25%",
@@ -3917,8 +4848,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "DeepSeek V4.1 Flash 1017 / BHB · max",
@@ -3932,6 +4877,7 @@
       "formal": false,
       "estimated": true,
       "reasons": [
+        "费用估算缺合格留出验证",
         "能力缺测或未校准 agent, office, general, math, vision",
         "费用缺测或缺同榜参照 agent, office, general, math, vision",
         "评测机构超过 25%",
@@ -3965,8 +4911,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Opus 5.5 / BHB · max",
@@ -4014,8 +4974,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Ergo 1.0 / BHB · default",
@@ -4063,8 +5037,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "DeepSeek V4.1 Flash 1017 / BHB · high",
@@ -4078,6 +5066,7 @@
       "formal": false,
       "estimated": true,
       "reasons": [
+        "费用估算缺合格留出验证",
         "能力缺测或未校准 agent, office, general, math, vision",
         "费用缺测或缺同榜参照 agent, office, general, math, vision",
         "评测机构超过 25%",
@@ -4111,8 +5100,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Kimi K3.1 Pro / BHB · max",
@@ -4126,6 +5129,7 @@
       "formal": false,
       "estimated": true,
       "reasons": [
+        "费用估算缺合格留出验证",
         "能力缺测或未校准 agent, office, general, math, vision",
         "费用缺测或缺同榜参照 agent, office, general, math, vision",
         "评测机构超过 25%",
@@ -4159,8 +5163,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Claude Opus 5.5 / BHB · xhigh",
@@ -4208,8 +5226,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.25,
+      "cCoverage": 0.25
     },
     {
       "id": "Kimi K3.1 Pro / ALE kimi_code · max",
@@ -4256,8 +5288,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "Claude Opus 5.5 / ALE claude_code · max",
@@ -4304,8 +5350,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "Tencent Hy4 / ALE claude_code · high",
@@ -4352,8 +5412,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "Muse Wonder 1.0 / ALE muse_code · high",
@@ -4400,8 +5474,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "DeepSeek V4.1 Flash 1017 / ALE openclaw_cli · max",
@@ -4448,8 +5536,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "DeepSeek V4.1 Flash 1017 / ALE openclaw_cli · high",
@@ -4496,8 +5598,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "MiniMax M3.1 Flash / ALE codex · max",
@@ -4544,8 +5660,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "MiniMax M3.1 Flash / ALE claude_code · max",
@@ -4592,8 +5722,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "GLM 5.3 / ALE zcode · max",
@@ -4640,8 +5784,22 @@
       "cHHI": 1,
       "aEffective": 1,
       "cEffective": 1,
-      "aCoverage": 0.3,
-      "cCoverage": 0.3
+      "missingA": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "aCoverage": 0.2,
+      "cCoverage": 0.2
     },
     {
       "id": "GPT-6.3 Astra / Vals · max",
@@ -4677,6 +5835,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4714,6 +5888,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4751,6 +5941,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4788,6 +5994,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4823,6 +6045,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4858,6 +6096,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4893,6 +6147,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4926,6 +6196,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     },
@@ -4959,6 +6245,22 @@
       "cHHI": null,
       "aEffective": null,
       "cEffective": null,
+      "missingA": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
+      "missingC": [
+        "code",
+        "agent",
+        "office",
+        "general",
+        "math",
+        "vision"
+      ],
       "aCoverage": 0,
       "cCoverage": 0
     }
@@ -4974,15 +6276,15 @@
       "GPT-6.3 Astra · xhigh",
       "GPT-6.3 Astra · max",
       "GPT-6.2 Sol · max",
-      "GPT-6.3 Astra · medium",
       "GPT-6.2 Sol · xhigh",
-      "GPT-6.3 Astra · low",
+      "GPT-6.3 Astra · medium",
       "GPT-6.2 Sol · high",
+      "GPT-6.3 Astra · low",
       "GPT-6.2 Sol · medium",
       "GPT-6.1 Terra · max",
       "GPT-6.1 Terra · xhigh",
-      "GPT-6 Luna · max",
       "GPT-6 Luna · xhigh",
+      "GPT-6 Luna · max",
       "GPT-6.2 Sol · low",
       "GPT-6.1 Terra · medium",
       "GPT-6.1 Terra · high",
@@ -4994,7 +6296,6 @@
     "front": [
       "GPT-6 Luna · medium",
       "GPT-6 Luna · xhigh",
-      "GPT-6 Luna · max",
       "GPT-6.1 Terra · xhigh",
       "GPT-6.2 Sol · medium",
       "GPT-6.2 Sol · high",
@@ -5027,8 +6328,8 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · medium",
         "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · high",
         "GPT-6.2 Sol · medium",
@@ -5061,10 +6362,10 @@
         "GPT-6.2 Sol · medium"
       ],
       "common": 18,
-      "spearman": 1,
-      "kendall": 1,
-      "costSpearman": 0.9979360165118679,
-      "costKendall": 0.9869281045751634,
+      "spearman": 0.9979338842975206,
+      "kendall": 0.9868421052631579,
+      "costSpearman": 1,
+      "costKendall": 1,
       "jaccard": 1
     },
     {
@@ -5074,20 +6375,20 @@
       "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
-        "GPT-6.3 Astra · high",
         "GPT-6.2 Sol · max",
+        "GPT-6.3 Astra · high",
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
         "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · medium",
         "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
+        "GPT-6 Luna · xhigh",
         "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
-        "GPT-6 Luna · xhigh",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
         "GPT-6.1 Terra · low",
@@ -5099,25 +6400,23 @@
         "GPT-6 Luna · medium",
         "GPT-6 Luna · high",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
+        "GPT-6.2 Sol · max"
       ],
       "knees": [
-        "GPT-6.2 Sol · max"
+        "GPT-6 Luna · xhigh"
       ],
       "best": [
         "GPT-6.2 Sol · medium"
       ],
       "common": 20,
-      "spearman": 0.9883370955605718,
-      "kendall": 0.9417989417989417,
+      "spearman": 0.9849341564921525,
+      "kendall": 0.9386700041659481,
       "costSpearman": 0.9954887218045113,
       "costKendall": 0.968421052631579,
-      "jaccard": 0.8
+      "jaccard": 0.6666666666666666
     },
     {
       "name": "LiveBench",
@@ -5130,15 +6429,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5150,7 +6449,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5178,15 +6476,15 @@
       "coverage": 0.19148936170212766,
       "formal": 0,
       "ranking": [
-        "GPT-6.2 Sol · xhigh",
         "GPT-6.3 Astra · high",
+        "GPT-6.2 Sol · xhigh",
         "GPT-6.2 Sol · max",
         "GPT-6.3 Astra · xhigh",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · max",
         "GPT-6.3 Astra · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.2 Sol · medium",
-        "GPT-6.3 Astra · max",
         "GPT-6.3 Astra · low",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · low",
@@ -5205,18 +6503,21 @@
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · high"
+      ],
+      "knees": [
         "GPT-6.2 Sol · xhigh"
       ],
-      "knees": [],
       "best": [
         "GPT-6.2 Sol · medium"
       ],
       "common": 18,
-      "spearman": 0.8992768595041323,
-      "kendall": 0.7828947368421053,
+      "spearman": 0.9612603305785123,
+      "kendall": 0.8618421052631579,
       "costSpearman": 1,
       "costKendall": 1,
-      "jaccard": 0.8
+      "jaccard": 0.9
     },
     {
       "name": "Berkeley RDI",
@@ -5228,16 +6529,16 @@
         "GPT-6.3 Astra · high",
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · low",
+        "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · high",
         "GPT-6.1 Terra · medium",
@@ -5250,26 +6551,25 @@
         "GPT-6 Luna · medium",
         "GPT-6 Luna · high",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · medium",
+        "GPT-6.2 Sol · max",
         "GPT-6.3 Astra · high"
       ],
       "knees": [
-        "GPT-6 Luna · max"
+        "GPT-6 Luna · xhigh"
       ],
       "best": [
         "GPT-6.2 Sol · medium"
       ],
       "common": 20,
-      "spearman": 0.995107334309919,
-      "kendall": 0.9708256964708263,
-      "costSpearman": 0.9969924812030075,
-      "costKendall": 0.9789473684210527,
-      "jaccard": 0.7272727272727273
+      "spearman": 0.9981182490884664,
+      "kendall": 0.986740871822807,
+      "costSpearman": 0.9984962406015038,
+      "costKendall": 0.9894736842105263,
+      "jaccard": 0.8888888888888888
     },
     {
       "name": "Vals AI",
@@ -5282,15 +6582,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5302,7 +6602,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5330,23 +6629,23 @@
       "coverage": 0.2127659574468085,
       "formal": 0,
       "ranking": [
+        "GPT-6.3 Astra · max",
         "GPT-6.3 Astra · high",
         "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
         "GPT-6.3 Astra · medium",
-        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · max",
         "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · high",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · low",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · low",
         "GPT-6.1 Terra · high",
+        "GPT-6.1 Terra · low",
         "GPT-6 Luna · medium",
         "GPT-6 Luna · high",
         "GPT-6 Luna · low"
@@ -5354,15 +6653,14 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
         "GPT-6.2 Sol · xhigh",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · low",
         "GPT-6.3 Astra · medium",
-        "GPT-6.3 Astra · high"
+        "GPT-6.3 Astra · high",
+        "GPT-6.3 Astra · max"
       ],
       "knees": [
         "GPT-6.2 Sol · xhigh"
@@ -5371,11 +6669,11 @@
         "GPT-6.2 Sol · medium"
       ],
       "common": 20,
-      "spearman": 0.9849295285955174,
-      "kendall": 0.928029697425484,
-      "costSpearman": 0.9984962406015038,
-      "costKendall": 0.9894736842105263,
-      "jaccard": 0.8181818181818182
+      "spearman": 0.9841751098923492,
+      "kendall": 0.9197992479885599,
+      "costSpearman": 0.9939849624060151,
+      "costKendall": 0.968421052631579,
+      "jaccard": 0.8
     },
     {
       "name": "AA",
@@ -5388,15 +6686,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5408,7 +6706,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5464,8 +6761,8 @@
       "common": 8,
       "spearman": 0.9761904761904762,
       "kendall": 0.9285714285714286,
-      "costSpearman": 0.9523809523809523,
-      "costKendall": 0.8571428571428571,
+      "costSpearman": 0.9761904761904762,
+      "costKendall": 0.9285714285714286,
       "jaccard": 0.7142857142857143,
       "available": 12
     },
@@ -5542,8 +6839,8 @@
       "common": 8,
       "spearman": 1,
       "kendall": 1,
-      "costSpearman": 0.9523809523809523,
-      "costKendall": 0.8571428571428571,
+      "costSpearman": 0.9761904761904762,
+      "costKendall": 0.9285714285714286,
       "jaccard": 0.8571428571428571,
       "available": 8
     },
@@ -5596,21 +6893,21 @@
       "ranking": [
         "GPT-6.3 Astra · high",
         "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
+        "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
         "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
+        "GPT-6 Luna · xhigh",
         "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
-        "GPT-6 Luna · xhigh",
         "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · low",
         "GPT-6.1 Terra · high",
+        "GPT-6.1 Terra · low",
         "GPT-6 Luna · medium",
         "GPT-6 Luna · high",
         "GPT-6 Luna · low"
@@ -5618,7 +6915,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5633,8 +6929,8 @@
         "GPT-6.2 Sol · medium"
       ],
       "common": 20,
-      "spearman": 0.9954853273137697,
-      "kendall": 0.9682539682539683,
+      "spearman": 0.9984939759036144,
+      "kendall": 0.9893617021276596,
       "costSpearman": 1,
       "costKendall": 1,
       "jaccard": 1
@@ -5650,15 +6946,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5670,7 +6966,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5702,15 +6997,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5722,7 +7017,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5754,19 +7048,19 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · low",
         "GPT-6.1 Terra · high",
+        "GPT-6.1 Terra · low",
         "GPT-6 Luna · medium",
         "GPT-6 Luna · high",
         "GPT-6 Luna · low"
@@ -5774,7 +7068,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5789,8 +7082,8 @@
         "GPT-6.2 Sol · medium"
       ],
       "common": 20,
-      "spearman": 0.9984951091045899,
-      "kendall": 0.9894179894179894,
+      "spearman": 1,
+      "kendall": 1,
       "costSpearman": 1,
       "costKendall": 1,
       "jaccard": 1
@@ -5806,15 +7099,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5826,7 +7119,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5858,15 +7150,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5878,7 +7170,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -5910,67 +7201,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.2 Sol · low",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
         "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 0.9984951091045899,
-      "kendall": 0.9894179894179894,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "ability · general × 1.2",
-      "n": 20,
-      "total": 94,
-      "coverage": 0.2127659574468085,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -5982,7 +7221,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6004,7 +7242,7 @@
       "jaccard": 1
     },
     {
-      "name": "ability · math × 0.8",
+      "name": "ability · general × 1.2",
       "n": 20,
       "total": 94,
       "coverage": 0.2127659574468085,
@@ -6012,17 +7250,17 @@
       "ranking": [
         "GPT-6.3 Astra · high",
         "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
+        "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6034,7 +7272,57 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
+        "GPT-6.1 Terra · xhigh",
+        "GPT-6.2 Sol · medium",
+        "GPT-6.2 Sol · high",
+        "GPT-6.2 Sol · xhigh",
+        "GPT-6.2 Sol · max",
+        "GPT-6.3 Astra · high"
+      ],
+      "knees": [
+        "GPT-6.2 Sol · xhigh"
+      ],
+      "best": [
+        "GPT-6.2 Sol · medium"
+      ],
+      "common": 20,
+      "spearman": 0.9984939759036144,
+      "kendall": 0.9893617021276596,
+      "costSpearman": 1,
+      "costKendall": 1,
+      "jaccard": 1
+    },
+    {
+      "name": "ability · math × 0.8",
+      "n": 20,
+      "total": 94,
+      "coverage": 0.2127659574468085,
+      "formal": 0,
+      "ranking": [
+        "GPT-6.3 Astra · high",
+        "GPT-6.3 Astra · xhigh",
+        "GPT-6.3 Astra · max",
+        "GPT-6.2 Sol · max",
+        "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · medium",
+        "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
+        "GPT-6.2 Sol · medium",
+        "GPT-6.1 Terra · max",
+        "GPT-6.1 Terra · xhigh",
+        "GPT-6 Luna · xhigh",
         "GPT-6 Luna · max",
+        "GPT-6.2 Sol · low",
+        "GPT-6.1 Terra · medium",
+        "GPT-6.1 Terra · high",
+        "GPT-6.1 Terra · low",
+        "GPT-6 Luna · medium",
+        "GPT-6 Luna · high",
+        "GPT-6 Luna · low"
+      ],
+      "front": [
+        "GPT-6 Luna · medium",
+        "GPT-6 Luna · xhigh",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6066,15 +7354,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6086,7 +7374,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6118,15 +7405,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6138,7 +7425,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6170,67 +7456,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6.2 Sol · low",
-        "GPT-6 Luna · xhigh",
-        "GPT-6.1 Terra · medium",
-        "GPT-6.1 Terra · high",
-        "GPT-6.1 Terra · low",
-        "GPT-6 Luna · medium",
-        "GPT-6 Luna · high",
-        "GPT-6 Luna · low"
-      ],
-      "front": [
-        "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
         "GPT-6 Luna · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · high"
-      ],
-      "knees": [
-        "GPT-6.2 Sol · xhigh"
-      ],
-      "best": [
-        "GPT-6.2 Sol · medium"
-      ],
-      "common": 20,
-      "spearman": 0.9984951091045899,
-      "kendall": 0.9894179894179894,
-      "costSpearman": 1,
-      "costKendall": 1,
-      "jaccard": 1
-    },
-    {
-      "name": "cost · code × 0.8",
-      "n": 20,
-      "total": 94,
-      "coverage": 0.2127659574468085,
-      "formal": 0,
-      "ranking": [
-        "GPT-6.3 Astra · high",
-        "GPT-6.3 Astra · xhigh",
-        "GPT-6.3 Astra · max",
-        "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
-        "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
-        "GPT-6.2 Sol · high",
-        "GPT-6.2 Sol · medium",
-        "GPT-6.1 Terra · max",
-        "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
-        "GPT-6 Luna · xhigh",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6242,7 +7476,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6259,8 +7492,59 @@
       "common": 20,
       "spearman": 1,
       "kendall": 1,
-      "costSpearman": 0.9984962406015038,
-      "costKendall": 0.9894736842105263,
+      "costSpearman": 1,
+      "costKendall": 1,
+      "jaccard": 1
+    },
+    {
+      "name": "cost · code × 0.8",
+      "n": 20,
+      "total": 94,
+      "coverage": 0.2127659574468085,
+      "formal": 0,
+      "ranking": [
+        "GPT-6.3 Astra · high",
+        "GPT-6.3 Astra · xhigh",
+        "GPT-6.3 Astra · max",
+        "GPT-6.2 Sol · max",
+        "GPT-6.2 Sol · xhigh",
+        "GPT-6.3 Astra · medium",
+        "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
+        "GPT-6.2 Sol · medium",
+        "GPT-6.1 Terra · max",
+        "GPT-6.1 Terra · xhigh",
+        "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
+        "GPT-6.2 Sol · low",
+        "GPT-6.1 Terra · medium",
+        "GPT-6.1 Terra · high",
+        "GPT-6.1 Terra · low",
+        "GPT-6 Luna · medium",
+        "GPT-6 Luna · high",
+        "GPT-6 Luna · low"
+      ],
+      "front": [
+        "GPT-6 Luna · medium",
+        "GPT-6 Luna · xhigh",
+        "GPT-6.1 Terra · xhigh",
+        "GPT-6.2 Sol · medium",
+        "GPT-6.2 Sol · high",
+        "GPT-6.2 Sol · xhigh",
+        "GPT-6.2 Sol · max",
+        "GPT-6.3 Astra · high"
+      ],
+      "knees": [
+        "GPT-6 Luna · xhigh"
+      ],
+      "best": [
+        "GPT-6.2 Sol · medium"
+      ],
+      "common": 20,
+      "spearman": 1,
+      "kendall": 1,
+      "costSpearman": 1,
+      "costKendall": 1,
       "jaccard": 1
     },
     {
@@ -6274,15 +7558,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6294,7 +7578,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6326,15 +7609,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6346,7 +7629,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6378,15 +7660,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6398,7 +7680,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6430,15 +7711,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6450,7 +7731,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6482,15 +7762,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6502,7 +7782,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6534,15 +7813,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6554,7 +7833,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6586,15 +7864,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6606,7 +7884,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6623,8 +7900,8 @@
       "common": 20,
       "spearman": 1,
       "kendall": 1,
-      "costSpearman": 0.9984962406015038,
-      "costKendall": 0.9894736842105263,
+      "costSpearman": 1,
+      "costKendall": 1,
       "jaccard": 1
     },
     {
@@ -6638,15 +7915,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6658,7 +7935,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6690,15 +7966,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6710,7 +7986,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6742,15 +8017,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6762,7 +8037,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6794,15 +8068,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6814,7 +8088,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6846,15 +8119,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6866,7 +8139,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6898,15 +8170,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6918,7 +8190,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -6950,15 +8221,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -6970,7 +8241,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7002,15 +8272,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7022,7 +8292,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7054,15 +8323,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7074,7 +8343,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7106,15 +8374,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7126,7 +8394,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7158,15 +8425,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7178,7 +8445,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7210,15 +8476,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7230,7 +8496,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7262,15 +8527,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7282,7 +8547,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7314,15 +8578,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7334,7 +8598,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7366,15 +8629,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7386,7 +8649,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7418,15 +8680,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7438,7 +8700,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7470,15 +8731,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7490,7 +8751,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7522,15 +8782,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7542,7 +8802,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7574,15 +8833,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7594,7 +8853,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7626,15 +8884,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7646,7 +8904,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7678,15 +8935,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7698,7 +8955,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7730,15 +8986,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7750,7 +9006,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7782,15 +9037,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7802,7 +9057,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7834,15 +9088,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7854,7 +9108,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7886,15 +9139,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7906,7 +9159,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7938,15 +9190,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -7958,7 +9210,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -7990,15 +9241,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8010,7 +9261,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8042,15 +9292,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8062,7 +9312,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8094,15 +9343,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8114,7 +9363,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8146,15 +9394,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8166,7 +9414,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8198,15 +9445,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8218,7 +9465,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8250,15 +9496,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8270,7 +9516,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8302,15 +9547,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8322,7 +9567,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8354,15 +9598,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8374,7 +9618,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8406,15 +9649,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8426,7 +9669,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8458,15 +9700,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8478,7 +9720,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8510,15 +9751,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8530,7 +9771,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8562,15 +9802,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8582,7 +9822,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8614,15 +9853,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8634,7 +9873,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8666,15 +9904,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8686,7 +9924,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8718,15 +9955,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8738,7 +9975,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8770,15 +10006,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8790,7 +10026,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8822,15 +10057,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8842,7 +10077,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8874,15 +10108,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8894,7 +10128,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8926,15 +10159,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8946,7 +10179,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -8978,15 +10210,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -8998,7 +10230,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9030,15 +10261,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9050,7 +10281,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9082,15 +10312,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9102,7 +10332,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9134,15 +10363,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9154,7 +10383,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9186,15 +10414,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9206,7 +10434,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9238,15 +10465,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9258,7 +10485,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9290,15 +10516,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9310,7 +10536,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9342,15 +10567,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9362,7 +10587,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9394,15 +10618,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9414,7 +10638,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9446,15 +10669,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9466,7 +10689,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9498,15 +10720,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9518,7 +10740,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9550,15 +10771,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9570,7 +10791,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9602,15 +10822,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9622,7 +10842,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9654,15 +10873,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9674,7 +10893,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9706,15 +10924,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9726,7 +10944,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9758,15 +10975,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9778,7 +10995,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9810,15 +11026,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9830,7 +11046,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9862,15 +11077,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9882,7 +11097,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9914,15 +11128,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9934,7 +11148,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -9966,15 +11179,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -9986,7 +11199,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10018,15 +11230,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10038,7 +11250,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10070,15 +11281,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10090,7 +11301,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10122,15 +11332,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10142,7 +11352,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10174,15 +11383,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10194,7 +11403,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10226,15 +11434,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10246,7 +11454,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10278,15 +11485,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10298,7 +11505,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10330,15 +11536,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10350,7 +11556,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10382,15 +11587,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10402,7 +11607,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10434,15 +11638,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10454,7 +11658,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10486,15 +11689,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10506,7 +11709,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10538,15 +11740,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10558,7 +11760,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10592,15 +11793,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10612,7 +11813,6 @@
         "GPT-6 Luna · low",
         "GPT-6 Luna · high",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10643,15 +11843,15 @@
         "GPT-6.3 Astra · xhigh",
         "GPT-6.3 Astra · max",
         "GPT-6.2 Sol · max",
-        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · xhigh",
-        "GPT-6.3 Astra · low",
+        "GPT-6.3 Astra · medium",
         "GPT-6.2 Sol · high",
+        "GPT-6.3 Astra · low",
         "GPT-6.2 Sol · medium",
         "GPT-6.1 Terra · max",
         "GPT-6.1 Terra · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6 Luna · xhigh",
+        "GPT-6 Luna · max",
         "GPT-6.2 Sol · low",
         "GPT-6.1 Terra · medium",
         "GPT-6.1 Terra · high",
@@ -10663,7 +11863,6 @@
       "front": [
         "GPT-6 Luna · medium",
         "GPT-6 Luna · xhigh",
-        "GPT-6 Luna · max",
         "GPT-6.1 Terra · xhigh",
         "GPT-6.2 Sol · medium",
         "GPT-6.2 Sol · high",
@@ -10689,15 +11888,15 @@
     "ability": [
       {
         "org": "Codex Radar",
-        "min": 0.06666666666666667,
-        "avg": 0.09206349206349206,
-        "max": 0.14285714285714285
+        "min": 0.07692307692307693,
+        "avg": 0.09957264957264957,
+        "max": 0.16666666666666669
       },
       {
         "org": "VulcanBench",
         "min": 0,
-        "avg": 0.15,
-        "max": 0.3333333333333333
+        "avg": 0.1378205128205128,
+        "max": 0.2777777777777778
       },
       {
         "org": "LiveBench",
@@ -10707,15 +11906,15 @@
       },
       {
         "org": "Bug Hunt Bench",
-        "min": 0.2,
-        "avg": 0.4023809523809524,
-        "max": 0.8571428571428571
+        "min": 0.1923076923076923,
+        "avg": 0.3600427350427351,
+        "max": 0.8333333333333334
       },
       {
         "org": "Berkeley RDI",
         "min": 0,
-        "avg": 0.19999999999999998,
-        "max": 0.4
+        "avg": 0.15384615384615383,
+        "max": 0.3076923076923077
       },
       {
         "org": "Vals AI",
@@ -10726,8 +11925,8 @@
       {
         "org": "AI BENCHY",
         "min": 0,
-        "avg": 0.15555555555555556,
-        "max": 0.2222222222222222
+        "avg": 0.24871794871794872,
+        "max": 0.3333333333333333
       },
       {
         "org": "AA",
@@ -10739,15 +11938,15 @@
     "cost": [
       {
         "org": "Codex Radar",
-        "min": 0.06666666666666667,
-        "avg": 0.09206349206349206,
-        "max": 0.14285714285714285
+        "min": 0.07692307692307693,
+        "avg": 0.09957264957264957,
+        "max": 0.16666666666666669
       },
       {
         "org": "VulcanBench",
         "min": 0,
-        "avg": 0.15,
-        "max": 0.3333333333333333
+        "avg": 0.1378205128205128,
+        "max": 0.2777777777777778
       },
       {
         "org": "LiveBench",
@@ -10757,15 +11956,15 @@
       },
       {
         "org": "Bug Hunt Bench",
-        "min": 0.2,
-        "avg": 0.4023809523809524,
-        "max": 0.8571428571428571
+        "min": 0.1923076923076923,
+        "avg": 0.3600427350427351,
+        "max": 0.8333333333333334
       },
       {
         "org": "Berkeley RDI",
         "min": 0,
-        "avg": 0.19999999999999998,
-        "max": 0.4
+        "avg": 0.15384615384615383,
+        "max": 0.3076923076923077
       },
       {
         "org": "Vals AI",
@@ -10776,8 +11975,8 @@
       {
         "org": "AI BENCHY",
         "min": 0,
-        "avg": 0.15555555555555556,
-        "max": 0.2222222222222222
+        "avg": 0.24871794871794872,
+        "max": 0.3333333333333333
       },
       {
         "org": "AA",
@@ -10786,10 +11985,10 @@
         "max": 0
       }
     ],
-    "aEffective": 3.061375402038988,
-    "cEffective": 3.061375402038988,
-    "aHHI": 0.37575711766187964,
-    "cHHI": 0.37575711766187964
+    "aEffective": 3.451838161838162,
+    "cEffective": 3.451838161838162,
+    "aHHI": 0.33581890569070055,
+    "cHHI": 0.33581890569070055
   },
   "externalReference": {
     "title": "Artificial Analysis Intelligence Index v5.0.2",

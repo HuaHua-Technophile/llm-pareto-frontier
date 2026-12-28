@@ -27,6 +27,7 @@ import {
   Check,
   ArrowDown,
   Columns3,
+  PanelsTopLeft,
 } from '@lucide/vue'
 import { useSession, pinia, filterNames, standalone, publicState } from './session'
 import Feedback from './Feedback.vue'
@@ -39,6 +40,7 @@ import { downloadData } from './io.js'
 import FrontierChart from '../charts/FrontierChart.vue'
 import Weights from './Weights.vue'
 import Analysis from './Analysis.vue'
+import Qualification from './Qualification.vue'
 import { notes } from './notes'
 
 import './styles'
@@ -65,7 +67,7 @@ function resetColors() {
   store.customAccent('')
   store.background = ''
 }
-const { state: s, view: v, page: current, card: c, selected, ev, rows, warning } = storeToRefs(store)
+const { state: s, view: v, page: current, card: c, selected, rows, warning } = storeToRefs(store)
 const prefix = computed(() => (language.value === 'zh-CN' ? '' : language.value + '/'))
 const route = (i: number) => props.base + prefix.value + (i ? 'global.html' : '')
 const href = (i: number) => (standalone ? (i ? '#global' : '#gpt') : route(i))
@@ -76,12 +78,29 @@ const filters = ref(false),
   review = ref(location.hash === '#sources')
 const link = computed(
   () =>
-    'https://pareto.hua31.com/' +
-    prefix.value +
-    (current.value ? 'global.html' : '') +
+    (standalone ? location.href.split('#')[0] : new URL(route(current.value), location.href).href) +
     '#s=' +
     encodeURIComponent(JSON.stringify(publicState(s.value, selected.value))),
 )
+const inspected = ref('')
+provide('inspectConfig', (id: string) => {
+  const index = v.value.points.some((p: any) => p.id === id) ? current.value : 1 - current.value
+  if (
+    (index === current.value || s.value.paired) &&
+    store.views[index].points.some((p: any) => p.id === id)
+  )
+    inspect(id, index)
+  else store.pick(id)
+})
+function inspect(id: string, index: number) {
+  if (current.value !== index) {
+    s.value.tab = index
+    history.replaceState(null, '', href(index))
+    search.value = ''
+  }
+  store.pick(id)
+  inspected.value = id
+}
 const active = computed(() => Object.keys(filterNames).filter((k) => c.value[k]))
 const list = computed(() =>
   v.value.eligible.filter((p: any) => p.id.toLowerCase().includes(search.value.trim().toLowerCase())),
@@ -89,19 +108,25 @@ const list = computed(() =>
 const highlight = computed(() => (search.value ? list.value.map((p: any) => p.id) : []))
 const options = (key: string) =>
   key === 'grade'
-    ? ['A', 'B', 'C', 'D']
+    ? ['A', 'B', 'C', 'D', 'N/A']
     : unique(
         v.value.subset
           .filter((r: any) => current.value || r.vendor === 'OpenAI')
           .map((r: any) => r[key]),
       ).sort()
-const stats = computed(() => [
-  ['预算内最高分', v.value.best],
-  ['Sweet Spot · 拐点', v.value.knees],
-  ['最高分', v.value.eligible.slice(0, 1)],
-])
-const cost = (p: any) => (v.value.usd ? '$' : '') + p.cost.toFixed(3) + (v.value.usd ? '' : '×')
-const axes = computed(() => ev.value.points.filter((p: any) => p.score != null && p.cost > 0))
+const panels = computed(() =>
+  (s.value.paired ? [0, 1] : [current.value]).map((index) => {
+    const view = index === current.value ? v.value : store.views[index]
+    const stats = [
+      ['预算内最高分', view.best],
+      ['Sweet Spot · 拐点', view.knees],
+      ['最高分', view.eligible.slice(0, 1)],
+    ]
+    return { index, view, stats }
+  }),
+)
+const cost = (p: any, usd = v.value.usd) => (usd ? '$' : '') + p.cost.toFixed(3) + (usd ? '' : '×')
+
 const controls = {
   only: '仅前沿',
   labels: '标签',
@@ -114,10 +139,37 @@ function go(id: string) {
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   document.getElementById(id)?.scrollIntoView({ block: 'start', behavior })
 }
+const rankPositions = new WeakMap<HTMLElement, { width: string; left: string; top: string }>()
+watch(list, () => {
+  // Capture every cell before the first leaving row is removed from grid flow.
+  for (const el of document.querySelectorAll<HTMLElement>('.ranklist > button, .ranklist > p')) {
+    rankPositions.set(el, {
+      width: el.offsetWidth + 'px',
+      left: el.offsetLeft + 'px',
+      top: el.offsetTop + 'px',
+    })
+  }
+})
+function leaveRank(el: Element) {
+  if (!(el instanceof HTMLElement)) return
+  Object.assign(el.style, rankPositions.get(el))
+  el.inert = true
+}
+function restoreRank(el: Element) {
+  if (!(el instanceof HTMLElement)) return
+  Object.assign(el.style, { width: '', left: '', top: '' })
+  el.inert = false
+}
 async function sources() {
   review.value = true
   await nextTick()
+  document.getElementById('review')?.focus({ preventScroll: true })
   go('review')
+}
+function closeSources() {
+  review.value = false
+  document.getElementById('open-sources')?.focus({ preventScroll: true })
+  go('status')
 }
 function switchPage(event: MouseEvent, i: number) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -243,7 +295,7 @@ onMounted(() => {
               :label="t(p)"
               :value="p"
           /></ElSelect>
-          <label class="budget"
+          <label class="budget" :title="t('预算')"
             ><span>{{ t('预算') }}</span
             ><ElInputNumber
               :model-value="c.budget"
@@ -263,98 +315,161 @@ onMounted(() => {
             </ElButton></label
           >
           <div class="inline-opts">
+            <ElCheckbox v-model="c.within">{{ t('仅预算内') }}</ElCheckbox>
             <ElCheckbox v-model="s.w.multi">{{ t('综合限多源') }}</ElCheckbox>
             <ElCheckbox v-model="s.log">{{ t('对数轴') }}</ElCheckbox>
           </div>
           <div class="tool-actions">
-            <ElButton id="filters" @click="filters = true" :aria-label="t('筛选')">
-              <SlidersHorizontal :size="16" /><span>{{ t('筛选') }}</span
-              >{{ active.length || '' }}
+            <ElButton
+              id="paired"
+              :aria-label="t('并排对照')"
+              :title="t('并排对照')"
+              :aria-pressed="s.paired"
+              @click="s.paired = !s.paired"
+            >
+              <PanelsTopLeft :size="16" /><span>{{ t('并排对照') }}</span>
             </ElButton>
-            <ElButton id="weights-open" @click="weights = true" :aria-label="t('调整权重')">
+            <ElButton id="filters" @click="filters = true" :aria-label="t('筛选')" :title="t('筛选')">
+              <SlidersHorizontal :size="16" /><span>{{ t('筛选') }}</span
+              >{{ active.length + Number(c.missingOnly) + Number(c.within) || '' }}
+            </ElButton>
+            <ElButton
+              id="weights-open"
+              @click="weights = true"
+              :aria-label="t('调整权重')"
+              :title="t('调整权重')"
+            >
               <Settings2 :size="16" /><span>{{ t('调整权重') }}</span>
             </ElButton>
-            <ElButton class="quick" @click="go('ranking')" :aria-label="t('排名')">
+            <ElButton class="quick" @click="go('ranking')" :aria-label="t('排名')" :title="t('排名')">
               <Columns3 :size="17" />
             </ElButton>
-            <ElButton class="quick" @click="go('selection')" :aria-label="t('对比')">
+            <ElButton class="quick" @click="go('selection')" :aria-label="t('对比')" :title="t('对比')">
               <ArrowDown :size="17" />{{ selected.size }}
             </ElButton>
           </div>
         </div>
-        <div class="work">
-          <section class="graph sheet">
-            <div>
-              <FrontierChart
-                :view="v"
-                :state="{ ...s, accent: store.activeAccent }"
-                :global="!!current"
-                :t="t"
-                :selected="selected"
-                :highlight="highlight"
-                @pick="store.pick"
-                @add="(ids) => ids.forEach((id) => selected.add(id))"
-              />
-            </div>
-            <div class="stats">
-              <div v-for="[label, ps] in stats" :key="label">
-                <small>{{ t(label) }}</small><strong>{{
-                  ps.map((p: any) => p.id).join(' / ') || '—'
-                }}</strong
-                ><span v-if="ps.length">{{ ps[0].score.toFixed(2) }} · {{ cost(ps[0]) }}</span>
+        <Qualification v-model="inspected">
+          <div class="work" :class="{ paired: s.paired }">
+            <section
+              v-for="{ index, view, stats } in panels"
+              :key="index"
+              class="graph sheet"
+              :data-chart="index"
+              :class="{ editing: s.paired && index === current }"
+            >
+              <div v-if="s.paired" class="panel-heading">
+                <a
+                  :href="href(index)"
+                  :aria-current="current === index ? 'page' : undefined"
+                  @click="switchPage($event, index)"
+                  >{{ t(index ? '全球模型' : 'GPT 系列') }}</a
+                >
+                <span
+                  >{{ t(view.c.bench) }} ·
+                  {{
+                    Object.keys(filterNames)
+                      .map((k) => view.c[k])
+                      .filter(Boolean)
+                      .map(t)
+                      .join(' · ') || t('全部候选')
+                  }}</span
+                >
+                <span
+                  >{{ t(view.c.within ? '仅预算内' : '预算') }} {{ view.usd ? '$' : ''
+                  }}{{ view.c.budget }}{{ view.usd ? '' : '×' }}</span
+                >
+                <small
+                  >{{ t('可绘制') }} {{ view.eligible.length }} · {{ t('前沿') }}
+                  {{ view.front.length }}</small
+                >
               </div>
-            </div>
-          </section>
-          <aside id="ranking" class="sheet">
-            <div class="ranktop">
-              <ElButton v-if="selected.size" class="compare-link" @click="go('selection')">
-                {{ t('对比') }} · {{ selected.size }}
-              </ElButton>
-              <strong v-else>{{ t('排名') }} · {{ v.eligible.length }}</strong
-              ><small>{{ v.front.length }} {{ t('个前沿点') }}</small>
-            </div>
-            <ElInput
-              v-model="search"
-              clearable
-              :prefix-icon="Search"
-              :placeholder="t('搜索模型')"
-              :aria-label="t('搜索模型')"
-            />
-            <TransitionGroup tag="div" name="rank" class="ranklist">
-              <button
-                v-for="p in list"
-                :key="p.id"
-                :aria-pressed="selected.has(p.id)"
-                @click="store.pick(p.id)"
+              <div>
+                <FrontierChart
+                  :view="view"
+                  :state="{ ...s, accent: store.activeAccent }"
+                  :global="!!index"
+                  :t="t"
+                  :selected="selected"
+                  :highlight="index === current ? highlight : []"
+                  @pick="(id) => inspect(id, index)"
+                  @add="(ids) => ids.forEach((id) => selected.add(id))"
+                />
+              </div>
+              <div class="stats">
+                <div v-for="[label, ps] in stats" :key="label">
+                  <small>{{ t(label) }}</small><strong>{{
+                    ps.map((p: any) => p.id).join(' / ') || '—'
+                  }}</strong
+                  ><span v-if="ps.length"
+                    >{{ ps[0].score.toFixed(2) }} · {{ cost(ps[0], view.usd) }}</span
+                  >
+                </div>
+              </div>
+            </section>
+            <aside id="ranking" class="sheet">
+              <div class="ranktop">
+                <strong
+                  ><template v-if="s.paired">{{ t(current ? '全球模型' : 'GPT 系列') }} · </template
+                  >{{ t('排名') }} · {{ search.trim() ? list.length + ' / ' : ''
+                  }}{{ v.eligible.length }}</strong
+                ><small>{{ v.front.length }} {{ t('个前沿点') }}</small>
+                <ElButton v-if="selected.size" class="compare-link" @click="go('selection')">
+                  {{ t('对比') }} · {{ selected.size }}
+                </ElButton>
+              </div>
+              <ElInput
+                v-model="search"
+                clearable
+                :prefix-icon="Search"
+                :placeholder="t('搜索模型')"
+                :aria-label="t('搜索模型')"
+              />
+              <TransitionGroup
+                tag="div"
+                name="rank"
+                class="ranklist"
+                @before-leave="leaveRank"
+                @before-enter="restoreRank"
+                @leave-cancelled="restoreRank"
               >
-                <span class="ordinal"
-                  ><Check v-if="selected.has(p.id)" :size="14" /><template v-else>{{
-                    v.eligible.indexOf(p) + 1
-                  }}</template></span
+                <button
+                  v-for="p in list"
+                  :key="p.id"
+                  :aria-pressed="selected.has(p.id)"
+                  @click="inspect(p.id, current)"
                 >
-                <span class="configuration"
-                  >{{ p.id
-                  }}<small
-                    >{{ cost(p) }} · {{ p.grade }}
-                    <b v-if="v.front.includes(p)">● {{ t('前沿') }}</b></small
-                  ></span
-                >
-                <strong>{{ p.score.toFixed(2) }}</strong>
-              </button>
-              <p v-if="!list.length" key="empty">{{ t('暂无可绘制配置') }}</p>
-            </TransitionGroup>
-          </aside>
-        </div>
+                  <span class="ordinal"
+                    >{{ v.eligible.indexOf(p) + 1
+                    }}<Check v-if="selected.has(p.id)" :size="13" aria-hidden="true"
+                  /></span>
+                  <span class="configuration"
+                    >{{ p.id
+                    }}<small
+                      >{{ cost(p) }} · {{ p.grade }}
+                      <b v-if="v.front.includes(p)">● {{ t('前沿') }}</b></small
+                    ></span
+                  >
+                  <strong>{{ p.score.toFixed(2) }}</strong>
+                </button>
+                <p v-if="!list.length" key="empty">
+                  {{ search.trim() && v.eligible.length ? t('搜索匹配') + ' · 0' : t('暂无可绘制配置') }}
+                </p>
+              </TransitionGroup>
+            </aside>
+          </div>
+        </Qualification>
         <div class="overview-note sheet">
           <div class="status" id="status" aria-live="polite">
             <div>
-              <b>{{ t(s.mode) }}</b> · {{ t('综合正式') }}
-              {{ ev.points.filter((p: any) => p.formal).length }} · {{ t('可绘制') }} {{ axes.length }} ·
+              <b>{{ t(s.mode) }}</b> · 2026-12-15 – 2026-12-27 · {{ t('正式') }}
+              {{ v.points.filter((p: any) => p.formal).length }} · {{ t('可绘制') }}
+              {{ v.eligible.length }} ·
               {{
                 s.w.multi
                   ? t('双轴多源') +
                     ' ' +
-                    axes.filter(
+                    v.points.filter(
                       (p: any) => Object.keys(p.aOrg).length >= 2 && Object.keys(p.cOrg).length >= 2,
                     ).length
                   : t('含单源')
@@ -363,6 +478,9 @@ onMounted(() => {
             </div>
             <div class="row">
               <ElButton @click="store.task(aaTitle)">{{ t('AA 对照') }}</ElButton><ElButton
+                id="open-sources"
+                :aria-expanded="review"
+                :aria-controls="review ? 'review' : undefined"
                 @click="sources"
               >
                 {{ t('来源审阅') }}</ElButton
@@ -396,11 +514,11 @@ onMounted(() => {
             }}</span>
             <div
               v-if="
-                current &&
-                c.bench === '综合' &&
+                (current || s.paired) &&
+                s.cards[1].bench === '综合' &&
                 s.w.multi &&
-                v.eligible.length &&
-                v.eligible.every((p: any) => p.vendor === 'OpenAI')
+                store.views[1].eligible.length &&
+                store.views[1].eligible.every((p: any) => p.vendor === 'OpenAI')
               "
             >
               {{ t('本批同时具备多源成绩和费用的配置都来自 OpenAI。')
@@ -433,7 +551,7 @@ onMounted(() => {
           </div>
         </div>
       </section>
-      <Analysis :review="review" @close="review = false" />
+      <Analysis :review="review" @close="closeSources" />
       <Disclosure class="sheet">
         <template #summary>{{ t('方法与边界') }} · Pareto frontier</template>
         <p>{{ t('比较相同任务的能力与单次成本。越靠左上，花费越少、得分越高。') }}</p>
@@ -443,7 +561,7 @@ onMounted(() => {
         }}</a>
       </Disclosure>
       <footer class="sheet">
-        <Feedback :lang="language" />
+        <Feedback v-if="!standalone" :lang="language" />
         · Results by <a href="https://agents-last-exam.org/leaderboard">UC Berkeley RDI</a> and
         <a href="https://livebench.ai/">LiveBench</a> (sponsored by Abacus.AI) ·
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
@@ -499,6 +617,8 @@ onMounted(() => {
         <ElButton @click="store.clear">{{ t('清除筛选') }}</ElButton>
       </div>
       <div class="checks">
+        <ElCheckbox v-model="c.missingOnly">{{ t('仅缺测') }}</ElCheckbox>
+        <ElCheckbox v-model="c.within">{{ t('仅预算内') }}</ElCheckbox>
         <ElCheckbox v-for="(name, k) in controls" :key="k" v-model="s[k]">{{ t(name) }}</ElCheckbox>
         <ElCheckbox v-model="s.w.estimates">{{ t('含折算费用') }}</ElCheckbox><ElCheckbox
           v-model="s.w.multi"

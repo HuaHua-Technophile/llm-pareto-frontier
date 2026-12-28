@@ -22,5 +22,6 @@ const cells = computed(() =>
     :cells="cells"
     :min="-1"
     :max="1"
+    :t="t"
   />
 </template>

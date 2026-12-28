@@ -1,0 +1,532 @@
+{
+  "startedAt": "2026-12-26T20:20:56.410Z",
+  "checkedAt": "2026-12-26T20:24:38.782Z",
+  "snapshotDates": [
+    "2026-12-27",
+    "2026-12-15"
+  ],
+  "snapshot": [
+    {
+      "file": "data/core.json",
+      "sha256": "0d4b044e48c5d6b6af7cd70af53908dc70d72d422bb9c19ebdce21dcd3c538f3",
+      "count": 49
+    },
+    {
+      "file": "data/global.json",
+      "sha256": "8dc9b964eac38a2e6202f7de563aaceb986ae423ac4919c8072bf056f9807615",
+      "count": 203
+    },
+    {
+      "file": "data/ale.json",
+      "sha256": "c4adcb88f0c2a9e1be94fe990de5b9ac6db2966c4109de305761f39d25b1a83d",
+      "count": 19
+    },
+    {
+      "file": "data/bughunt.json",
+      "sha256": "42b83d360b5c0fa46ea3bb8f1721bfca523657a4689cd9b99a8cfcee2b77d5e2",
+      "count": 34
+    },
+    {
+      "file": "data/reason.json",
+      "sha256": "b7668af978a5e590eded89a3c538f7c8705c1e862e16e8609703cbc7f220282f",
+      "count": 18
+    },
+    {
+      "file": "data/vals.json",
+      "sha256": "c958bd0cacc095586dcde930550557ca9d4bd28426d0c1eb65580c18fb4f30ef",
+      "count": 40
+    }
+  ],
+  "scope": "Selected fields of scoring inputs only. A match does not verify evaluator identity, licensing, billing completeness, added configurations or excluded records.",
+  "incomplete": false,
+  "reviewRequired": true,
+  "unchecked": [],
+  "reports": [
+    {
+      "org": "LiveBench",
+      "rows": 203,
+      "snapshotVersions": [
+        "2.0 / 20261106"
+      ],
+      "inputs": [
+        {
+          "url": "https://livebench.ai/data/20261106/table.csv",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "fac59a6e40afb43e0b3d42ece648547bdb7ff4e64b415399dba159a7415f4434"
+        },
+        {
+          "url": "https://livebench.ai/data/20261106/cost.csv",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "ce532edfec8643d4714ef1b707fd5821be6bc52ee74bf4a76f1e4cb410a236f8"
+        },
+        {
+          "url": "https://livebench.ai/data/20261106/llm_time.csv",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "a6f33ff81584d56198a843e20e65d9f9739322571680f6ba639b2b2a794efbc0"
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 0,
+        "minutes": 61,
+        "success": 203,
+        "repeats": 0,
+        "fullCost": 203,
+        "subagentCost": 203
+      },
+      "fields": {
+        "version": 203,
+        "score": 203,
+        "n": 203,
+        "totalUsd": 203,
+        "usd": 203,
+        "minutes": 203
+      },
+      "matched": 203,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": [
+        "CSV only. Model keys are checked, UI effort labels are not independently verified."
+      ],
+      "release": "20261106"
+    },
+    {
+      "org": "Berkeley RDI",
+      "rows": 19,
+      "snapshotVersions": [
+        "v1.1 · 2e91edd"
+      ],
+      "inputs": [
+        {
+          "url": "https://agents-last-exam.org/api/demo/leaderboard/v1.1",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0"
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 0,
+        "minutes": 0,
+        "success": 0,
+        "repeats": 0,
+        "fullCost": 19,
+        "subagentCost": 19
+      },
+      "fields": {
+        "version": 19,
+        "n": 19,
+        "score": 19,
+        "success": 19,
+        "totalUsd": 19,
+        "usd": 19,
+        "minutes": 19
+      },
+      "matched": 19,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": [
+        "Snapshot results updated 2026-11-18. Feed changes require separate external-run review."
+      ],
+      "resultsUpdatedAt": "2026-12-17T01:14:34.563091Z",
+      "resultsChanged": true,
+      "rates": "2026-11-17",
+      "commit": "2e91edd3cd26baa35a38127c90c8e5241dfbe62f"
+    },
+    {
+      "org": "VulcanBench",
+      "rows": 26,
+      "snapshotVersions": [
+        "code-quality-maintenance-v3.23",
+        "code-quality-maintenance-v3.15",
+        "code-quality-maintenance-v3.29",
+        "code-quality-maintenance-v3.31",
+        "code-quality-maintenance-v3.24",
+        "code-quality-maintenance-v3.32",
+        "code-quality-maintenance-v3.16"
+      ],
+      "inputs": [
+        {
+          "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "94d9c9b0929b8c30d48722a921badd9e2d90856d608abec5992c4349f3695611",
+          "snapshotSha256": "94d9c9b0929b8c30d48722a921badd9e2d90856d608abec5992c4349f3695611",
+          "changed": false
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 0,
+        "minutes": 0,
+        "success": 0,
+        "repeats": 0,
+        "fullCost": 26,
+        "subagentCost": 26
+      },
+      "fields": {
+        "version": 26,
+        "tool": 26,
+        "score": 26,
+        "n": 26,
+        "judged": 26,
+        "success": 26,
+        "usd": 26,
+        "minutes": 26
+      },
+      "matched": 26,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": []
+    },
+    {
+      "org": "Codex Radar",
+      "rows": 23,
+      "snapshotVersions": [
+        "codex-four-weighted-150-v2"
+      ],
+      "inputs": [
+        {
+          "url": "https://codexradar.com/data/codex-four-task-results.json",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "2642b83d3e1cb96ea7cb9c38e485c899e25d0b4b45f0dbe8913d838f45b157dc",
+          "snapshotSha256": "2642b83d3e1cb96ea7cb9c38e485c899e25d0b4b45f0dbe8913d838f45b157dc",
+          "changed": false
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 0,
+        "minutes": 0,
+        "success": 23,
+        "repeats": 0,
+        "fullCost": 23,
+        "subagentCost": 23
+      },
+      "fields": {
+        "raw": 23,
+        "score": 23,
+        "n": 23,
+        "usd": 23,
+        "minutes": 23
+      },
+      "matched": 23,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": [
+        "Different rounds never count as confirmations. API equivalents exclude unreported expenses. Child charges and full bills unknown."
+      ],
+      "round": "codex-four-repeat-oauth-20261226",
+      "snapshotRounds": [
+        "codex-four-repeat-oauth-20261226"
+      ],
+      "protocol": "codex-four-weighted-150-v2"
+    },
+    {
+      "org": "Bug Hunt Bench",
+      "rows": 34,
+      "snapshotVersions": [
+        "105 / 2026-12-11",
+        "105 / 2026-12-02",
+        "105 / 2026-11-09",
+        "105 / 2026-11-10",
+        "105 / 2026-11-18",
+        "105 / 2026-09-29",
+        "105 / 2026-12-14",
+        "105 / 2026-10-18",
+        "105 / 2026-09-23",
+        "105 / 2026-12-03",
+        "105 / 2026-10-26",
+        "105 / 2026-10-23",
+        "105 / 2026-12-08",
+        "105 / 2026-10-27"
+      ],
+      "inputs": [
+        {
+          "url": "https://bughunt.productcompass.pm/data/benchmark.json",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "6fc230c41349d4dfed4f5e9e8e5572461deb9c2d71f703ab1bee071ca7a1b30f",
+          "snapshotSha256": "70f4edc03596080b33c58dc024f5521f529be42b39c04972118d2c31a11fa4da",
+          "changed": true
+        },
+        {
+          "url": "https://bughunt.productcompass.pm/results/runs.csv",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "ce2b74535e37e9ce5508ef2c91ee709d7fe0a5d0ebecc4e1963ff793ca2b2c63",
+          "snapshotSha256": "ab9101094e40fce8bf0aae3014f193f470826a204cea89b980bf604278eadf07",
+          "changed": true
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 0,
+        "minutes": 0,
+        "success": 34,
+        "repeats": 0,
+        "fullCost": 34,
+        "subagentCost": 34
+      },
+      "fields": {
+        "raw": 34,
+        "score": 34,
+        "repeats": 34,
+        "costKind": 34,
+        "usd": 34,
+        "minutes": 34
+      },
+      "matched": 34,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": [
+        "105 defects per run. Recompute means from receipts, use published correction when all run costs are missing."
+      ]
+    },
+    {
+      "org": "Vals AI",
+      "rows": 40,
+      "snapshotVersions": [
+        "2026-12-09 / 1",
+        "2026-12-11 / 2.1",
+        "2026-12-12 / 1.1",
+        "2026-12-12 / 2",
+        "2026-12-11 / 1",
+        "2026-12-09 / 1.1"
+      ],
+      "inputs": [
+        {
+          "url": "https://www.vals.ai/benchmarks/programbench",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "583ee1d24e04b1902fc90b27dbb741593b0da47244dc87f8b305cc89555c1e52"
+        },
+        {
+          "url": "https://www.vals.ai/_astro/benchmark_view_programbench.Cv66CbjI.json",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "87cf42b90807484dace784c7f828f41f0ac5b53d1625aee96ac32488811084e0"
+        },
+        {
+          "url": "https://www.vals.ai/benchmarks/fabv2-1",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "5f8f68545057cb63a8770b0769d36e461b5afcb2f8f8df17843ff1039f19978e"
+        },
+        {
+          "url": "https://www.vals.ai/benchmarks/emb-v1-1",
+          "http": 200,
+          "attempts": 2,
+          "sha256": "c567a24c5abfc2ca56cc734006a5ebd9d84b97383c5386a4dd4d525b5cac53a2"
+        },
+        {
+          "url": "https://www.vals.ai/benchmarks/legal_research",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "9174ad05c2384d4ab87e968fdb8af9cb410367f9913bc59f1ebf13aec29e0b62"
+        },
+        {
+          "url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "2dcadbf246c8f89308b2f53d2c577f40e2725c1ea12c664f43e73299e8580c64"
+        },
+        {
+          "url": "https://www.vals.ai/benchmarks/code-migration-v1-1",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "4ab33c53ed8daf050d260dbe5cb017aa29fa61a94d39acbc4d19ad07eb1df59b"
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 9,
+        "minutes": 9,
+        "success": 40,
+        "repeats": 40,
+        "fullCost": 40,
+        "subagentCost": 40
+      },
+      "fields": {
+        "measured": 40,
+        "expected": 40,
+        "score": 40,
+        "se": 40,
+        "usd": 40,
+        "minutes": 40
+      },
+      "matched": 40,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": [],
+      "versions": {
+        "ProgramBench": {
+          "snapshot": "2026-12-09 / 1",
+          "live": "2026-12-21 / 1"
+        },
+        "Finance Agent v2.1": {
+          "snapshot": "2026-12-11 / 2.1",
+          "live": "2026-12-22 / 2.1"
+        },
+        "EMB v1.1": {
+          "snapshot": "2026-12-12 / 1.1",
+          "live": "2026-12-22 / 1.1"
+        },
+        "Legal Research Bench v2": {
+          "snapshot": "2026-12-12 / 2",
+          "live": "2026-12-22 / 2"
+        },
+        "Tax Agent Bench": {
+          "snapshot": "2026-12-11 / 1",
+          "live": "2026-12-22 / 1"
+        },
+        "Code Migration v1.1": {
+          "snapshot": "2026-12-09 / 1.1",
+          "live": "2026-12-22 / 1.1"
+        }
+      }
+    },
+    {
+      "org": "AI BENCHY",
+      "rows": 18,
+      "snapshotVersions": [
+        "23 tests / 2026-12-14"
+      ],
+      "inputs": [
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-low/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "511da99cf853f801c24ae6fb09d279050c335b18945ed2917ff46ce1f12b1feb"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-medium/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "60638354e8028f4c46281171f6ed82daae7952fe35e43695c356129de5a72da3"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-high/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "f22bbe671df543b8559a5499b5e1ea93398b7baabdb3da0ad0147491ba6ab612"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-xhigh/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "545e75fa1cc34b30ad2f9cb573f98cf4defc9d37b20c0b7d803777628805fe5a"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-3-astra-max/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "88c2b973100238fc2ed120a3599f72c5c7aab40fbcb2d3ebb5b870b98cd1d08e"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-low/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "0989ddec9aab3fc2f14e06850866b43748ecdfd438316bf5bbf8ae61d700f853"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-medium/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "708eeedea275ba406d2aedbb9750e456adda0e76418cf8520002fd9b7413333f"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-high/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "b71186d5964253f31561fa7b8f058ae4eb3bfc1d6324df0d7526aaf451551cfa"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-xhigh/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "f18aaf081bb28daa7233f4d1697a3a5de8734d635a71ded22c49fc5cc470368c"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-2-sol-max/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "c10723c0b549d45bd94ba2770c46357771c24358a7457a3364dcd17557522be4"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-low/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "40c1a4027b185ec136a9db5b0ce70133ed3a97c7f09ae9423add1fa5ca9848fc"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-medium/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "4b2b132152188a28e1217c6062248eeac6f24860f49eb57f74f7f545935962ed"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-high/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "30a0bbf9faca5ab67686915adfb68e5fd98f36e60bb6d45475db7a8aa19e464d"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-xhigh/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "df516864ced309516d63dd01b347b7eca67c562d86a7edc0a11496f2b3a7f8a0"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-1-terra-max/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "287f319b40f96435a4ab3c3d3f5aba39cb4081bd2daf6c87b9902d86bfd3c5c8"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-luna-low/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "07d6bc362b8363d1b97b7e147555fa11728eab292b19f282f96f7be1aad85158"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-luna-medium/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "679709971fd15be0728db48dab1cbac30484da8d5b7644cabf742ee3e4eb4853"
+        },
+        {
+          "url": "https://aibenchy.com/model/openai-gpt-6-luna-high/",
+          "http": 200,
+          "attempts": 1,
+          "sha256": "c95444683d87c2219ed309f9959083f6c74434b0adf72f6f5589dda734d592f9"
+        }
+      ],
+      "missingInSnapshot": {
+        "usd": 0,
+        "minutes": 0,
+        "success": 0,
+        "repeats": 0,
+        "fullCost": 18,
+        "subagentCost": 18
+      },
+      "fields": {
+        "n": 18,
+        "usd": 18,
+        "minutes": 18,
+        "roundedPercentage": 18
+      },
+      "matched": 18,
+      "conflicts": [],
+      "unavailable": [],
+      "differentBatch": [],
+      "notes": [
+        "Partial check only. n, cost and latency from the public page. Compare the displayed attempt percentage to 0.1 pp. Original category counts and exact scores remain unverified."
+      ]
+    }
+  ]
+}

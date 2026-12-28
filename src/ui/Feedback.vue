@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { ElButton, ElDialog, ElInput } from 'element-plus'
 import { MessageSquarePlus, Send, CheckCircle2 } from '@lucide/vue'
 import 'element-plus/theme-chalk/base.css'
@@ -28,6 +28,7 @@ const sending = ref(false)
 const status = ref<'' | 'success' | 'duplicate' | 'failed' | 'limited' | 'rejected'>('')
 const delivered = computed(() => status.value === 'success' || status.value === 'duplicate')
 const field = ref<InstanceType<typeof ElInput>>()
+const closeButton = ref<InstanceType<typeof ElButton>>()
 const sizeLabels: Record<string, string> = {
   zh: '调节输入框高度',
   en: 'Resize text area',
@@ -101,8 +102,15 @@ function readyToWrite() {
 }
 function closePanel() {
   observer?.disconnect()
+  observer = undefined
 }
 onBeforeUnmount(closePanel)
+watch(delivered, async (done) => {
+  if (!done) return
+  closePanel()
+  await nextTick()
+  if (visible.value) closeButton.value?.ref?.focus()
+})
 async function submit() {
   const content = draft.value.trim()
   if (!valid.value || sending.value || delivered.value) return
@@ -162,7 +170,7 @@ async function submit() {
       ref="field"
       v-model="draft"
       type="textarea"
-      resize="vertical"
+      resize="none"
       :rows="10"
       :aria-label="copy.title"
       :aria-invalid="!!draft && !valid"
@@ -171,27 +179,32 @@ async function submit() {
       :placeholder="copy.placeholder"
       @input="status = ''"
     />
-    <div v-if="!delivered" id="feedback-limit">
-      {{ draft && !valid ? copy.rejected : '' }} {{ length }} / 2000
+    <div v-if="!delivered" class="feedback-meta">
+      <div
+        class="size-grip"
+        tabindex="0"
+        role="separator"
+        aria-orientation="horizontal"
+        :aria-label="sizeLabel"
+        :aria-valuenow="heightPercent"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        @pointerdown="startSize"
+        @pointermove="dragSize"
+        @keydown="keySize"
+        @dblclick="field?.textarea?.style.removeProperty('height')"
+      ></div>
+      <div id="feedback-limit" :class="{ invalid: draft && !valid }">
+        {{ draft && !valid ? copy.rejected : '' }} {{ length }} / 2000
+      </div>
     </div>
-    <div
-      v-if="!delivered"
-      class="size-grip"
-      tabindex="0"
-      role="separator"
-      aria-orientation="horizontal"
-      :aria-label="sizeLabel"
-      :aria-valuenow="heightPercent"
-      @pointerdown="startSize"
-      @pointermove="dragSize"
-      @keydown="keySize"
-      @dblclick="field?.textarea?.style.removeProperty('height')"
-    ></div>
     <div role="status" :class="{ receipt: delivered }">
       <CheckCircle2 v-if="delivered" :size="21" />{{ status ? copy[status] : '' }}
     </div>
     <template #footer>
-      <ElButton :disabled="sending" @click="visible = false">{{ copy.close }}</ElButton>
+      <ElButton ref="closeButton" :disabled="sending" @click="visible = false">{{
+        copy.close
+      }}</ElButton>
       <ElButton v-if="!delivered" type="primary" :loading="sending" :disabled="!valid" @click="submit"
         ><Send v-if="!sending" :size="16" />{{ copy.send }}</ElButton
       >
@@ -251,7 +264,7 @@ async function submit() {
 }
 .feedback-dialog textarea.el-textarea__inner {
   font: 16px/1.55 var(--font);
-  padding: 10px 12px 30px;
+  padding: 10px 12px;
   height: clamp(168px, 37dvh, 360px);
   min-height: 96px !important;
   max-height: max(180px, 65dvh);
@@ -259,9 +272,18 @@ async function submit() {
 }
 .feedback-dialog #feedback-limit {
   text-align: end;
-  margin-top: 4px;
   font: 12px var(--font);
   color: var(--el-text-color-secondary);
+}
+.feedback-dialog #feedback-limit.invalid {
+  color: light-dark(#ad3434, #ffb1a7);
+}
+.feedback-dialog .feedback-meta {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
 }
 .feedback-dialog .el-button {
   font: inherit;
@@ -302,7 +324,7 @@ async function submit() {
 }
 .feedback-dialog .size-grip {
   width: 88px;
-  height: 28px;
+  height: 36px;
   margin: 0 auto;
   cursor: ns-resize;
   display: grid;
@@ -327,10 +349,10 @@ async function submit() {
   .feedback-dialog .size-grip::after {
     transition:
       opacity 160ms ease,
-      width 160ms ease;
+      transform 160ms ease;
   }
   .feedback-dialog .size-grip:is(:hover, :focus-visible)::after {
-    width: 54px;
+    transform: scaleX(1.28);
   }
   @keyframes feedback-result {
     from {
@@ -345,10 +367,6 @@ async function submit() {
 }
 .feedback-dialog .size-grip:focus-visible {
   outline: 2px solid currentColor;
-}
-.feedback-dialog .el-input__count {
-  right: 24px;
-  pointer-events: none;
 }
 .feedback-dialog .el-dialog__footer {
   padding-top: 4px;

@@ -5,6 +5,7 @@ import { evaluate, analyze } from '../engine.js'
 import { aaView, aaTitle, aaRef } from '../aa.js'
 import { records } from './data'
 import { language, languages } from './language'
+import { contrastAccent } from './accent'
 
 export const pinia = createPinia()
 const read = (key: string) => {
@@ -80,7 +81,7 @@ export const useSession = defineStore('research', () => {
       ? aaView(state.value, page.value, analyze)
       : makeView(rows.value, state.value, page.value, evaluate, analyze),
   )
-  // The second view is evaluated only when an export or audit requests both pages.
+  // Compute the second chart lazily for paired display, export or audit.
   const views = computed<any[]>(() =>
     [0, 1].map((i) =>
       i === page.value
@@ -102,13 +103,17 @@ export const useSession = defineStore('research', () => {
     ...unique(rows.value.filter((r) => page.value || r.vendor === 'OpenAI').map((r) => r.bench)),
   ])
   function clear() {
+    card.value.missingOnly = false
+    card.value.within = false
     for (const key in filterNames) card.value[key] = ''
   }
   function task(name: string) {
-    clear()
+    for (const key in filterNames) card.value[key] = ''
     card.value.bench = name
     card.value.usd =
-      name !== '综合' && !rows.value.some((r) => r.bench === name && r.id === 'GPT-6.2 Sol · medium')
+      name !== '综合' &&
+      name !== aaTitle &&
+      !rows.value.some((r) => r.bench === name && r.id === 'GPT-6.2 Sol · medium' && r.usd > 0)
   }
   function pick(id: string) {
     if (!selected.value.delete(id)) selected.value.add(id)
@@ -187,7 +192,10 @@ export const useSession = defineStore('research', () => {
       if (root.dataset.mode !== mode) root.dataset.mode = mode
       root.style.setProperty(
         '--accent',
-        activeAccent.value || (mode === 'light' ? '#007665' : '#5de0be'),
+        contrastAccent(
+          activeAccent.value || (mode === 'light' ? '#007665' : '#5de0be'),
+          mode !== 'light',
+        ),
       )
       root.style.setProperty('--custom', background.value)
       if (root.dataset.background !== background.value) root.dataset.background = background.value

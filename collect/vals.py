@@ -1,6 +1,7 @@
 """Read selected factual aggregates from Vals AI public benchmark figures.
 Usage: python collect/vals.py PATH_TO_NEW_CANDIDATE.json
 """
+from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 import json
 import re
@@ -86,7 +87,7 @@ def collect(slug):
             score=score,raw=score,max=100,se=round(r['stderr'],3),n=n,repeats=None,
             success=None,usd=usd if measured==expected else None,
             minutes=round(r['latency']/60,2) if measured==expected else None,
-            estimated=True,date='2026-12-15',version=meta['updated']+' / '+str(meta['version']),
+            estimated=True,date=datetime.now(timezone(timedelta(hours=8))).date().isoformat(),version=meta['updated']+' / '+str(meta['version']),
             url=url,tool='Vals AI · '+name,notes=note,measured=measured,expected=expected)
 
 if __name__=='__main__':

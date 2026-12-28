@@ -41,6 +41,11 @@ try {
     await page.setViewportSize({ width: i % 2 === 0 ? 360 : 1280, height: 720 })
     await page.goto(url + (offline ? '?' : '&') + 'qaTheme=' + mode)
     const button = page.locator('.feedback-link')
+    if (offline) {
+      await page.waitForSelector('.plot svg')
+      assert.equal(await button.count(), 0)
+      continue
+    }
     labels.add(await button.innerText())
     const before = page.url(),
       initial = calls.length
@@ -55,6 +60,12 @@ try {
     assert.equal(await dialog.locator('input,textarea').count(), 1)
     assert.equal(await send.isDisabled(), true)
     if (i === 0) {
+      const grip = dialog.locator('.size-grip')
+      const height = await input.evaluate((el) => el.offsetHeight)
+      await grip.press('ArrowDown')
+      assert.ok((await input.evaluate((el) => el.offsetHeight)) > height)
+      await grip.press('Enter')
+      assert.equal(await input.evaluate((el) => el.offsetHeight), height)
       for (const invalid of [
         '\u200b \u200d\ufeff',
         'HTTP://a www.b Https://c WWW.d',
@@ -107,21 +118,23 @@ try {
     await dialog.screenshot({ path: join(tmpdir(), 'pareto-dialog-' + i + '.png') })
     const content = 'Feedback ' + lang
     await input.fill('  ' + content + '  ')
-    for (code of offline ? [422, 429, 503, 201] : [i % 2 ? 409 : 201]) {
+    for (code of i === 7 ? [422, 429, 503, 201] : [i % 2 ? 409 : 201]) {
       await send.click()
       await page.waitForFunction(() =>
         document.querySelector('.feedback-dialog [role=status]').textContent.trim(),
       )
       assert.deepEqual(calls.at(-1), { content, project: 'pareto', version })
-      if ([409, 201].includes(code)) await dialog.locator('.receipt').waitFor()
-      else assert.equal((await input.inputValue()).trim(), content)
+      if ([409, 201].includes(code)) {
+        await dialog.locator('.receipt').waitFor()
+        await dialog.locator('.el-dialog__footer button:focus').waitFor()
+      } else assert.equal((await input.inputValue()).trim(), content)
     }
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
   }
   assert.deepEqual(errors, [])
   assert.equal(labels.size, 7)
-  assert.equal(calls.length, 12)
+  assert.equal(calls.length, 11)
   console.log('PASS', labels, calls.length)
 } finally {
   await browser.close()

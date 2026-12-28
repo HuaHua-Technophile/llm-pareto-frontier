@@ -1,4 +1,6 @@
 ---
+import qualification from '../../docs/qualification.json'
+import { gateLabel, gateNeed } from '../ui/gate-copy'
 import startup from '../theme-start.js?raw'
 import Head from './Head.astro'
 import {
@@ -62,8 +64,8 @@ const intro = collection
       ? t.prose[3]
       : t.prose[2]
 const description = [title, snapshot, ...(collection ? summary : []), intro].join(' · ')
-const fmt = (v: number | null, scale = 1, suffix = '') =>
-  v == null ? '—' : (v * scale).toLocaleString(locale(lang), { maximumFractionDigits: 3 }) + suffix
+const fmt = (v: number | null, scale = 1, suffix = '', digits = 3) =>
+  v == null ? '—' : (v * scale).toLocaleString(locale(lang), { maximumFractionDigits: digits }) + suffix
 const tr = (key: string) => translate(lang, key)
 const selected =
   section === 'compare'
@@ -74,9 +76,9 @@ const flags = (id: string) =>
     baseline.front.includes(id) && t.front,
     baseline.knees.includes(id) && t.knee,
     baseline.best.includes(id) && t.best,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  ].filter(Boolean)
+const metric = (value: number | null, scale = 1) =>
+  value == null ? undefined : `--metric:${Math.max(0, Math.min(100, value * scale))}%`
 const kind = collection && !item ? 'CollectionPage' : 'WebPage'
 ---
 
@@ -90,6 +92,11 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         const accent = localStorage.getItem('frontier.accent')
         if (accent && /^#[a-f0-9]{6}$/i.test(accent))
           document.documentElement.style.setProperty('--accent', accent)
+        const background = localStorage.getItem('frontier.background')
+        if (background && /^#[a-f0-9]{6}$/i.test(background)) {
+          document.documentElement.style.setProperty('--custom', background)
+          document.documentElement.dataset.background = background
+        }
       } catch {}
     </script>
   </head>
@@ -172,65 +179,77 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
             </>
           )}
         </div>
-        <p>{intro}</p>
+        {section !== 'methodology' && <p>{intro}</p>}
       </div>
       <div class="sheet">
         {collection && !showSources && (
-          <div class="scroll" tabindex="0" role="region" aria-label={title}>
-            <table class="index">
-              <thead>
-                <tr>
-                  <th>{t[indexGroup]}</th>
-                  <th>{bench ? t.sourceCount : indexGroup === 'models' ? t.providers : t.models}</th>
-                  <th>{t.configs}</th>
-                  <th>{bench ? t.domain : t.benchmarks}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {names(indexGroup, list).map((name) => {
-                  const related = list.filter((row) => selectors[indexGroup](row) === name)
-                  return (
-                    <tr>
-                      <th>
-                        <a href={link(indexGroup, name)}>{name}</a>
-                      </th>
-                      <td>
-                        {bench
-                          ? unique(related.map((r) => r.org)).join(', ')
-                          : indexGroup === 'models'
-                            ? names('providers', related).map((v) => (
-                                <a href={link('providers', v)}>{v}</a>
-                              ))
-                            : names('models', related).length}
-                      </td>
-                      <td>{configs(related)}</td>
-                      <td>
-                        {bench ? (
-                          unique(related.map((r) => tr(fields[r.domain]))).join(', ')
-                        ) : (
-                          <details class="tests">
-                            <summary>{names('benchmarks', related).length}</summary>
-                            <div>
-                              {names('benchmarks', related).map((b) => (
-                                <a class="tag" href={link('benchmarks', b)}>
-                                  {b}
-                                </a>
-                              ))}
-                            </div>
-                          </details>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <>
+            <div
+              class="directory-filter"
+              data-label={tr(indexGroup === 'models' ? '搜索模型' : '筛选')}
+              hidden
+            ></div>
+            <div class="scroll" tabindex="0" role="region" aria-label={title}>
+              <table class:list={['index', { 'benchmark-index': bench }]}>
+                <thead>
+                  <tr>
+                    <th>{t[indexGroup]}</th>
+                    <th>{bench ? t.sourceCount : indexGroup === 'models' ? t.providers : t.models}</th>
+                    <th>{t.configs}</th>
+                    <th>{bench ? t.domain : t.benchmarks}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {names(indexGroup, list).map((name) => {
+                    const related = list.filter((row) => selectors[indexGroup](row) === name)
+                    return (
+                      <tr>
+                        <th>
+                          <a href={link(indexGroup, name)}>{name}</a>
+                        </th>
+                        <td>
+                          {bench
+                            ? unique(related.map((r) => r.org)).join(', ')
+                            : indexGroup === 'models'
+                              ? names('providers', related).map((v) => (
+                                  <a class="tag" href={link('providers', v)}>
+                                    {v}
+                                  </a>
+                                ))
+                              : names('models', related).length}
+                        </td>
+                        <td>{configs(related)}</td>
+                        <td>
+                          {bench ? (
+                            unique(related.map((r) => tr(fields[r.domain]))).join(', ')
+                          ) : (
+                            <details class="tests">
+                              <summary>{names('benchmarks', related).length}</summary>
+                              <div>
+                                {names('benchmarks', related).map((b) => (
+                                  <a class="tag" href={link('benchmarks', b)}>
+                                    {b}
+                                  </a>
+                                ))}
+                              </div>
+                            </details>
+                          )}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
         {(section === 'compare' || (item && section === 'models')) && (
           <>
             <h2>{t.default} · GPT-6.2 Sol medium = 1×</h2>
             {item && <p>{t.prose[2]}</p>}
+            {section === 'compare' && (
+              <div class="directory-filter" data-label={tr('搜索模型')} hidden></div>
+            )}
             <div class="scroll" tabindex="0" role="region" aria-label={title}>
               <table>
                 <thead>
@@ -240,8 +259,9 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                     <th>{t.cost}</th>
                     <th>
                       {t.coverage}
-                      <br />
-                      {t.score} / {t.cost}
+                      <small class="coverage-legend">
+                        {t.score} / {t.cost}
+                      </small>
                     </th>
                     <th>{t.grade}</th>
                     <th>
@@ -253,16 +273,34 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                   {selected.map((p) => (
                     <tr>
                       <th>{item ? p.id : <a href={link('models', model(p))}>{p.id}</a>}</th>
-                      <td>{fmt(p.score)}</td>
+                      <td>
+                        <span class="metric" style={metric(p.score)}>
+                          {fmt(p.score)}
+                        </span>
+                      </td>
                       <td>
                         {fmt(p.cost, 1, '×')}
                         {p.estimated && p.cost != null ? ' *' : ''}
                       </td>
                       <td>
-                        {fmt(p.aCoverage, 100, '%')} / {fmt(p.cCoverage, 100, '%')}
+                        <span class="metric-pair">
+                          <span class="metric" style={metric(p.aCoverage, 100)}>
+                            {fmt(p.aCoverage, 100, '%')}
+                          </span>
+                          <span class="coverage-separator">/</span>
+                          <span class="metric" style={metric(p.cCoverage, 100)}>
+                            {fmt(p.cCoverage, 100, '%')}
+                          </span>
+                        </span>
                       </td>
-                      <td>{p.grade}</td>
-                      <td>{flags(p.id) || '—'}</td>
+                      <td>
+                        <span class="grade">{p.grade}</span>
+                      </td>
+                      <td>
+                        {flags(p.id).length
+                          ? flags(p.id).map((flag) => <span class="flag">{flag}</span>)
+                          : '—'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -273,25 +311,56 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
             </p>
           </>
         )}
+        {item && section === 'models' && (
+          <section id="model-qualification">
+            <h2>
+              {tr('正式资格检查')} · {t.default}
+            </h2>
+            <div class="qualification-grid">
+              {qualification.inspections
+                .filter((record) => selected.some((x) => x.id === record.id))
+                .map((record, i) => (
+                  <details class="tests" open={i === 0}>
+                    <summary>
+                      {record.id} · {record.grade} · {record.formal ? '✓' : '×'}
+                    </summary>
+                    <div>
+                      <ul>
+                        {record.checks.map((gate) => (
+                          <li data-pass={String(gate.pass)}>
+                            <strong>
+                              {gate.pass ? '✓' : gate.pass === false ? '×' : '—'}{' '}
+                              {lang === 'zh' ? gate.label : gateLabel(gate.key)}
+                            </strong>
+                            {' · '}
+                            {lang === 'zh' ? gate.value : gate.value.replace(/[\u4e00-\u9fff]+/g, tr)}
+                            {!gate.pass && <div>{lang === 'zh' ? gate.need : gateNeed(gate.key)}</div>}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </details>
+                ))}
+            </div>
+          </section>
+        )}
         {showSources && (
           <>
             <h2>{t.source}</h2>
+            <div class="directory-filter" data-label={tr('查找来源')} hidden></div>
             <div class="scroll" tabindex="0" role="region" aria-label={title}>
               <table>
                 <thead>
                   <tr>
                     <th>{t.models}</th>
                     <th>{t.providers}</th>
-                    <th>{t.benchmarks}</th>
+                    <th>{bench ? tr('版本') : t.benchmarks}</th>
                     <th>{t.domain}</th>
                     <th>{t.sample}</th>
-                    {!bench && (
-                      <th>
-                        {t.scope}
-                        <br />
-                        0–100
-                      </th>
-                    )}
+                    <th>
+                      {tr('得分')} <small class="coverage-legend">0–100</small>
+                    </th>
+                    <th>{tr('$/题')}</th>
                     <th>{t.source}</th>
                   </tr>
                 </thead>
@@ -305,7 +374,15 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                       <td>{bench ? r.version : <a href={link('benchmarks', r.bench)}>{r.bench}</a>}</td>
                       <td>{tr(fields[r.domain])}</td>
                       <td>{r.n ?? '—'}</td>
-                      {!bench && <td>{fmt(r.score)}</td>}
+                      <td>
+                        <span class="metric" style={metric(r.score)}>
+                          {fmt(r.score)}
+                        </span>
+                      </td>
+                      <td>
+                        {fmt(r.usd, 1, '', 5)}
+                        {r.estimated && r.usd != null ? ' *' : ''}
+                      </td>
                       <td>
                         <a href={r.url} rel="external">
                           {r.org} ↗
@@ -316,6 +393,7 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                 </tbody>
               </table>
             </div>
+            {list.some((r) => r.estimated && r.usd != null) && <p>* {t.estimates}</p>}
             <h2>{t.notes}</h2>
             {unique(list.map((r) => r.notes)).map((note) => (
               <p>
@@ -332,6 +410,38 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         )}
         {section === 'methodology' && (
           <>
+            <ol class="method-flow" aria-label={t.methodology}>
+              <li>
+                <strong>
+                  {t.benchmarks} · {t.source}
+                </strong>
+                <div class="flow-inputs">
+                  <span>{t.domain}</span>
+                  <span>{t.sample}</span>
+                </div>
+              </li>
+              <li>
+                <strong>
+                  {t.score} / {t.cost} · {t.weight}
+                </strong>
+                <p>{t.prose[3]}</p>
+              </li>
+              <li>
+                <strong>
+                  {t.coverage} · {t.grade}
+                </strong>
+                <p>{t.prose[2]}</p>
+              </li>
+              <li>
+                <div class="flow-outputs">
+                  <strong>
+                    {t.front} · {t.knee} · {t.best}
+                  </strong>
+                  <strong>{t.formal}</strong>
+                </div>
+                <p>{t.prose[4]}</p>
+              </li>
+            </ol>
             <h2>{t.default}</h2>
             <div class="scroll" tabindex="0" role="region" aria-label={title}>
               <table>
@@ -346,18 +456,21 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                   {(Object.keys(audit.w.ability) as (keyof typeof audit.w.ability)[]).map((key) => (
                     <tr>
                       <th>{tr(fields[key])}</th>
-                      <td>{audit.w.ability[key]}%</td>
-                      <td>{audit.w.cost[key]}%</td>
+                      <td>
+                        <span class="metric weight" style={metric(audit.w.ability[key])}>
+                          {audit.w.ability[key]}%
+                        </span>
+                      </td>
+                      <td>
+                        <span class="metric weight" style={metric(audit.w.cost[key])}>
+                          {audit.w.cost[key]}%
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p>{t.prose[2]}</p>
-            <h2>
-              {t.front} · {t.knee}
-            </h2>
-            <p>{t.prose[4]}</p>
             <a href={repo + 'METHOD.md'}>METHOD.md ↗</a>
           </>
         )}
@@ -384,7 +497,11 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
                       <td>{r.n}</td>
                       <td>{r.best.join(', ') || '—'}</td>
                       <td>{r.knees.join(', ') || '—'}</td>
-                      <td>{fmt(r.jaccard)}</td>
+                      <td>
+                        <span class="metric" style={metric(r.jaccard, 100)}>
+                          {fmt(r.jaccard)}
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -428,6 +545,9 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
     </main>
     <script>
       import { createApp, h, ref } from 'vue'
+      import { ElInput } from 'element-plus'
+      import { Search } from '@lucide/vue'
+      import 'element-plus/es/components/input/style/css'
       import ThemeChoice from '../ui/ThemeChoice.vue'
       import '../ui/theme-choice.css'
       import DirectoryLanguage from '../ui/DirectoryLanguage.vue'
@@ -469,6 +589,8 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
         }
       })
       window.addEventListener('art-background', () => {
+        root.style.removeProperty('--custom')
+        delete root.dataset.background
         try {
           localStorage.removeItem('frontier.background')
         } catch {
@@ -488,6 +610,41 @@ const kind = collection && !item ? 'CollectionPage' : 'WebPage'
       select.className = 'directory-select'
       createApp(DirectoryLanguage, { label: menu.dataset.label!, choices }).mount(select)
       menu.replaceWith(select)
+      for (const filter of document.querySelectorAll<HTMLElement>('.directory-filter')) {
+        const scroll = filter.nextElementSibling as HTMLElement
+        const tableRows = Array.from(scroll.querySelectorAll<HTMLTableRowElement>('tbody tr'))
+        const text = tableRows.map((row) => row.textContent?.toLocaleLowerCase() ?? '')
+        const query = ref('')
+        const visible = ref(tableRows.length)
+        function apply(value: string) {
+          query.value = value
+          const words = value.toLocaleLowerCase().trim().split(/\s+/)
+          visible.value = 0
+          for (const [i, row] of tableRows.entries()) {
+            row.hidden = !words.every((word) => text[i].includes(word))
+            if (!row.hidden) visible.value++
+          }
+          scroll.scrollTop = 0
+        }
+        createApp({
+          render: () =>
+            h('div', { class: 'directory-filter-content' }, [
+              h(
+                ElInput,
+                {
+                  modelValue: query.value,
+                  'onUpdate:modelValue': apply,
+                  clearable: true,
+                  placeholder: filter.dataset.label,
+                  'aria-label': filter.dataset.label,
+                },
+                { prefix: () => h(Search, { size: 15, 'aria-hidden': 'true' }) },
+              ),
+              h('output', { 'aria-live': 'polite' }, `${visible.value} / ${tableRows.length}`),
+            ]),
+        }).mount(filter)
+        filter.hidden = false
+      }
       const links = document.querySelector<HTMLElement>('.directory-links')!
       const reveal = (target: Element | null) => {
         if (!target) return

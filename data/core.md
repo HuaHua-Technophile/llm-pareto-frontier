@@ -1,4 +1,4 @@
-# Coding and visual task evidence • 2026-12-15
+# Coding and visual task evidence • 2026-12-27
 
 ## Configuration boundaries
 
@@ -8,20 +8,20 @@
 
 ## Radar 4
 
-Codex Radar evaluated and published this OAuth round on 2026-12-14. The clock covered 07:53:07–09:28:06 UTC across all configurations. The disclosed environment includes provider-only TLS, blocked direct network, original image input and preinstalled image libraries. GPT-6.3 Astra max judged the visual outputs, creating a potential same-family bias. Task authorship beyond the suite and model revision hashes are unverified.
+Codex Radar evaluated and published this OAuth round on 2026-12-26. The clock covered 02:31:40–04:10:27 UTC across all configurations. The disclosed environment includes provider-only TLS, blocked direct network, original image input and preinstalled image libraries. GPT-6.3 Astra max judged the visual outputs, creating a potential same-family bias. Task authorship beyond the suite and model revision hashes are unverified.
 
-The four-task protocol codex-four-weighted-150-v2 uses 60 points for combined visual reasoning, 45 for Pompeii, 22.5 for Pelican and 22.5 for Candy. One accepted observation per task gives a total out of 150. We convert it to 100 points by dividing by 1.5. All 23 selected totals match the [publisher's four-task table](https://codexradar.com/en/) within 0.0051 points. The separate five-task table has different weights and results. Two tasks overlap with the combined task. Treat this as one small, correlated test of image use and instruction following.
+The four-task protocol codex-four-weighted-150-v2 uses 60 points for combined visual reasoning, 45 for Pompeii, 22.5 for Pelican and 22.5 for Candy. One accepted observation per task gives a total out of 150. We convert it to 100 points by dividing by 1.5. The 23 configurations come from the completed 20261226 round, with four graded tasks per configuration. The separate five-task table has different weights and results. Two tasks overlap with the combined task. Treat this as one small, correlated test of image use and instruction following.
 
 Mean API-equivalent solver cost and mean measured end-to-end minutes use the same four accepted runs with equal weights. Grading and failed attempts are omitted. Completion of an accepted run does not establish task success. Radar confirms that Terra's standard-rate estimate counts cache reads separately and includes reasoning in output. Other billing details, including cache writes, search, tools, retries and child usage, remain unverified. Wall times are per-task means, not elapsed time across concurrent jobs.
 
 | Model | Setting | Points / 150 | USD equivalent / task | Wall min / task |
 |---|---|---:|---:|---:|
-| GPT-6.3 Astra | max | 127.50 | 1.7961 | 12.23 |
-| GPT-6.3 Astra | ultra | 132.00 | 1.2418 | 8.75 |
-| GPT-6.2 Sol | max | 131.40 | 0.4127 | 9.51 |
-| GPT-6.2 Sol | ultra | 131.40 | 0.2265 | 5.54 |
-| GPT-6.1 Terra | max | 136.73 | 0.1503 | 6.38 |
-| GPT-6.1 Terra | ultra | 110.92 | 0.0411 | 1.99 |
+| GPT-6.3 Astra | max | 134.100 | 1.7832 | 11.46 |
+| GPT-6.3 Astra | ultra | 127.500 | 1.4377 | 9.45 |
+| GPT-6.2 Sol | max | 136.725 | 0.4156 | 12.25 |
+| GPT-6.2 Sol | ultra | 132.000 | 0.2608 | 5.78 |
+| GPT-6.1 Terra | max | 131.400 | 0.1742 | 8.38 |
+| GPT-6.1 Terra | ultra | 113.625 | 0.0419 | 2.15 |
 
 ## VB v4
 
@@ -37,10 +37,10 @@ The supplementary file excludes 25 observations from scoring because judges chan
 
 The [VulcanBench repository](https://github.com/morganlinton/VulcanBench/blob/main/LICENSE) uses Apache-2.0. We do not presume that license covers separately published reports. No broad redistribution license was identified for the Radar records. This project publishes selected numerical summaries and independent calculations only. It does not mirror source pages, original tables, prompts, logs, images or generated answers. Consult each publisher before further reuse. The code license covers original software only.
 
-Run Python 3.10+ from the repository root with `python collect/core.py --date 2026-12-15` only for the matching snapshot. The URLs are mutable. To use authorized local copies append `--files RADAR_JSON BOARD_CSV SOL_REPORT_HTML` in that order. The script prints SHA-256 fingerprints and rejects changes to the two machine-readable sources. The report page may change its layout, so only its two saturation counts are gated. A changed round or protocol requires review before updating the snapshot date and recomputing. These fingerprints identify the original inputs in order.
+Run Python 3.10+ from the repository root with `python collect/core.py --date 2026-12-27` only for the matching snapshot. The URLs are mutable. To use authorized local copies append `--files RADAR_JSON BOARD_CSV SOL_REPORT_HTML` in that order. The script prints SHA-256 fingerprints and rejects changes to the two machine-readable sources. The report page may change its layout, so only its two saturation counts are gated. A changed round or protocol requires review before updating the snapshot date and recomputing. These fingerprints identify the original inputs in order.
 
 ```
-3d0ebafdd5e5eb600742e7905066d9ef8fc5c4ad1b8a61962d7e6f766e1c489c
-fe2e49425842906f3e618b928d9920919b78882eb3d09119c9e61b0a4d42deae
-6cb9de6834884a03cfa15eeac49c0b67f9237cdaa808f04ef07cc80fa2be8309
+2642b83d3e1cb96ea7cb9c38e485c899e25d0b4b45f0dbe8913d838f45b157dc
+94d9c9b0929b8c30d48722a921badd9e2d90856d608abec5992c4349f3695611
+688369bde77dadaeabc2bcee53c7d21651441504cebd6de02e2e5e4059aa6b5b
 ```

@@ -7,7 +7,7 @@ import { initial, makeView, restore, presets, vector } from '../src/state.js'
 import { aaTitle, aaView, aaPoints } from '../src/aa.js'
 import { evaluate, analyze, sensitivity } from '../src/engine.js'
 
-// Frozen after the 2026-12-25 evaluator audit. Round only for cross-platform Math.log/exp variance.
+// Frozen after the 2026-12-27 Radar/VB refresh and research weight audit. Round only for cross-platform Math.log/exp variance.
 const digest = (x) =>
   createHash('sha256')
     .update(JSON.stringify(x, (_, v) => (typeof v === 'number' ? v.toPrecision(13) : v)))
@@ -29,10 +29,10 @@ test('Independent-source frozen evidence and reproducible 1x decision report', (
     externalReference: published.externalReference,
   }
   assert.equal(digest(report), digest(published))
-  assert.equal(digest(published), '5f8c31c7bb8eabad494143d4a2b05b852f452a280d4a756eb5e3df9218ec199e')
+  assert.equal(digest(published), '75b0ab7df17def3e20fa4db4f4bf7b3cdeccb1cf2182bc424c443abde77a5a64')
   assert.equal(
     digest([records, reviews, excluded]),
-    '7a6f2bef913e6867bd9753b88f2cfa49c2b345437606fbe58df3c5cbb18a0bef',
+    '10cebe575becf46dd1ec24e6402ae6225d3633f6c01016c1c228f4997527ccfd',
   )
   assert.equal(points.length, 94)
   assert.equal(points.filter((p) => p.grade === 'D').length, 56)
@@ -83,5 +83,25 @@ test('Independent-source frozen GPT/global output across tasks, units, presets, 
     Object.assign(s.w, options)
     pair(s)
   }
-  assert.equal(digest(output), 'f75eaf02de0028879c4267a04cbe1cc3422620020a7702ed32f84e292662d2d4')
+  assert.equal(digest(output), 'b45a7c3a8a5f7d301f60f4ffef901db94ccbbc2e068b1bfb417aca9c02875f34')
+})
+
+test('source verification describes exactly this snapshot and preserves upstream changes', () => {
+  const check = JSON.parse(readFileSync(new URL('../docs/source-check.json', import.meta.url)))
+  assert.equal(check.incomplete, false)
+  assert.equal(check.reports.length, new Set(records.map(r => r.org)).size)
+  for (const file of check.snapshot) {
+    const bytes = readFileSync(new URL('../' + file.file, import.meta.url))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256)
+    assert.equal(JSON.parse(bytes).length, file.count)
+  }
+  for (const source of check.reports) {
+    const expected = records.filter(r => r.org === source.org).length
+    assert.ok(expected > 0)
+    assert.equal(source.matched, expected)
+    assert.equal(source.conflicts.length + source.unavailable.length + source.differentBatch.length, 0)
+    assert.ok(source.inputs.every(input => input.url.startsWith('https://') && input.http === 200))
+  }
+  assert.equal(check.reviewRequired, true)
+  assert.ok(check.reports.some(source => source.resultsChanged))
 })

@@ -114,6 +114,10 @@ function upload() {
       >
         <ChevronRight :size="16" aria-hidden="true" />
         {{ t(label) }}
+        <small
+          >{{ Object.values(state.w[g]).filter(Boolean).length }} /
+          {{ Object.keys(state.w[g]).length }}</small
+        >
       </button>
       <div :id="'weight-group-' + g" class="weight-content" :inert="!expanded[g]">
         <div>
@@ -139,7 +143,9 @@ function upload() {
               :controls="false"
               @input="(v) => edit(g, k, v)"
             />
-            <span>{{ sum(g) ? ((100 * state.w[g][k]) / sum(g)).toFixed(1) + '%' : t('暂停') }}</span>
+            <span class="weight-share">{{
+              sum(g) ? ((100 * state.w[g][k]) / sum(g)).toFixed(1) + '%' : t('暂停')
+            }}</span>
           </div>
         </div>
       </div>

@@ -25,7 +25,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Fable 5.2 · extra-high",
@@ -53,7 +53,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Grok 4.7 · extra-high",
@@ -81,7 +81,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Fable 5.2 · high",
@@ -109,7 +109,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Grok 4.7 · high",
@@ -137,7 +137,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Grok 4.7 · medium",
@@ -166,7 +166,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Fable 5.2 · medium",
@@ -194,7 +194,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Haiku 5.5 · max",
@@ -223,7 +223,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Fable 5.2 · low",
@@ -251,7 +251,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Haiku 5.5 · extra-high",
@@ -280,7 +280,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Opus 5.5 · high",
@@ -309,7 +309,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Grok 4.7 · low",
@@ -337,7 +337,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "DeepSeek V4.1 Flash · low",
@@ -365,7 +365,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。谷时价格。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "DeepSeek V4.1 Flash · high",
@@ -393,7 +393,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。谷时价格。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Muse Wonder Full · max",
@@ -421,7 +421,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。借用其他版本费率，费用弃用。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "DeepSeek V4.1 Flash · max",
@@ -449,7 +449,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。谷时价格。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Muse Wonder Full · medium",
@@ -477,7 +477,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。借用其他版本费率，费用弃用。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Muse Wonder Full · high",
@@ -506,7 +506,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Gemini 4 Neon · extra-high",
@@ -535,7 +535,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Muse Wonder Full · extra-high",
@@ -563,7 +563,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。借用其他版本费率，费用弃用。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Muse Wonder Full · low",
@@ -591,7 +591,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。评委更换，仅查阅。借用其他版本费率，费用弃用。",
     "excluded": true,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Gemini 4 Neon · low",
@@ -620,7 +620,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Haiku 5.5 · medium",
@@ -649,7 +649,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · max",
@@ -678,7 +678,7 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · xhigh",
@@ -707,6 +707,6 @@
     "excluded": true,
     "fullCost": null,
     "excludesFailures": true,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   }
 ]

@@ -120,9 +120,9 @@
     "name": "Codex Radar",
     "url": "https://codexradar.com/en/",
     "access": "原页",
-    "ability": "核对 2026 年 12 月 14 日四题轮与原站。四款 GPT 常规五档均有记录，另有 Astra、Sol、Terra 的 ultra。",
+    "ability": "12 月 26 日的四题评测覆盖四款 GPT 的五个常规档位。Astra、Sol 和 Terra 另有 ultra 记录。",
     "cost": "保留四题实际平均墙钟时间与作者端 API 折算金额。失败尝试和评审不计入，子代理覆盖未知。",
     "decision": "四题与五题分开。只发布计算结果，未发现授权可再分发作者日志或图像。",
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   }
 ]

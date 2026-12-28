@@ -5,11 +5,14 @@ import { ChevronRight } from '@lucide/vue'
 const props = defineProps<{ open?: boolean }>()
 const expanded = ref(!!props.open)
 const mounted = ref(expanded.value)
+const details = ref<HTMLDetailsElement>()
 
 // Keep the native details open until the exit finishes. The slot stays lazy
 // and an interrupted close can reverse without rebuilding a large chart.
 function setOpen(value: boolean) {
   if (value) mounted.value = true
+  else if (details.value?.querySelector(':scope > .unfold')?.contains(document.activeElement))
+    details.value.querySelector('summary')?.focus({ preventScroll: true })
   expanded.value = value
 }
 watch(
@@ -25,7 +28,7 @@ function closed() {
 }
 </script>
 <template>
-  <details class="disclosure" :open="mounted" @toggle="syncNative">
+  <details ref="details" class="disclosure" :open="mounted" @toggle="syncNative">
     <summary :aria-expanded="expanded" @click.prevent="setOpen(!expanded)">
       <ChevronRight :size="16" aria-hidden="true" />
       <slot name="summary" />

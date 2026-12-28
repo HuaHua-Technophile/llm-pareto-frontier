@@ -51,7 +51,7 @@ test('raw USD is a separate exploratory axis and respects exclusions', () => {
   const s = initial(rows)
   Object.assign(s.cards[1], { bench: 'LiveBench Coding', usd: true })
   assert.equal(view(s, 1).eligible.length, 29)
-  assert.equal(view(s, 1).eligible[0].cCoverage, 0.3)
+  assert.equal(view(s, 1).eligible[0].cCoverage, 0.25)
   s.cards[1].usd = false
   assert.equal(view(s, 1).eligible.length, 0)
   s.cards[1].usd = true

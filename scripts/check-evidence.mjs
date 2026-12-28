@@ -27,6 +27,6 @@ const hash = createHash('sha256')
   .digest('hex')
 assert.equal(
   hash,
-  'ee79a02ec0b41b2b64c69fa6f9b509eba36afd39d0e6295930ba0f3eefa5cc0a',
+  '61ccd2b0a28de50d54a336dc4e07a89eca089f0b5f50027c8e05eb0df14cd756',
   'Recheck evaluator identity and audit data changes before release',
 )

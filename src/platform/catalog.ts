@@ -18,6 +18,7 @@ export type Row = {
   version: string
   estimated?: boolean
   score: number | null
+  usd: number | null
 }
 export const rows: Row[] = records.filter((row: Row) => row.effort !== 'ultra')
 const translations = import.meta.glob<Record<string, string>>('../locales/*.json', {

@@ -13,10 +13,16 @@ const cells = computed(() => {
     const x = columns.value.indexOf(r.bench),
       y = names.value.indexOf(r.id)
     const key = x + ':' + y
-    if (seen.has(key)) return []
+    if (seen.has(key) || r.score == null) return []
     seen.add(key)
-    if (r.score == null) return []
-    return [{ x, y, value: r.score, label: display(r.score, 1) + ' / $' + display(r.usd, 3) }]
+    return [
+      {
+        x,
+        y,
+        value: r.score,
+        label: display(r.score, 1) + ' / ' + (r.usd == null ? '—' : '$' + display(r.usd, 3)),
+      },
+    ]
   })
 })
 </script>
@@ -29,6 +35,7 @@ const cells = computed(() => {
     :cells="cells"
     :min="0"
     :max="100"
+    :t="t"
     @pick="(i) => emit('pick', names[i])"
   />
   <Disclosure id="heat-sources">

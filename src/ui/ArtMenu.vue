@@ -5,6 +5,7 @@ import { ElScrollbar } from 'element-plus/es/components/scrollbar/index'
 import 'element-plus/es/components/checkbox/style/css'
 import 'element-plus/es/components/scrollbar/style/css'
 import { artNames, drawArtwork, artColors as colors } from './artwork'
+import { contrastAccent } from './accent'
 
 const props = defineProps<{ customColorKey?: string }>()
 const root = document.documentElement
@@ -107,6 +108,7 @@ const labels = computed(() => words[lang.value.split('-')[0] as keyof typeof wor
 const system = matchMedia('(prefers-color-scheme: dark)')
 const dim = ref(false)
 const oled = ref(false)
+const solidBackground = ref(false)
 const opened = ref(false)
 const popup = ref<HTMLDialogElement>()
 const trigger = ref<HTMLButtonElement>()
@@ -148,21 +150,13 @@ function readAccent() {
   probe.remove()
   const rgb = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/)
   if (!rgb) return fallback
-  const channels = rgb.slice(1).map(Number)
-  // Keep link text legible on the light and dark panels.
-  const level = channels[0] * 0.299 + channels[1] * 0.587 + channels[2] * 0.114
-  const mix = dim.value
-    ? Math.max(0, (166 - level) / (255 - level || 1))
-    : Math.max(0, 1 - 105 / (level || 1))
-  return (
+  return contrastAccent(
     '#' +
-    channels
-      .map((v) =>
-        Math.round(v * (1 - mix) + (dim.value ? 255 : 0) * mix)
-          .toString(16)
-          .padStart(2, '0'),
-      )
-      .join('')
+      rgb
+        .slice(1)
+        .map((v) => Number(v).toString(16).padStart(2, '0'))
+        .join(''),
+    dim.value,
   )
 }
 function update() {
@@ -172,10 +166,11 @@ function update() {
     .trim()
   dim.value = scheme === 'dark' || (scheme !== 'light' && system.matches)
   oled.value = (root.dataset.mode || root.dataset.theme) === 'oled'
+  solidBackground.value = Boolean(root.dataset.background)
   systemColor.value = readAccent()
   const color =
     custom.value || (accent.value < 0 ? systemColor.value : colors[accent.value][Number(dim.value)])
-  root.style.setProperty('--art-accent', color)
+  root.style.setProperty('--art-accent', contrastAccent(color, dim.value))
   tint.value = follow.value ? custom.value || (accent.value < 0 ? color : String(accent.value)) : '-1'
   if (root.dataset.artColor !== tint.value) root.dataset.artColor = tint.value
   window.dispatchEvent(new Event('palette-updated'))
@@ -200,10 +195,11 @@ function chooseColor(i: number) {
   window.dispatchEvent(new Event('art-color'))
 }
 function chooseArt(i: number) {
-  if (active.value === i && root.dataset.artwork === String(i)) return
-  active.value = i
-  root.dataset.artwork = String(i)
-  save('journal-art', i)
+  if (active.value !== i || root.dataset.artwork !== String(i)) {
+    active.value = i
+    root.dataset.artwork = String(i)
+    save('journal-art', i)
+  } else if (!root.dataset.background) return
   window.dispatchEvent(new Event('art-background'))
 }
 function forgetColor(event: Event) {
@@ -240,9 +236,9 @@ const motion = [
   { opacity: 0, transform: 'translateY(-8px) scale(.95)' },
   { opacity: 1, transform: 'none' },
 ]
-let entrance: Animation | undefined
 let closing = false
 const running = new Set<Animation>()
+const markers = new Map<string, Animation>()
 function track(animation: Animation) {
   running.add(animation)
   const remove = () => running.delete(animation)
@@ -252,6 +248,7 @@ function track(animation: Animation) {
 function cancelMotion() {
   for (const animation of running) animation.cancel()
   running.clear()
+  markers.clear()
 }
 function motionChanged() {
   if (reduce.matches) cancelMotion()
@@ -262,14 +259,17 @@ async function closeMenu() {
   if (!panel?.open || closing) return
   closing = true
   panel.classList.add('art-closing')
+  const content = panel.querySelector<HTMLElement>('.art-scroll')
+  if (content) content.inert = true
   if (!reduce.matches) {
     const { opacity, transform } = getComputedStyle(panel)
-    entrance?.cancel()
+    cancelMotion()
     await track(
       panel.animate([{ opacity, transform }, motion[0]], { duration: 145, easing: 'ease-in' }),
     ).finished.catch(() => {})
   }
   panel.close()
+  if (content) content.inert = false
   panel.classList.remove('art-closing')
   closing = false
 }
@@ -279,26 +279,32 @@ function slideMarker(selector: string) {
   if (!panel?.open || reduce.matches) return
   const previous = panel.querySelector(selector)?.getBoundingClientRect()
   if (!previous) return
+  markers.get(selector)?.cancel()
   void nextTick(() => {
     const marker = panel.querySelector<HTMLElement>(selector)
     if (!marker || !panel.open || closing || reduce.matches) return
     const target = marker.getBoundingClientRect()
-    if (!target.width || !target.height) return
-    const x = previous.left - target.left
-    const y = previous.top - target.top
-    track(
+    if (!target.width || !target.height || !marker.offsetWidth || !marker.offsetHeight) return
+    const scaleX = target.width / marker.offsetWidth
+    const scaleY = target.height / marker.offsetHeight
+    const x = (previous.left - target.left) / scaleX
+    const y = (previous.top - target.top) / scaleY
+    const animation = track(
       marker.animate(
         [
           {
-            transform: 'translate(' + x + 'px,' + y + 'px)',
-            width: previous.width + 'px',
-            height: previous.height + 'px',
+            transform: `translate(${x}px,${y}px) scale(${previous.width / target.width},${previous.height / target.height})`,
           },
-          { transform: 'translate(0,0)', width: target.width + 'px', height: target.height + 'px' },
+          { transform: 'none' },
         ],
         { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' },
       ),
     )
+    markers.set(selector, animation)
+    const remove = () => {
+      if (markers.get(selector) === animation) markers.delete(selector)
+    }
+    void animation.finished.then(remove, remove)
   })
 }
 watch(accent, () => slideMarker('.art-colors .art-marker'))
@@ -310,6 +316,7 @@ function onClose() {
   if (document.activeElement === document.body) trigger.value?.focus({ preventScroll: true })
 }
 async function open() {
+  if (opened.value || closing) return
   opened.value = true
   await nextTick()
   const panel = popup.value!
@@ -318,7 +325,7 @@ async function open() {
   position()
   previews()
   if (!reduce.matches)
-    entrance = track(panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' }))
+    track(panel.animate(motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' }))
 }
 function scrollHeader({ scrollTop }: { scrollTop: number }) {
   popup.value?.querySelector('.art-options')?.classList.toggle('art-scrolled', scrollTop > 0)
@@ -339,7 +346,7 @@ update()
 const observer = new MutationObserver(update)
 observer.observe(root, {
   attributes: true,
-  attributeFilter: ['data-mode', 'data-theme', 'lang', 'data-darkreader-scheme'],
+  attributeFilter: ['data-mode', 'data-theme', 'data-background', 'lang', 'data-darkreader-scheme'],
 })
 system.addEventListener('change', update)
 window.addEventListener('focus', update)
@@ -443,7 +450,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="art-head art-background-head">
           <strong>{{ labels[1] }}</strong>
-          <small v-if="!oled">{{ active + 1 }}/{{ artNames.length }}</small>
+          <small v-if="!oled && !solidBackground">{{ active + 1 }}/{{ artNames.length }}</small>
           <ElCheckbox
             class="art-follow"
             :title="followLabels[1]"
@@ -460,12 +467,12 @@ onBeforeUnmount(() => {
             v-for="(names, i) in artNames"
             :key="i"
             type="button"
-            :aria-pressed="active === i"
+            :aria-pressed="active === i && !solidBackground"
             @click="chooseArt(i)"
           >
             <span class="art-preview">
               <canvas width="200" height="200" aria-hidden="true"></canvas>
-              <b v-if="active === i" aria-hidden="true" class="art-marker"></b>
+              <b v-if="active === i && !solidBackground" aria-hidden="true" class="art-marker"></b>
             </span>
             <span>{{
               otherNames[lang.split('-')[0]]?.[i] ?? names[lang.startsWith('zh') ? 0 : 1]
@@ -494,7 +501,7 @@ body #art-menu .art-trigger {
   color: var(--art-accent, currentColor);
   cursor: pointer;
 }
-body #art-menu .art-trigger:hover {
+body #art-menu .art-trigger:focus-visible {
   background: color-mix(in srgb, currentColor 13%, transparent);
 }
 dialog.art-popup {
@@ -686,8 +693,22 @@ dialog.art-popup.art-dim {
   color: var(--ring);
   font-weight: bold;
 }
-.art-gallery button:hover canvas {
+.art-gallery button:focus-visible canvas {
   filter: brightness(1.07);
+}
+@media (hover: hover) {
+  body #art-menu .art-trigger:hover {
+    background: color-mix(in srgb, currentColor 13%, transparent);
+  }
+  .art-gallery button:hover canvas {
+    filter: brightness(1.07);
+  }
+  .art-colors button:hover i {
+    filter: brightness(1.08);
+  }
+}
+.art-colors button:focus-visible i {
+  filter: brightness(1.08);
 }
 @media (max-width: 420px) {
   .art-options {
@@ -748,9 +769,53 @@ dialog.art-popup.art-dim {
   outline-offset: 2px;
   border-radius: inherit;
   z-index: 1;
+  transform-origin: top left;
 }
 .art-gallery .art-marker {
   outline-offset: 1px;
+}
+.art-gallery .art-marker::after {
+  content: '';
+  position: absolute;
+  inset: 5px 5px auto auto;
+  width: 9px;
+  height: 5px;
+  padding: 4px;
+  border-radius: 3px;
+  background: light-dark(#fff, #101a27);
+  box-shadow: 0 0 0 1px var(--ring);
+  clip-path: none;
+}
+.art-gallery .art-marker::before {
+  content: '';
+  position: absolute;
+  inset: 8px 10px auto auto;
+  width: 7px;
+  height: 4px;
+  border: solid var(--ring);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  z-index: 1;
+}
+@media (max-width: 540px) {
+  .art-colors {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .art-swatches {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .art-swatches button,
+  .art-popup .art-system {
+    height: 40px;
+  }
+  .art-swatches i {
+    width: 23px;
+  }
+  .art-head .art-close {
+    width: 38px;
+    height: 38px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .art-popup[open]::backdrop {
@@ -780,9 +845,6 @@ dialog.art-popup.art-dim {
   }
   #art-menu .art-trigger[aria-expanded='true'] svg {
     transform: rotate(-15deg);
-  }
-  .art-colors button:is(:hover, :focus-visible) i {
-    filter: brightness(1.08);
   }
   .art-gallery button:active .art-preview {
     transform: scale(0.96);

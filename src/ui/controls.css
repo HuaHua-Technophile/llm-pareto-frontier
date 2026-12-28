@@ -42,10 +42,17 @@ body .el-textarea__inner:focus {
 body .el-button + .el-button {
   margin-left: 0;
 }
-.desk .el-button:not(.is-disabled):hover,
-.el-drawer .el-button:not(.is-disabled):hover {
+.desk .el-button:not(.is-disabled):active,
+.el-drawer .el-button:not(.is-disabled):active {
   background: color-mix(in srgb, var(--accent) 16%, var(--control-fill));
   color: var(--accent);
+}
+@media (hover: hover) {
+  .desk .el-button:not(.is-disabled):hover,
+  .el-drawer .el-button:not(.is-disabled):hover {
+    background: color-mix(in srgb, var(--accent) 16%, var(--control-fill));
+    color: var(--accent);
+  }
 }
 .desk .el-button > span,
 .el-drawer .el-button > span {
@@ -151,7 +158,7 @@ body .el-select-dropdown__item.is-hovering {
   .desk .tool-actions .el-button > span > span {
     display: none;
   }
-  .desk header {
+  .desk > header {
     flex-wrap: wrap;
   }
   .desk .actions {
@@ -159,6 +166,30 @@ body .el-select-dropdown__item.is-hovering {
   }
 }
 @media (max-width: 760px) {
+  .desk .actions {
+    --header-action-size: 34px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  body .desk .actions .library,
+  body .desk .actions .language-select,
+  body .desk .actions #share.el-button,
+  body .desk .actions .hh-choice button.hh-cycle,
+  body .desk .actions #art-menu .art-trigger {
+    width: var(--header-action-size);
+    height: var(--header-action-size);
+    min-height: var(--header-action-size);
+    padding: 0;
+  }
+  body .desk .actions .library {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--control-fill);
+  }
+  body .desk .actions .language-select .el-select__wrapper {
+    min-height: var(--header-action-size);
+  }
   .desk .tool-actions {
     background: var(--popup-fill);
   }
@@ -168,6 +199,8 @@ body .el-select-dropdown__item.is-hovering {
   .desk .tool-actions .el-button:not(.is-link) {
     padding: 5px 7px;
     font-size: 12px;
+    min-width: 42px;
+    min-height: 42px;
   }
   .desk .tool-actions #weights-open {
     padding-inline: 7px;
@@ -181,6 +214,11 @@ body .el-select-dropdown__item.is-hovering {
   .desk #share.el-button,
   .desk .language-select {
     width: 30px;
+  }
+}
+@media (max-width: 380px) {
+  .desk .actions {
+    --header-action-size: 30px;
   }
 }
 @media (max-width: 440px) {
@@ -239,7 +277,7 @@ body .el-drawer .weight {
 }
 @media (max-width: 760px) {
   body .el-drawer .weight {
-    grid-template-columns: minmax(0, 1fr) 75px 44px;
+    grid-template-columns: minmax(0, 1fr) 75px;
     column-gap: 10px;
   }
   body .el-drawer .el-button {

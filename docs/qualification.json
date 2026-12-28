@@ -1,0 +1,7206 @@
+{
+  "totals": {
+    "all": {
+      "count": 94,
+      "formal": 0,
+      "checks": {
+        "ability": {
+          "label": "能力覆盖 100%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "cost": {
+          "label": "成本覆盖 100%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "org": {
+          "label": "单机构 ≤ 25%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "family": {
+          "label": "单题库 ≤ 10%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "sources": {
+          "label": "成本来源 ≥ 2",
+          "passed": 20,
+          "failed": 74,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "anchors": {
+          "label": "共同配置 ≥ 8",
+          "passed": 56,
+          "failed": 0,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "sample": {
+          "label": "各项样本 ≥ 30",
+          "passed": 9,
+          "failed": 47,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "verified": {
+          "label": "高可信核验",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "observed": {
+          "label": "实测费用",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 38,
+          "notApplicable": 0
+        },
+        "validation": {
+          "label": "估算留出验证",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 38
+        }
+      }
+    },
+    "coordinates": {
+      "count": 56,
+      "formal": 0,
+      "checks": {
+        "ability": {
+          "label": "能力覆盖 100%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "cost": {
+          "label": "成本覆盖 100%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "org": {
+          "label": "单机构 ≤ 25%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "family": {
+          "label": "单题库 ≤ 10%",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "sources": {
+          "label": "成本来源 ≥ 2",
+          "passed": 20,
+          "failed": 36,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "anchors": {
+          "label": "共同配置 ≥ 8",
+          "passed": 56,
+          "failed": 0,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "sample": {
+          "label": "各项样本 ≥ 30",
+          "passed": 9,
+          "failed": 47,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "verified": {
+          "label": "高可信核验",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "observed": {
+          "label": "实测费用",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "validation": {
+          "label": "估算留出验证",
+          "passed": 0,
+          "failed": 56,
+          "unknown": 0,
+          "notApplicable": 0
+        }
+      }
+    },
+    "multi": {
+      "count": 20,
+      "formal": 0,
+      "checks": {
+        "ability": {
+          "label": "能力覆盖 100%",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "cost": {
+          "label": "成本覆盖 100%",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "org": {
+          "label": "单机构 ≤ 25%",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "family": {
+          "label": "单题库 ≤ 10%",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "sources": {
+          "label": "成本来源 ≥ 2",
+          "passed": 20,
+          "failed": 0,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "anchors": {
+          "label": "共同配置 ≥ 8",
+          "passed": 20,
+          "failed": 0,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "sample": {
+          "label": "各项样本 ≥ 30",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "verified": {
+          "label": "高可信核验",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "observed": {
+          "label": "实测费用",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        },
+        "validation": {
+          "label": "估算留出验证",
+          "passed": 0,
+          "failed": 20,
+          "unknown": 0,
+          "notApplicable": 0
+        }
+      }
+    }
+  },
+  "inspections": [
+    {
+      "id": "GPT-6.3 Astra · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 33.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 23 33.33% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "3",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 33.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 23 33.33% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "3",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 33.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 23 33.33% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "3",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 33.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 23 33.33% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "3",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 33.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 55.56% · AI BENCHY 23 33.33% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "3",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "65.00% · 专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 30.77%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 30.77% · AI BENCHY 23 23.08% · VB v4 19.23% · Bug Hunt Bench 19.23%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "5",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、ALE 1.1、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "AI BENCHY 33.33% · VulcanBench 27.78% · Bug Hunt Bench 27.78%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "AI BENCHY 23 33.33% · VB v4 27.78% · Bug Hunt Bench 27.78% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "4",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "AI BENCHY 33.33% · VulcanBench 27.78% · Bug Hunt Bench 27.78%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "AI BENCHY 23 33.33% · VB v4 27.78% · Bug Hunt Bench 27.78% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "4",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "45.00% · Agent 与工具调用、专业办公、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "AI BENCHY 33.33% · VulcanBench 27.78% · Bug Hunt Bench 27.78%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "AI BENCHY 23 33.33% · VB v4 27.78% · Bug Hunt Bench 27.78% · Radar 4 11.11%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "4",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23 / Bug Hunt Bench · 1 / AI BENCHY 23 · 23 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4、Bug Hunt Bench、AI BENCHY 23、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "30.00% · Agent 与工具调用、专业办公、通用分析、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "30.00% · Agent 与工具调用、专业办公、通用分析、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 83.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 83.33% · Radar 4 16.67%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "2",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "30.00% · Agent 与工具调用、专业办公、通用分析、数学与科学",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "30.00% · Agent 与工具调用、专业办公、通用分析、数学与科学",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 83.33%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 83.33% · Radar 4 16.67%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": true,
+          "value": "2",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1 / Radar 4 · 4",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench、Radar 4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench、Radar 4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench、Radar 4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 · extra-high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 · extra-high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Haiku 5.5 · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Neon · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Neon · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Haiku 5.5 · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 · medium",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 · low",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "VulcanBench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "VB v4 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "VB v4 · 23",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "VB v4",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "VB v4",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "VB v4",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Fable 5.2 / LB · xhigh",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Claude Haiku 5.5 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1017 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1214 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Argon / LB · high",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Carbon / LB · high",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Hydrogen / LB · xhigh",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Neon / LB · xhigh",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GLM-5.3 Flash / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GLM-5.4 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Grok 4.7 / LB · xhigh",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Kimi K3.1 Pro / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "MiMo V2.6 Pro / LB · high",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "MiniMax M3.1 Flash / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "MiniMax M4 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Mistral Large 4 1029 / LB · high",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Muse Ember 1.1 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Muse Spark 1.3 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Muse Spark Open / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Muse Wonder 1.0 / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Qwen4-35B-A3B / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Qwen4-Max / LB · xhigh",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Step 5 (Preview) / LB · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Neon / BHB · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Fable 5.2 / BHB · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Neon / BHB · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Carbon / BHB · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Sonnet 5.5 / BHB · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1214 / BHB · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Fable 5.2 / BHB · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1214 / BHB · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1017 / BHB · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 / BHB · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Ergo 1.0 / BHB · default",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1017 / BHB · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Kimi K3.1 Pro / BHB · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 / BHB · xhigh",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "25.00% · Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "Bug Hunt Bench 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": false,
+          "value": "Bug Hunt Bench · 1",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "Bug Hunt Bench",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Kimi K3.1 Pro / ALE kimi_code · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Claude Opus 5.5 / ALE claude_code · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Tencent Hy4 / ALE claude_code · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "Muse Wonder 1.0 / ALE muse_code · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1017 / ALE openclaw_cli · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1017 / ALE openclaw_cli · high",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "MiniMax M3.1 Flash / ALE codex · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "MiniMax M3.1 Flash / ALE claude_code · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GLM 5.3 / ALE zcode · max",
+      "formal": false,
+      "grade": "D",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": false,
+          "value": "20.00% · 编程与软件工程、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": false,
+          "value": "Berkeley RDI 100.00%",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": false,
+          "value": "ALE 1.1 100.00%",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "1",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": true,
+          "value": "10",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": true,
+          "value": "122",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        },
+        {
+          "key": "validation",
+          "label": "估算留出验证",
+          "pass": false,
+          "value": "ALE 1.1",
+          "need": "至少 10 个留出样本且 MAPE ≤ 20%，满足后仍只可申请 C 级"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.3 Astra / Vals · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6 Luna / Vals · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Claude Fable 5.2 / Vals · high",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "MiniMax-M4 / Vals · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.2 Sol / Vals · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GPT-6.1 Terra / Vals · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "Gemini 4 Neon / Vals · xhigh",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GLM-5.4 / Vals · Baseten · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    },
+    {
+      "id": "GLM-5.4 / Vals · Zhipu AI · max",
+      "formal": false,
+      "grade": "N/A",
+      "checks": [
+        {
+          "key": "ability",
+          "label": "能力覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐同版本同档的分项成绩，并通过跨机构校准"
+        },
+        {
+          "key": "cost",
+          "label": "成本覆盖 100%",
+          "pass": null,
+          "value": "0.00% · 编程与软件工程、Agent 与工具调用、专业办公、通用分析、数学与科学、多模态与指令",
+          "need": "补齐缺测领域的同任务费用及 Sol medium 参照"
+        },
+        {
+          "key": "org",
+          "label": "单机构 ≤ 25%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 4 家独立评测机构，补齐后复核实际占比"
+        },
+        {
+          "key": "family",
+          "label": "单题库 ≤ 10%",
+          "pass": null,
+          "value": "—",
+          "need": "至少需要 10 个独立题库，衍生项共享上限"
+        },
+        {
+          "key": "sources",
+          "label": "成本来源 ≥ 2",
+          "pass": false,
+          "value": "0",
+          "need": "增加独立执行方的可比计费记录"
+        },
+        {
+          "key": "anchors",
+          "label": "共同配置 ≥ 8",
+          "pass": null,
+          "value": "—",
+          "need": "同版同档复测共同配置，并通过留一误差检查"
+        },
+        {
+          "key": "sample",
+          "label": "各项样本 ≥ 30",
+          "pass": null,
+          "value": "—",
+          "need": "补足独立任务。重复运行、子题和隐藏检查不增加任务数"
+        },
+        {
+          "key": "verified",
+          "label": "高可信核验",
+          "pass": null,
+          "value": "—",
+          "need": "核验评测执行方、任务独立性及完整费用范围，含失败尝试"
+        },
+        {
+          "key": "observed",
+          "label": "实测费用",
+          "pass": null,
+          "value": "—",
+          "need": "提供候选和参照的同口径实付记录。估算不能进入正式集"
+        }
+      ]
+    }
+  ]
+}

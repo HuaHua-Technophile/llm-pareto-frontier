@@ -148,7 +148,7 @@ try {
     ['#filters', '.filters-panel'],
     ['#weights-open', '.weights-panel'],
     ['#share', '.share-panel'],
-    ['.feedback-link', '.feedback-dialog'],
+    ...(url.startsWith('http') ? [['.feedback-link', '.feedback-dialog']] : []),
   ]) {
     await page.locator(button).click()
     const popup = page.locator(panel)
@@ -211,6 +211,47 @@ try {
   await page.emulateMedia({ forcedColors: 'active' })
   await page.waitForFunction(() => !document.querySelector('main.reader[data-overlayscrollbars]'))
   assert.equal(await main.evaluate((el) => getComputedStyle(el).overflowY), 'auto')
+  for (const [mode, background] of [
+    ['dark', '#ffffff'],
+    ['light', '#000000'],
+  ]) {
+    const custom = await browser.newPage({ viewport: { width: 960, height: 760 } })
+    custom.on('pageerror', (e) => errors.push(e.message))
+    await custom.addInitScript(
+      ({ mode, background }) => {
+        localStorage.setItem('frontier.theme', mode)
+        localStorage.setItem('frontier.background', background)
+        localStorage.setItem('frontier.accent', mode === 'dark' ? '#000000' : '#ffffff')
+      },
+      { mode, background },
+    )
+    await custom.goto(url)
+    await custom.waitForSelector('html[data-optics=liquid]')
+    for (const surface of [custom.locator('header.lens'), custom.locator('.graph.sheet').first()]) {
+      const alpha = await surface.evaluate((el) => {
+        const ctx = document.createElement('canvas').getContext('2d')
+        ctx.fillStyle = getComputedStyle(el).backgroundColor
+        ctx.fillRect(0, 0, 1, 1)
+        return ctx.getImageData(0, 0, 1, 1).data[3]
+      })
+      assert.ok(alpha >= 235)
+    }
+    assert.equal(await custom.evaluate(() => localStorage.getItem('frontier.background')), background)
+    const accents = await custom.evaluate(() => ({
+      raw: localStorage.getItem('frontier.accent'),
+      rendered: getComputedStyle(document.body).getPropertyValue('--accent').trim(),
+    }))
+    assert.equal(accents.raw, mode === 'dark' ? '#000000' : '#ffffff')
+    assert.notEqual(accents.rendered, accents.raw)
+    await custom.locator('.art-trigger').click()
+    const gallery = custom.locator('.art-gallery button')
+    assert.equal(await custom.locator('.art-gallery button[aria-pressed=true]').count(), 0)
+    const current = await custom.evaluate(() => Number(document.documentElement.dataset.artwork))
+    await gallery.nth(current).click()
+    await custom.waitForFunction(() => !document.documentElement.dataset.background)
+    assert.equal(await gallery.nth(current).getAttribute('aria-pressed'), 'true')
+    await custom.close()
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

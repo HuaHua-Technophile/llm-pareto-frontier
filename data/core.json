@@ -9,22 +9,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 80.486957,
-    "raw": 120.730435,
+    "score": 73.490909,
+    "raw": 110.236364,
     "max": 150,
-    "usd": 0.2256949,
-    "minutes": 1.630214,
+    "usd": 0.242624,
+    "minutes": 2.223836,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.3 Astra · medium",
@@ -36,22 +36,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 87.6,
-    "raw": 131.4,
+    "score": 85.0,
+    "raw": 127.5,
     "max": 150,
-    "usd": 0.3153197,
-    "minutes": 2.691453,
+    "usd": 0.3080954,
+    "minutes": 2.579705,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.3 Astra · high",
@@ -63,22 +63,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 84.55,
-    "raw": 126.825,
+    "score": 85.0,
+    "raw": 127.5,
     "max": 150,
-    "usd": 0.7374142,
-    "minutes": 5.662353,
+    "usd": 0.7737518,
+    "minutes": 5.454619,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.3 Astra · xhigh",
@@ -93,19 +93,19 @@
     "score": 85.0,
     "raw": 127.5,
     "max": 150,
-    "usd": 1.3323502,
-    "minutes": 9.382971,
+    "usd": 1.6182437,
+    "minutes": 9.745947,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.3 Astra · max",
@@ -117,22 +117,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 85.0,
-    "raw": 127.5,
+    "score": 89.4,
+    "raw": 134.1,
     "max": 150,
-    "usd": 1.7960951,
-    "minutes": 12.227699,
+    "usd": 1.7831791,
+    "minutes": 11.463282,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.3 Astra · ultra",
@@ -144,22 +144,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 88.0,
-    "raw": 132.0,
+    "score": 85.0,
+    "raw": 127.5,
     "max": 150,
-    "usd": 1.2418214,
-    "minutes": 8.745802,
+    "usd": 1.4377325,
+    "minutes": 9.448774,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。并行数量、完整成本未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · low",
@@ -171,22 +171,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 77.4,
-    "raw": 116.1,
+    "score": 83.036957,
+    "raw": 124.555435,
     "max": 150,
-    "usd": 0.0979031,
-    "minutes": 2.482174,
+    "usd": 0.06402635,
+    "minutes": 1.587312,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · medium",
@@ -198,22 +198,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 88.0,
-    "raw": 132.0,
+    "score": 84.55,
+    "raw": 126.825,
     "max": 150,
-    "usd": 0.125582075,
-    "minutes": 3.072073,
+    "usd": 0.140166775,
+    "minutes": 3.322648,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · high",
@@ -228,19 +228,19 @@
     "score": 91.6,
     "raw": 137.4,
     "max": 150,
-    "usd": 0.20290815,
-    "minutes": 4.948346,
+    "usd": 0.220731225,
+    "minutes": 5.068549,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · xhigh",
@@ -252,22 +252,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 87.15,
-    "raw": 130.725,
+    "score": 87.6,
+    "raw": 131.4,
     "max": 150,
-    "usd": 0.258946975,
-    "minutes": 6.14942,
+    "usd": 0.269832725,
+    "minutes": 6.279738,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · max",
@@ -279,22 +279,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 87.6,
-    "raw": 131.4,
+    "score": 91.15,
+    "raw": 136.725,
     "max": 150,
-    "usd": 0.41265745,
-    "minutes": 9.510094,
+    "usd": 0.415570625,
+    "minutes": 12.249576,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · ultra",
@@ -306,22 +306,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 87.6,
-    "raw": 131.4,
+    "score": 88.0,
+    "raw": 132.0,
     "max": 150,
-    "usd": 0.2264903,
-    "minutes": 5.53692,
+    "usd": 0.2607906,
+    "minutes": 5.780911,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。并行数量、完整成本未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · low",
@@ -333,22 +333,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 61.15,
-    "raw": 91.725,
+    "score": 61.683333,
+    "raw": 92.525,
     "max": 150,
-    "usd": 0.018058525,
-    "minutes": 0.982225,
+    "usd": 0.0193662875,
+    "minutes": 1.146001,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · medium",
@@ -360,22 +360,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 68.35,
-    "raw": 102.525,
+    "score": 64.883333,
+    "raw": 97.325,
     "max": 150,
-    "usd": 0.0233219,
-    "minutes": 1.146216,
+    "usd": 0.021522425,
+    "minutes": 1.275672,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · high",
@@ -387,22 +387,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 60.503571,
-    "raw": 90.755357,
+    "score": 61.223684,
+    "raw": 91.835526,
     "max": 150,
-    "usd": 0.0246746,
-    "minutes": 1.278936,
+    "usd": 0.0272883625,
+    "minutes": 1.234137,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · xhigh",
@@ -414,22 +414,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 73.466667,
-    "raw": 110.2,
+    "score": 76.095455,
+    "raw": 114.143182,
     "max": 150,
-    "usd": 0.0453862875,
-    "minutes": 2.262684,
+    "usd": 0.054400425,
+    "minutes": 2.628377,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · max",
@@ -441,22 +441,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 91.15,
-    "raw": 136.725,
+    "score": 87.6,
+    "raw": 131.4,
     "max": 150,
-    "usd": 0.1503262125,
-    "minutes": 6.378808,
+    "usd": 0.1742375375,
+    "minutes": 8.384926,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · ultra",
@@ -468,22 +468,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 73.95,
-    "raw": 110.925,
+    "score": 75.75,
+    "raw": 113.625,
     "max": 150,
-    "usd": 0.0411188125,
-    "minutes": 1.993277,
+    "usd": 0.0418704625,
+    "minutes": 2.153202,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。并行数量、完整成本未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · low",
@@ -495,22 +495,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 36.5,
-    "raw": 54.75,
+    "score": 34.833824,
+    "raw": 52.250735,
     "max": 150,
-    "usd": 0.0023227775,
-    "minutes": 1.010986,
+    "usd": 0.0031872675,
+    "minutes": 1.550861,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · medium",
@@ -522,22 +522,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 39.225,
-    "raw": 58.8375,
+    "score": 41.0,
+    "raw": 61.5,
     "max": 150,
-    "usd": 0.0029911925,
-    "minutes": 1.44687,
+    "usd": 0.0032395825,
+    "minutes": 1.666268,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · high",
@@ -549,22 +549,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 53.416667,
-    "raw": 80.125,
+    "score": 56.483333,
+    "raw": 84.725,
     "max": 150,
-    "usd": 0.0050727425,
-    "minutes": 2.319252,
+    "usd": 0.0033010925,
+    "minutes": 1.584807,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · xhigh",
@@ -576,22 +576,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 53.158824,
-    "raw": 79.738235,
+    "score": 59.483333,
+    "raw": 89.225,
     "max": 150,
-    "usd": 0.0120181175,
-    "minutes": 5.461501,
+    "usd": 0.00788498,
+    "minutes": 3.580813,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · max",
@@ -603,22 +603,22 @@
     "org": "Codex Radar",
     "bench": "Radar 4",
     "domain": "vision",
-    "score": 62.15,
-    "raw": 93.225,
+    "score": 58.788235,
+    "raw": 88.182353,
     "max": 150,
-    "usd": 0.03831821,
-    "minutes": 15.257827,
+    "usd": 0.0167608825,
+    "minutes": 7.264433,
     "n": 4,
     "repeats": 1,
     "success": null,
     "estimated": true,
     "url": "https://codexradar.com/data/codex-four-task-results.json",
     "version": "codex-four-weighted-150-v2",
-    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261214",
+    "tool": "Codex Radar OAuth · codex-four-repeat-oauth-20261226",
     "notes": "四题小样本。实际单题墙钟均值。作者端 API 等价费用，不含失败和评审。子代理费用覆盖未知。",
     "fullCost": null,
     "subagentCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Sonnet 5.5 · max",
@@ -646,7 +646,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Opus 5.5 · medium",
@@ -674,7 +674,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Opus 5.5 · extra-high",
@@ -702,7 +702,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Opus 5.5 · max",
@@ -730,7 +730,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Sonnet 5.5 · extra-high",
@@ -758,7 +758,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · max",
@@ -786,7 +786,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · xhigh",
@@ -814,7 +814,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。隐藏行为 231/231，五档均饱和。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · medium",
@@ -842,7 +842,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。隐藏行为 231/231，五档均饱和。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · high",
@@ -870,7 +870,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。隐藏行为 231/231，五档均饱和。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · max",
@@ -898,7 +898,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。隐藏行为 231/231，五档均饱和。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.2 Sol · low",
@@ -926,7 +926,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。隐藏行为 231/231，五档均饱和。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Haiku 5.5 · high",
@@ -954,7 +954,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Gemini 4 Neon · high",
@@ -982,7 +982,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Gemini 4 Neon · medium",
@@ -1010,7 +1010,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Sonnet 5.5 · high",
@@ -1038,7 +1038,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Opus 5.5 · low",
@@ -1066,7 +1066,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Haiku 5.5 · low",
@@ -1094,7 +1094,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Sonnet 5.5 · medium",
@@ -1122,7 +1122,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · xhigh",
@@ -1150,7 +1150,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "Claude Sonnet 5.5 · low",
@@ -1178,7 +1178,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · medium",
@@ -1206,7 +1206,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · high",
@@ -1234,7 +1234,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6.1 Terra · low",
@@ -1262,7 +1262,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · high",
@@ -1290,7 +1290,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · medium",
@@ -1318,7 +1318,7 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   },
   {
     "id": "GPT-6 Luna · low",
@@ -1346,6 +1346,6 @@
     "notes": "仅计代码质量。功能通过率单列。解题端 API 等价估算，额外费用未知。",
     "excluded": false,
     "fullCost": null,
-    "date": "2026-12-15"
+    "date": "2026-12-27"
   }
 ]

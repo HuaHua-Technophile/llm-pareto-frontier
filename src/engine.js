@@ -1,4 +1,4 @@
-export const { evaluate, analyze, sensitivity } = (() => {
+export const { evaluate, analyze, sensitivity, ratioCost } = (() => {
   // Stateless computations. A configuration key always denotes one observation context.
   const sum = (a) => a.reduce((s, x) => s + x, 0)
   const mean = (a) => (a.length ? sum(a) / a.length : null)
@@ -201,7 +201,8 @@ export const { evaluate, analyze, sensitivity } = (() => {
     if (!r.originOrg && !r.originBench) return r
     return { ...r, org: r.originOrg || r.org, bench: r.originBench || r.bench }
   }
-  function evaluate(records, w) {
+  function evaluate(records, w, usd = false) {
+    if (usd && new Set(records.map(key)).size > 1) throw Error('USD requires a single protocol')
     const uniqueRows = [
       ...new Map(records.map(canonical).map((r) => [JSON.stringify([r.id, key(r)]), r])).values(),
     ]
@@ -219,7 +220,7 @@ export const { evaluate, analyze, sensitivity } = (() => {
         pos(r.usd) &&
         (w.estimates || !r.estimated),
     )
-    const refs = new Map(cost.filter((r) => r.id === engRef).map((r) => [key(r), r.usd]))
+    const refs = new Map(cost.filter((r) => r.id === engRef).map((r) => [key(r), r]))
     const { maps, quality, calibration } = calibrate(ability)
     const aq = (r) => quality.get(key(r)) * evidence(r)
     const aRows = group(
@@ -227,9 +228,10 @@ export const { evaluate, analyze, sensitivity } = (() => {
       (r) => r.id,
     )
     const cRows = group(
-      cost.filter((r) => refs.has(key(r))),
+      cost.filter((r) => usd || refs.has(key(r))),
       (r) => r.id,
     )
+    const evidenceById = new Map()
     const points = [...group(uniqueRows, (r) => r.id)].map(([id, all]) => {
       const { model, vendor, region, effort } = all[0]
       const a = pool(aRows.get(id) || [], w.ability, w.ao, w.ab, aq)
@@ -240,12 +242,17 @@ export const { evaluate, analyze, sensitivity } = (() => {
         domains[d] = sum(g.map((i) => value(i) * i.p)) / sum(g.map((i) => i.p))
       }
       const score = a.items.length ? sum(a.items.map((i) => value(i) * i.p)) : null
+      const ratios = c.items.map(({ r }) => usd ? r.usd : r.usd / refs.get(key(r)).usd)
       const multiple =
-        c.items.length === 1
-          ? c.items[0].r.usd / refs.get(key(c.items[0].r))
+        ratios.length && pos(ratios[0]) && ratios.every((v) => v === ratios[0])
+          ? ratios[0]
           : c.items.length
-            ? Math.exp(sum(c.items.map((i) => i.p * (Math.log(i.r.usd) - Math.log(refs.get(key(i.r)))))))
+            ? Math.exp(sum(c.items.map((i) => i.p * (Math.log(i.r.usd) - Math.log(refs.get(key(i.r)).usd)))))
             : null
+      // Both sides of each ratio must pass the evidence gates. Count each task weight only once.
+      const costEvidence = c.items.flatMap(({ r }) => usd ? [r] : [r, refs.get(key(r))])
+      evidenceById.set(id, { ability: a.items.map(i => i.r), costs: [...new Set(costEvidence)] })
+      const evidenceRows = [...a.items.map(({ r }) => r), ...costEvidence]
       const reasons = []
       if (
         a.items.some(
@@ -254,17 +261,15 @@ export const { evaluate, analyze, sensitivity } = (() => {
       )
         reasons.push('校准共同样本不足 8')
       if (
-        c.items.some(
-          (i) =>
-            i.r.estimated &&
-            (!(i.r.holdoutN >= 10) || !(i.r.mape >= 0 && i.r.mape <= 0.2) || !Number.isFinite(i.r.mape)),
+        costEvidence.some(
+          (r) => r.estimated && (!(r.holdoutN >= 10) || !(r.mape >= 0 && r.mape <= 0.2) || !Number.isFinite(r.mape)),
         )
       )
         reasons.push('费用估算缺合格留出验证')
       if (!a.wanted.length) reasons.push('能力权重为零')
       if (!c.wanted.length) reasons.push('成本权重为零')
       if (a.missing.length) reasons.push('能力缺测或未校准 ' + a.missing.join(', '))
-      if (c.missing.length) reasons.push('费用缺测或缺同榜参照 ' + c.missing.join(', '))
+      if (c.missing.length) reasons.push((usd ? '费用缺测或未启用 ' : '费用缺测或缺同榜参照 ') + c.missing.join(', '))
       if (Math.max(...Object.values(a.org)) > 0.25 + 1e-12) reasons.push('评测机构超过 25%')
       const family = totals(
         a.items.map((i) => ({ ...i, r: { family: i.r.family || i.r.bench } })),
@@ -272,14 +277,13 @@ export const { evaluate, analyze, sensitivity } = (() => {
       )
       if (Math.max(...Object.values(family)) > 0.1 + 1e-12) reasons.push('题库超过 10%')
       if (Object.keys(c.org).length < 2) reasons.push('成本来源不足两家')
-      if (a.items.some((i) => i.r.verified !== true) || c.items.some((i) => i.r.verified !== true))
+      if (evidenceRows.some((r) => r.verified !== true) || costEvidence.some((r) => r.excludesFailures))
         reasons.push('证据未通过高可信核验')
       if (effort === 'ultra' && c.items.some((i) => !i.r.fullCost))
         reasons.push('子代理等费用未完整核验')
-      const estimated = c.items.some(
-        (i) => i.r.estimated || cost.some((r) => r.id === engRef && key(r) === key(i.r) && r.estimated),
-      )
-      const enough = [...a.items, ...c.items].every((i) => i.r.n >= 30)
+      const estimated = costEvidence.some((r) => r.estimated)
+      if (usd) reasons.push(estimated ? '单榜美元为单源估算，仅供探索' : '单榜美元仅作单源对照')
+      const enough = evidenceRows.every((r) => r.n >= 30)
       if (!enough) reasons.push('样本不足 30')
       const grade =
         score === null || !pos(multiple)
@@ -288,7 +292,7 @@ export const { evaluate, analyze, sensitivity } = (() => {
             ? 'D'
             : estimated
               ? 'C'
-              : [...a.items, ...c.items].every((i) => i.r.n >= 100 && i.r.repeats >= 2) &&
+              : evidenceRows.every((r) => r.n >= 100 && r.repeats >= 2) &&
                   Object.keys(c.org).length >= 3
                 ? 'A'
                 : 'B'
@@ -318,11 +322,13 @@ export const { evaluate, analyze, sensitivity } = (() => {
         cHHI: c.hhi,
         aEffective: a.hhi ? 1 / a.hhi : null,
         cEffective: c.hhi ? 1 / c.hhi : null,
+        missingA: a.missing,
+        missingC: c.missing,
         aCoverage: a.coverage,
         cCoverage: c.coverage,
       }
     })
-    return { points, calibration }
+    return { points, calibration, evidenceById }
   }
 
   function usable(p) {
@@ -441,7 +447,9 @@ export const { evaluate, analyze, sensitivity } = (() => {
             cost: c ? matched.get(p.id).cost : p.cost,
             formal: !a && !c && p.formal,
           }))
-          const count = a === c ? (a ? matched.size : base.length) : common.length
+          const count = a === c ? (a ? matched.size : base.length) : reference.filter((r) =>
+            (a ? Number.isFinite(r.score) : pos(r.cost)) && base.some((p) => p.id === r.id),
+          ).length
           combinations.push({
             ...summary((a ? 'AA' : '综合') + ' × ' + (c ? 'AA' : '综合'), mixed),
             available: count,
@@ -493,5 +501,5 @@ export const { evaluate, analyze, sensitivity } = (() => {
       },
     }
   }
-  return { evaluate, analyze, sensitivity }
+  return { evaluate, analyze, sensitivity, ratioCost }
 })()

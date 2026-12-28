@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { analyze } from '../engine.js'
 import { coordinate, hits, limits, type Point, type ChartProps } from './model'
 import { options, xWindow } from './options'
+import { basic } from './core'
 const point = (id: string, cost: number, score: number): Point => ({
   id,
   cost,
@@ -17,7 +18,7 @@ const point = (id: string, cost: number, score: number): Point => ({
 const pair = [point('first', 1, 20), point('second', 1, 20)]
 const extra = [point('dominated', 2, 19), point('third', 2, 75), point('fourth', 9, 90)]
 const theme = { panel: '#fff', accent: '#00a', text: '#333', line: '#eee', muted: '#555' }
-function chart(eligible: Point[], log: boolean) {
+function chart(eligible: Point[], log: boolean, exporting = false) {
   const view = {
     eligible,
     ...analyze(eligible, 2),
@@ -40,11 +41,21 @@ function chart(eligible: Point[], log: boolean) {
       mode: '探索',
     },
   }
-  return options(props, theme, 900, [], false) as {
-    series: { type: string; data: { value: number[] }[]; smooth?: boolean }[]
+  return options(props, theme, 900, [], false, exporting) as {
+    series: {
+      type: string
+      data: { value: number[]; itemStyle: { color: string } }[]
+      smooth?: boolean
+    }[]
+    title: { text: string; textStyle: { rich?: Record<string, { color: string }> } }[]
+    grid: { bottom: number }
   }
 }
 describe('frontier geometry', () => {
+  it('keeps plotted coordinates and tooltips stationary during interactive updates', () => {
+    expect(basic(theme).animation).toBe(false)
+    expect(basic(theme).tooltip.transitionDuration).toBe(0)
+  })
   it('retains all coincident candidates in both the frontier and hit list', () => {
     expect(hits([...pair, ...extra], coordinate, 1, 20, 0.1)).toEqual(pair)
     expect(chart(pair, true).series[1].data).toEqual([
@@ -75,4 +86,24 @@ describe('frontier geometry', () => {
     expect(min * max).toBeCloseTo(1, 12)
   })
   it('clears all traces for empty evidence', () => expect(chart([], true).series).toEqual([]))
+  it('preserves categorical colors across model filtering, including imported models', () => {
+    const luna = point('GPT-6 Luna', 1, 60)
+    const astra = point('GPT-6.3 Astra', 2, 80)
+    const imported = point('Imported model', 3, 90)
+    const all = chart([luna, astra, imported], true).series[0].data.map((d) => d.itemStyle.color)
+    expect(new Set(all.slice(0, 2)).size).toBe(2)
+    expect(chart([astra, imported], true).series[0].data.map((d) => d.itemStyle.color)).toEqual(
+      all.slice(1),
+    )
+  })
+  it('includes the same group symbols, estimated costs and budget in downloaded graphics', () => {
+    const pointWithEstimate = { ...point('GPT-6 Luna', 1, 75), estimated: true }
+    const exported = chart([pointWithEstimate], true, true)
+    const legend = exported.title.at(-1)!
+    expect(legend.text).toContain('GPT-6 Luna')
+    expect(legend.text).toContain('估算费用')
+    expect(legend.text).toContain('虚线预算')
+    expect(legend.textStyle.rich?.group0.color).toBe(exported.series[0].data[0].itemStyle.color)
+    expect(exported.grid.bottom).toBeGreaterThan(chart([pointWithEstimate], true).grid.bottom)
+  })
 })

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import Disclosure from './Disclosure.vue'
-import { computed, ref, watch } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { tableFeatures, useTable, columnVisibilityFeature } from '@tanstack/vue-table'
 import { ElButton, ElCheckbox } from 'element-plus'
 import { translate as t } from './language'
 import { useSession, pinia } from './session'
 const props = defineProps<{ titles: string[]; data: any[][]; choose?: boolean }>()
 const store = useSession(pinia)
+const inspect = inject<(id: string) => void>('inspectConfig', store.pick)
 const features = tableFeatures({ columnVisibilityFeature })
 const columns = props.titles.map((header, i) => ({
   header,
@@ -56,13 +57,13 @@ const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c
     <table :style="{ minWidth: Math.max(300, 170 + (visible.length - 1) * 117) + 'px' }">
       <thead>
         <tr>
-          <th v-for="i in visible" :key="i">{{ t(titles[i]) }}</th>
+          <th v-for="i in visible" :key="i" scope="col">{{ t(titles[i]) }}</th>
         </tr>
       </thead>
       <tbody>
-        <template v-for="row in table.getRowModel().rows" :key="row.id">
+        <template v-for="row in table.getRowModel().rows" :key="keys[row.index]">
           <tr :class="{ chosen: choose && store.selected.has(row.original[0]) }">
-            <td v-for="i in visible" :key="i">
+            <td v-for="i in visible" :key="i" :class="{ numeric: typeof row.original[i] === 'number' }">
               <ElButton
                 link
                 v-if="i === 0"
@@ -72,7 +73,12 @@ const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c
               >
                 {{ expanded.has(keys[row.index]) ? '−' : '+' }}
               </ElButton>
-              <ElButton link v-if="!i && choose" @click="store.pick(row.original[0])">
+              <ElButton
+                link
+                v-if="!i && choose"
+                :aria-pressed="store.selected.has(row.original[0])"
+                @click="inspect(row.original[0])"
+              >
                 {{ row.original[0] }}
               </ElButton>
               <template v-else-if="Array.isArray(row.original[i])"
@@ -118,5 +124,14 @@ const visible = computed(() => table.getVisibleLeafColumns().map((c) => Number(c
 <style scoped>
 .expanded > td {
   padding-block: 0;
+}
+.expanded .unfold {
+  position: sticky;
+  left: 0;
+  max-width: min(100%, calc(100vw - 56px));
+}
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 </style>

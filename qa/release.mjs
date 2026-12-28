@@ -62,6 +62,11 @@ try {
     }, colorScheme)
   }
   await page.locator('.ranklist button').first().click()
+  // Ranking selection also opens the qualification detail. Close the detail so
+  // the viewport matrix measures the standard chart layout with selection retained.
+  await page.locator('#close-check').click()
+  await page.locator('.gate-result').waitFor({ state: 'detached' })
+  await page.locator('main.reader').evaluate((el) => (el.scrollTop = 0))
   const seen = []
   for (const [width, height] of [
     [360, 800],

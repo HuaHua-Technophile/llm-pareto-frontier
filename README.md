@@ -38,7 +38,15 @@ Which model and reasoning effort fit your workload and budget? This interactive 
 
 </div>
 
-**15 December 2026 snapshot.** No configuration qualifies for the formal frontier. The [GPT](https://pareto.hua31.com/en/?lang=en) and [global](https://pareto.hua31.com/en/global.html?lang=en) pages both start with the composite benchmark and relative cost. Each page shows one chart. The multi-source filter initially retains only GPT configurations in this snapshot. Use the global page’s single-source option to see other providers. The offline page runs locally in a modern browser.
+**Local development build, 27 December 2026.** The site and release links above describe the previous public version. Open the newly built `dist/llm-pareto-frontier.html` for this revision. The snapshot spans 15–27 December. See the [field verification report](docs/source-check.json) for version changes and the precision checked at each source. No configuration qualifies for the formal frontier. The [GPT](https://pareto.hua31.com/en/?lang=en) and [global](https://pareto.hua31.com/en/global.html?lang=en) pages both start with the composite benchmark and relative cost. Use **Side by side** to display both charts. Select a chart title to edit its task, filters or budget. Weights are shared. **Within budget** restricts the ranked set and includes the boundary. Without it, the budget only changes the recommendation and reference line. Paired CSV and JSON exports identify each chart and unit. JSON also includes calibration, unranked candidates and field verification. The multi-source filter initially retains only GPT configurations in this snapshot. Use the global page’s single-source option to see other providers. The offline page runs locally in a modern browser.
+
+![Local paired view at 1× with single-source configurations included](docs/paired-local.png)
+
+## Formal eligibility
+
+Select a point or a ranked configuration to inspect each gate and the evidence still required. The selector includes configurations without coordinates. **Missing evidence only** checks active domain keys as well as both coordinates. **Within budget** excludes unknown prices. The [default report](docs/qualification.json) covers all 94 ordinary configurations. All 56 with coordinates fail coverage, evaluator and bank caps, verification and observed-spend requirements. Of these, 47 also fail the sample floor and 36 lack a second cost source. Counts overlap.
+
+The offline view and JSON export include supplemental observations. Their source protocols, instrument units and release dates remain separate. See [collection notes](METHOD.md). Run `node qa/qualification.mjs` to check the rendered report against its exported values in an offline browser.
 
 ## ✨ New in v1.1
 
@@ -76,7 +84,7 @@ Formal admission requires full selected coverage, verified measurements, at most
 
 <a name="guide-5"></a>
 
-## 🛠 Reproduce v2.0.3
+## 🛠 Reproduce the local build
 
 Use Node.js 24 and pnpm 10.30.3. The single HTML bundles the data and application. The website, offline HTML and exported SVGs use only fonts installed on the viewing device.
 
@@ -87,6 +95,8 @@ pnpm check
 pnpm report
 pnpm build
 ```
+
+With Chrome installed, run `node qa/paired.mjs` and `node qa/paired-layout.mjs` for offline checks. Run `node collect/verify-live.mjs` for a read-only comparison against public feeds. Save its output separately for review. Exit code 1 means incomplete coverage. With `--strict`, code 2 flags changes that require review.
 
 Open `dist/llm-pareto-frontier.html` directly. The site builds separate GPT and global HTML pages. The single offline file uses local hash navigation. Tests include an independent recalculation of calibration, weights, costs, dominance and budget choices. The report writes `docs/audit.json`. For a new data cut, follow the [collection and review steps](CONTRIBUTING.md) using Python 3.10 or later. Live sources can change after publication.
 

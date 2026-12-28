@@ -1,3 +1,5 @@
+import { records } from '../ui/data'
+
 export interface Point {
   id: string
   model: string
@@ -12,6 +14,8 @@ export interface Point {
   cw: Record<string, number>
 }
 export interface RecordRow {
+  date?: string
+  url?: string
   id: string
   org: string
   bench: string
@@ -70,9 +74,26 @@ const palette = [
   '#ad5a31',
   '#7799cf',
 ]
-export function groupsFor({ global, view }: ChartProps) {
-  const names = [...new Set(view.eligible.map((p) => group(p, global)))].sort()
-  return new Map(names.map((name, i) => [name, palette[i % palette.length]]))
+const modelOrder = [...new Set<string>(records.filter((r) => r.vendor === 'OpenAI').map((r) => r.model))]
+  .sort()
+  .sort((a, b) => Number(a.includes(' / ')) - Number(b.includes(' / ')))
+const vendorOrder = [...new Set<string>(records.map((r) => r.vendor))].sort()
+export function groupsFor({ global, view, state }: ChartProps) {
+  const names = [
+    ...new Set((state.only ? view.front : view.eligible).map((p) => group(p, global))),
+  ].sort()
+  const order = global ? vendorOrder : modelOrder
+  return new Map(
+    names.map((name) => {
+      const known = order.indexOf(name)
+      // Imported configurations also retain the same color when another group is filtered out.
+      const index =
+        known >= 0
+          ? known
+          : Array.from(name).reduce((hash, ch) => (Math.imul(hash, 31) + ch.codePointAt(0)!) >>> 0, 0)
+      return [name, palette[index % palette.length]]
+    }),
+  )
 }
 // Padding affects axis bounds only. Never alter values, including coincident points.
 export function limits(values: number[], log = false) {

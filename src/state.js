@@ -7,7 +7,7 @@ export const fields = {
   vision: '多模态与指令',
 }
 export const presets = {
-  综合均衡: [30, 30, 15, 10, 10, 5],
+  综合均衡: [25, 20, 15, 15, 20, 5],
   编程开发: [70, 30, 0, 0, 0, 0],
   Agent: [15, 70, 10, 0, 0, 5],
   数理研究: [10, 0, 0, 15, 75, 0],
@@ -28,6 +28,8 @@ export function initial(rows) {
     bench,
     usd,
     budget: 2,
+    within: false,
+    missingOnly: false,
     vendor: '',
     model: '',
     effort: '',
@@ -38,6 +40,7 @@ export function initial(rows) {
     v: 1,
     theme: 'light',
     tab: 0,
+    paired: false,
     preset: '综合均衡',
     linked: true,
     mode: '探索',
@@ -81,9 +84,11 @@ export function restore(raw, rows) {
   )
     throw Error('版本或视图不兼容')
   const number = (v) => Number.isFinite(v) && v >= 0 && v <= 1e9
-  const weights = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(number)
+  const weights = (v) =>
+    v !== null && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(number)
   if (!s.w || typeof s.w !== 'object' || Array.isArray(s.w)) throw Error('权重无效')
   if (Object.hasOwn(s.w, 'multi') && typeof s.w.multi !== 'boolean') throw Error('权重无效')
+  if (!Object.hasOwn(s, 'paired')) s.paired = s.tab === 2
   for (const k in d) if (typeof d[k] === 'boolean' && typeof s[k] !== 'boolean') throw Error(k)
   for (const g of dimensions) {
     if (!weights(s.w[g])) throw Error('权重无效')
@@ -92,6 +97,9 @@ export function restore(raw, rows) {
   for (const k of ['estimates', 'strict']) if (typeof s.w[k] !== 'boolean') throw Error(k)
   // Keep custom weights from links saved before the source audit.
   for (const c of s.cards) {
+    if (!Object.hasOwn(c, 'within')) c.within = false
+    if (!Object.hasOwn(c, 'missingOnly')) c.missingOnly = false
+    if (typeof c.missingOnly !== 'boolean' || typeof c.within !== 'boolean') throw Error('图表配置无效')
     if (c?.bench === 'Terminal-Bench 4.1') Object.assign(c, { bench: '综合', usd: false })
   }
   if (s.remember && typeof s.remember === 'object') {
@@ -115,49 +123,31 @@ export function restore(raw, rows) {
     w: { ...d.w, estimates: s.w.estimates, strict: s.w.strict, multi: s.w.multi !== false },
   }
 }
+export function matchesEvidence(p, c) {
+  if (c.within && !(p.cost > 0 && p.cost <= c.budget)) return false
+  return (
+    !c.missingOnly ||
+    !Number.isFinite(p.score) ||
+    !(p.cost > 0) ||
+    !p.missingA ||
+    !p.missingC ||
+    p.missingA.length > 0 ||
+    p.missingC.length > 0
+  )
+}
 export function makeView(rows, s, i, evaluate, analyze) {
   const c = s.cards[i],
     w = s.w,
     single = c.bench !== '综合'
   const subset = rows.filter((r) => r.effort !== 'ultra' && (!single || r.bench === c.bench))
-  const ev = evaluate(subset, w),
-    usd = single && c.usd
-  const points = ev.points
-    .map((p) => {
-      const r = subset.find((r) => r.id === p.id)
-      if (usd) {
-        const usable =
-          !r.excluded &&
-          r.usd > 0 &&
-          w.cost[r.domain] &&
-          w.co[r.org] &&
-          w.cb[r.bench] &&
-          (!w.strict || (r.verified && !r.estimated)) &&
-          (!r.estimated || w.estimates)
-        return {
-          ...p,
-          cost: usable ? r.usd : null,
-          cw: usable ? { [r.bench]: 1 } : {},
-          cOrg: usable ? { [r.org]: 1 } : {},
-          cHHI: usable ? 1 : null,
-          cEffective: usable ? 1 : null,
-          cCoverage: usable ? w.cost[r.domain] / Object.values(w.cost).reduce((a, b) => a + b) : 0,
-          grade: usable && p.score != null ? 'D' : 'N/A',
-          estimated: r.estimated,
-          formal: false,
-          reasons: [
-            r.estimated ? '单榜美元为单源估算，仅供探索' : '单榜美元仅作单源对照',
-            ...p.reasons.filter((x) => !x.includes('参照')),
-          ],
-        }
-      }
-      return p
-    })
-    .filter(
-      (p) =>
-        (i || p.vendor === 'OpenAI') &&
-        ['model', 'vendor', 'region', 'effort', 'grade'].every((k) => !c[k] || c[k] === p[k]),
-    )
+  const usd = single && c.usd
+  const ev = evaluate(subset, w, usd)
+  const points = ev.points.filter(
+    (p) =>
+      matchesEvidence(p, c) &&
+      (i || p.vendor === 'OpenAI') &&
+      ['model', 'vendor', 'region', 'effort', 'grade'].every((k) => !c[k] || c[k] === p[k]),
+  )
   const eligible = points
     .filter(
       (p) =>
@@ -175,5 +165,6 @@ export function makeView(rows, s, i, evaluate, analyze) {
     usd,
     c,
     calibration: ev.calibration,
+    evidenceById: ev.evidenceById,
   }
 }

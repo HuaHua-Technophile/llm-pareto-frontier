@@ -1,3 +1,4 @@
+import { matchesEvidence } from './state.js'
 // Limited, attributed figure citations, transcribed at leaderboard display precision.
 // Kept outside the calibration pool, raw exports and benchmark source arrays.
 export const aaTitle = 'Artificial Analysis Intelligence Index v5.0.2'
@@ -70,8 +71,19 @@ export function aaView(s, i, analyze) {
     usd = c.usd
   const points = aaPoints(s.w, usd).filter(
     (p) =>
+      matchesEvidence(p, c) &&
       (i || p.vendor === 'OpenAI') &&
       ['vendor', 'model', 'region', 'effort', 'grade'].every((k) => !c[k] || c[k] === p[k]),
+  )
+  // AA reports a fixed composite. Its pricing evidence is inspectable but
+  // cannot be assigned to individual domains or used to infer ability gates.
+  const ref = aaRef.find((r) => r.id === 'GPT-6.2 Sol · medium')
+  const evidenceById = new Map(
+    points.map((p) => {
+      const row = aaRef.find((r) => r.id === p.id)
+      const costs = p.cost > 0 ? (usd || row === ref ? [row] : [row, ref]) : []
+      return [p.id, { ability: [], costs }]
+    }),
   )
   const eligible = points
     .filter((p) => s.mode === '探索' && p.grade === 'D')
@@ -83,6 +95,7 @@ export function aaView(s, i, analyze) {
     usd,
     c,
     subset: aaRef,
+    evidenceById,
     aa: true,
     calibration: [],
   }

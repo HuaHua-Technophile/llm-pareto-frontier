@@ -24,6 +24,7 @@ export function forwardWheel(
   function tick(now: number) {
     const el = panel
     if (!el || el !== current() || !el.isConnected || el.scrollTop !== written) return stop()
+    goal = Math.min(goal, Math.max(0, el.scrollHeight - el.clientHeight))
     // Critically damped motion. Preserve velocity across consecutive notches,
     // keep subpixel progress, and never jump a whole notch after a slow frame.
     const dt = Math.min(36, Math.max(0, now - previous))
@@ -70,6 +71,7 @@ export function forwardWheel(
       if (reduce.matches) {
         stop()
         el.scrollTop += distance
+        syncBackground()
         return
       }
       if (el !== panel || el.scrollTop !== written || distance * (goal - position) < 0) {
@@ -87,5 +89,10 @@ export function forwardWheel(
   document.addEventListener('pointerdown', stop, true)
   document.addEventListener('keydown', stop, true)
   document.addEventListener('visibilitychange', stop)
-  reduce.addEventListener('change', stop)
+  reduce.addEventListener('change', () => {
+    stop()
+    const el = current()
+    if (reduce.matches && el)
+      el.scrollTo({ top: el.scrollTop, left: el.scrollLeft, behavior: 'instant' })
+  })
 }

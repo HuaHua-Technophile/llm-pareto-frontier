@@ -161,6 +161,15 @@ export function options(
       : v.usd
         ? t('任务均费 · USD')
         : t('任务成本') + ' · Sol medium = 1×') + (s.log ? '  / log' : '')
+  const xTitleWidth = width - (small ? 66 : 92)
+  const xTitleLines = Math.max(
+    1,
+    Math.ceil(
+      Array.from(xTitle).reduce((n, ch) => n + (ch.codePointAt(0)! > 255 ? fs : fs * 0.67), 0) /
+        xTitleWidth,
+    ),
+  )
+  const frame = { ...grid(width, !!v.aa), bottom: 48 + (xTitleLines - 1) * (fs + 3) }
   const titles = [
     {
       text: heading,
@@ -181,21 +190,62 @@ export function options(
     },
   ]
   if (exporting) {
-    const orgs = [...new Set(v.subset.map((r) => (r.org === 'AA' ? 'Artificial Analysis' : r.org)))]
+    const inputs = v.subset.filter((r) =>
+      pts.some((p) => r.id === p.id && (p.aw[r.bench] || p.cw[r.bench])),
+    )
+    const orgs = [...new Set(inputs.map((r) => (r.org === 'AA' ? 'Artificial Analysis' : r.org)))]
+    const dates = [...new Set(inputs.flatMap((r) => (r.date ? [r.date] : [])))].sort()
     const caption = [
       t(props.global ? '全球模型' : 'GPT 系列'),
       t(v.c.bench),
       t(s.mode),
-      aaDate,
+      v.aa ? aaDate : [...new Set([dates[0], dates.at(-1)])].filter(Boolean).join(' – '),
+      t('预算') + ' ' + (v.usd ? '$' : '') + v.c.budget + (v.usd ? '' : '×'),
       ...orgs,
     ].join('  /  ')
+    const legendEntries = [
+      '{front|━ ◎} ' + t('前沿 / 双圈拐点'),
+      ...(v.c.budget > 0 ? ['{budget|┆ ○} ' + t('虚线预算 / 金圈最优')] : []),
+      ...(pts.some((p) => p.estimated) ? ['◆ ' + t('估算费用')] : []),
+      ...(pts.some((p) => props.selected.has(p.id)) ? ['{front|○} ' + t('已选')] : []),
+      ...(pts.some((p) =>
+        Array.isArray(props.highlight) ? props.highlight.includes(p.id) : p.id === props.highlight,
+      )
+        ? ['◯ ' + t('搜索匹配')]
+        : []),
+      ...Array.from(groups, ([name], i) => `{group${i}|●} ${name}`),
+    ]
+    const legendRows: string[][] = [[]]
+    let rowWidth = 0
+    for (const entry of legendEntries) {
+      const textWidth =
+        Array.from(entry.replace(/\{\w+\|([^}]+)\}/g, '$1')).reduce(
+          (n, ch) => n + (ch.codePointAt(0)! > 255 ? fs : fs * 0.7),
+          0,
+        ) +
+        fs * 3
+      if (rowWidth && rowWidth + textWidth > width - 24) {
+        legendRows.push([])
+        rowWidth = 0
+      }
+      legendRows.at(-1)!.push(entry)
+      rowWidth += textWidth
+    }
+    const legend = legendRows.map((row) => row.join('   ')).join('\n')
+    const rich = {
+      front: { color: c.accent },
+      budget: { color: gold },
+      ...Object.fromEntries(Array.from(groups, ([, color], i) => ['group' + i, { color }])),
+    }
+    const captionLines = Math.max(1, Math.ceil((caption.length * fs * 0.82) / width))
+    const legendHeight = legendRows.length * (fs + 6)
     return {
       ...options(props, c, width, zoom, mobile),
       backgroundColor: c.panel,
       title: [
         ...titles,
         {
-          bottom: 0,
+          bottom: legendHeight + 6,
           left: 0,
           text: caption,
           textStyle: {
@@ -207,17 +257,32 @@ export function options(
             overflow: 'break',
           },
         },
+        {
+          bottom: 0,
+          left: 0,
+          text: legend,
+          textStyle: {
+            color: c.muted,
+            fontFamily: font,
+            fontWeight: 400,
+            fontSize: fs,
+            width: width - 16,
+            overflow: 'break',
+            lineHeight: fs + 6,
+            rich,
+          },
+        },
       ],
       grid: {
-        ...grid(width, !!v.aa),
-        bottom: 54 + Math.ceil((caption.length * fs * 0.72) / width) * 20,
+        ...frame,
+        bottom: frame.bottom + 14 + captionLines * (fs + 6) + legendHeight,
       },
     }
   }
   return {
     ...base,
     title: titles,
-    grid: grid(width, !!v.aa),
+    grid: frame,
     tooltip: {
       ...base.tooltip,
       trigger: 'item',
@@ -228,10 +293,32 @@ export function options(
         'background-color:var(--popup-fill);max-width:95%;white-space:pre-line;overflow-wrap:anywhere',
       renderMode: 'html',
       formatter: ({ dataIndex }: { dataIndex: number }) => {
+        const point = pts[dataIndex]
+        if (!point) return ''
         const node = document.createElement('div')
-        node.textContent = details(props, pts[dataIndex])
+        const [heading, summary, ...lines] = details(props, point).split('\n')
+        const title = document.createElement('strong')
+        title.textContent = heading
+        title.style.cssText = 'display:block;white-space:normal;overflow-wrap:anywhere'
+        const metrics = document.createElement('div')
+        metrics.textContent = summary
+        metrics.style.cssText = 'font-weight:600;color:var(--accent);margin:2px 0 4px'
+        node.append(title, metrics, document.createTextNode(lines.join('\n')))
         node.style.cssText =
           'max-height:17rem;overflow:auto;white-space:pre-line;max-width:min(420px,80vw);line-height:1.55'
+        const links = document.createElement('div')
+        links.style.cssText = 'margin-top:5px;white-space:normal'
+        for (const row of v.subset) {
+          if (row.id !== point.id || !row.url?.startsWith('https://')) continue
+          const link = document.createElement('a')
+          link.href = row.url
+          link.target = '_blank'
+          link.rel = 'noopener noreferrer'
+          link.textContent = t(row.bench) + ' ↗'
+          link.style.cssText = 'display:inline-block;margin-right:10px;color:var(--accent)'
+          links.append(link)
+        }
+        node.append(links)
         return node
       },
     },
@@ -239,14 +326,21 @@ export function options(
       {
         ...axis,
         type: s.log ? 'log' : 'value',
-        logBase: 2,
+        logBase: width < 420 ? 4 : 2,
         min: xmin,
         max: xmax,
         splitNumber: Math.min(15, Math.floor(width / 90)),
         name: xTitle,
         nameLocation: 'middle',
         nameGap: 28,
-        nameTextStyle: { color: c.muted, fontFamily: font, fontSize: fs },
+        nameTextStyle: {
+          color: c.muted,
+          fontFamily: font,
+          fontSize: fs,
+          width: xTitleWidth,
+          overflow: 'break',
+          lineHeight: fs + 3,
+        },
       },
       { type: 'value', min: 0, max: 100, show: false },
     ],
@@ -281,6 +375,7 @@ export function options(
       yAxisIndex: 0,
       brushStyle: { color: c.accent, opacity: 0.15, borderWidth: 1, borderColor: c.accent },
     },
+    toolbox: { show: false },
     series: [
       {
         name: 'models',

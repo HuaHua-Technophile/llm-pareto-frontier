@@ -27,6 +27,7 @@ const dark = matchMedia('(prefers-color-scheme: dark)')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const opaque = matchMedia('(prefers-reduced-transparency: reduce)')
 const contrast = matchMedia('(forced-colors: active)')
+const hover = matchMedia('(hover: hover) and (pointer: fine)')
 const root = document.documentElement
 const menu = document.getElementById('art-menu')
 if (menu) createApp(ArtMenu, { customColorKey: 'frontier.accent' }).mount(menu)
@@ -53,7 +54,7 @@ function oled() {
 // Moving the snapshot target moves the texture coordinates used by liquidGL.
 // No readback or per-scroll GPU texture upload is required.
 function positionArtwork() {
-  artwork.position(reader)
+  if (!oled() && !opaque.matches && !contrast.matches) artwork.position(reader)
 }
 function paint() {
   const bg = oled() ? '#000' : getComputedStyle(document.body).getPropertyValue('--custom').trim()
@@ -132,7 +133,7 @@ function updateMaterial(item: Lens, node: HTMLElement, slim: boolean, fixed: boo
   item._revealProgress = 1
   item._fluid = null
   item.setTint(tint(slim))
-  if (fixed) item.setTilt(!slim)
+  if (fixed) item.setTilt(!slim && hover.matches)
   // Scroll shadows belong to the card, not the viewport. Do not call setShadow
   // here: it allocates a detached, absolutely positioned shadow on the stage.
   else item.options.shadow = slim || compact
@@ -150,6 +151,7 @@ function syncReveal(slot: Slot, card?: HTMLElement) {
   if (slot.source === card) return
   slot.source = card
   if (slot.fade !== undefined) cancelAnimationFrame(slot.fade)
+  slot.fade = undefined
   slot.lens._revealProgress = 1
   slot.lens._fluid = null
   if (!card || shown.has(card)) return
@@ -195,7 +197,7 @@ function createLens(target: string, fixed: boolean, slim: boolean): Lens {
     helper: false,
     tint: tint(slim),
     ...(slim ? strip : frost),
-    tilt: fixed && !slim,
+    tilt: fixed && !slim && hover.matches,
     shadow: fixed,
     on: {
       init() {
@@ -271,6 +273,8 @@ let frame = 0
 let settle: ReturnType<typeof setTimeout>
 function clear() {
   revision++
+  if (frame) cancelAnimationFrame(frame)
+  frame = 0
   root.dataset.optics = 'frost'
   transforms.disconnect()
   sheetChanges.disconnect()
@@ -319,10 +323,22 @@ function renew() {
   settle = setTimeout(refresh, 150)
 }
 function refresh() {
+  clearTimeout(settle)
   clear()
   if (document.hidden) return
+  if (oled() || opaque.matches || contrast.matches) {
+    sky.width = sky.height = 1
+    if (oled()) {
+      const ctx = sky.getContext('2d')
+      if (ctx) {
+        ctx.fillStyle = '#000'
+        ctx.fillRect(0, 0, 1, 1)
+      }
+    }
+    return
+  }
   paint()
-  if (oled() || reduce.matches || opaque.matches || contrast.matches) return
+  if (reduce.matches) return
   const ticket = revision
   if (!header) return
   stage.append(proxy)
@@ -374,8 +390,12 @@ function refresh() {
 // even when translated button labels or the selected count wrap.
 const dock = reader.querySelector<HTMLElement>('.tool-actions')
 if (dock) {
-  const sizeDock = () => root.style.setProperty('--dock-height', dock.offsetHeight + 'px')
-  new ResizeObserver(sizeDock).observe(dock)
+  const sizeDock = () => {
+    const height = dock.offsetHeight + 'px'
+    if (root.style.getPropertyValue('--dock-height') !== height)
+      root.style.setProperty('--dock-height', height)
+  }
+  new ResizeObserver(() => requestAnimationFrame(sizeDock)).observe(dock)
   sizeDock()
 }
 reader.addEventListener(
@@ -387,11 +407,14 @@ reader.addEventListener(
   { passive: true },
 )
 const extent = new ResizeObserver(positionArtwork)
-for (const child of reader.children) extent.observe(child)
+const observeExtent = (child: Node) => {
+  if (child instanceof Element && !child.matches('.os-scrollbar')) extent.observe(child)
+}
+for (const child of reader.children) observeExtent(child)
 new MutationObserver((records) => {
   for (const record of records) {
     for (const node of record.removedNodes) if (node instanceof Element) extent.unobserve(node)
-    for (const node of record.addedNodes) if (node instanceof Element) extent.observe(node)
+    for (const node of record.addedNodes) observeExtent(node)
   }
   positionArtwork()
 }).observe(reader, { childList: true })
@@ -424,16 +447,20 @@ window.addEventListener('pageshow', schedule)
 document.fonts.ready.then(schedule)
 document.addEventListener('animationend', schedule)
 window.addEventListener('resize', () => {
-  artwork.layout()
+  if (!oled() && !opaque.matches && !contrast.matches) artwork.layout()
   positionArtwork()
   renew()
 })
 document.addEventListener('visibilitychange', () => (document.hidden ? clear() : renew()))
-new MutationObserver(renew).observe(root, {
+new MutationObserver(() => {
+  if (oled()) refresh()
+  else renew()
+}).observe(root, {
   attributes: true,
   attributeFilter: ['data-mode', 'data-theme', 'data-background', 'data-artwork', 'data-art-color'],
 })
-for (const media of [dark, reduce, opaque, contrast]) media.addEventListener('change', renew)
+dark.addEventListener('change', renew)
+for (const media of [reduce, opaque, contrast, hover]) media.addEventListener('change', refresh)
 refresh()
 
 enhanceScrollers()
