@@ -1,16 +1,17 @@
+import { display, glassTint, shortcut, slim as strip, stable } from './huahua-ui/optics'
+import { reducedMotion as reduce } from './huahua-ui/ui-motion'
 import { enhanceScrollers } from './scrollbars'
 import { forwardWheel } from './forward-wheel'
 // The tool and static reference pages share the same decorative layer.
 // @ts-expect-error liquid-gl 3.0.0 ships a browser ES module without declarations.
 import liquidGL from 'liquid-gl'
-import { createArtSurface } from './artwork'
+import { createArtSurface } from './huahua-ui/artwork'
 import { createApp } from 'vue'
-import ArtMenu from './ArtMenu.vue'
+import ArtMenu from './huahua-ui/ArtMenu.vue'
 
 // Only a decorative bitmap and empty, inert geometry are sent to the renderer.
 type Lens = {
   options: { tilt: boolean; shadow: boolean }
-  setTint(value: string): void
   setTilt(value: boolean): void
   revealTypeIndex: number
   _revealProgress: number
@@ -24,7 +25,6 @@ type Lens = {
   updateMetrics(): void
 }
 const dark = matchMedia('(prefers-color-scheme: dark)')
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const opaque = matchMedia('(prefers-reduced-transparency: reduce)')
 const contrast = matchMedia('(forced-colors: active)')
 const hover = matchMedia('(hover: hover) and (pointer: fine)')
@@ -76,67 +76,24 @@ stage.ariaHidden = 'true'
 stage.inert = true
 document.body.append(stage)
 
-const frost = {
-  refraction: 0.008,
-  bevelDepth: 0.08,
-  bevelWidth: 0.15,
-  frost: 4,
-  tiltFactor: 0.5,
-  tiltEase: 500,
-  magnify: 1.15,
-  interaction: 'none',
-  interactionStrength: 0.5,
-  interactionRadius: 0.35,
-  interactionViscosity: 0.65,
-}
-const strip = {
-  refraction: 0.007,
-  bevelDepth: 0.084,
-  bevelWidth: 0.108,
-  frost: 4.2,
-  tiltFactor: 5,
-  tiltEase: 400,
-  magnify: 1.3,
-  interaction: 'none',
-  interactionStrength: 5,
-  interactionRadius: 2.4,
-  interactionViscosity: 0.5,
-}
-const summary = {
-  refraction: 0.1,
-  bevelDepth: 0.037,
-  bevelWidth: 0.027,
-  frost: 1,
-  tiltFactor: 5,
-  tiltEase: 400,
-  magnify: 1.3,
-  interaction: 'fluid',
-  interactionStrength: 0.18,
-  interactionRadius: 0.48,
-  interactionViscosity: 0.5,
-}
+// The foreground tracks only the header. Scrolling charts must remain stationary.
+const headerProfile = { ...display, tiltFactor: 0.5, interaction: 'none' }
+const chartProfile = { ...stable, interaction: 'none' }
+const summary = { ...shortcut, tilt: false, reveal: 'fade' }
 function isStrip({ width, height }: DOMRect) {
   return height > 0 && height <= 160 && width >= 4 * height
-}
-function tint(slim: boolean) {
-  if (slim) return 'rgba(0,0,0,0.02)'
-  return stage.dataset.tone === 'dark' ? 'rgba(0, 0, 0, 0.32)' : 'rgba(255, 255, 255, 0.32)'
 }
 function updateMaterial(item: Lens, node: HTMLElement, slim: boolean, fixed: boolean, compact = false) {
   const material = slim ? 'strip' : compact ? 'summary' : 'normal'
   if (node.dataset.material === material) return
   node.dataset.material = material
-  Object.assign(item.options, slim ? strip : compact ? summary : frost, {
-    reveal: compact ? 'fade' : 'none',
+  Object.assign(item.options, slim ? strip : compact ? summary : fixed ? headerProfile : chartProfile, {
+    shadow: fixed || slim || compact,
   })
   item.revealTypeIndex = compact ? 1 : 0
   item._revealProgress = 1
   item._fluid = null
-  item.setTint(tint(slim))
   if (fixed) item.setTilt(!slim && hover.matches)
-  // Scroll shadows belong to the card, not the viewport. Do not call setShadow
-  // here: it allocates a detached, absolutely positioned shadow on the stage.
-  else item.options.shadow = slim || compact
 }
 const header = document.querySelector<HTMLElement>('header.lens')
 const proxy = document.createElement('span')
@@ -192,11 +149,10 @@ function createLens(target: string, fixed: boolean, slim: boolean): Lens {
     resolution,
     aberration: 0,
     specular: true,
-    reveal: 'none',
     draggable: false,
     helper: false,
-    tint: tint(slim),
-    ...(slim ? strip : frost),
+    tint: glassTint(stage.dataset.tone === 'dark'),
+    ...(slim ? strip : fixed ? headerProfile : chartProfile),
     tilt: fixed && !slim && hover.matches,
     shadow: fixed,
     on: {

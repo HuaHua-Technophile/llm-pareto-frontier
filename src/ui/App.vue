@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Disclosure from './Disclosure.vue'
-import ThemeChoice from './ThemeChoice.vue'
-import './theme-choice.css'
+import ThemeChoice from './huahua-ui/ThemeChoice.vue'
+import './huahua-ui/theme-choice.css'
 import { computed, provide, ref, onMounted, watch, watchEffect, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
 import {

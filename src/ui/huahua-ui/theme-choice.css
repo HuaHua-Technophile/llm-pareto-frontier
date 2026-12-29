@@ -8,11 +8,7 @@ body .hh-choice {
   flex: none;
   vertical-align: middle;
   color: inherit;
-  font:
-    600 12px/1 'JetBrains Mono',
-    MiSans,
-    system-ui,
-    sans-serif;
+  font: 600 12px/1 var(--hh-font, 'JetBrains Mono', MiSans, system-ui, sans-serif);
 }
 body .hh-choice[data-tone='dark'] {
   --slide: 100%;

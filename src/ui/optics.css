@@ -29,10 +29,6 @@
 html:not([data-optics='liquid']) .lens {
   background: var(--panel, var(--surface));
 }
-/* A global canvas filter would also tint the 2% black strips. */
-html[data-optics='liquid'][data-glass-tone='light'] header.lens:not([data-strip]) {
-  background: rgb(255 255 255 / 32%);
-}
 .hh-sheet {
   box-shadow: none !important;
 }
@@ -128,10 +124,6 @@ body {
 html[data-optics='liquid'] .sheet {
   background: color-mix(in srgb, var(--surface-base) 30%, transparent);
   border-color: color-mix(in srgb, var(--surface-base) 52%, transparent);
-}
-html[data-optics='liquid'][data-glass-tone='light'] .sheet:not([data-strip]) {
-  /* Existing 30% white card over the original 32% white glass. */
-  background: rgb(255 255 255 / 52.4%);
 }
 html[data-optics='liquid'] .sheet[data-strip] {
   background: transparent;

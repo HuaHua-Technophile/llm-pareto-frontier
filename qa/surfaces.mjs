@@ -41,15 +41,18 @@ try {
     specular: true,
     reveal: 'none',
     tilt: false,
-    tiltFactor: 5,
-    tiltEase: 400,
+    tiltFactor: 0,
+    tiltEase: 500,
     draggable: false,
     interaction: 'none',
-    interactionStrength: 5,
-    interactionRadius: 2.4,
+    interactionStrength: 0.22,
+    interactionRadius: 0.64,
     interactionViscosity: 0.5,
-    magnify: 1.3,
-    tint: [0, 0, 0, 0.02],
+    magnify: 1.04,
+    tint:
+      (await page.locator('html').getAttribute('data-glass-tone')) === 'dark'
+        ? [0, 0, 0, 0.32]
+        : [1, 1, 1, 0.32],
     helper: false,
   }))
     assert.deepEqual(strip[key], value, key)
@@ -112,11 +115,7 @@ try {
       for (const [i, box] of boxes.entries()) {
         const item = active[i]
         const slim = box.width >= box.height * 4 && box.height <= 160
-        if (
-          item.options.shadow !== slim ||
-          item.options.tilt ||
-          item.options.refraction !== (slim ? 0.007 : 0.008)
-        )
+        if (item.options.shadow !== slim || item.options.tilt || item.options.refraction !== 0.007)
           return Infinity
         const rect = item.rectPx
         worst = Math.max(
@@ -192,18 +191,18 @@ try {
       ).options,
   )
   for (const [key, value] of Object.entries({
-    refraction: 0.1,
-    bevelDepth: 0.037,
-    bevelWidth: 0.027,
-    frost: 1,
+    refraction: 0.007,
+    bevelDepth: 0.084,
+    bevelWidth: 0.108,
+    frost: 4.2,
     shadow: true,
     tilt: false,
     reveal: 'fade',
     interaction: 'fluid',
-    interactionStrength: 0.18,
-    interactionRadius: 0.48,
+    interactionStrength: 0.22,
+    interactionRadius: 0.64,
     interactionViscosity: 0.5,
-    magnify: 1.3,
+    magnify: 1.04,
   }))
     assert.deepEqual(summary[key], value, key)
   console.log('Small summary fluid settings OK')

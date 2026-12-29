@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { contrastAccent } from './accent'
+import { contrastAccent } from './huahua-ui/accent'
 
 it('preserves readable colors and adjusts a low-contrast custom color for the current theme', () => {
   expect(contrastAccent('#007665', false)).toBe('#007665')

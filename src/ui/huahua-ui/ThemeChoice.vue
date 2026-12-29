@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onBeforeUnmount, ref } from 'vue'
-import { ElSegmented } from 'element-plus'
+import { ElSegmented } from 'element-plus/es/components/segmented/index'
 const props = defineProps<{ modelValue: string; labels: string[] }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const modes = ['light', 'dark', 'oled']
@@ -14,7 +14,7 @@ const options = computed(() =>
 )
 const narrow = matchMedia('(max-width:760px)')
 const mobile = ref(narrow.matches)
-const choice = ref<HTMLElement>()
+const container = ref<HTMLElement>()
 const scheme = matchMedia('(prefers-color-scheme: dark)')
 const night = ref(scheme.matches)
 const active = computed(() =>
@@ -24,24 +24,16 @@ const next = computed(() => (modes.indexOf(active.value) + 1) % modes.length)
 // A legacy system preference displays the resolved radio as already checked.
 // Selecting that same radio must still pin the user's explicit choice.
 function pinCurrent(event: MouseEvent) {
-  if (
-    props.modelValue === 'system' &&
-    event.target instanceof Element &&
-    event.target.closest('input:checked')
-  ) {
+  if (props.modelValue === 'system' && event.target instanceof Element &&
+      event.target.closest('input:checked')) {
     emit('update:modelValue', active.value)
   }
 }
 function sync() {
-  const restoreFocus = mobile.value !== narrow.matches && choice.value?.contains(document.activeElement)
+  const transferFocus = narrow.matches !== mobile.value && container.value?.contains(document.activeElement)
   mobile.value = narrow.matches
   night.value = scheme.matches
-  if (restoreFocus)
-    void nextTick(() =>
-      choice.value
-        ?.querySelector<HTMLElement>('.hh-cycle, input:checked')
-        ?.focus({ preventScroll: true }),
-    )
+  if (transferFocus) void nextTick(() => container.value?.querySelector<HTMLElement>('button,input:checked')?.focus({preventScroll:true}))
 }
 onMounted(() => {
   sync()
@@ -54,7 +46,7 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <div ref="choice" class="hh-choice" :data-choice="active" :data-tone="active">
+  <div ref="container" class="hh-choice" :data-choice="active" :data-tone="active">
     <template v-if="!mobile">
       <ElSegmented
         :model-value="active"
@@ -75,7 +67,6 @@ onBeforeUnmount(() => {
       v-else
       type="button"
       class="hh-cycle"
-      :title="labels[3] + ' · ' + labels[modes.indexOf(active)] + ' → ' + labels[next]"
       :aria-label="labels[3] + ' · ' + labels[modes.indexOf(active)] + ' → ' + labels[next]"
       @click="emit('update:modelValue', modes[next])"
     >

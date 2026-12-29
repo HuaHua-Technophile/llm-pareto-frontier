@@ -5,7 +5,7 @@ import { evaluate, analyze } from '../engine.js'
 import { aaView, aaTitle, aaRef } from '../aa.js'
 import { records } from './data'
 import { language, languages } from './language'
-import { contrastAccent } from './accent'
+import { contrastAccent } from './huahua-ui/accent'
 
 export const pinia = createPinia()
 const read = (key: string) => {
