@@ -24,10 +24,8 @@
 - 现有组件确实不能满足业务、无障碍、性能或离线要求时，说明原因和替代方案。可保留无脚本回退、系统文件选择等必要原生能力。专用图表和画板优先复用共享实现。
 - 验收时检查运行中的控件和展开后的浮层，覆盖空数据、动态选项、提交回显、键盘、触控、窄屏、亮色、暗色和 OLED。确认切页后浮层与监听器已释放。
 
-## HuaHua UI 自动同步与发布
+## HuaHua UI 手动更新
 
 - 共享主题、背景、配色、通用动效和玻璃材质统一在 HuaHua UI 源仓库维护。站点只保留业务适配。禁止在宿主手改分发副本或其 huahua-ui.json，禁止从未提交工作树复制上线。
-- 共享库 main 推送且同一提交通过 GitHub 检查后，由 HUAHUA-BOOK 的 HuaHua UI Rollout 任务在隔离目录自动同步。五站构建、回归及必需检查全部通过后才发布。各站保留原有鉴权、偏好键、数据和回退路径。
-- 仅提交允许的共享文件和必要构建产物。检测到主线漂移或校验失败时停止后续发布，保留现场记录并按已完成状态补跑。上线后必须回读生产版本和实际资源，不能只看构建成功。不得覆盖其他任务或绕过受保护分支。
-- Windows 浏览器回归复用统一验收器，禁用项 AutofillAiWalletPrivatePasses 和 AutofillAmbientAutofill 必须合入唯一的 --disable-features。新增 4625、4740 或账户锁定时停止重复启动。
-- 只同步 src/ui/huahua-ui。GitHub Pages 与香港站分别构建和核验。香港站在当前生产标签上只更新共享组件，不夹带模型、评分或数据变更。
+- 手动更新 src/ui/huahua-ui 时，分别构建和核验 GitHub Pages 与香港站。香港站以当前生产标签为基线，不夹带模型、评分或数据变更。
+- Windows 浏览器验收必须把 AutofillAiWalletPrivatePasses 和 AutofillAmbientAutofill 合入唯一的 --disable-features。新增 4625、4740 或账户锁定时停止重复启动。
