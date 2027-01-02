@@ -173,7 +173,7 @@ def palette(browser):
 
     def gallery_ids():
         ids = gallery.evaluate_all("items => items.map(el => Number(el.dataset.artId))")
-        assert sorted(ids) == list(range(64)), ids
+        assert sorted(ids) == list(range(57)), ids
         return ids
 
     trigger.click()
@@ -219,9 +219,9 @@ def palette(browser):
     preview.scroll_into_view_if_needed()
     wait_until_true(page, "document.querySelector('.art-gallery canvas').dataset.variant?.endsWith(':11')")
     assert preview.evaluate("c => c.toDataURL()") != original
-    selected = page.locator('.art-gallery button[data-art-id="63"]')
+    selected = page.locator('.art-gallery button[data-art-id="56"]')
     selected.click()
-    wait_until_true(page, "document.documentElement.dataset.artwork==='63'")
+    wait_until_true(page, "document.documentElement.dataset.artwork==='56'")
     # The final gallery entry still uses its original preference ID across versions.
     assert page.evaluate("localStorage.getItem('journal-art')") == "72"
     assert gallery_ids() == order
@@ -241,7 +241,7 @@ def palette(browser):
     page.wait_for_load_state("networkidle")
     page.reload()
     page.wait_for_selector(".art-trigger")
-    wait_until_true(page, "document.documentElement.dataset.artwork==='63'")
+    wait_until_true(page, "document.documentElement.dataset.artwork==='56'")
     wait_until_true(page, f"getComputedStyle(document.body).getPropertyValue('--accent').trim()==={json.dumps(accent)}")
     choose_theme(page, "oled")
     wait_until_true(page, """(() => {
@@ -254,7 +254,7 @@ def palette(browser):
     choose_theme(page, "dark")
     page.locator(".art-trigger").click()
     refreshed = gallery_ids()
-    assert refreshed[0] == 63 and refreshed[1:] != [i for i in order if i != 63]
+    assert refreshed[0] == 56 and refreshed[1:] != [i for i in order if i != 56]
     assert selected.get_attribute("aria-pressed") == "true"
     page.locator(".art-reset").click()
     assert gallery_ids() == refreshed

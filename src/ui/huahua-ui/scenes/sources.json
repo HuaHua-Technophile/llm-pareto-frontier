@@ -72,42 +72,6 @@
     "previewSHA256": "671c53a19817b8ee558784ded9cdacd5049c4f5febf38d87b3a3123c4dbf8ee5"
   },
   {
-    "id": "optic1",
-    "credit": "HuaHua UI",
-    "original": true,
-    "name": "长虹玻璃",
-    "file": "optic1.svg",
-    "optimizedSHA256": "f730e3f95af5ff5a315c8399a95e3cd21ad4a1aae94820664e2215859fec0bd5",
-    "previewSHA256": "40538ec2c87eee699b767807e801839f19535137a8d43168950d7edda8eddaea",
-    "night": "optic1-night.svg",
-    "nightSHA256": "d57e3d9cb4d390e1d55bc547ef97465f28c69e83363b9387bbf70004803171e7",
-    "nightPreviewSHA256": "e3e5f407d3a87bce46e6f00054dd06ba3ca7e9dbf50e6532c466efc711fb25e3"
-  },
-  {
-    "id": "optic2",
-    "credit": "HuaHua UI",
-    "original": true,
-    "name": "棱镜折射",
-    "file": "optic2.svg",
-    "optimizedSHA256": "dc7faad72e5691745abcbb0bd04748d75c53b5453fc8c491056020eddc085e35",
-    "previewSHA256": "f0f78caf3d829a987cd4df845103e52bfc604a65d7c681c4faa0bc68ea532012",
-    "night": "optic2-night.svg",
-    "nightSHA256": "1b2e58737ac5f4395ed441c1aeb6972631d5d5e74de59774e7571bf0137f2e63",
-    "nightPreviewSHA256": "0e5b8abcba2e4bf8cfbc86aa4ba4f669ceabc473859ea955fa89d9fd96261505"
-  },
-  {
-    "id": "optic3",
-    "credit": "HuaHua UI",
-    "original": true,
-    "name": "光谱分散",
-    "file": "optic3.svg",
-    "optimizedSHA256": "06a79f9bb9449b4beb3fd275f544898d8e746aff24ad2adb82db1d810f3f95ef",
-    "previewSHA256": "7ddfd345085579645678e68622ba51096c339a8f24f9ae52763046027851ef44",
-    "night": "optic3-night.svg",
-    "nightSHA256": "c00b30c61f6d2d043203c74a676ff303f290742138dac126d6c074319419ba9e",
-    "nightPreviewSHA256": "9da5d0aa8fb0044a3b92ad1fcc2f0e40d781872d2c115a801d9833fc305227bf"
-  },
-  {
     "id": "optic5",
     "credit": "HuaHua UI",
     "original": true,
@@ -118,42 +82,6 @@
     "night": "optic5-night.svg",
     "nightSHA256": "8ee7c5194dfea8cce3b4bf4d3a0df2d21ccdc7ca3e1768409a528a8ece674ea4",
     "nightPreviewSHA256": "601e9009c3d18a97ac4122a336e0cb4c0bce45bde4cce80796f4ad7bfb7c208c"
-  },
-  {
-    "id": "optic6",
-    "credit": "HuaHua UI",
-    "original": true,
-    "name": "液态金属",
-    "file": "optic6.svg",
-    "optimizedSHA256": "ffd999f837e90c24af61145a01f08423e45e249ab124610d671c7e7b392a9156",
-    "previewSHA256": "1b72579f3f0a6e3b62fc60b118a075e4ca8840780093d3e406c8d28c23608bb7",
-    "night": "optic6-night.svg",
-    "nightSHA256": "0c74a640f4981a999b1c828e8b0b930e7e79ebe8c0030abac0cad0995d3b2405",
-    "nightPreviewSHA256": "c5bcbfcfbab6901b4b6e95262854f24a25fff5f18381ce11c611ea2286b86ddd"
-  },
-  {
-    "id": "optic7",
-    "credit": "HuaHua UI",
-    "original": true,
-    "name": "弥散极光",
-    "file": "optic7.svg",
-    "optimizedSHA256": "9e96560b30a7ac7483f0c0d0ae12a240052be1ef367d22860b4b841f1659ba50",
-    "previewSHA256": "787fd2a95b30b7bb275641d45d4f3f8c6702c52cf8f47755cf96d3468556064e",
-    "night": "optic7-night.svg",
-    "nightSHA256": "a8dc2b61d34164d6682caf43b9873ecf728068cc6b830d5ae2ad02fa087bbfaf",
-    "nightPreviewSHA256": "b21a957a932a475b847e1f0fbbd9fc785a0dc24ed871bd5d416efeff98049f18"
-  },
-  {
-    "id": "optic8",
-    "credit": "HuaHua UI",
-    "original": true,
-    "name": "珠光陶瓷",
-    "file": "optic8.svg",
-    "optimizedSHA256": "35251a291a26b9afd7023bc308ce5aaf2d4f3cff40f2b3a5cf0fe1ae2ac3146c",
-    "previewSHA256": "51d5b0e9b5a128395e61e7069dbc655a95766b58f7ec4fb930df269a069c962d",
-    "night": "optic8-night.svg",
-    "nightSHA256": "919f9c37489e168778070f979702c6f2e61a931803fd1837c95f59374eec333e",
-    "nightPreviewSHA256": "e8d80c48be3eb83d66ba3588c666d01144dcff5ddc31941ae9a7f0c41264d0f5"
   },
   {
     "id": "space1",
@@ -216,20 +144,6 @@
     "night": "43831-night.svg",
     "nightSHA256": "cae3f8aa5aa82109f2291360af18a33408501e3ddc4c032cff12de3d2e8ffe0d",
     "nightPreviewSHA256": "30b8200de250b1509b963db17b09936d92f1f4c82d8d2061ed6c58cf0487d26d"
-  },
-  {
-    "id": "218882",
-    "url": "https://openclipart.org/detail/218882/waterdrops",
-    "credit": "Openclipart, snifty — Public Domain (CC0 1.0)",
-    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "sha256": "75ea5bee7e2701baf8c2e3c4f2c62f7d2552c5d0f11ae9508440fd54e619a4ec",
-    "name": "镜面水银",
-    "file": "218882.svg",
-    "optimizedSHA256": "8b2a0a61002b6ddebb10cd257d1139697214a8b886e0c065c60379eded9afb81",
-    "previewSHA256": "9f93550d760516992f549a3fcb90da5c744ffb661552058d6539be96ce86fb33",
-    "night": "218882-night.svg",
-    "nightSHA256": "356792e350c5061af414ed96d11b3fbcacaf6abfdbf57bedc8cfebf246842a93",
-    "nightPreviewSHA256": "cc3ce0f27dca04d91158f0318601560429571e7b1d429627650ce2d7c6f8c7a2"
   },
   {
     "id": "coral-prism",
