@@ -143,8 +143,15 @@ function sceneColors(theme: number | string) {
 
 // A fixed, seamless grain breaks up colour banding without reading back the scene.
 let grain: HTMLCanvasElement | undefined
-function finishPaper(ctx: CanvasRenderingContext2D) {
+function finishPaper(ctx: CanvasRenderingContext2D, dark: boolean) {
   const { width, height } = ctx.canvas
+  // Grade thumbnails and the full surface identically, without tinting UI controls.
+  ctx.save()
+  ctx.resetTransform()
+  ctx.globalAlpha = dark ? 0.22 : 0.1
+  ctx.fillStyle = dark ? '#000' : '#fff'
+  ctx.fillRect(0, 0, width, height)
+  ctx.restore()
   if (width < 400) return
   if (!grain) {
     const tile = document.createElement('canvas')
@@ -191,7 +198,7 @@ export function drawArtwork(
   if (style >= palettes.length) {
     paintScene(ctx, style, dark, w, h, pigment)
     ctx.restore()
-    finishPaper(ctx)
+    finishPaper(ctx, dark)
     return
   }
   const [paper, sky, ink, shadow, gold, light] = palettes[style][dark ? 1 : 0].map(pigment)
@@ -509,7 +516,7 @@ export function drawArtwork(
     }
   }
   ctx.restore()
-  finishPaper(ctx)
+  finishPaper(ctx, dark)
 }
 
 // Work in equal units on both axes. The horizon fits within the first screen;

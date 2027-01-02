@@ -1,6 +1,6 @@
 {
   "name": "@huahua/ui",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "format": "vue",
   "dependencies": {
     "vue": "3.5.47",
@@ -12,7 +12,7 @@
     "ThemeChoice.vue": "52d13235c46b07a5a202232aa0c404f17ec04fc3ee2fca209d6e11be8b00216a",
     "theme-choice.css": "058b3533cdafead297225dbb5f27dabdf2f60ac3d5edfa3b2c6701a360cc51be",
     "ui-motion.ts": "d940ce628c67b5c9759aa19fe741fb0845fb140f32103062be945265b714f23f",
-    "artwork.ts": "ea9d33307d3aee32fe6a5a52ce673025614f1c010284dca69520c46e1c894749",
+    "artwork.ts": "45e4cf07f99366353125051a0605c03449cc42503a2ff7794c461a7b043118e6",
     "accent.ts": "e6436cb9e1a1bc012dde23b577e05a70dc709a93bd17ff64562afcc85df4fc1c",
     "optics.ts": "860ef15390c987d7dca89a6e7b28324c28e25621d1da784963466693afe95235"
   }
