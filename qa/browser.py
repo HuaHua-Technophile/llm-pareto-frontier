@@ -187,7 +187,9 @@ def palette(browser):
     gallery.last.locator("canvas[data-variant]").wait_for()
     assert scroller.evaluate("el => el.scrollTop > 0")
     scroller.evaluate("el => el.scrollTop = 0")
-    assert page.locator(".art-swatches button").count() == 10
+    swatches = page.locator(".art-swatches button[data-color-id]")
+    ids = swatches.evaluate_all("items => items.map(el => Number(el.dataset.colorId))")
+    assert ids == [0, 8, 7, 6, 5, 4, 10, 11, 2, 3, 1, 9], ids
     follow = page.locator(".art-follow input")
     remember = page.locator(".art-remember input")
     assert not remember.is_checked() and not follow.is_checked()
@@ -197,13 +199,18 @@ def palette(browser):
     preview.scroll_into_view_if_needed()
     gallery.first.locator("canvas[data-variant]").wait_for()
     original = preview.evaluate("c => c.toDataURL()")
-    page.locator(".art-swatches button").nth(5).click()
+    for color in (5, 10, 11):
+        button = page.locator(f'.art-swatches button[data-color-id="{color}"]')
+        button.click()
+        assert button.get_attribute("aria-pressed") == "true"
+        assert page.evaluate("localStorage.getItem('art-accent')") == str(color)
+    accent = button.evaluate("el => el.style.getPropertyValue('--swatch').trim()")
     assert preview.evaluate("c => c.toDataURL()") == original
     assert page.locator(".art-marker").count() == 2
     page.locator(".art-follow").click()
     assert follow.is_checked() and gallery_ids() == order
     preview.scroll_into_view_if_needed()
-    wait_until_true(page, "document.querySelector('.art-gallery canvas').dataset.variant?.endsWith(':5')")
+    wait_until_true(page, "document.querySelector('.art-gallery canvas').dataset.variant?.endsWith(':11')")
     assert preview.evaluate("c => c.toDataURL()") != original
     selected = page.locator('.art-gallery button[data-art-id="39"]')
     selected.click()
@@ -225,7 +232,7 @@ def palette(browser):
     page.reload()
     page.wait_for_selector(".art-trigger")
     wait_until_true(page, "document.documentElement.dataset.artwork==='39'")
-    wait_until_true(page, "getComputedStyle(document.body).getPropertyValue('--accent').trim()==='#ab401c'")
+    wait_until_true(page, f"getComputedStyle(document.body).getPropertyValue('--accent').trim()==={json.dumps(accent)}")
     choose_theme(page, "oled")
     wait_until_true(page, """(() => {
       const canvas = document.querySelector('.hh-sky canvas')
@@ -588,7 +595,7 @@ def optics(browser, fallback=False):
     assert popup.evaluate("el=>getComputedStyle(el).backdropFilter")=="blur(16px)"
     popup.evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
     anchor = popup.bounding_box()
-    page.locator(".art-swatches button").nth(7).click()
+    page.locator('.art-swatches button[data-color-id="7"]').click()
     assert popup.bounding_box() == anchor
     page.locator(".art-system").click()
     assert popup.bounding_box() == anchor

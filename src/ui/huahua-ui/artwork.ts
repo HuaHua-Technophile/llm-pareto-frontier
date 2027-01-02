@@ -89,18 +89,22 @@ export function randomArtwork(previous: number) {
   return exclude && pick >= previous ? pick + 1 : pick
 }
 
-// Light and dark controls share a palette with the background's secondary hue.
+// Array indices are saved preferences. Display in 30° OKLCH steps starting at blue.
+export const colorOrder = [0, 8, 7, 6, 5, 4, 10, 11, 2, 3, 1, 9] as const
+// Light controls, dark controls and the secondary pigment for tinted artwork.
 export const artColors = [
-  ['#1557ad', '#98c4ff', '#6860cc'],
-  ['#00658c', '#81d4ff', '#00a5b1'],
-  ['#206538', '#94e7a2', '#88a12c'],
-  ['#00685c', '#68e2ce', '#248baa'],
-  ['#8c5200', '#ffd080', '#dc8924'],
-  ['#ab401c', '#ffb291', '#e57541'],
-  ['#a51e54', '#ffabcb', '#ec6081'],
-  ['#812590', '#e5acff', '#ab58d8'],
-  ['#4932ad', '#bfafff', '#4a6bda'],
-  ['#36455a', '#d0daeb', '#727b85'],
+  ['#1456bf', '#90baff', '#6480ea'],
+  ['#006e73', '#06e7f0', '#039aad'],
+  ['#1d6c00', '#98e787', '#22a350'],
+  ['#005944', '#0dd1a4', '#029f8c'],
+  ['#893e01', '#f68d4d', '#c86f01'],
+  ['#b42538', '#ffa3a3', '#d95b4a'],
+  ['#920b60', '#f080b8', '#d45885'],
+  ['#88319b', '#e99dfa', '#be60b7'],
+  ['#5332a7', '#a492fb', '#996edb'],
+  ['#2f434d', '#a4bfcd', '#738da0'],
+  ['#805a00', '#ffc763', '#a78401'],
+  ['#525201', '#c0c13c', '#7e9500'],
 ] as const
 
 // Each day/night swatch already includes its lightness adjustment. Derive

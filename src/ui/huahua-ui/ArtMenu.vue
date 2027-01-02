@@ -6,7 +6,7 @@ import { getFocusIntent } from 'element-plus/es/components/roving-focus-group/in
 import 'element-plus/es/components/checkbox/style/css'
 import 'element-plus/es/components/scrollbar/style/css'
 import { animateUI, reducedMotion as reduce } from './ui-motion'
-import { artNames, artworkOrder, randomArtwork, drawArtwork, artColors as colors } from './artwork'
+import { artNames, artworkOrder, randomArtwork, drawArtwork, colorOrder, artColors as colors } from './artwork'
 
 import { contrastAccent } from './accent'
 const props = defineProps<{ customColorKey?: string }>()
@@ -18,7 +18,7 @@ const words = {
     '恢复默认',
     '关闭',
     'OLED 模式使用纯黑背景',
-    '蓝莓 湖蓝 松绿 青碧 琥珀 珊瑚 玫红 葡萄 靛紫 石墨',
+    '蓝莓 湖蓝 松绿 青碧 琥珀 珊瑚 玫红 葡萄 靛紫 石墨 鎏金 青柠',
   ],
   en: [
     'Theme color',
@@ -26,7 +26,7 @@ const words = {
     'Reset',
     'Close',
     'OLED uses a pure black background',
-    'Blue Cyan Pine Teal Amber Coral Rose Grape Indigo Graphite',
+    'Blue Cyan Pine Teal Amber Coral Rose Grape Indigo Graphite Gold Lime',
   ],
   ja: [
     'テーマカラー',
@@ -34,7 +34,7 @@ const words = {
     '初期設定',
     '閉じる',
     'OLED では黒い背景を使用します',
-    '青 水色 松 緑 琥珀 珊瑚 薔薇 葡萄 藍 黒鉛',
+    '青 水色 松 緑 琥珀 珊瑚 薔薇 葡萄 藍 黒鉛 黄金 ライム',
   ],
   es: [
     'Color del tema',
@@ -42,7 +42,7 @@ const words = {
     'Restablecer',
     'Cerrar',
     'OLED usa un fondo negro puro',
-    'Azul Cian Pino Turquesa Ámbar Coral Rosa Uva Índigo Grafito',
+    'Azul Cian Pino Turquesa Ámbar Coral Rosa Uva Índigo Grafito Oro Lima',
   ],
   pt: [
     'Cor do tema',
@@ -50,7 +50,7 @@ const words = {
     'Restaurar',
     'Fechar',
     'OLED usa fundo preto puro',
-    'Azul Ciano Pinho Turquesa Âmbar Coral Rosa Uva Índigo Grafite',
+    'Azul Ciano Pinho Turquesa Âmbar Coral Rosa Uva Índigo Grafite Ouro Lima',
   ],
   fr: [
     'Couleur du thème',
@@ -58,7 +58,7 @@ const words = {
     'Réinitialiser',
     'Fermer',
     'Le fond OLED est noir pur',
-    'Bleu Cyan Sapin Turquoise Ambre Corail Rose Raisin Indigo Graphite',
+    'Bleu Cyan Sapin Turquoise Ambre Corail Rose Raisin Indigo Graphite Or Citron',
   ],
   ru: [
     'Цвет темы',
@@ -66,7 +66,7 @@ const words = {
     'Сбросить',
     'Закрыть',
     'OLED использует чёрный фон',
-    'Синий Голубой Хвойный Бирюзовый Янтарь Коралл Роза Виноград Индиго Графит',
+    'Синий Голубой Хвойный Бирюзовый Янтарь Коралл Роза Виноград Индиго Графит Золото Лайм',
   ],
 }
 const storage = (k: string, max: number, fallback: number) => {
@@ -197,7 +197,8 @@ const followLabels = computed(() => {
 const systemColor = ref('')
 const tint = ref('-1')
 const custom = ref('')
-const colorName = computed(() => custom.value || (accent.value < 0 ? followLabels.value[0] : labels.value[5].split(' ')[accent.value]))
+const colorNames = computed(() => labels.value[5].split(' '))
+const colorName = computed(() => custom.value || (accent.value < 0 ? followLabels.value[0] : colorNames.value[accent.value]))
 try {
   const stored = (props.customColorKey && localStorage.getItem(props.customColorKey)) || ''
   if (/^#[a-f0-9]{6}$/i.test(stored)) custom.value = stored
@@ -494,12 +495,13 @@ onBeforeUnmount(() => {
           </button>
           <div class="art-swatches">
             <button
-              v-for="(pair, i) in colors"
+              v-for="i in colorOrder"
+              :data-color-id="i"
               :key="i"
               type="button"
-              :style="{ '--swatch': pair[Number(dim)] }"
-              :aria-label="labels[5].split(' ')[i]"
-              :title="labels[5].split(' ')[i]"
+              :style="{ '--swatch': colors[i][Number(dim)] }"
+              :aria-label="colorNames[i]"
+              :title="colorNames[i]"
               :aria-pressed="!custom && accent === i"
               :tabindex="colorStop === i ? 0 : -1"
               @focus="colorStop = i"
@@ -684,7 +686,7 @@ dialog.art-popup.art-dim {
 }
 .art-swatches {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 .art-popup .art-system,
 .art-swatches button {
@@ -832,10 +834,10 @@ dialog.art-popup.art-dim {
     padding-inline: 8px;
   }
 }
-@media (max-width: 420px), (any-pointer: coarse) {
+@media (max-width: 480px), (any-pointer: coarse) {
   .art-popup .art-current { flex-basis: calc(100% - 46px); }
   .art-popup .art-remember.el-checkbox { margin-left: 0; }
-  .art-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .art-swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .art-head .art-close { width: 40px; height: 40px; }
   .art-head .art-reset, .art-popup .art-system, .art-swatches button,
   .art-popup .art-current, .art-popup :is(.art-follow, .art-remember) { min-height: 40px; }
