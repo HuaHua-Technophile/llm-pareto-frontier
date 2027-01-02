@@ -6,7 +6,7 @@ import { getFocusIntent } from 'element-plus/es/components/roving-focus-group/in
 import 'element-plus/es/components/checkbox/style/css'
 import 'element-plus/es/components/scrollbar/style/css'
 import { animateUI, reducedMotion as reduce } from './ui-motion'
-import { artNames, drawArtwork, artColors as colors } from './artwork'
+import { artNames, randomArtwork, drawArtwork, artColors as colors } from './artwork'
 
 import { contrastAccent } from './accent'
 const props = defineProps<{ customColorKey?: string }>()
@@ -72,7 +72,7 @@ const words = {
 const storage = (k: string, max: number, fallback: number) => {
   try {
     const v = localStorage.getItem(k)
-    if (v !== null && Number.isInteger(+v) && +v >= 0 && +v < max) return +v
+    if (v && /^(0|[1-9]\d*)$/.test(v) && +v < max) return +v
   } catch {
     /* browsing without storage */
   }
@@ -86,7 +86,29 @@ const save = (k: string, v: number) => {
     /* session only */
   }
 }
-const active = ref(storage('journal-art', artNames.length, 0))
+const remember = ref(Boolean(storage('art-remember', 2, 0)))
+function initialArtwork() {
+  // Remounting the menu during navigation must not reshuffle this document.
+  if (root.dataset.artwork !== undefined) return Number(root.dataset.artwork)
+  if (remember.value) return storage('journal-art', artNames.length, 0)
+  let previous = -1
+  try {
+    previous = Number(sessionStorage.getItem('art-last') ?? -1)
+  } catch { /* storage unavailable */ }
+  return randomArtwork(previous)
+}
+const active = ref(initialArtwork())
+watch(active, (index) => {
+  try {
+    sessionStorage.setItem('art-last', String(index))
+  } catch { /* storage unavailable */ }
+  if (remember.value) save('journal-art', index)
+}, { immediate: true, flush: 'sync' })
+function toggleRemember(value: boolean) {
+  remember.value = value
+  if (value) save('journal-art', active.value)
+  save('art-remember', Number(value))
+}
 const accent = ref(storage('art-accent', colors.length, -1))
 const lang = ref(root.lang)
 const otherNames: Record<string, string[]> = {
@@ -149,7 +171,11 @@ function locateBackground() {
   item?.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'instant' : 'smooth' })
 }
 
-const follow = ref(Boolean(storage('art-follow', 2, 1)))
+const follow = ref(Boolean(storage('art-follow', 2, 0)))
+const rememberLabels: Record<string, string> = {
+  zh: '记住背景', en: 'Remember background', ja: '背景を記憶', es: 'Recordar fondo',
+  pt: 'Lembrar fundo', fr: 'Mémoriser le fond', ru: 'Запомнить фон',
+}
 const followLabels = computed(() => {
   const names: Record<string, string[]> = {
     zh: ['跟随系统主题色', '背景跟随主题色', '跟随主题色'],
@@ -221,8 +247,10 @@ function toggleFollow(value: boolean) {
 function resetPalette() {
   colorStop.value = -1
   backgroundStop.value = 0
-  follow.value = true
-  save('art-follow', 1)
+  toggleRemember(false)
+  save('journal-art', 0)
+  follow.value = false
+  save('art-follow', 0)
   chooseColor(-1)
   chooseArt(0)
 }
@@ -237,7 +265,6 @@ function chooseArt(i: number) {
   if (active.value !== i || root.dataset.artwork !== String(i)) {
     active.value = i
     root.dataset.artwork = String(i)
-    save('journal-art', i)
   } else if (!root.dataset.background) return
   window.dispatchEvent(new Event('art-background'))
 }
@@ -477,6 +504,13 @@ onBeforeUnmount(() => {
             <small>{{ active + 1 }}/{{ artNames.length }}</small>
           </button>
           <ElCheckbox
+            class="art-remember"
+            :model-value="remember"
+            @change="toggleRemember(Boolean($event))"
+          >
+            {{ rememberLabels[lang.split('-')[0]] || rememberLabels.en }}
+          </ElCheckbox>
+          <ElCheckbox
             class="art-follow"
             :title="followLabels[1]"
             :model-value="follow"
@@ -659,7 +693,7 @@ dialog.art-popup.art-dim {
   color: #081429;
 }
 .art-popup .art-background-head {
-  gap: 6px;
+  gap: 2px 10px;
   flex-wrap: wrap;
 }
 .art-background-head small {
@@ -670,7 +704,7 @@ dialog.art-popup.art-dim {
   align-items: center;
   gap: 5px;
   min-width: 0;
-  flex: 1;
+  flex: 1 0 108px;
   min-height: 32px;
   font-size: 12px;
   color: var(--ring);
@@ -683,16 +717,17 @@ dialog.art-popup.art-dim {
 .art-current:is(:hover, :focus-visible) span {
   text-decoration: underline;
 }
-.art-popup .art-follow {
+.art-popup .art-remember.el-checkbox { margin-left: auto; }
+.art-popup :is(.art-follow, .art-remember) {
   display: flex;
   gap: 6px;
   align-items: center;
   min-height: 32px;
-  margin-left: auto;
+  margin-left: 0;
   font-size: 12px;
   cursor: pointer;
 }
-.art-popup .art-follow.el-checkbox {
+.art-popup :is(.art-follow, .art-remember).el-checkbox {
   --el-checkbox-text-color: inherit;
   --el-checkbox-checked-text-color: inherit;
   --el-checkbox-bg-color: transparent;
@@ -704,16 +739,16 @@ dialog.art-popup.art-dim {
   color: inherit;
   margin-right: 0;
 }
-.art-popup .art-follow .el-checkbox__label {
+.art-popup :is(.art-follow, .art-remember) .el-checkbox__label {
   color: inherit;
   padding: 0;
   font: inherit;
 }
-.art-popup .art-follow .el-checkbox__inner {
+.art-popup :is(.art-follow, .art-remember) .el-checkbox__inner {
   border-radius: 4px;
   border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
-.art-follow:focus-within .el-checkbox__inner {
+:is(.art-follow, .art-remember):focus-within .el-checkbox__inner {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -782,10 +817,12 @@ dialog.art-popup.art-dim {
   }
 }
 @media (max-width: 420px), (any-pointer: coarse) {
+  .art-popup .art-current { flex-basis: calc(100% - 46px); }
+  .art-popup .art-remember.el-checkbox { margin-left: 0; }
   .art-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .art-head .art-close { width: 40px; height: 40px; }
   .art-head .art-reset, .art-popup .art-system, .art-swatches button,
-  .art-popup .art-current, .art-popup .art-follow { min-height: 40px; }
+  .art-popup .art-current, .art-popup :is(.art-follow, .art-remember) { min-height: 40px; }
   .art-popup .art-content { scroll-padding-block-start: 64px; }
 }
 @media (max-width: 420px) {

@@ -47,6 +47,12 @@ export const artNames: readonly (readonly [string, string])[] = [
 
 export const artCount = artNames.length
 
+export function randomArtwork(previous: number) {
+  const exclude = Number.isInteger(previous) && previous >= 0 && previous < artCount
+  const pick = Math.floor(Math.random() * (artCount - Number(exclude)))
+  return exclude && pick >= previous ? pick + 1 : pick
+}
+
 // Light and dark controls share a palette with the background's secondary hue.
 export const artColors = [
   ['#1557ad', '#98c4ff', '#6860cc'],

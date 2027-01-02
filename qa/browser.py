@@ -160,16 +160,23 @@ def palette(browser):
     for expected in ("dark", "oled", "light"):
         page.locator(".hh-cycle").click()
         assert page.locator(".hh-choice").get_attribute("data-choice") == expected
+    first = page.locator("html").get_attribute("data-artwork")
+    page.wait_for_load_state("networkidle")
+    page.reload()
+    page.wait_for_selector(".art-trigger")
+    assert page.locator("html").get_attribute("data-artwork") != first
+    assert page.locator("html").get_attribute("data-art-color") == "-1"
     page.locator(".art-trigger").click()
     assert page.locator(".art-gallery canvas").count() == 20
     assert page.locator(".art-gallery canvas").evaluate_all(
-        "cs => cs.every(c => c.width === c.height && c.clientWidth === c.clientHeight)"
+        "cs => cs.every(c => c.width * 5 === c.height * 8 && Math.abs(c.clientWidth * 5 / 8 - c.clientHeight) < 2)"
     )
     assert page.locator(".art-swatches button").count() == 10
     follow = page.locator(".art-follow input")
-    assert follow.is_checked()
-    page.locator(".art-follow").click()
-    assert not follow.is_checked()
+    remember = page.locator(".art-remember input")
+    assert not remember.is_checked() and not follow.is_checked()
+    page.locator(".art-remember").click()
+    assert remember.is_checked()
     preview = page.locator(".art-gallery canvas").first
     original = preview.evaluate("c => c.toDataURL()")
     page.locator(".art-swatches button").nth(5).click()
@@ -191,6 +198,7 @@ def palette(browser):
       }
     }""")
     page.keyboard.press("Escape")
+    page.wait_for_load_state("networkidle")
     page.reload()
     page.wait_for_selector(".art-trigger")
     wait_until_true(page, "document.documentElement.dataset.artwork==='19'")
@@ -208,6 +216,7 @@ def palette(browser):
     assert page.locator(".art-gallery button").nth(19).get_attribute("aria-pressed") == "true"
     page.locator(".art-reset").click()
     wait_until_true(page, "document.documentElement.dataset.artwork==='0'")
+    assert not remember.is_checked() and not follow.is_checked()
     page.locator(".art-close").click()
     assert not errors, errors
     print("Palette, reload, OLED, restored background and reset OK", flush=True)
