@@ -169,16 +169,18 @@ def palette(browser):
     trigger = page.locator(".art-trigger")
     gallery = page.locator(".art-gallery button[data-art-id]")
 
-    def open_gallery():
-        trigger.click()
+    def gallery_ids():
         ids = gallery.evaluate_all("items => items.map(el => Number(el.dataset.artId))")
         assert sorted(ids) == list(range(40)), ids
         return ids
 
-    order = open_gallery()
+    trigger.click()
+    order = gallery_ids()
+    assert str(order[0]) == page.locator("html").get_attribute("data-artwork")
     page.keyboard.press("Escape")
     page.locator(".art-popup").wait_for(state="hidden")
-    assert open_gallery() != order
+    trigger.click()
+    assert gallery_ids() == order
     scroller = page.locator(".art-content")
     assert scroller.evaluate("el => el.scrollHeight > el.clientHeight")
     gallery.last.scroll_into_view_if_needed()
@@ -199,12 +201,13 @@ def palette(browser):
     assert preview.evaluate("c => c.toDataURL()") == original
     assert page.locator(".art-marker").count() == 2
     page.locator(".art-follow").click()
-    assert follow.is_checked()
+    assert follow.is_checked() and gallery_ids() == order
     preview.scroll_into_view_if_needed()
     wait_until_true(page, "document.querySelector('.art-gallery canvas').dataset.variant?.endsWith(':5')")
     assert preview.evaluate("c => c.toDataURL()") != original
     selected = page.locator('.art-gallery button[data-art-id="39"]')
     selected.click()
+    assert gallery_ids() == order
     assert selected.get_attribute("aria-pressed") == "true"
     page.evaluate("""async () => {
       const markers = [...document.querySelectorAll('.art-marker')]
@@ -233,8 +236,11 @@ def palette(browser):
     page.keyboard.press("Escape")
     choose_theme(page, "dark")
     page.locator(".art-trigger").click()
+    refreshed = gallery_ids()
+    assert refreshed[0] == 39 and refreshed[1:] != [i for i in order if i != 39]
     assert selected.get_attribute("aria-pressed") == "true"
     page.locator(".art-reset").click()
+    assert gallery_ids() == refreshed
     wait_until_true(page, "document.documentElement.dataset.artwork==='0'")
     assert not remember.is_checked() and not follow.is_checked()
     page.locator(".art-close").click()

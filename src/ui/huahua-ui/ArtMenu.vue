@@ -6,7 +6,7 @@ import { getFocusIntent } from 'element-plus/es/components/roving-focus-group/in
 import 'element-plus/es/components/checkbox/style/css'
 import 'element-plus/es/components/scrollbar/style/css'
 import { animateUI, reducedMotion as reduce } from './ui-motion'
-import { artNames, shuffledArtwork, randomArtwork, drawArtwork, artColors as colors } from './artwork'
+import { artNames, artworkOrder, randomArtwork, drawArtwork, artColors as colors } from './artwork'
 
 import { contrastAccent } from './accent'
 const props = defineProps<{ customColorKey?: string }>()
@@ -99,6 +99,7 @@ function initialArtwork() {
   return randomArtwork(previous)
 }
 const active = ref(initialArtwork())
+const order = artworkOrder(active.value)
 watch(active, (index) => {
   try {
     sessionStorage.setItem('art-last', String(index))
@@ -138,7 +139,6 @@ const opened = ref(false)
 const popup = ref<HTMLDialogElement>()
 const trigger = ref<HTMLButtonElement>()
 const colorStop = ref(accent.value)
-const order = ref<number[]>([])
 const backgroundStop = ref(active.value)
 const backgroundNames = computed(() =>
   otherNames[lang.value.split('-')[0]] ?? artNames.map(pair => pair[lang.value.startsWith('zh') ? 0 : 1]),
@@ -247,7 +247,6 @@ function toggleFollow(value: boolean) {
 }
 function resetPalette() {
   colorStop.value = -1
-  backgroundStop.value = 0
   toggleRemember(false)
   save('journal-art', 0)
   follow.value = false
@@ -263,6 +262,7 @@ function chooseColor(i: number) {
   window.dispatchEvent(new Event('art-color'))
 }
 function chooseArt(i: number) {
+  backgroundStop.value = i
   if (active.value !== i || root.dataset.artwork !== String(i)) {
     active.value = i
     root.dataset.artwork = String(i)
@@ -278,7 +278,7 @@ function forgetColor(event: Event) {
   update()
 }
 window.addEventListener('custom-accent', forgetColor)
-// The gallery order changes on open. Paint only nearby previews, by stable scene ID.
+// Paint only the visible range and the next row of previews.
 watch([opened, oled, dim, tint], (_, __, cleanup) => {
   if (!opened.value || oled.value || !popup.value) return
   const variant = String(dim.value) + ':' + tint.value
@@ -292,7 +292,10 @@ watch([opened, oled, dim, tint], (_, __, cleanup) => {
     }
   }, { root: popup.value.querySelector('.art-content'), rootMargin: '120px 0px' })
   popup.value.querySelectorAll('.art-gallery canvas').forEach(canvas => observer.observe(canvas))
-  cleanup(() => observer.disconnect())
+  cleanup(() => {
+    observer.disconnect()
+    observer.takeRecords()
+  })
 }, { flush: 'post' })
 // The trigger moves while the header settles. Re-anchor only on open and viewport resize.
 function position() {
@@ -366,7 +369,6 @@ function onClose() {
 async function open() {
   if (opened.value || closing) return
   colorStop.value = accent.value
-  order.value = shuffledArtwork()
   backgroundStop.value = active.value
   opened.value = true
   await nextTick()
