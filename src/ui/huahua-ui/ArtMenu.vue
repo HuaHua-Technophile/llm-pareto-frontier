@@ -1,12 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { ElCheckbox } from 'element-plus/es/components/checkbox/index'
-import { ElScrollbar } from 'element-plus/es/components/scrollbar/index'
 import { getFocusIntent } from 'element-plus/es/components/roving-focus-group/index'
-import 'element-plus/es/components/checkbox/style/css'
-import 'element-plus/es/components/scrollbar/style/css'
 import { animateUI, reducedMotion as reduce } from './ui-motion'
-import { artNames, artworkOrder, randomArtwork, drawArtwork, colorOrder, artColors as colors } from './artwork'
+import { artNames, artworkOrder, randomArtwork, prepareArtwork, drawArtwork, colorOrder, artColors as colors } from './artwork'
 
 import { contrastAccent } from './accent'
 const props = defineProps<{ customColorKey?: string }>()
@@ -98,13 +94,14 @@ function initialArtwork() {
   } catch { /* storage unavailable */ }
   return randomArtwork(previous)
 }
+let fallingBack = false
 const active = ref(initialArtwork())
 const order = artworkOrder(active.value)
 watch(active, (index) => {
   try {
     sessionStorage.setItem('art-last', String(index))
   } catch { /* storage unavailable */ }
-  if (remember.value) save('journal-art', index)
+  if (remember.value && !fallingBack) save('journal-art', index)
 }, { immediate: true, flush: 'sync' })
 function toggleRemember(value: boolean) {
   remember.value = value
@@ -114,19 +111,19 @@ function toggleRemember(value: boolean) {
 const accent = ref(storage('art-accent', colors.length, -1))
 const lang = ref(root.lang)
 const otherNames: Record<string, string[]> = {
-  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球|紙の谷|錦鯉|日食|薔薇窓|岬の灯台|天灯|ガラスの泡|扇子|白い砂浜|タンポポ|等高線|水晶|天文台|夕暮れの塔|土星|藤の花|黄金の街|オウムガイ|蛍の森|雪の村'.split(
+  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球|紙の谷|錦鯉|日食|薔薇窓|岬の灯台|天灯|ガラスの泡|扇子|白い砂浜|タンポポ|等高線|水晶|天文台|夕暮れの塔|土星|藤の花|黄金の街|オウムガイ|蛍の森|雪の村|桜富士|天の川|星空の灯台|黄金の街並み|三日月の丘|月の山並み|一艘の帆船|緑の山稜|森の小屋|晴れた野原|雪の森|夕暮れの街|夕牧場|彩りの村|富士の湖|渡り雁|月の氷河|薔薇色の峡谷|山の日の出|夕映えの椰子'.split(
     '|',
   ),
-  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos|Valle de papel|Estanque koi|Eclipse solar|Rosetón|Faro|Farolillos|Burbujas|Abanicos|Arena blanca|Dientes de león|Curvas de nivel|Prisma|Observatorio|Pagoda|Saturno|Glicinas|Ciudad dorada|Nautilo|Luciérnagas|Aldea nevada'.split(
+  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos|Valle de papel|Estanque koi|Eclipse solar|Rosetón|Faro|Farolillos|Burbujas|Abanicos|Arena blanca|Dientes de león|Curvas de nivel|Prisma|Observatorio|Pagoda|Saturno|Glicinas|Ciudad dorada|Nautilo|Luciérnagas|Aldea nevada|Fuji en flor|Vía Láctea|Faro estelar|Ciudad de oro|Luna creciente|Montes lunares|Velero solitario|Cumbres verdes|Cabaña del bosque|Campos soleados|Bosque nevado|Ciudad ocre|Pastizal al ocaso|Pueblo de colores|Lago Fuji|Gansos de otoño|Glaciar lunar|Cañón rosado|Primer rayo|Palmeras al ocaso'.split(
     '|',
   ),
-  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões|Vale de papel|Lago de carpas|Eclipse solar|Rosácea|Farol|Lanternas|Bolhas|Leques|Areia branca|Dentes-de-leão|Curvas de nível|Prisma|Observatório|Pagode|Saturno|Glicínias|Cidade dourada|Náutilo|Pirilampos|Vila nevada'.split(
+  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões|Vale de papel|Lago de carpas|Eclipse solar|Rosácea|Farol|Lanternas|Bolhas|Leques|Areia branca|Dentes-de-leão|Curvas de nível|Prisma|Observatório|Pagode|Saturno|Glicínias|Cidade dourada|Náutilo|Pirilampos|Vila nevada|Fuji em flor|Via Láctea|Farol estelar|Cidade de ouro|Lua crescente|Serra ao luar|Vela solitária|Picos verdes|Cabana na mata|Campos ao sol|Bosque nevado|Cidade ocre|Pasto ao entardecer|Vila colorida|Lago Fuji|Gansos de outono|Geleira ao luar|Cânion rosa|Primeira luz|Palmeiras ao pôr do sol'.split(
     '|',
   ),
-  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières|Vallée de papier|Bassin de carpes|Éclipse solaire|Rosace|Phare|Lanternes|Bulles|Éventails|Sable blanc|Pissenlits|Courbes de niveau|Prisme|Observatoire|Pagode|Saturne|Glycine|Cité dorée|Nautile|Lucioles|Village enneigé'.split(
+  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières|Vallée de papier|Bassin de carpes|Éclipse solaire|Rosace|Phare|Lanternes|Bulles|Éventails|Sable blanc|Pissenlits|Courbes de niveau|Prisme|Observatoire|Pagode|Saturne|Glycine|Cité dorée|Nautile|Lucioles|Village enneigé|Fuji en fleurs|Voie lactée|Phare étoilé|Ville dorée|Croissant de lune|Monts lunaires|Voilier solitaire|Crêtes vertes|Cabane des bois|Prés ensoleillés|Bois enneigés|Ville ocre|Pâturage du soir|Village coloré|Lac Fuji|Oies sauvages|Glacier lunaire|Canyon rose|Première lueur|Palmiers du soir'.split(
     '|',
   ),
-  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты|Бумажная долина|Карпы кои|Затмение|Витраж|Маяк|Фонарики|Пузыри|Веера|Белый песок|Одуванчики|Изолинии|Кристалл|Обсерватория|Пагода|Сатурн|Глициния|Золотой город|Наутилус|Светлячки|Снежная деревня'.split(
+  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты|Бумажная долина|Карпы кои|Затмение|Витраж|Маяк|Фонарики|Пузыри|Веера|Белый песок|Одуванчики|Изолинии|Кристалл|Обсерватория|Пагода|Сатурн|Глициния|Золотой город|Наутилус|Светлячки|Снежная деревня|Фудзи в цвету|Млечный Путь|Звёздный маяк|Золотой закат|Лунный серп|Лунные горы|Одинокий парус|Зелёные хребты|Лесной домик|Солнечные поля|Зимний лес|Охра города|Пастбище на закате|Яркая деревня|Озеро у Фудзи|Перелётные гуси|Лунный ледник|Розовый каньон|Рассвет в горах|Пальмы на закате'.split(
     '|',
   ),
 }
@@ -262,13 +259,34 @@ function chooseColor(i: number) {
   update()
   window.dispatchEvent(new Event('art-color'))
 }
-function chooseArt(i: number) {
-  backgroundStop.value = i
-  if (active.value !== i || root.dataset.artwork !== String(i)) {
-    active.value = i
-    root.dataset.artwork = String(i)
-  } else if (!root.dataset.background) return
-  window.dispatchEvent(new Event('art-background'))
+const loadingId = ref<number>()
+let selection = 0
+function chooseArt(i: number, initial = false) {
+  const ticket = ++selection
+  loadingId.value = undefined
+  if (!initial && active.value === i && root.dataset.artwork === String(i) && !root.dataset.background) return
+  function apply() {
+    if (ticket !== selection) return
+    loadingId.value = undefined
+    backgroundStop.value = active.value = i
+    if (root.dataset.artwork !== String(i)) root.dataset.artwork = String(i)
+    if (!initial) window.dispatchEvent(new Event('art-background'))
+  }
+  const pending = prepareArtwork(i)
+  if (!pending) return apply()
+  loadingId.value = i
+  void pending.then(apply, () => {
+    if (ticket !== selection) return
+    loadingId.value = undefined
+    if (initial) {
+      // Keep the saved choice for next time if the network fails.
+      fallingBack = true
+      active.value = backgroundStop.value = 0
+      fallingBack = false
+      root.dataset.artwork = '0'
+    }
+    popup.value?.querySelector(`[data-art-id="${i}"] canvas`)?.setAttribute('data-error', '')
+  })
 }
 function forgetColor(event: Event) {
   const value = (event as CustomEvent<string>).detail
@@ -279,24 +297,58 @@ function forgetColor(event: Event) {
   update()
 }
 window.addEventListener('custom-accent', forgetColor)
-// Paint only the visible range and the next row of previews.
+// Only keep visible and near-visible work. Do not paint the entire batch on the opening frame.
+let cancelPreviews = () => {}
 watch([opened, oled, dim, tint], (_, __, cleanup) => {
-  if (!opened.value || oled.value || !popup.value) return
+  const root = popup.value?.querySelector<HTMLElement>('.art-content')
+  if (!opened.value || oled.value || !root || closing) return
   const variant = String(dim.value) + ':' + tint.value
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || !(target instanceof HTMLCanvasElement)) continue
-      observer.unobserve(target)
-      if (target.dataset.variant === variant) continue
-      drawArtwork(target, Number(target.dataset.artId), dim.value, tint.value)
-      target.dataset.variant = variant
+  const pending = new Set<HTMLCanvasElement>()
+  const visible = new Set<HTMLCanvasElement>()
+  let frame = 0
+  let stopped = false
+  function enqueue(canvas: HTMLCanvasElement) {
+    if (stopped || !visible.has(canvas) || canvas.dataset.variant === variant) return
+    pending.add(canvas)
+    if (!frame) frame = requestAnimationFrame(paint)
+  }
+  function paint() {
+    frame = 0
+    const start = performance.now()
+    for (const canvas of pending) {
+      pending.delete(canvas)
+      drawArtwork(canvas, Number(canvas.dataset.artId), dim.value, tint.value, true)
+      delete canvas.dataset.error
+      canvas.dataset.variant = variant
+      if (performance.now() - start >= 4) break
     }
-  }, { root: popup.value.querySelector('.art-content'), rootMargin: '120px 0px' })
-  popup.value.querySelectorAll('.art-gallery canvas').forEach(canvas => observer.observe(canvas))
-  cleanup(() => {
+    if (pending.size) frame = requestAnimationFrame(paint)
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (stopped) return
+    for (const {target, isIntersecting} of entries) {
+      if (!(target instanceof HTMLCanvasElement)) continue
+      if (!isIntersecting) {
+        pending.delete(target)
+        visible.delete(target)
+        continue
+      }
+      visible.add(target)
+      const request = prepareArtwork(Number(target.dataset.artId), true)
+      if (request) void request.then(() => enqueue(target), () => { if (!stopped) target.dataset.error = '' })
+      else enqueue(target)
+    }
+  }, { root, rootMargin: '44px 0px' })
+  root.querySelectorAll('.art-gallery canvas').forEach(canvas => observer.observe(canvas))
+  cancelPreviews = () => {
+    stopped = true
+    cancelAnimationFrame(frame)
     observer.disconnect()
-    observer.takeRecords()
-  })
+    visible.clear()
+    pending.clear()
+    cancelPreviews = () => {}
+  }
+  cleanup(cancelPreviews)
 }, { flush: 'post' })
 // The trigger moves while the header settles. Re-anchor only on open and viewport resize.
 function position() {
@@ -323,6 +375,7 @@ async function closeMenu() {
   const panel = popup.value
   if (!panel?.open || closing) return
   closing = true
+  cancelPreviews()
   panel.classList.add('art-closing')
   if (!reduce.matches) {
     const { opacity, transform } = getComputedStyle(panel)
@@ -376,12 +429,8 @@ async function open() {
   const panel = popup.value
   if (!panel?.isConnected) return
   panel.showModal()
-  update()
   position()
   entrance = animateUI(panel, motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
-}
-function scrollHeader({ scrollTop }: { scrollTop: number }) {
-  popup.value?.querySelector('.art-options')?.classList.toggle('art-scrolled', scrollTop > 0)
 }
 function outside(event: MouseEvent) {
   if (!popup.value || event.target !== popup.value) return
@@ -394,7 +443,7 @@ function outside(event: MouseEvent) {
   )
     void closeMenu()
 }
-root.dataset.artwork = String(active.value)
+chooseArt(active.value, true)
 update()
 const observer = new MutationObserver(update)
 observer.observe(root, {
@@ -406,6 +455,7 @@ window.addEventListener('focus', update)
 document.addEventListener('visibilitychange', update)
 window.addEventListener('resize', position)
 onBeforeUnmount(() => {
+  selection++
   entrance?.cancel()
   popup.value?.close()
   window.removeEventListener('custom-accent', forgetColor)
@@ -458,16 +508,7 @@ onBeforeUnmount(() => {
       @cancel.prevent="closeMenu"
       @close="onClose"
     >
-      <ElScrollbar
-        v-if="opened"
-        always
-        class="art-scroll"
-        wrap-class="art-content"
-        view-class="art-options"
-        :tabindex="-1"
-        max-height="calc(100dvh - 18px)"
-        @scroll="scrollHeader"
-      >
+      <div v-if="opened" class="art-content art-options">
         <div class="art-head">
           <div class="art-title">
             <strong>{{ labels[0] }}</strong>
@@ -518,28 +559,22 @@ onBeforeUnmount(() => {
             <span>{{ backgroundNames[active] }}</span>
             <small>{{ order.indexOf(active) + 1 }}/{{ artNames.length }}</small>
           </button>
-          <ElCheckbox
-            class="art-remember"
-            :model-value="remember"
-            @change="toggleRemember(Boolean($event))"
-          >
+          <label class="art-remember">
+            <input type="checkbox" :checked="remember" @change="toggleRemember(($event.target as HTMLInputElement).checked)" />
             {{ rememberLabels[lang.split('-')[0]] || rememberLabels.en }}
-          </ElCheckbox>
-          <ElCheckbox
-            class="art-follow"
-            :title="followLabels[1]"
-            :model-value="follow"
-            :aria-label="followLabels[1]"
-            @change="toggleFollow(Boolean($event))"
-          >
+          </label>
+          <label class="art-follow" :title="followLabels[1]">
+            <input type="checkbox" :checked="follow" :aria-label="followLabels[1]"
+              @change="toggleFollow(($event.target as HTMLInputElement).checked)" />
             {{ followLabels[2] }}
-          </ElCheckbox>
+          </label>
         </div>
         <p v-if="oled">{{ labels[4] }}</p>
         <div v-else class="art-gallery" role="toolbar" :aria-label="labels[1]" @keydown="moveFocus">
           <button
             v-for="i in order"
             :data-art-id="i"
+            :aria-busy="loadingId === i"
             :key="i"
             type="button"
             :aria-pressed="active === i && !solidBackground"
@@ -554,7 +589,7 @@ onBeforeUnmount(() => {
             <span>{{ backgroundNames[i] }}</span>
           </button>
         </div>
-      </ElScrollbar>
+      </div>
     </dialog>
   </Teleport>
 </template>
@@ -589,38 +624,57 @@ dialog.art-popup {
   box-sizing: border-box;
   width: min(456px, 100vw - 16px);
   max-width: none;
-  max-height: calc(100dvh - 16px);
+  max-height: min(480px, 68vh);
+  max-height: min(480px, 68dvh);
   border-radius: 22px;
-  border: 1px solid var(--line-art);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   padding: 0;
-  background: var(--popup-fill, #f9fbff);
+  background: #f9fbff;
   color: #182738;
-  box-shadow: 0 14px 60px #08152542;
+  box-shadow: inset 0 1px 0 #ffffff70, 0 18px 52px #08152536, 0 3px 10px #08152514;
   overflow: clip;
 }
-.art-popup .art-scroll {
-  position: relative;
-  z-index: 2;
-  height: auto;
-  --el-scrollbar-bg-color: currentColor;
-  --el-scrollbar-hover-bg-color: var(--ring);
-}
 .art-popup .art-content {
+  max-height: calc(min(480px, 68vh) - 2px);
+  max-height: calc(min(480px, 68dvh) - 2px);
   overscroll-behavior: contain;
   touch-action: pan-y pinch-zoom;
-  overflow-x: hidden;
-  scroll-padding-block: 54px 8px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+  scroll-padding-block: 10px;
 }
 .art-options {
   padding: 16px 18px 20px;
   box-sizing: border-box;
 }
 dialog.art-popup.art-dim {
-  background: var(--popup-fill, #111a27);
+  background: #111a27;
   color: #edf3fc;
 }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  dialog.art-popup {
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+    background: linear-gradient(135deg, #ffffff57, transparent 46%), rgb(247 250 255 / 76%);
+  }
+  dialog.art-popup.art-dim {
+    background: linear-gradient(135deg, #ffffff10, transparent 45%), rgb(12 21 35 / 79%);
+    box-shadow: inset 0 1px 0 #ffffff2e, 0 18px 52px #0006;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  dialog.art-popup { background: #f9fbff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  dialog.art-popup.art-dim { background: #111a27; }
+}
+html:is([data-mode='oled'], [data-theme='oled']) dialog.art-popup {
+  background: #000;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
 .art-popup::backdrop {
-  background: #08142922;
+  background: #0814291a;
 }
 .art-popup button {
   font: inherit;
@@ -734,7 +788,7 @@ dialog.art-popup.art-dim {
 .art-current:is(:hover, :focus-visible) span {
   text-decoration: underline;
 }
-.art-popup .art-remember.el-checkbox { margin-left: auto; }
+.art-popup .art-background-head .art-remember { margin-left: auto; }
 .art-popup :is(.art-follow, .art-remember) {
   display: flex;
   gap: 6px;
@@ -744,28 +798,17 @@ dialog.art-popup.art-dim {
   font-size: 12px;
   cursor: pointer;
 }
-.art-popup :is(.art-follow, .art-remember).el-checkbox {
-  --el-checkbox-text-color: inherit;
-  --el-checkbox-checked-text-color: inherit;
-  --el-checkbox-bg-color: transparent;
-  --el-checkbox-input-border: 1px solid var(--line-art);
-  --el-checkbox-checked-bg-color: var(--ring);
-  --el-checkbox-checked-input-border-color: var(--ring);
-  --el-checkbox-checked-icon-color: light-dark(white, #081429);
-  --el-checkbox-input-border-color-hover: var(--ring);
-  color: inherit;
-  margin-right: 0;
-}
-.art-popup :is(.art-follow, .art-remember) .el-checkbox__label {
-  color: inherit;
+.art-popup .art-background-head input[type='checkbox'] {
+  appearance: auto;
+  flex: none;
+  width: 15px;
+  height: 15px;
   padding: 0;
-  font: inherit;
+  margin: 0;
+  accent-color: var(--ring);
+  cursor: pointer;
 }
-.art-popup :is(.art-follow, .art-remember) .el-checkbox__inner {
-  border-radius: 4px;
-  border-color: color-mix(in srgb, currentColor 55%, transparent);
-}
-:is(.art-follow, .art-remember):focus-within .el-checkbox__inner {
+.art-popup .art-background-head input:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -801,6 +844,21 @@ dialog.art-popup.art-dim {
   border: 1px solid var(--line-art);
 }
 
+.art-gallery canvas:not([data-variant]) {
+  background: linear-gradient(135deg, var(--line-art), transparent);
+}
+.art-gallery canvas[data-error] { border-style: dashed; }
+.art-gallery button[aria-busy=true] .art-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 25%, #ffffff69 50%, transparent 75%) 0 0 / 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-gallery button[aria-busy=true] .art-preview::after { animation: art-loading 1s linear infinite; }
+  @keyframes art-loading { to { background-position: -200% 0; } }
+}
 .art-gallery button[aria-pressed='true'] span {
   color: var(--ring);
   font-weight: bold;
@@ -816,19 +874,6 @@ dialog.art-popup.art-dim {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-.art-popup .art-head:first-child {
-  position: sticky;
-  top: -16px;
-  z-index: 1;
-  padding-block: 8px;
-  margin-top: -8px;
-}
-.art-options.art-scrolled > .art-head:first-child {
-  background: var(--sticky-fill, #f9fbff);
-}
-.art-dim .art-options.art-scrolled > .art-head:first-child {
-  background: var(--sticky-fill, #111a27);
-}
 @media (max-width: 340px) {
   .art-options {
     padding-inline: 8px;
@@ -836,19 +881,12 @@ dialog.art-popup.art-dim {
 }
 @media (max-width: 480px), (any-pointer: coarse) {
   .art-popup .art-current { flex-basis: calc(100% - 46px); }
-  .art-popup .art-remember.el-checkbox { margin-left: 0; }
+  .art-popup .art-background-head .art-remember { margin-left: 0; }
   .art-swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .art-head .art-close { width: 40px; height: 40px; }
   .art-head .art-reset, .art-popup .art-system, .art-swatches button,
   .art-popup .art-current, .art-popup :is(.art-follow, .art-remember) { min-height: 40px; }
-  .art-popup .art-content { scroll-padding-block-start: 64px; }
 }
-@media (max-width: 420px) {
-  .art-popup .art-head:first-child {
-    top: -12px;
-  }
-}
-
 .art-popup {
   transform-origin: top right;
 }
@@ -919,6 +957,14 @@ dialog.art-popup.art-dim {
   }
 }
 @media (forced-colors: active) {
+  dialog.art-popup {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border-color: CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
   .art-colors i {
     forced-color-adjust: none;
   }

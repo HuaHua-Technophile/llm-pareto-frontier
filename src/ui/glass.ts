@@ -282,6 +282,7 @@ function refresh() {
     }
     return
   }
+  if (!root.dataset.artwork && !root.dataset.background) return
   const dim = night()
   resolution = artwork.paint(
     Number(root.dataset.artwork || 0),

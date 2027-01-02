@@ -44,6 +44,8 @@ const bundle = await build({
     },
   ],
   define: {
+    // The offline IIFE has no module URL for resolving Vite's inlined assets.
+    'import.meta.url': 'document.baseURI',
     'process.env.NODE_ENV': '"production"',
   },
   build: {

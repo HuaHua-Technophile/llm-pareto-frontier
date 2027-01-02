@@ -280,7 +280,6 @@ body .el-select__wrapper.is-focused input:focus-visible {
   @media not all and (prefers-reduced-transparency: reduce) {
     @media (forced-colors: none) {
       html:not([data-mode='oled'], [data-theme='oled'], [data-optics='liquid']) .lens,
-      html:not([data-mode='oled'], [data-theme='oled']) body dialog.art-popup,
       html:not([data-mode='oled'], [data-theme='oled']) body .el-overlay :is(.el-drawer, .el-dialog) {
         background: color-mix(in srgb, var(--surface-base) 82%, transparent);
         -webkit-backdrop-filter: blur(16px);

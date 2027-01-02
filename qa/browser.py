@@ -160,10 +160,12 @@ def palette(browser):
     for expected in ("dark", "oled", "light"):
         page.locator(".hh-cycle").click()
         assert page.locator(".hh-choice").get_attribute("data-choice") == expected
+    page.locator("html[data-artwork]").wait_for(state="attached")
     first = page.locator("html").get_attribute("data-artwork")
     page.wait_for_load_state("networkidle")
     page.reload()
     page.wait_for_selector(".art-trigger")
+    page.locator("html[data-artwork]").wait_for(state="attached")
     assert page.locator("html").get_attribute("data-artwork") != first
     assert page.locator("html").get_attribute("data-art-color") == "-1"
     trigger = page.locator(".art-trigger")
@@ -171,7 +173,7 @@ def palette(browser):
 
     def gallery_ids():
         ids = gallery.evaluate_all("items => items.map(el => Number(el.dataset.artId))")
-        assert sorted(ids) == list(range(40)), ids
+        assert sorted(ids) == list(range(60)), ids
         return ids
 
     trigger.click()
@@ -186,6 +188,11 @@ def palette(browser):
     gallery.last.scroll_into_view_if_needed()
     gallery.last.locator("canvas[data-variant]").wait_for()
     assert scroller.evaluate("el => el.scrollTop > 0")
+    assert page.locator(".art-popup").evaluate("""el => {
+      const head = el.querySelector('.art-head')
+      return el.offsetHeight <= Math.min(480, innerHeight * 0.68) + 2 &&
+        head.getBoundingClientRect().bottom < el.getBoundingClientRect().top
+    }""")
     scroller.evaluate("el => el.scrollTop = 0")
     swatches = page.locator(".art-swatches button[data-color-id]")
     ids = swatches.evaluate_all("items => items.map(el => Number(el.dataset.colorId))")
@@ -212,8 +219,9 @@ def palette(browser):
     preview.scroll_into_view_if_needed()
     wait_until_true(page, "document.querySelector('.art-gallery canvas').dataset.variant?.endsWith(':11')")
     assert preview.evaluate("c => c.toDataURL()") != original
-    selected = page.locator('.art-gallery button[data-art-id="39"]')
+    selected = page.locator('.art-gallery button[data-art-id="59"]')
     selected.click()
+    wait_until_true(page, "document.documentElement.dataset.artwork==='59'")
     assert gallery_ids() == order
     assert selected.get_attribute("aria-pressed") == "true"
     page.evaluate("""async () => {
@@ -231,7 +239,7 @@ def palette(browser):
     page.wait_for_load_state("networkidle")
     page.reload()
     page.wait_for_selector(".art-trigger")
-    wait_until_true(page, "document.documentElement.dataset.artwork==='39'")
+    wait_until_true(page, "document.documentElement.dataset.artwork==='59'")
     wait_until_true(page, f"getComputedStyle(document.body).getPropertyValue('--accent').trim()==={json.dumps(accent)}")
     choose_theme(page, "oled")
     wait_until_true(page, """(() => {
@@ -244,7 +252,7 @@ def palette(browser):
     choose_theme(page, "dark")
     page.locator(".art-trigger").click()
     refreshed = gallery_ids()
-    assert refreshed[0] == 39 and refreshed[1:] != [i for i in order if i != 39]
+    assert refreshed[0] == 59 and refreshed[1:] != [i for i in order if i != 59]
     assert selected.get_attribute("aria-pressed") == "true"
     page.locator(".art-reset").click()
     assert gallery_ids() == refreshed
@@ -592,7 +600,7 @@ def optics(browser, fallback=False):
     popup = page.locator(".art-popup")
     popup.wait_for(state="visible")
     assert popup.locator(":scope > canvas").count()==0
-    assert popup.evaluate("el=>getComputedStyle(el).backdropFilter")=="blur(16px)"
+    assert "blur(" in popup.evaluate("el=>getComputedStyle(el).backdropFilter")
     popup.evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
     anchor = popup.bounding_box()
     page.locator('.art-swatches button[data-color-id="7"]').click()

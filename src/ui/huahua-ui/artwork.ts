@@ -63,6 +63,26 @@ export const artNames: readonly (readonly [string, string])[] = [
   ['鹦鹉螺', 'Nautilus'],
   ['萤火森林', 'Firefly Woods'],
   ['雪夜小镇', 'Snow Village'],
+  ['樱花富士', 'Fuji Blossoms'],
+  ['银河长夜', 'Milky Way'],
+  ['星野灯塔', 'Starry Beacon'],
+  ['金暮都会', 'Golden City'],
+  ['弦月云丘', 'Crescent Hills'],
+  ['月落群山', 'Moonset Peaks'],
+  ['海上独帆', 'Lone Sail'],
+  ['青岭流云', 'Jade Ridges'],
+  ['林间小屋', 'Woodland Cabin'],
+  ['原野晴日', 'Sunny Fields'],
+  ['雪林远峰', 'Snowy Pines'],
+  ['黄昏城影', 'Ochre Skyline'],
+  ['牧场晚照', 'Evening Pastures'],
+  ['彩色田园', 'Painted Village'],
+  ['青山湖光', 'Lake Fuji'],
+  ['秋林归雁', 'Autumn Geese'],
+  ['月照冰川', 'Glacier Moon'],
+  ['玫瑰峡谷', 'Rose Canyon'],
+  ['日出山谷', 'First Light'],
+  ['椰影落日', 'Palm Sunset'],
 ]
 
 export const artCount = artNames.length
@@ -145,6 +165,77 @@ function sceneColors(theme: number | string) {
   }
 }
 
+// CC0 originals and provenance in scenes/sources.json. Each URL is emitted as
+// a separate same-origin file. Only selected or nearby scenes are requested.
+const landscapes = [
+  [new URL('./scenes/192822.svg', import.meta.url).href, new URL('./scenes/192822.webp', import.meta.url).href, 0.68, 0.61, 0.06, 0.5],
+  [new URL('./scenes/172548.svg', import.meta.url).href, new URL('./scenes/172548.webp', import.meta.url).href, 0.48, 0.54, 0.35, 0.02],
+  [new URL('./scenes/237295.svg', import.meta.url).href, new URL('./scenes/237295.webp', import.meta.url).href, 0.34, 0.6, 0.29, 0.02],
+  [new URL('./scenes/295553.svg', import.meta.url).href, new URL('./scenes/295553.webp', import.meta.url).href, 0.6, 0.62, 0.12, 0.29],
+  [new URL('./scenes/308620.svg', import.meta.url).href, new URL('./scenes/308620.webp', import.meta.url).href, 0.56, 0.43, 0.26, 0.04],
+  [new URL('./scenes/311100.svg', import.meta.url).href, new URL('./scenes/311100.webp', import.meta.url).href, 0.6, 0.53, 0.18, 0.06],
+  [new URL('./scenes/312910.svg', import.meta.url).href, new URL('./scenes/312910.webp', import.meta.url).href, 0.28, 0.65, 0.02, 0.47],
+  [new URL('./scenes/312981.svg', import.meta.url).href, new URL('./scenes/312981.webp', import.meta.url).href, 0.56, 0.5, 0.04, 0.4],
+  [new URL('./scenes/314804.svg', import.meta.url).href, new URL('./scenes/314804.webp', import.meta.url).href, 0.68, 0.55, 0.07, 0.35],
+  [new URL('./scenes/323892.svg', import.meta.url).href, new URL('./scenes/323892.webp', import.meta.url).href, 0.46, 0.53, 0.03, 0.44],
+  [new URL('./scenes/324904.svg', import.meta.url).href, new URL('./scenes/324904.webp', import.meta.url).href, 0.53, 0.48, 0.03, 0.5],
+  [new URL('./scenes/328947.svg', import.meta.url).href, new URL('./scenes/328947.webp', import.meta.url).href, 0.5, 0.57, 0.1, 0.31],
+  [new URL('./scenes/342726.svg', import.meta.url).href, new URL('./scenes/342726.webp', import.meta.url).href, 0.49, 0.53, 0.12, 0.2],
+  [new URL('./scenes/342734.svg', import.meta.url).href, new URL('./scenes/342734.webp', import.meta.url).href, 0.46, 0.59, 0.06, 0.29],
+  [new URL('./scenes/284578.svg', import.meta.url).href, new URL('./scenes/284578.webp', import.meta.url).href, 0.57, 0.56, 0.03, 0.49],
+  [new URL('./scenes/273619.svg', import.meta.url).href, new URL('./scenes/273619.webp', import.meta.url).href, 0.49, 0.5, 0.1, 0.28],
+  [new URL('./scenes/41251.svg', import.meta.url).href, new URL('./scenes/41251.webp', import.meta.url).href, 0.55, 0.51, 0.22, 0.06],
+  [new URL('./scenes/78898.svg', import.meta.url).href, new URL('./scenes/78898.webp', import.meta.url).href, 0.62, 0.53, 0.09, 0.22],
+  [new URL('./scenes/79082.svg', import.meta.url).href, new URL('./scenes/79082.webp', import.meta.url).href, 0.49, 0.57, 0.14, 0.2],
+  [new URL('./scenes/87620.svg', import.meta.url).href, new URL('./scenes/87620.webp', import.meta.url).href, 0.63, 0.62, 0.06, 0.27],
+] as const
+const firstLandscape = artCount - landscapes.length
+const loaded = new Map<string, HTMLImageElement>()
+const loading = new Map<string, Promise<void>>()
+
+export function prepareArtwork(id: number, preview = false): Promise<void> | undefined {
+  const entry = landscapes[id - firstLandscape]
+  if (!entry) return
+  const url = entry[preview ? 1 : 0]
+  if (loaded.has(url)) return
+  const existing = loading.get(url)
+  if (existing) return existing
+  const image = new Image()
+  image.decoding = 'async'
+  image.src = url
+  const pending = image.decode().then(() => { loaded.set(url, image) }).finally(() => loading.delete(url))
+  loading.set(url, pending)
+  return pending
+}
+
+function paintLandscape(ctx: CanvasRenderingContext2D, id: number, dark: boolean,
+  tint: number | string, visibleWidth: number, visibleHeight: number, preview = false) {
+  const [full, thumb, focusX, focusY, day, night] = landscapes[id - firstLandscape]
+  const image = loaded.get(preview ? thumb : full)
+  if (!image) return
+  const scale = Math.max(visibleWidth / image.naturalWidth, visibleHeight / image.naturalHeight)
+  const width = image.naturalWidth * scale, height = image.naturalHeight * scale
+  const x = (ctx.canvas.width - visibleWidth) / 2 + (visibleWidth - width) * focusX
+  const y = (visibleHeight - height) * focusY
+  ctx.save()
+  ctx.resetTransform()
+  ctx.fillStyle = dark ? '#101b30' : '#dbe8f8'
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  ctx.drawImage(image, x, y, width, height)
+  if (String(tint) !== '-1') {
+    ctx.globalCompositeOperation = 'color'
+    ctx.globalAlpha = 0.78
+    ctx.fillStyle = sceneColors(tint)('#888888')
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+    ctx.globalCompositeOperation = 'source-over'
+  }
+  ctx.globalAlpha = dark ? night : day
+  ctx.fillStyle = dark ? '#071326' : '#fffaf3'
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  ctx.restore()
+  finishPaper(ctx, dark)
+}
+
 // A fixed, seamless grain breaks up colour banding without reading back the scene.
 let grain: HTMLCanvasElement | undefined
 function finishPaper(ctx: CanvasRenderingContext2D, dark: boolean) {
@@ -188,11 +279,15 @@ export function drawArtwork(
   index: number,
   dark: boolean,
   theme: number | string = -1,
+  preview = false,
 ) {
   const ctx = canvas.getContext('2d')
   if (!ctx || !canvas.width || !canvas.height) return
-  const pigment = sceneColors(theme)
   const style = ((Math.trunc(index) % artCount) + artCount) % artCount
+  if (style >= firstLandscape) {
+    return paintLandscape(ctx, style, dark, theme, canvas.width, canvas.height, preview)
+  }
+  const pigment = sceneColors(theme)
   const w = 1000
   const h = (w * canvas.height) / canvas.width
   const tau = Math.PI * 2
@@ -4742,6 +4837,12 @@ export function createArtSurface(surface: HTMLElement, canvas: HTMLCanvasElement
       return resolution
     }
     const scene = Number.isInteger(index) && index >= 0 && index < artCount ? index : 0
+    if (scene >= firstLandscape) {
+      // Preserve the SVG aspect ratio and focal point in the visible viewport.
+      still = true
+      paintLandscape(ctx, scene, dark, tint, width * pixels / side, height * pixels / side)
+      return resolution
+    }
     // Keep liquidGL's square texture, but compose the whole height in portrait.
     // The 9% gutters cover the 7% pan on either side, including rounding.
     const size = Math.min(
