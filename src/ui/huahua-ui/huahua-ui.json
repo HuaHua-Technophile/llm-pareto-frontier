@@ -1,6 +1,6 @@
 {
   "name": "@huahua/ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "format": "vue",
   "dependencies": {
     "vue": "3.5.47",
@@ -8,11 +8,11 @@
     "liquid-gl": "3.0.0"
   },
   "sha256": {
-    "ArtMenu.vue": "7248dd3fa5157b174dddc13755c1431ee1ee4687b3d5ef43e626587cb14f086f",
+    "ArtMenu.vue": "4d7ef495dd1d192c70d40686d0c26ab8dae732b4b3ce0ea34cca4952499d49b7",
     "ThemeChoice.vue": "52d13235c46b07a5a202232aa0c404f17ec04fc3ee2fca209d6e11be8b00216a",
     "theme-choice.css": "058b3533cdafead297225dbb5f27dabdf2f60ac3d5edfa3b2c6701a360cc51be",
     "ui-motion.ts": "d940ce628c67b5c9759aa19fe741fb0845fb140f32103062be945265b714f23f",
-    "artwork.ts": "e8197b40a829309a5ee77a016df308f57acf3dbd42fb6b1d79f7efb6595937d2",
+    "artwork.ts": "9dfbf146fb5d8e7eafd73cd5dbf1980ca7b2644fa440f3f39fcbb0702d55eeef",
     "accent.ts": "e6436cb9e1a1bc012dde23b577e05a70dc709a93bd17ff64562afcc85df4fc1c",
     "optics.ts": "860ef15390c987d7dca89a6e7b28324c28e25621d1da784963466693afe95235"
   }

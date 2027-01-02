@@ -56,17 +56,6 @@ function oled() {
 function positionArtwork() {
   if (!oled() && !opaque.matches && !contrast.matches) artwork.position(reader)
 }
-function paint() {
-  const bg = oled() ? '#000' : getComputedStyle(document.body).getPropertyValue('--custom').trim()
-  resolution = artwork.paint(
-    Number(root.dataset.artwork || 0),
-    night(),
-    root.dataset.artColor ?? '-1',
-    bg,
-    reduce.matches,
-  )
-  positionArtwork()
-}
 
 // Reuse a single renderer for the header and the visible portions of cards. Never snapshot
 // the table, chart, user settings, or the overlay itself.
@@ -293,14 +282,20 @@ function refresh() {
     }
     return
   }
-  paint()
-  if (reduce.matches) return
+  const dim = night()
+  resolution = artwork.paint(
+    Number(root.dataset.artwork || 0),
+    dim,
+    root.dataset.artColor ?? '-1',
+    getComputedStyle(document.body).getPropertyValue('--custom').trim(),
+    reduce.matches,
+  )
+  artwork.position(reader)
+  if (reduce.matches || !header) return
   const ticket = revision
-  if (!header) return
   stage.append(proxy)
   try {
     align()
-    const dim = night()
     stage.dataset.tone = dim ? 'dark' : 'light'
     root.dataset.glassTone = stage.dataset.tone
     const slim = header.hasAttribute('data-strip')
@@ -403,8 +398,10 @@ window.addEventListener('pageshow', schedule)
 document.fonts.ready.then(schedule)
 document.addEventListener('animationend', schedule)
 window.addEventListener('resize', () => {
-  if (!oled() && !opaque.matches && !contrast.matches) artwork.layout()
-  positionArtwork()
+  if (!oled() && !opaque.matches && !contrast.matches) {
+    artwork.layout()
+    artwork.position(reader)
+  }
   renew()
 })
 document.addEventListener('visibilitychange', () => (document.hidden ? clear() : renew()))

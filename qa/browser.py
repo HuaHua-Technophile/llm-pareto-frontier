@@ -166,11 +166,25 @@ def palette(browser):
     page.wait_for_selector(".art-trigger")
     assert page.locator("html").get_attribute("data-artwork") != first
     assert page.locator("html").get_attribute("data-art-color") == "-1"
-    page.locator(".art-trigger").click()
-    assert page.locator(".art-gallery canvas").count() == 20
-    assert page.locator(".art-gallery canvas").evaluate_all(
-        "cs => cs.every(c => c.width * 5 === c.height * 8 && Math.abs(c.clientWidth * 5 / 8 - c.clientHeight) < 2)"
-    )
+    trigger = page.locator(".art-trigger")
+    gallery = page.locator(".art-gallery button[data-art-id]")
+
+    def open_gallery():
+        trigger.click()
+        ids = gallery.evaluate_all("items => items.map(el => Number(el.dataset.artId))")
+        assert sorted(ids) == list(range(40)), ids
+        return ids
+
+    order = open_gallery()
+    page.keyboard.press("Escape")
+    page.locator(".art-popup").wait_for(state="hidden")
+    assert open_gallery() != order
+    scroller = page.locator(".art-content")
+    assert scroller.evaluate("el => el.scrollHeight > el.clientHeight")
+    gallery.last.scroll_into_view_if_needed()
+    gallery.last.locator("canvas[data-variant]").wait_for()
+    assert scroller.evaluate("el => el.scrollTop > 0")
+    scroller.evaluate("el => el.scrollTop = 0")
     assert page.locator(".art-swatches button").count() == 10
     follow = page.locator(".art-follow input")
     remember = page.locator(".art-remember input")
@@ -178,14 +192,20 @@ def palette(browser):
     page.locator(".art-remember").click()
     assert remember.is_checked()
     preview = page.locator(".art-gallery canvas").first
+    preview.scroll_into_view_if_needed()
+    gallery.first.locator("canvas[data-variant]").wait_for()
     original = preview.evaluate("c => c.toDataURL()")
     page.locator(".art-swatches button").nth(5).click()
     assert preview.evaluate("c => c.toDataURL()") == original
     assert page.locator(".art-marker").count() == 2
     page.locator(".art-follow").click()
     assert follow.is_checked()
+    preview.scroll_into_view_if_needed()
+    wait_until_true(page, "document.querySelector('.art-gallery canvas').dataset.variant?.endsWith(':5')")
     assert preview.evaluate("c => c.toDataURL()") != original
-    page.locator(".art-gallery button").nth(19).click()
+    selected = page.locator('.art-gallery button[data-art-id="39"]')
+    selected.click()
+    assert selected.get_attribute("aria-pressed") == "true"
     page.evaluate("""async () => {
       const markers = [...document.querySelectorAll('.art-marker')]
       await Promise.all(markers.flatMap(m => m.getAnimations().map(a => a.finished)))
@@ -201,7 +221,7 @@ def palette(browser):
     page.wait_for_load_state("networkidle")
     page.reload()
     page.wait_for_selector(".art-trigger")
-    wait_until_true(page, "document.documentElement.dataset.artwork==='19'")
+    wait_until_true(page, "document.documentElement.dataset.artwork==='39'")
     wait_until_true(page, "getComputedStyle(document.body).getPropertyValue('--accent').trim()==='#ab401c'")
     choose_theme(page, "oled")
     wait_until_true(page, """(() => {
@@ -213,7 +233,7 @@ def palette(browser):
     page.keyboard.press("Escape")
     choose_theme(page, "dark")
     page.locator(".art-trigger").click()
-    assert page.locator(".art-gallery button").nth(19).get_attribute("aria-pressed") == "true"
+    assert selected.get_attribute("aria-pressed") == "true"
     page.locator(".art-reset").click()
     wait_until_true(page, "document.documentElement.dataset.artwork==='0'")
     assert not remember.is_checked() and not follow.is_checked()

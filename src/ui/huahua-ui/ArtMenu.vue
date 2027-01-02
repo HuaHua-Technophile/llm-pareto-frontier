@@ -6,7 +6,7 @@ import { getFocusIntent } from 'element-plus/es/components/roving-focus-group/in
 import 'element-plus/es/components/checkbox/style/css'
 import 'element-plus/es/components/scrollbar/style/css'
 import { animateUI, reducedMotion as reduce } from './ui-motion'
-import { artNames, randomArtwork, drawArtwork, artColors as colors } from './artwork'
+import { artNames, shuffledArtwork, randomArtwork, drawArtwork, artColors as colors } from './artwork'
 
 import { contrastAccent } from './accent'
 const props = defineProps<{ customColorKey?: string }>()
@@ -89,7 +89,8 @@ const save = (k: string, v: number) => {
 const remember = ref(Boolean(storage('art-remember', 2, 0)))
 function initialArtwork() {
   // Remounting the menu during navigation must not reshuffle this document.
-  if (root.dataset.artwork !== undefined) return Number(root.dataset.artwork)
+  const current = Number(root.dataset.artwork)
+  if (Number.isInteger(current) && current >= 0 && current < artNames.length) return current
   if (remember.value) return storage('journal-art', artNames.length, 0)
   let previous = -1
   try {
@@ -112,19 +113,19 @@ function toggleRemember(value: boolean) {
 const accent = ref(storage('art-accent', colors.length, -1))
 const lang = ref(root.lang)
 const otherNames: Record<string, string[]> = {
-  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球'.split(
+  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球|紙の谷|錦鯉|日食|薔薇窓|岬の灯台|天灯|ガラスの泡|扇子|白い砂浜|タンポポ|等高線|水晶|天文台|夕暮れの塔|土星|藤の花|黄金の街|オウムガイ|蛍の森|雪の村'.split(
     '|',
   ),
-  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos'.split(
+  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos|Valle de papel|Estanque koi|Eclipse solar|Rosetón|Faro|Farolillos|Burbujas|Abanicos|Arena blanca|Dientes de león|Curvas de nivel|Prisma|Observatorio|Pagoda|Saturno|Glicinas|Ciudad dorada|Nautilo|Luciérnagas|Aldea nevada'.split(
     '|',
   ),
-  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões'.split(
+  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões|Vale de papel|Lago de carpas|Eclipse solar|Rosácea|Farol|Lanternas|Bolhas|Leques|Areia branca|Dentes-de-leão|Curvas de nível|Prisma|Observatório|Pagode|Saturno|Glicínias|Cidade dourada|Náutilo|Pirilampos|Vila nevada'.split(
     '|',
   ),
-  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières'.split(
+  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières|Vallée de papier|Bassin de carpes|Éclipse solaire|Rosace|Phare|Lanternes|Bulles|Éventails|Sable blanc|Pissenlits|Courbes de niveau|Prisme|Observatoire|Pagode|Saturne|Glycine|Cité dorée|Nautile|Lucioles|Village enneigé'.split(
     '|',
   ),
-  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты'.split(
+  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты|Бумажная долина|Карпы кои|Затмение|Витраж|Маяк|Фонарики|Пузыри|Веера|Белый песок|Одуванчики|Изолинии|Кристалл|Обсерватория|Пагода|Сатурн|Глициния|Золотой город|Наутилус|Светлячки|Снежная деревня'.split(
     '|',
   ),
 }
@@ -137,6 +138,7 @@ const opened = ref(false)
 const popup = ref<HTMLDialogElement>()
 const trigger = ref<HTMLButtonElement>()
 const colorStop = ref(accent.value)
+const order = ref<number[]>([])
 const backgroundStop = ref(active.value)
 const backgroundNames = computed(() =>
   otherNames[lang.value.split('-')[0]] ?? artNames.map(pair => pair[lang.value.startsWith('zh') ? 0 : 1]),
@@ -237,7 +239,6 @@ function update() {
   tint.value = follow.value ? custom.value || (accent.value < 0 ? color : String(accent.value)) : '-1'
   if (root.dataset.artColor !== tint.value) root.dataset.artColor = tint.value
   window.dispatchEvent(new Event('palette-updated'))
-  if (opened.value) void nextTick(previews)
 }
 function toggleFollow(value: boolean) {
   follow.value = value
@@ -269,21 +270,30 @@ function chooseArt(i: number) {
   window.dispatchEvent(new Event('art-background'))
 }
 function forgetColor(event: Event) {
-  custom.value = (event as CustomEvent<string>).detail || ''
+  const value = (event as CustomEvent<string>).detail
+  if (value && (typeof value !== 'string' || !/^#[a-f0-9]{6}$/i.test(value))) return
+  custom.value = value || ''
   accent.value = -1
   save('art-accent', -1)
   update()
 }
 window.addEventListener('custom-accent', forgetColor)
-function previews() {
-  if (oled.value) return
+// The gallery order changes on open. Paint only nearby previews, by stable scene ID.
+watch([opened, oled, dim, tint], (_, __, cleanup) => {
+  if (!opened.value || oled.value || !popup.value) return
   const variant = String(dim.value) + ':' + tint.value
-  popup.value?.querySelectorAll<HTMLCanvasElement>('.art-gallery canvas').forEach((c, i) => {
-    if (c.dataset.variant === variant) return
-    drawArtwork(c, i, dim.value, tint.value)
-    c.dataset.variant = variant
-  })
-}
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !(target instanceof HTMLCanvasElement)) continue
+      observer.unobserve(target)
+      if (target.dataset.variant === variant) continue
+      drawArtwork(target, Number(target.dataset.artId), dim.value, tint.value)
+      target.dataset.variant = variant
+    }
+  }, { root: popup.value.querySelector('.art-content'), rootMargin: '120px 0px' })
+  popup.value.querySelectorAll('.art-gallery canvas').forEach(canvas => observer.observe(canvas))
+  cleanup(() => observer.disconnect())
+}, { flush: 'post' })
 // The trigger moves while the header settles. Re-anchor only on open and viewport resize.
 function position() {
   if (!opened.value || !popup.value || !trigger.value) return
@@ -356,6 +366,7 @@ function onClose() {
 async function open() {
   if (opened.value || closing) return
   colorStop.value = accent.value
+  order.value = shuffledArtwork()
   backgroundStop.value = active.value
   opened.value = true
   await nextTick()
@@ -364,7 +375,6 @@ async function open() {
   panel.showModal()
   update()
   position()
-  previews()
   entrance = animateUI(panel, motion, { duration: 230, easing: 'cubic-bezier(.2,.8,.25,1)' })
 }
 function scrollHeader({ scrollTop }: { scrollTop: number }) {
@@ -447,6 +457,7 @@ onBeforeUnmount(() => {
     >
       <ElScrollbar
         v-if="opened"
+        always
         class="art-scroll"
         wrap-class="art-content"
         view-class="art-options"
@@ -501,7 +512,7 @@ onBeforeUnmount(() => {
           <button v-if="!oled && !solidBackground" type="button" class="art-current" @click="locateBackground"
             :title="backgroundNames[active]">
             <span>{{ backgroundNames[active] }}</span>
-            <small>{{ active + 1 }}/{{ artNames.length }}</small>
+            <small>{{ order.indexOf(active) + 1 }}/{{ artNames.length }}</small>
           </button>
           <ElCheckbox
             class="art-remember"
@@ -523,7 +534,8 @@ onBeforeUnmount(() => {
         <p v-if="oled">{{ labels[4] }}</p>
         <div v-else class="art-gallery" role="toolbar" :aria-label="labels[1]" @keydown="moveFocus">
           <button
-            v-for="(name, i) in backgroundNames"
+            v-for="i in order"
+            :data-art-id="i"
             :key="i"
             type="button"
             :aria-pressed="active === i && !solidBackground"
@@ -532,10 +544,10 @@ onBeforeUnmount(() => {
             @click="chooseArt(i)"
           >
             <span class="art-preview">
-              <canvas width="240" height="150" aria-hidden="true"></canvas>
+              <canvas :data-art-id="i" width="240" height="150" aria-hidden="true"></canvas>
               <b v-if="active === i && !solidBackground" aria-hidden="true" class="art-marker"></b>
             </span>
-            <span>{{ name }}</span>
+            <span>{{ backgroundNames[i] }}</span>
           </button>
         </div>
       </ElScrollbar>
@@ -591,6 +603,7 @@ dialog.art-popup {
 }
 .art-popup .art-content {
   overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
   overflow-x: hidden;
   scroll-padding-block: 54px 8px;
 }
@@ -758,6 +771,7 @@ dialog.art-popup.art-dim {
   }
 }
 .art-gallery {
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px 6px;

@@ -43,9 +43,38 @@ export const artNames: readonly (readonly [string, string])[] = [
   ['深海水母', 'Jellyfish'],
   ['青海波纹', 'Seigaiha'],
   ['热气球', 'Balloons'],
+  ['叠纸山谷', 'Paper Valley'],
+  ['锦鲤清池', 'Koi Pond'],
+  ['日蚀光冠', 'Solar Eclipse'],
+  ['玫瑰彩窗', 'Rose Window'],
+  ['海角灯塔', 'Lighthouse'],
+  ['天灯夜市', 'Sky Lanterns'],
+  ['琉璃泡影', 'Glass Bubbles'],
+  ['折扇交叠', 'Folding Fans'],
+  ['白沙碧浪', 'White Sands'],
+  ['蒲公英', 'Dandelions'],
+  ['山川等高线', 'Contour Lines'],
+  ['水晶棱镜', 'Crystal Prism'],
+  ['流星天文台', 'Observatory'],
+  ['霞光古塔', 'Pagoda at Dusk'],
+  ['土星之环', 'Saturn'],
+  ['紫藤花雨', 'Wisteria'],
+  ['鎏金街景', 'Deco Skyline'],
+  ['鹦鹉螺', 'Nautilus'],
+  ['萤火森林', 'Firefly Woods'],
+  ['雪夜小镇', 'Snow Village'],
 ]
 
 export const artCount = artNames.length
+
+export function shuffledArtwork() {
+  const order = artNames.map((_, i) => i)
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  return order
+}
 
 export function randomArtwork(previous: number) {
   const exclude = Number.isInteger(previous) && previous >= 0 && previous < artCount
@@ -582,6 +611,570 @@ function paintScene(
         between(0.6, 2.8),
       )
     }
+  }
+  // Each scene uses the same seeded geometry for thumbnails, full size and tint changes.
+  if (style >= 20) {
+    const cream = tone('#fffbea', '#f6dcae')
+    const ink = tone('#354775', '#080f26')
+    const teal = tone('#248d97', '#16586b')
+    const coral = tone('#fb7458', '#e45555')
+    const gold = tone('#fbb754', '#ec9a52')
+    const sky = tone('#9cd9fa', '#101d45')
+    const lilac = tone('#b097e4', '#594589')
+    const white = tone('#ffffff', '#cde8ff')
+    const pine = tone('#287665', '#103641')
+    const depth = min(h * 0.54, 445)
+    const center = min(h * 0.47, 365)
+    function shape(color: Color, alpha: number, ...points: number[]) {
+      c.beginPath()
+      for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1])
+      c.closePath()
+      fill(color, alpha)
+    }
+    function ridge(y: number, amp: number, color: Color, phase: number) {
+      c.beginPath()
+      for (let x = -10; x <= w + 10; x += 5)
+        c.lineTo(x, y + amp * (sin(x / 148 + phase) + 0.32 * cos(x / 61 - phase)))
+      c.lineTo(w, h)
+      c.lineTo(0, h)
+      fill(color, 1)
+    }
+    function ring(x: number, y: number, r: number, color: Color, alpha: number, width = 1) {
+      c.beginPath()
+      c.arc(x, y, r, 0, tau)
+      stroke(color, alpha, width)
+    }
+    function birds(x: number, y: number) {
+      for (let i = 0; i < 8; i++) {
+        const a = x + i * 37,
+          b = y + sin(i * 0.73) * 35 + between(-18, 18),
+          r = between(7, 19)
+        c.beginPath()
+        c.moveTo(a - r, b - 6)
+        c.quadraticCurveTo(a - 4, b - 6, a, b)
+        c.quadraticCurveTo(a + 4, b - 9, a + r, b - 10)
+        stroke(ink, 0.68, 2)
+      }
+    }
+    switch (style) {
+      case 20: {
+        // Layered paper valleys
+        wash(tone('#ffdfac', '#44356b'), cream)
+        moon(306, depth * 0.5, 88, gold)
+        birds(490, depth * 0.45)
+        const layers = [
+          tone('#f9ba91', '#874f75'),
+          tone('#ea8d78', '#733d69'),
+          coral,
+          tone('#b14d64', '#4b2957'),
+          tone('#843e65', '#291c43'),
+          ink,
+        ]
+        layers.forEach((color, i) => {
+          const y = depth * 0.82 + (i * (h - depth)) / 6
+          ridge(y, 63, gradient(y - 58, y + 88, color, layers[i + 1] ?? ink), i * 1.85)
+          stroke(cream, 0.57, 2)
+        })
+        break
+      }
+      case 21: {
+        // Koi and ripples
+        wash(tone('#c5f4e7', '#123748'), teal, tone('#3c7688', '#0c1835'))
+        for (let i = 0; i < 13 * area; i++) {
+          const x = rand() * w,
+            y = rand() * h
+          for (let j = 0; j < 3; j++) ring(x, y, 22 + 15 * j, white, 0.28 - 0.06 * j, 2)
+        }
+        for (let i = 0; i < 6 * area; i++) {
+          c.save()
+          c.translate(180 + (i % 3) * 316 + between(-70, 70), 155 + Math.floor(i / 3) * 310)
+          c.rotate(i * 2.4 + 0.25)
+          const red = i % 3 === 2 ? gold : coral
+          shape(cream, 0.66, 0, 58, -35, 136, 0, 114, 38, 149, 13, 59)
+          for (const s of [-1, 1]) ellipse(s * 25, -8, 14, 32, white, 0.6, -s * 0.65)
+          c.beginPath()
+          c.moveTo(8, 95)
+          c.bezierCurveTo(-70, 2, -19, -105, 18, -65)
+          c.bezierCurveTo(54, -23, 0, 23, 8, 95)
+          fill(cream, 0.98)
+          ellipse(1, -48, 19, 21, red, 1)
+          ellipse(-9, -10, 16, 26, red, 0.94, -0.25)
+          ellipse(9, 18, 8, 13, ink, 0.9, 0.3)
+          for (const s of [-1, 1]) ellipse(s * 20, -54, 3, 5, ink, 1)
+          c.restore()
+        }
+        break
+      }
+      case 22: {
+        // Corona
+        wash(tone('#8c82bf', '#080925'), tone('#ef9c9e', '#432353'), ink)
+        stars(h)
+        const x = 574,
+          y = center
+        mist(x, y, 460, gold, 0.98)
+        for (let i = 0; i < 420; i++) {
+          const a = rand() * tau,
+            len = between(8, 132) * (1 + 0.48 * sin(5 * a))
+          line(x + 149 * cos(a), y + 149 * sin(a), len * cos(a), len * sin(a), cream, 0.2, between(0.4, 3))
+        }
+        ellipse(x, y, 150, 150, gradient(y - 150, y + 150, ink, tone('#57417e', '#230f31')), 1)
+        ring(x, y, 152, cream, 1, 5)
+        mist(x + 120, y - 93, 76, white, 1)
+        break
+      }
+      case 23: {
+        // Rose window
+        wash(ink, lilac, ink)
+        c.translate(500, center)
+        for (let k = 0; k < 9; k++) {
+          const n = 12 + k * 6,
+            r = 60 + k * 74
+          for (let j = 0; j < n; j++) {
+            c.rotate(tau / n)
+            const half = r * Math.tan(PI / n)
+            shape(
+              [teal, lilac, gold, sky, coral, cream][((j % 3) + k) % 6],
+              0.8,
+              0,
+              r - 52,
+              half,
+              r,
+              0,
+              r + 58,
+              -half,
+              r,
+            )
+            stroke(ink, 0.76, 5)
+            ellipse(0, r, half * 0.38, 28, white, 0.21)
+          }
+          ring(0, 0, r + 15, cream, 0.44, 2)
+        }
+        moon(0, 0, 39, cream)
+        break
+      }
+      case 24: {
+        // Beacon
+        wash(sky, tone('#ffdbb1', '#62476b'), teal)
+        moon(708, depth * 0.55, 66, cream)
+        water(depth, 708, teal, cream)
+        birds(302, depth * 0.46)
+        shape(ink, 0.85, 0, depth - 48, 226, depth - 10, 438, depth + 105, 0, depth + 170)
+        const x = 206,
+          y = depth - 214
+        shape(cream, 1, x - 18, y, x + 18, y, x + 36, y + 205, x - 36, y + 205)
+        for (let i = 1; i < 4; i++) {
+          const t = y + i * 48,
+            r = 18 + i * 4
+          shape(coral, 1, x - r, t, x + r, t, x + r + 2, t + 23, x - r - 2, t + 23)
+        }
+        shape(ink, 1, x - 30, y - 30, x, y - 57, x + 30, y - 30)
+        shape(ink, 1, x - 20, y - 30, x + 20, y - 30, x + 20, y, x - 20, y)
+        line(x - 35, y, 70, 0, ink, 1, 7)
+        shape(cream, 0.18, x, y - 14, w, 0, w, depth * 0.84)
+        moon(x, y - 16, 10, cream)
+        break
+      }
+      case 25: {
+        // Sky lanterns
+        wash(tone('#5669ab', '#101439'), tone('#e290a3', '#542442'), tone('#fac986', '#b2504a'))
+        stars(h)
+        for (let i = 0; i < 32 * area; i++) {
+          const x = rand() * w,
+            y = rand() * h,
+            r = 8 + 48 * (i / (32 * area)) ** 3
+          mist(x, y, 3 * r, gold, 0.43)
+          c.beginPath()
+          c.moveTo(x - r * 0.62, y + r)
+          c.quadraticCurveTo(x - r * 1.8, y - r * 1.6, x, y - r * 1.35)
+          c.quadraticCurveTo(x + r * 1.8, y - r * 1.6, x + r * 0.62, y + r)
+          fill(gradient(y - r, y + r, coral, gold, cream), 0.97)
+          ellipse(x, y + r, 0.63 * r, 0.16 * r, coral, 0.9)
+          mist(x, y + r, r * 0.7, cream, 1)
+        }
+        break
+      }
+      case 26: {
+        // Iridescent glass
+        wash(tone('#dee7ff', '#132445'), tone('#ffcce4', '#512e61'), tone('#98edee', '#124653'))
+        for (let i = 0; i < 23 * area; i++) {
+          const x = rand() * w,
+            y = rand() * h,
+            r = between(15, 146)
+          const g = c.createRadialGradient(x, y, 0, x, y, r)
+          for (const [j, col] of [white + '00', lilac + '33', sky + '88', white + 'cc'].entries())
+            g.addColorStop([0, 0.72, 0.92, 1][j], col)
+          ellipse(x, y, r, r, g, 0.82)
+          c.beginPath()
+          c.arc(x, y, r * 0.89, PI * 1.08, PI * 1.54)
+          stroke(white, 0.9, r * 0.045)
+          ellipse(x + r * 0.41, y + r * 0.69, r * 0.29, r * 0.06, cream, 0.7, -0.51)
+        }
+        break
+      }
+      case 27: {
+        // Folding fans
+        wash(tone('#ffedcf', '#2b1734'), tone('#efafa9', '#673756'))
+        for (let row = 0; row < h / 225 + 2; row++)
+          for (let j = -1; j < 4; j++) {
+            const x = j * 396 + (row % 2) * 198,
+              y = 150 + row * 225
+            const color = [teal, coral, lilac, ink][(row + j + 5) % 4]
+            for (let k = 0; k < 24; k++) {
+              const a = PI + (k * PI) / 24,
+                b = a + PI / 24
+              shape(
+                color,
+                0.98,
+                x,
+                y,
+                x + 226 * cos(a),
+                y + 226 * sin(a),
+                x + 226 * cos(b),
+                y + 226 * sin(b),
+              )
+              fill(k % 2 ? white : ink, 0.13)
+              line(x, y, 224 * cos(a), 224 * sin(a), gold, 0.63, 1.4)
+            }
+            for (const r of [64, 70, 207, 216]) {
+              c.beginPath()
+              c.arc(x, y, r, PI, tau)
+              stroke(cream, 0.78, 2)
+            }
+          }
+        break
+      }
+      case 28: {
+        // Surf seen from above
+        wash(tone('#eac092', '#633c43'), tone('#ffedbe', '#9b6248'))
+        const coast = (y: number) => 355 + 116 * sin(y / 189) + 45 * sin(y / 63)
+        for (let i = 0; i < 7; i++) {
+          c.beginPath()
+          for (let y = 0; y < h + 8; y += 6)
+            c.lineTo(coast(y) + i * 78 + sin(y / 8 + i) * 4 + between(-4, 4), y)
+          c.lineTo(w, h)
+          c.lineTo(w, 0)
+          fill(i === 0 ? white : i < 3 ? tone('#4ce0ce', '#237b86') : teal, i === 0 ? 0.82 : 0.56)
+          stroke(white, 0.65, 2)
+        }
+        for (let i = 0; i < 650 * area; i++) {
+          const y = rand() * h,
+            r = between(0.7, 5)
+          ellipse(coast(y) + rand() ** 2 * 98, y, r, r, white, 0.54)
+        }
+        break
+      }
+      case 29: {
+        // Dandelions
+        wash(sky, tone('#caefc8', '#21516b'), pine)
+        for (let i = 0; i < 30; i++) mist(rand() * w, rand() * h, between(14, 100), cream, 0.24)
+        for (const [x, y, r] of [
+          [220, center, 155],
+          [754, center * 0.66, 96],
+          [574, h * 0.82, 114],
+        ]) {
+          c.beginPath()
+          c.moveTo(x, y)
+          c.quadraticCurveTo(x - 115, y + 260, x + 70, h)
+          stroke(pine, 0.84, 6)
+          ellipse(x, y, 18, 18, gold, 0.86)
+          for (let j = 0; j < 108; j++) {
+            const a = j * 2.39996,
+              s = r * Math.sqrt(rand())
+            let u = x + s * cos(a),
+              v = y + s * sin(a)
+            if (j % 9 === 0) {
+              u += rand() * 292
+              v -= rand() * 124
+            } else line(x, y, u - x, v - y, white, 0.71, 1.2)
+            for (let k = -3; k <= 3; k++)
+              line(u, v, 15 * cos(a + k * 0.32), 15 * sin(a + k * 0.32), cream, 0.86, 1.3)
+          }
+        }
+        break
+      }
+      case 30: {
+        // Topographic ink
+        wash(tone('#e1f3df', '#10363e'), tone('#98d2ba', '#172541'))
+        for (let j = 0; j < 4; j++) {
+          const x = [90, 852, 435, 910][j],
+            y = [120, center * 0.7, h * 0.8, h * 0.96][j]
+          for (let k = 28; k > 0; k--) {
+            c.beginPath()
+            for (let i = 0; i <= 128; i++) {
+              const a = (i * tau) / 128,
+                r = k * (12 + 1.8 * sin(a * 3 + j + k * 0.08) + 1.4 * cos(a * 5 + j) + 0.7 * cos(a * 9))
+              c.lineTo(x + r * cos(a) * 1.36, y + r * sin(a))
+            }
+            fill(teal, 0.055)
+            stroke(k % 5 ? pine : cream, 0.76, k % 5 ? 1.3 : 3)
+          }
+        }
+        break
+      }
+      case 31: {
+        // Crystal facets
+        wash(sky, white)
+        const color = [lilac, teal, sky, white, tone('#5987dc', '#334a92')]
+        const point = (i: number, j: number) => [i * 173 + between(-66, 66), j * 157 + between(-55, 55)]
+        let row = Array.from({ length: 9 }, (_, i) => point(i - 1, -1))
+        for (let j = 0; j < h / 157 + 2; j++) {
+          const next = row.map((_, i) => point(i - 1, j))
+          for (let i = 0; i < 8; i++) {
+            const a = row[i],
+              b = row[i + 1],
+              d = next[i],
+              e = next[i + 1]
+            for (const triangle of [
+              [...a, ...b, ...d],
+              [...d, ...b, ...e],
+            ]) {
+              const pick = () => color[Math.floor(rand() * color.length)]
+              shape(gradient(a[1], e[1], pick(), pick()), 0.74, ...triangle)
+              stroke(white, 0.4, 1.4)
+            }
+          }
+          row = next
+        }
+        break
+      }
+      case 32: {
+        // Observatory
+        wash(ink, lilac, tone('#f8bb9b', '#223055'))
+        stars(h)
+        for (let i = 0; i < 9; i++) {
+          const x = rand() * w,
+            y = rand() * depth,
+            r = between(60, 280)
+          const g = c.createLinearGradient(x, y, x + r, y - r * 0.5)
+          g.addColorStop(0, white)
+          g.addColorStop(1, white + '00')
+          line(x, y, r, -r * 0.5, g, 0.9, 2)
+          mist(x, y, 17, cream, 0.94)
+        }
+        const x = 680,
+          y = depth
+        ellipse(x, y, 91, 91, gradient(y - 91, y + 10, white, teal), 1)
+        line(x - 24, y - 83, 48, 96, ink, 1, 28)
+        line(x - 8, y - 58, -110, -90, ink, 1, 29)
+        line(x - 102, y - 165, -29, 33, cream, 1, 10)
+        shape(ink, 1, x - 103, y, x + 103, y, x + 103, y + 149, x - 103, y + 149)
+        for (let i = -3; i <= 3; i++) line(x + i * 25, y + 18, 0, 32, gold, 0.95, 9)
+        ridge(y + 103, 55, ink, 0.2)
+        ridge(y + 164, 46, tone('#34355c', '#121832'), 2)
+        break
+      }
+      case 33: {
+        // Pagoda
+        wash(tone('#f2b49c', '#452756'), tone('#fbdbb7', '#a05068'), coral)
+        moon(362, center * 0.69, 110, cream)
+        birds(136, center * 0.35)
+        for (let i = 0; i < 4; i++)
+          ridge(depth + i * 43, 46, gradient(depth - 40 + i * 40, h, lilac, cream), i * 1.7)
+        const x = 706
+        line(x, depth - 317, 0, 390, ink, 1, 5)
+        for (let j = 0; j < 5; j++) {
+          const y = depth - 236 + j * 61,
+            r = 67 + 14 * j
+          shape(ink, 1, x - r * 0.48, y, x + r * 0.48, y, x + r * 0.48, y + 79, x - r * 0.48, y + 79)
+          for (let i = -2; i <= 2; i++) line(x + i * r * 0.16, y + 16, 0, 23, cream, 0.92, 6)
+          c.beginPath()
+          c.moveTo(x - r, y - 6)
+          c.quadraticCurveTo(x - r * 0.6, y + 9, x, y - 46)
+          c.quadraticCurveTo(x + r * 0.6, y + 9, x + r, y - 6)
+          c.quadraticCurveTo(x, y + 23, x - r, y - 6)
+          fill(ink, 1)
+        }
+        ridge(depth + 130, 56, ink, 1.1)
+        break
+      }
+      case 34: {
+        // Saturn
+        wash(tone('#6463aa', '#070e25'), tone('#d898ba', '#321e55'), ink)
+        mist(160, center, 440, sky, 0.56)
+        stars(h)
+        const x = 558,
+          y = center
+        c.translate(x, y)
+        c.rotate(-0.34)
+        for (const front of [false, true]) {
+          for (let i = 0; i < 52; i++) {
+            const r = 191 + i * 3.6
+            if (i > 29 && i < 35) continue
+            c.beginPath()
+            c.ellipse(0, 0, r, r * 0.215, 0, front ? 0 : PI, front ? PI : tau)
+            stroke(i % 4 ? cream : coral, between(0.21, 0.9), between(0.8, 3.8))
+          }
+          if (!front) {
+            ellipse(0, 0, 158, 158, gradient(-158, 158, cream, gold, coral, lilac, ink), 1)
+            c.save()
+            c.clip()
+            for (let i = 0; i < 32; i++)
+              line(-160, between(-160, 160), 320, 0, cream, rand() * 0.21, between(1, 10))
+            c.restore()
+          }
+        }
+        moon(-300, -185, 26, sky)
+        moon(253, 226, 44, lilac)
+        break
+      }
+      case 35: {
+        // Wisteria
+        wash(tone('#c1e6ea', '#122942'), tone('#f5edff', '#45365b'), lilac)
+        for (let i = 0; i < 60; i++) mist(rand() * w, rand() * h, between(20, 108), white, 0.32)
+        for (let i = 0; i < 24; i++) {
+          const x = rand() * w,
+            len = between(160, 560),
+            bend = between(-41, 41)
+          line(x, 0, bend, len, pine, 0.48, 2)
+          for (let j = 0; j < 30; j++) {
+            const t = j / 30,
+              r = between(14, 26) * (1 - t * 0.69),
+              s = j % 2 ? 1 : -1
+            const u = x + t * bend + s * r * 0.6,
+              v = t * len
+            ellipse(
+              u,
+              v,
+              r * 0.7,
+              r * 1.35,
+              gradient(v - r, v + r, white, i % 2 ? lilac : tone('#947adc', '#7854a2')),
+              0.88,
+              -s * 0.6,
+            )
+            ellipse(u, v, r * 0.26, r * 0.55, cream, 0.8, -s * 0.6)
+          }
+        }
+        for (let i = 0; i < 75 * area; i++)
+          ellipse(rand() * w, rand() * h, 5, 13, white, 0.65, rand() * PI)
+        break
+      }
+      case 36: {
+        // Art deco skyline
+        wash(tone('#f4c07b', '#182841'), coral, ink)
+        for (let i = 0; i < 32; i++) {
+          const a = (i * tau) / 32
+          shape(
+            cream,
+            0.17,
+            500,
+            center,
+            500 + 2000 * cos(a),
+            center + 2000 * sin(a),
+            500 + 2000 * cos(a + 0.09),
+            center + 2000 * sin(a + 0.09),
+          )
+        }
+        moon(500, center, 129, cream)
+        for (let k = 0; k < 3; k++)
+          for (let j = 0; j < 13; j++) {
+            const x = j * 90 - 60 + k * 30,
+              y = depth + 88 * k - between(45, 265) * Math.abs(cos(j * 0.258)),
+              r = between(30, 66)
+            const body = [lilac, teal, ink][k]
+            shape(
+              body,
+              1,
+              x - r,
+              y,
+              x - r * 0.58,
+              y,
+              x - r * 0.58,
+              y - 25,
+              x + r * 0.58,
+              y - 25,
+              x + r * 0.58,
+              y,
+              x + r,
+              y,
+              x + r,
+              h,
+              x - r,
+              h,
+            )
+            line(x, y - 25, 0, -48, body, 1, 4)
+            for (let i = -2; i <= 2; i++) line(x + i * r * 0.26, y + 9, 0, between(72, 233), gold, 0.69, 4)
+            line(x - r, y, 0, h - y, cream, 0.75, 2)
+          }
+        break
+      }
+      case 37: {
+        // Nautilus
+        wash(tone('#ffd4b1', '#4c2846'), tone('#eda894', '#703c52'), lilac)
+        c.translate(436, center)
+        const radius = (a: number) => 7 * Math.exp(a * 0.175)
+        for (let j = 0; j < 112; j++) {
+          const a = j * 0.25,
+            b = a + 0.25,
+            r = radius(a),
+            s = radius(b)
+          c.beginPath()
+          c.moveTo(r * cos(a), r * sin(a))
+          c.lineTo(s * cos(b), s * sin(b))
+          c.quadraticCurveTo(
+            s * 0.72 * cos(b + 0.4),
+            s * 0.72 * sin(b + 0.4),
+            s * 0.33 * cos(b),
+            s * 0.33 * sin(b),
+          )
+          c.lineTo(r * 0.33 * cos(a), r * 0.33 * sin(a))
+          c.quadraticCurveTo(r * 0.72 * cos(a + 0.4), r * 0.72 * sin(a + 0.4), r * cos(a), r * sin(a))
+          const g = c.createRadialGradient(0, 0, r * 0.33, 0, 0, s)
+          g.addColorStop(0, ink)
+          g.addColorStop(0.48, j % 2 ? coral : gold)
+          g.addColorStop(1, cream)
+          fill(g, 0.91)
+          stroke(cream, 0.95, 1 + r * 0.005)
+        }
+        break
+      }
+      case 38: {
+        // Fireflies
+        wash(pine, tone('#89c494', '#19605d'), ink)
+        mist(570, center, 412, cream, 0.55)
+        for (let k = 0; k < 3; k++)
+          for (let j = 0; j < 10; j++) {
+            const x = between(-60, 1060),
+              r = between(9, 32) * (k + 1),
+              b = x + between(-85, 85)
+            shape(ink, 0.18 + k * 0.17, x, 0, x + r, 0, b + r * 2, h, b, h)
+            for (let i = 0; i < 8; i++)
+              line(x + r * 0.5, i * 38, between(-176, 176), -145, ink, 0.33, r * 0.22)
+          }
+        for (let i = 0; i < 89 * area; i++) {
+          const x = rand() * w,
+            y = rand() * h,
+            r = between(1.5, 5)
+          mist(x, y, r * 8, gold, 0.64)
+          ellipse(x, y, r, r, cream, 0.98)
+        }
+        break
+      }
+      case 39: {
+        // Snow village
+        wash(sky, lilac, white)
+        moon(710, center * 0.48, 58, cream)
+        for (let k = 0; k < 5; k++) {
+          const y = depth - 60 + (k * (h - depth + 100)) / 5
+          ridge(y, 45, gradient(y - 40, y + 115, white, sky), k * 2)
+          for (let i = 0; i < 5; i++) {
+            const x = i * 230 + rand() * 110,
+              r = between(24, 54),
+              b = y + between(-40, 24)
+            shape(i % 2 ? coral : ink, 1, x - r, b, x, b - r, x + r, b, x + r, b + r, x - r, b + r)
+            for (const s of [-1, 1]) {
+              line(x, b - r, s * (r + 8), r + 8, white, 1, 11)
+              line(x + s * r * 0.43, b + 7, 0, r * 0.48, cream, 1, r * 0.32)
+            }
+            mist(x, b + 16, 1.8 * r, gold, 0.26)
+          }
+        }
+        for (let j = 0; j < 480 * area; j++) {
+          const r = between(0.7, 4)
+          ellipse(rand() * w, rand() * h, r, r, white, between(0.27, 0.92))
+        }
+      }
+    }
+    return
   }
   if (style === 16) {
     // Folded snow faces above a succession of pine ridges.
