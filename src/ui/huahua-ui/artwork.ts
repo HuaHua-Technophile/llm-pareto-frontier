@@ -74,7 +74,6 @@ export const artNames: readonly (readonly [string, string])[] = [
   ['长虹玻璃', 'Fluted Glass'],
   ['棱镜折射', 'Refraction'],
   ['光谱分散', 'Prism Spectrum'],
-  ['水光焦散', 'Pool Caustics'],
   ['丝绸流场', 'Silk Flow'],
   ['液态金属', 'Liquid Metal'],
   ['弥散极光', 'Aurora Veil'],
@@ -83,29 +82,27 @@ export const artNames: readonly (readonly [string, string])[] = [
   ['银河旋臂', 'Spiral Galaxy'],
   ['黑洞吸积盘', 'Accretion Disk'],
   ['星际云海', 'Celestial Sea'],
-  ['冰晶玻璃', 'Ice Glass'],
   ['虹彩浮珠', 'Opal Bubble'],
-  ['碧叶凝露', 'Leaf Dew'],
   ['镜面水银', 'Quicksilver'],
-  ['蔚蓝气泡', 'Blue Bubbles'],
   ['珊瑚棱片', 'Coral Prism'],
-  ['翡翠光网', 'Emerald Mesh'],
-  ['雾蓝曲面', 'Blue Veil'],
-  ['青玉琉璃', 'Jade Orb'],
   ['柔光散景', 'Soft Bokeh'],
-  ['琥珀光环', 'Amber Rings'],
-  ['晶莹星芒', 'Crystal Glint'],
   ['蜜糖切面', 'Honey Facets'],
-  ['幻彩泡影', 'Iris Bubbles'],
-  ['海蓝薄纱', 'Ocean Silk'],
-  ['薄荷缎纹', 'Mint Silk'],
-  ['水晶丝球', 'Crystal Threads'],
-  ['光谱音波', 'Spectrum Pulse'],
-  ['霓虹弦线', 'Neon Strings'],
-  ['琉彩旋涡', 'Prism Vortex'],
 ]
 
 export const artCount = artNames.length
+
+// Persist the original zero-based IDs, even when the gallery is compacted.
+const storedIds = [52, 53, 54, 55, 56, 57, 58, 59, 61, 63, 65, 69, 72]
+const unchanged = 51
+export function savedArtwork(index: number) {
+  return index < unchanged ? index : storedIds[index - unchanged]
+}
+export function restoredArtwork(value: number) {
+  if (!Number.isInteger(value) || value < 0) return -1
+  if (value < unchanged) return value
+  const slot = storedIds.indexOf(value)
+  return slot < 0 ? -1 : unchanged + slot
+}
 
 export function shuffledArtwork() {
   const order = artNames.map((_, i) => i)
@@ -186,56 +183,50 @@ function sceneColors(theme: number | string) {
 }
 
 // Original illustrations and CC0 sources are listed in scenes/sources.json.
-const landscapes = [
-  [new URL('./scenes/east1.svg', import.meta.url).href, new URL('./scenes/east1.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.48],
-  [new URL('./scenes/east2.svg', import.meta.url).href, new URL('./scenes/east2.webp', import.meta.url).href, 0.49, 0.5, 0.01, 0.36],
-  [new URL('./scenes/east3.svg', import.meta.url).href, new URL('./scenes/east3.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.29],
-  [new URL('./scenes/east4.svg', import.meta.url).href, new URL('./scenes/east4.webp', import.meta.url).href, 0.5, 0.5, 0.15, 0.13],
-  [new URL('./scenes/wild1.svg', import.meta.url).href, new URL('./scenes/wild1.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.31],
-  [new URL('./scenes/wild2.svg', import.meta.url).href, new URL('./scenes/wild2.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.46],
-  [new URL('./scenes/wild3.svg', import.meta.url).href, new URL('./scenes/wild3.webp', import.meta.url).href, 0.5, 0.5, 0.07, 0.18],
-  [new URL('./scenes/wild4.svg', import.meta.url).href, new URL('./scenes/wild4.webp', import.meta.url).href, 0.5, 0.5, 0.05, 0.19],
-  [new URL('./scenes/optic1.svg', import.meta.url).href, new URL('./scenes/optic1.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.35],
-  [new URL('./scenes/optic2.svg', import.meta.url).href, new URL('./scenes/optic2.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.44],
-  [new URL('./scenes/optic3.svg', import.meta.url).href, new URL('./scenes/optic3.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.28],
-  [new URL('./scenes/optic4.svg', import.meta.url).href, new URL('./scenes/optic4.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.43],
-  [new URL('./scenes/optic5.svg', import.meta.url).href, new URL('./scenes/optic5.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.3],
-  [new URL('./scenes/optic6.svg', import.meta.url).href, new URL('./scenes/optic6.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.27],
-  [new URL('./scenes/optic7.svg', import.meta.url).href, new URL('./scenes/optic7.webp', import.meta.url).href, 0.5, 0.5, 0.05, 0.33],
-  [new URL('./scenes/optic8.svg', import.meta.url).href, new URL('./scenes/optic8.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.51],
-  [new URL('./scenes/space1.svg', import.meta.url).href, new URL('./scenes/space1.webp', import.meta.url).href, 0.53, 0.5, 0.16, 0.07],
-  [new URL('./scenes/space2.svg', import.meta.url).href, new URL('./scenes/space2.webp', import.meta.url).href, 0.5, 0.5, 0.14, 0.09],
-  [new URL('./scenes/space3.svg', import.meta.url).href, new URL('./scenes/space3.webp', import.meta.url).href, 0.5, 0.5, 0.16, 0.03],
-  [new URL('./scenes/space4.svg', import.meta.url).href, new URL('./scenes/space4.webp', import.meta.url).href, 0.49, 0.5, 0.12, 0.18],
-  [new URL('./scenes/ice-glass.svg', import.meta.url).href, new URL('./scenes/ice-glass.webp', import.meta.url).href, 0.61, 0.5, 0.21, 0.12],
-  [new URL('./scenes/43831.svg', import.meta.url).href, new URL('./scenes/43831.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.52],
-  [new URL('./scenes/175734.svg', import.meta.url).href, new URL('./scenes/175734.webp', import.meta.url).href, 0.5, 0.5, 0.06, 0.31],
-  [new URL('./scenes/218882.svg', import.meta.url).href, new URL('./scenes/218882.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.38],
-  [new URL('./scenes/91723.svg', import.meta.url).href, new URL('./scenes/91723.webp', import.meta.url).href, 0.5, 0.5, 0.03, 0.45],
-  [new URL('./scenes/coral-prism.svg', import.meta.url).href, new URL('./scenes/coral-prism.webp', import.meta.url).href, 0.5, 0.5, 0.17, 0.12],
-  [new URL('./scenes/189298.svg', import.meta.url).href, new URL('./scenes/189298.webp', import.meta.url).href, 0.5, 0.5, 0.21, 0.13],
-  [new URL('./scenes/41211.svg', import.meta.url).href, new URL('./scenes/41211.webp', import.meta.url).href, 0.5, 0.5, 0.11, 0.34],
-  [new URL('./scenes/35243.svg', import.meta.url).href, new URL('./scenes/35243.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.39],
-  [new URL('./scenes/179920.svg', import.meta.url).href, new URL('./scenes/179920.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.52],
-  [new URL('./scenes/amber-rings.svg', import.meta.url).href, new URL('./scenes/amber-rings.webp', import.meta.url).href, 0.77, 0.5, 0.2, 0.11],
-  [new URL('./scenes/122023.svg', import.meta.url).href, new URL('./scenes/122023.webp', import.meta.url).href, 0.5, 0.5, 0.05, 0.38],
-  [new URL('./scenes/318138.svg', import.meta.url).href, new URL('./scenes/318138.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.35],
-  [new URL('./scenes/15186.svg', import.meta.url).href, new URL('./scenes/15186.webp', import.meta.url).href, 0.5, 0.5, 0.03, 0.4],
-  [new URL('./scenes/173816.svg', import.meta.url).href, new URL('./scenes/173816.webp', import.meta.url).href, 0.5, 0.5, 0.03, 0.33],
-  [new URL('./scenes/mint-silk.svg', import.meta.url).href, new URL('./scenes/mint-silk.webp', import.meta.url).href, 0.68, 0.5, 0.18, 0.14],
-  [new URL('./scenes/263153.svg', import.meta.url).href, new URL('./scenes/263153.webp', import.meta.url).href, 0.5, 0.5, 0.07, 0.5],
-  [new URL('./scenes/306413.svg', import.meta.url).href, new URL('./scenes/306413.webp', import.meta.url).href, 0.5, 0.5, 0.18, 0.1],
-  [new URL('./scenes/323688.svg', import.meta.url).href, new URL('./scenes/323688.webp', import.meta.url).href, 0.5, 0.5, 0.16, 0.09],
-  [new URL('./scenes/244089.svg', import.meta.url).href, new URL('./scenes/244089.webp', import.meta.url).href, 0.5, 0.5, 0.18, 0.49],
-] as const
+const landscapes: {
+  day: [string, string]
+  night?: [string, string]
+  x: number
+  y: number
+  wash?: [number, number]
+}[] = [
+  { day: [new URL('./scenes/east1.svg', import.meta.url).href, new URL('./scenes/east1.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.02, 0.48] },
+  { day: [new URL('./scenes/east2.svg', import.meta.url).href, new URL('./scenes/east2.webp', import.meta.url).href], x: 0.49, y: 0.5, wash: [0.01, 0.36] },
+  { day: [new URL('./scenes/east3.svg', import.meta.url).href, new URL('./scenes/east3.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.01, 0.29] },
+  { day: [new URL('./scenes/east4.svg', import.meta.url).href, new URL('./scenes/east4.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.15, 0.13] },
+  { day: [new URL('./scenes/wild1.svg', import.meta.url).href, new URL('./scenes/wild1.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.01, 0.31] },
+  { day: [new URL('./scenes/wild2.svg', import.meta.url).href, new URL('./scenes/wild2.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.02, 0.46] },
+  { day: [new URL('./scenes/wild3.svg', import.meta.url).href, new URL('./scenes/wild3.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.07, 0.18] },
+  { day: [new URL('./scenes/wild4.svg', import.meta.url).href, new URL('./scenes/wild4.webp', import.meta.url).href], x: 0.5, y: 0.5, wash: [0.05, 0.19] },
+  { day: [new URL('./scenes/optic1.svg', import.meta.url).href, new URL('./scenes/optic1.webp', import.meta.url).href], night: [new URL('./scenes/optic1-night.svg', import.meta.url).href, new URL('./scenes/optic1-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/optic2.svg', import.meta.url).href, new URL('./scenes/optic2.webp', import.meta.url).href], night: [new URL('./scenes/optic2-night.svg', import.meta.url).href, new URL('./scenes/optic2-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/optic3.svg', import.meta.url).href, new URL('./scenes/optic3.webp', import.meta.url).href], night: [new URL('./scenes/optic3-night.svg', import.meta.url).href, new URL('./scenes/optic3-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/optic5.svg', import.meta.url).href, new URL('./scenes/optic5.webp', import.meta.url).href], night: [new URL('./scenes/optic5-night.svg', import.meta.url).href, new URL('./scenes/optic5-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/optic6.svg', import.meta.url).href, new URL('./scenes/optic6.webp', import.meta.url).href], night: [new URL('./scenes/optic6-night.svg', import.meta.url).href, new URL('./scenes/optic6-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/optic7.svg', import.meta.url).href, new URL('./scenes/optic7.webp', import.meta.url).href], night: [new URL('./scenes/optic7-night.svg', import.meta.url).href, new URL('./scenes/optic7-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/optic8.svg', import.meta.url).href, new URL('./scenes/optic8.webp', import.meta.url).href], night: [new URL('./scenes/optic8-night.svg', import.meta.url).href, new URL('./scenes/optic8-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/space1.svg', import.meta.url).href, new URL('./scenes/space1.webp', import.meta.url).href], night: [new URL('./scenes/space1-night.svg', import.meta.url).href, new URL('./scenes/space1-night.webp', import.meta.url).href], x: 0.53, y: 0.5 },
+  { day: [new URL('./scenes/space2.svg', import.meta.url).href, new URL('./scenes/space2.webp', import.meta.url).href], night: [new URL('./scenes/space2-night.svg', import.meta.url).href, new URL('./scenes/space2-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/space3.svg', import.meta.url).href, new URL('./scenes/space3.webp', import.meta.url).href], night: [new URL('./scenes/space3-night.svg', import.meta.url).href, new URL('./scenes/space3-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/space4.svg', import.meta.url).href, new URL('./scenes/space4.webp', import.meta.url).href], night: [new URL('./scenes/space4-night.svg', import.meta.url).href, new URL('./scenes/space4-night.webp', import.meta.url).href], x: 0.49, y: 0.5 },
+  { day: [new URL('./scenes/43831.svg', import.meta.url).href, new URL('./scenes/43831.webp', import.meta.url).href], night: [new URL('./scenes/43831-night.svg', import.meta.url).href, new URL('./scenes/43831-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/218882.svg', import.meta.url).href, new URL('./scenes/218882.webp', import.meta.url).href], night: [new URL('./scenes/218882-night.svg', import.meta.url).href, new URL('./scenes/218882-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/coral-prism.svg', import.meta.url).href, new URL('./scenes/coral-prism.webp', import.meta.url).href], night: [new URL('./scenes/coral-prism-night.svg', import.meta.url).href, new URL('./scenes/coral-prism-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/179920.svg', import.meta.url).href, new URL('./scenes/179920.webp', import.meta.url).href], night: [new URL('./scenes/179920-night.svg', import.meta.url).href, new URL('./scenes/179920-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+  { day: [new URL('./scenes/318138.svg', import.meta.url).href, new URL('./scenes/318138.webp', import.meta.url).href], night: [new URL('./scenes/318138-night.svg', import.meta.url).href, new URL('./scenes/318138-night.webp', import.meta.url).href], x: 0.5, y: 0.5 },
+]
 const firstLandscape = artCount - landscapes.length
+function sceneUrl(id: number, preview: boolean, dark: boolean) {
+  const scene = landscapes[id - firstLandscape]
+  if (!scene) return
+  return (dark && scene.night || scene.day)[preview ? 1 : 0]
+}
 const loaded = new Map<string, HTMLImageElement>()
 const loading = new Map<string, Promise<void>>()
 
-export function prepareArtwork(id: number, preview = false): Promise<void> | undefined {
-  const entry = landscapes[id - firstLandscape]
-  if (!entry) return
-  const url = entry[preview ? 1 : 0]
+export function prepareArtwork(id: number, preview = false, dark = false): Promise<void> | undefined {
+  const url = sceneUrl(id, preview, dark)
+  if (!url) return
   if (loaded.has(url)) return
   const existing = loading.get(url)
   if (existing) return existing
@@ -249,8 +240,9 @@ export function prepareArtwork(id: number, preview = false): Promise<void> | und
 
 function paintLandscape(ctx: CanvasRenderingContext2D, id: number, dark: boolean,
   tint: number | string, visibleWidth: number, visibleHeight: number, preview = false) {
-  const [full, thumb, focusX, focusY, day, night] = landscapes[id - firstLandscape]
-  const image = loaded.get(preview ? thumb : full)
+  const { x: focusX, y: focusY, wash } = landscapes[id - firstLandscape]
+  // Retain the previous palette until the new one decodes.
+  const image = loaded.get(sceneUrl(id, preview, dark)!) ?? loaded.get(sceneUrl(id, preview, !dark)!)
   if (!image) return
   const scale = Math.max(visibleWidth / image.naturalWidth, visibleHeight / image.naturalHeight)
   const width = image.naturalWidth * scale, height = image.naturalHeight * scale
@@ -268,11 +260,13 @@ function paintLandscape(ctx: CanvasRenderingContext2D, id: number, dark: boolean
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
     ctx.globalCompositeOperation = 'source-over'
   }
-  ctx.globalAlpha = dark ? night : day
-  ctx.fillStyle = dark ? '#071326' : '#fffaf3'
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  if (wash) {
+    ctx.globalAlpha = wash[Number(dark)]
+    ctx.fillStyle = dark ? '#071326' : '#fffaf3'
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  }
   ctx.restore()
-  finishPaper(ctx, dark)
+  if (wash) finishPaper(ctx, dark)
 }
 
 // A fixed, seamless grain breaks up colour banding without reading back the scene.

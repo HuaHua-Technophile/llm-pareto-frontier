@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { getFocusIntent } from 'element-plus/es/components/roving-focus-group/index'
 import { animateUI, reducedMotion as reduce } from './ui-motion'
-import { artNames, artworkOrder, randomArtwork, prepareArtwork, drawArtwork, colorOrder, artColors as colors } from './artwork'
+import { artNames, savedArtwork, restoredArtwork, artworkOrder, randomArtwork, prepareArtwork, drawArtwork, colorOrder, artColors as colors } from './artwork'
 
 import { contrastAccent } from './accent'
 const props = defineProps<{ customColorKey?: string }>()
@@ -87,43 +87,43 @@ function initialArtwork() {
   // Remounting the menu during navigation must not reshuffle this document.
   const current = Number(root.dataset.artwork)
   if (Number.isInteger(current) && current >= 0 && current < artNames.length) return current
-  if (remember.value) return storage('journal-art', artNames.length, 0)
+  if (remember.value) return Math.max(0, restoredArtwork(storage('journal-art', 80, 0)))
   let previous = -1
   try {
     previous = Number(sessionStorage.getItem('art-last') ?? -1)
   } catch { /* storage unavailable */ }
-  return randomArtwork(previous)
+  return randomArtwork(restoredArtwork(previous))
 }
 let fallingBack = false
 const active = ref(initialArtwork())
 const order = artworkOrder(active.value)
 watch(active, (index) => {
   try {
-    sessionStorage.setItem('art-last', String(index))
+    sessionStorage.setItem('art-last', String(savedArtwork(index)))
   } catch { /* storage unavailable */ }
-  if (remember.value && !fallingBack) save('journal-art', index)
+  if (remember.value && !fallingBack) save('journal-art', savedArtwork(index))
 }, { immediate: true, flush: 'sync' })
 function toggleRemember(value: boolean) {
   remember.value = value
-  if (value) save('journal-art', active.value)
+  if (value) save('journal-art', savedArtwork(active.value))
   save('art-remember', Number(value))
 }
 const accent = ref(storage('art-accent', colors.length, -1))
 const lang = ref(root.lang)
 const otherNames: Record<string, string[]> = {
-  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球|紙の谷|錦鯉|日食|薔薇窓|岬の灯台|天灯|ガラスの泡|扇子|白い砂浜|タンポポ|等高線|水晶|天文台|夕暮れの塔|土星|藤の花|黄金の街|オウムガイ|蛍の森|雪の村|墨絵の川|青緑山水|金箔の崖|月下の松林|極光の雪原|雲海の朝日|深海の光|夕暮れの森|モールガラス|屈折|分光|水の光|絹の流れ|液体金属|極光のベール|真珠の陶器|星雲の塵|渦巻銀河|降着円盤|星の雲海|氷晶ガラス|虹色の玉|葉の露|水銀|青い泡|珊瑚のプリズム|翡翠の網|青い曲面|翡翠の玉|淡い玉ぼけ|琥珀の輪|星の輝き|蜂蜜の結晶|虹の泡|海の絹|薄荷の絹|水晶の糸|音の波|ネオンの弦|虹の渦'.split(
+  ja: '潮の絹|磁器の花|霧の山|星環|オーロラ|夕日の湾|星の軌跡|花の草原|砂丘|青磁|雨の窓|流氷|睡蓮|ネオン港|竹林|月と雲海|雪峰と松林|深海のクラゲ|青海波|熱気球|紙の谷|錦鯉|日食|薔薇窓|岬の灯台|天灯|ガラスの泡|扇子|白い砂浜|タンポポ|等高線|水晶|天文台|夕暮れの塔|土星|藤の花|黄金の街|オウムガイ|蛍の森|雪の村|墨絵の川|青緑山水|金箔の崖|月下の松林|極光の雪原|雲海の朝日|深海の光|夕暮れの森|モールガラス|屈折|分光|絹の流れ|液体金属|極光のベール|真珠の陶器|星雲の塵|渦巻銀河|降着円盤|星の雲海|虹色の玉|水銀|珊瑚のプリズム|淡い玉ぼけ|蜂蜜の結晶'.split(
     '|',
   ),
-  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos|Valle de papel|Estanque koi|Eclipse solar|Rosetón|Faro|Farolillos|Burbujas|Abanicos|Arena blanca|Dientes de león|Curvas de nivel|Prisma|Observatorio|Pagoda|Saturno|Glicinas|Ciudad dorada|Nautilo|Luciérnagas|Aldea nevada|Río de tinta|Montes de jade|Rocas doradas|Pinos lunares|Nieve polar|Amanecer|Luz abisal|Bosque al ocaso|Vidrio estriado|Refracción|Espectro|Luz acuática|Seda fluida|Metal líquido|Velo polar|Nácar|Polvo estelar|Galaxia espiral|Disco de acreción|Mar celeste|Vidrio helado|Burbuja de ópalo|Rocío|Mercurio|Burbujas azules|Prisma coral|Red esmeralda|Velo azul|Orbe de jade|Bokeh|Anillos de ámbar|Destello|Cristal miel|Iris|Seda marina|Seda menta|Hilos de cristal|Pulso|Cuerdas de neón|Vórtice'.split(
+  es: 'Seda marina|Porcelana|Niebla|Órbitas|Aurora|Ocaso|Estelas|Pradera|Dunas|Celadón|Lluvia|Témpanos|Nenúfares|Neón|Bambú|Mar de nubes|Pinos alpinos|Medusas|Seigaiha|Globos|Valle de papel|Estanque koi|Eclipse solar|Rosetón|Faro|Farolillos|Burbujas|Abanicos|Arena blanca|Dientes de león|Curvas de nivel|Prisma|Observatorio|Pagoda|Saturno|Glicinas|Ciudad dorada|Nautilo|Luciérnagas|Aldea nevada|Río de tinta|Montes de jade|Rocas doradas|Pinos lunares|Nieve polar|Amanecer|Luz abisal|Bosque al ocaso|Vidrio estriado|Refracción|Espectro|Seda fluida|Metal líquido|Velo polar|Nácar|Polvo estelar|Galaxia espiral|Disco de acreción|Mar celeste|Burbuja de ópalo|Mercurio|Prisma coral|Bokeh|Cristal miel'.split(
     '|',
   ),
-  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões|Vale de papel|Lago de carpas|Eclipse solar|Rosácea|Farol|Lanternas|Bolhas|Leques|Areia branca|Dentes-de-leão|Curvas de nível|Prisma|Observatório|Pagode|Saturno|Glicínias|Cidade dourada|Náutilo|Pirilampos|Vila nevada|Rio de tinta|Montes de jade|Penhascos dourados|Pinheiros ao luar|Neve polar|Amanhecer|Luz abissal|Bosque ao anoitecer|Vidro canelado|Refração|Espectro|Luz aquática|Seda fluida|Metal líquido|Véu polar|Nácar|Poeira estelar|Galáxia espiral|Disco de acreção|Mar celeste|Vidro gelado|Bolha de opala|Orvalho|Mercúrio|Bolhas azuis|Prisma coral|Rede esmeralda|Véu azul|Orbe de jade|Bokeh|Anéis de âmbar|Brilho|Cristal de mel|Íris|Seda marinha|Seda de menta|Fios de cristal|Pulso|Cordas de néon|Vórtice'.split(
+  pt: 'Seda das marés|Porcelana|Neblina|Órbitas|Aurora|Pôr do sol|Rastros|Prado|Dunas|Celadon|Chuva|Gelo|Nenúfares|Néon|Bambu|Mar de nuvens|Pinhal alpino|Medusas|Seigaiha|Balões|Vale de papel|Lago de carpas|Eclipse solar|Rosácea|Farol|Lanternas|Bolhas|Leques|Areia branca|Dentes-de-leão|Curvas de nível|Prisma|Observatório|Pagode|Saturno|Glicínias|Cidade dourada|Náutilo|Pirilampos|Vila nevada|Rio de tinta|Montes de jade|Penhascos dourados|Pinheiros ao luar|Neve polar|Amanhecer|Luz abissal|Bosque ao anoitecer|Vidro canelado|Refração|Espectro|Seda fluida|Metal líquido|Véu polar|Nácar|Poeira estelar|Galáxia espiral|Disco de acreção|Mar celeste|Bolha de opala|Mercúrio|Prisma coral|Bokeh|Cristal de mel'.split(
     '|',
   ),
-  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières|Vallée de papier|Bassin de carpes|Éclipse solaire|Rosace|Phare|Lanternes|Bulles|Éventails|Sable blanc|Pissenlits|Courbes de niveau|Prisme|Observatoire|Pagode|Saturne|Glycine|Cité dorée|Nautile|Lucioles|Village enneigé|Rivière à l’encre|Monts de jade|Falaises dorées|Pins au clair de lune|Neige polaire|Aube|Lueur abyssale|Bois du soir|Verre strié|Réfraction|Spectre|Lumière aquatique|Soie fluide|Métal liquide|Voile polaire|Nacre|Poussière d’étoiles|Galaxie spirale|Disque d’accrétion|Mer céleste|Verre givré|Bulle d’opale|Rosée|Mercure|Bulles bleues|Prisme corail|Maille émeraude|Voile bleu|Orbe de jade|Bokeh|Anneaux d’ambre|Éclat|Cristal de miel|Iris|Soie marine|Soie menthe|Fils de cristal|Impulsion|Cordes néon|Vortex'.split(
+  fr: 'Soie marine|Porcelaine|Brume|Orbites|Aurore|Crépuscule|Étoiles|Prairie|Dunes|Céladon|Pluie|Banquise|Nénuphars|Néons|Bambou|Mer de nuages|Pins alpins|Méduses|Seigaiha|Montgolfières|Vallée de papier|Bassin de carpes|Éclipse solaire|Rosace|Phare|Lanternes|Bulles|Éventails|Sable blanc|Pissenlits|Courbes de niveau|Prisme|Observatoire|Pagode|Saturne|Glycine|Cité dorée|Nautile|Lucioles|Village enneigé|Rivière à l’encre|Monts de jade|Falaises dorées|Pins au clair de lune|Neige polaire|Aube|Lueur abyssale|Bois du soir|Verre strié|Réfraction|Spectre|Soie fluide|Métal liquide|Voile polaire|Nacre|Poussière d’étoiles|Galaxie spirale|Disque d’accrétion|Mer céleste|Bulle d’opale|Mercure|Prisme corail|Bokeh|Cristal de miel'.split(
     '|',
   ),
-  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты|Бумажная долина|Карпы кои|Затмение|Витраж|Маяк|Фонарики|Пузыри|Веера|Белый песок|Одуванчики|Изолинии|Кристалл|Обсерватория|Пагода|Сатурн|Глициния|Золотой город|Наутилус|Светлячки|Снежная деревня|Река тушью|Нефритовые горы|Золотые скалы|Лунные сосны|Полярный снег|Рассвет|Свет глубин|Сумеречный лес|Рифлёное стекло|Преломление|Спектр|Каустика|Поток шёлка|Жидкий металл|Сияние|Перламутр|Звёздная пыль|Спиральная галактика|Диск аккреции|Море звёзд|Ледяное стекло|Опаловый пузырь|Роса|Ртуть|Синие пузыри|Коралл|Изумрудная сеть|Голубая вуаль|Нефритовый шар|Боке|Янтарные кольца|Блик|Медовые грани|Ирис|Морской шёлк|Мятный шёлк|Хрустальные нити|Пульс|Неоновые струны|Вихрь'.split(
+  ru: 'Шёлк|Фарфор|Туман|Орбиты|Сияние|Закат|Звёзды|Луг|Дюны|Селадон|Дождь|Льдины|Кувшинки|Неон|Бамбук|Облака|Горные сосны|Медузы|Сэйгайха|Аэростаты|Бумажная долина|Карпы кои|Затмение|Витраж|Маяк|Фонарики|Пузыри|Веера|Белый песок|Одуванчики|Изолинии|Кристалл|Обсерватория|Пагода|Сатурн|Глициния|Золотой город|Наутилус|Светлячки|Снежная деревня|Река тушью|Нефритовые горы|Золотые скалы|Лунные сосны|Полярный снег|Рассвет|Свет глубин|Сумеречный лес|Рифлёное стекло|Преломление|Спектр|Поток шёлка|Жидкий металл|Сияние|Перламутр|Звёздная пыль|Спиральная галактика|Диск аккреции|Море звёзд|Опаловый пузырь|Ртуть|Коралл|Боке|Медовые грани'.split(
     '|',
   ),
 }
@@ -269,16 +269,16 @@ function chooseArt(i: number, initial = false) {
     if (ticket !== selection) return
     loadingId.value = undefined
     backgroundStop.value = active.value = i
-    if (root.dataset.artwork !== String(i)) root.dataset.artwork = String(i)
+    if (pending || root.dataset.artwork !== String(i)) root.dataset.artwork = String(i)
     if (!initial) window.dispatchEvent(new Event('art-background'))
   }
-  const pending = prepareArtwork(i)
+  const pending = prepareArtwork(i, false, dim.value)
   if (!pending) return apply()
   loadingId.value = i
   void pending.then(apply, () => {
     if (ticket !== selection) return
     loadingId.value = undefined
-    if (initial) {
+    if (initial && root.dataset.artwork === undefined) {
       // Keep the saved choice for next time if the network fails.
       fallingBack = true
       active.value = backgroundStop.value = 0
@@ -334,7 +334,7 @@ watch([opened, oled, dim, tint], (_, __, cleanup) => {
         continue
       }
       visible.add(target)
-      const request = prepareArtwork(Number(target.dataset.artId), true)
+      const request = prepareArtwork(Number(target.dataset.artId), true, dim.value)
       if (request) void request.then(() => enqueue(target), () => { if (!stopped) target.dataset.error = '' })
       else enqueue(target)
     }
@@ -443,8 +443,12 @@ function outside(event: MouseEvent) {
   )
     void closeMenu()
 }
-chooseArt(active.value, true)
 update()
+chooseArt(active.value, true)
+watch(dim, () => {
+  const i = loadingId.value ?? active.value
+  if (i >= 48) chooseArt(i, true)
+})
 const observer = new MutationObserver(update)
 observer.observe(root, {
   attributes: true,
