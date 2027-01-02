@@ -548,7 +548,7 @@ onBeforeUnmount(() => {
             @click="chooseArt(i)"
           >
             <span class="art-preview">
-              <canvas :data-art-id="i" width="240" height="150" aria-hidden="true"></canvas>
+              <canvas :data-art-id="i" width="320" height="200" aria-hidden="true"></canvas>
               <b v-if="active === i && !solidBackground" aria-hidden="true" class="art-marker"></b>
             </span>
             <span>{{ backgroundNames[i] }}</span>
