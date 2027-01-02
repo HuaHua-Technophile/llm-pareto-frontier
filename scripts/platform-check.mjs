@@ -1,5 +1,6 @@
 // Check the emitted HTML, not the Astro templates. Run after each build.
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { records } from '../catalog.js'
@@ -8,6 +9,20 @@ const dir = process.argv[2] || 'dist'
 const base = process.env.SITE_BASE || '/'
 const site = 'https://pareto.hua31.com/'
 const read = (path) => readFileSync(join(dir, path), 'utf8')
+// Only the offline HTML may inline background assets.
+const { sha256 } = JSON.parse(readFileSync('src/ui/huahua-ui/huahua-ui.json', 'utf8'))
+const emitted = new Set(
+  readdirSync(join(dir, '_astro'))
+    .filter((name) => /\.(svg|webp)$/.test(name))
+    .map((name) =>
+      createHash('sha256')
+        .update(readFileSync(join(dir, '_astro', name)))
+        .digest('hex'),
+    ),
+)
+for (const [name, hash] of Object.entries(sha256)) {
+  if (/\.(svg|webp)$/.test(name)) assert.ok(emitted.has(hash), 'Missing external asset: ' + name)
+}
 const locales = ['zh-CN', 'en', 'es', 'pt', 'fr', 'ja', 'ru']
 const prefix = (lang) => (lang === 'zh-CN' ? '' : lang + '/')
 const urls = readdirSync(dir, { recursive: true })

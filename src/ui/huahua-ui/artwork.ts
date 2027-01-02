@@ -63,26 +63,46 @@ export const artNames: readonly (readonly [string, string])[] = [
   ['鹦鹉螺', 'Nautilus'],
   ['萤火森林', 'Firefly Woods'],
   ['雪夜小镇', 'Snow Village'],
-  ['樱花富士', 'Fuji Blossoms'],
-  ['银河长夜', 'Milky Way'],
-  ['星野灯塔', 'Starry Beacon'],
-  ['金暮都会', 'Golden City'],
-  ['弦月云丘', 'Crescent Hills'],
-  ['月落群山', 'Moonset Peaks'],
-  ['海上独帆', 'Lone Sail'],
-  ['青岭流云', 'Jade Ridges'],
-  ['林间小屋', 'Woodland Cabin'],
-  ['原野晴日', 'Sunny Fields'],
-  ['雪林远峰', 'Snowy Pines'],
-  ['黄昏城影', 'Ochre Skyline'],
-  ['牧场晚照', 'Evening Pastures'],
-  ['彩色田园', 'Painted Village'],
-  ['青山湖光', 'Lake Fuji'],
-  ['秋林归雁', 'Autumn Geese'],
-  ['月照冰川', 'Glacier Moon'],
-  ['玫瑰峡谷', 'Rose Canyon'],
-  ['日出山谷', 'First Light'],
-  ['椰影落日', 'Palm Sunset'],
+  ['水墨江山', 'Ink River'],
+  ['青绿山水', 'Jade Mountains'],
+  ['金箔丹霞', 'Gilded Cliffs'],
+  ['月下松林', 'Moonlit Pines'],
+  ['极光雪原', 'Polar Snow'],
+  ['云海日出', 'Cloud Sunrise'],
+  ['深海微光', 'Ocean Glow'],
+  ['暮色森林', 'Forest Twilight'],
+  ['长虹玻璃', 'Fluted Glass'],
+  ['棱镜折射', 'Refraction'],
+  ['光谱分散', 'Prism Spectrum'],
+  ['水光焦散', 'Pool Caustics'],
+  ['丝绸流场', 'Silk Flow'],
+  ['液态金属', 'Liquid Metal'],
+  ['弥散极光', 'Aurora Veil'],
+  ['珠光陶瓷', 'Nacre'],
+  ['星云尘埃', 'Stardust'],
+  ['银河旋臂', 'Spiral Galaxy'],
+  ['黑洞吸积盘', 'Accretion Disk'],
+  ['星际云海', 'Celestial Sea'],
+  ['冰晶玻璃', 'Ice Glass'],
+  ['虹彩浮珠', 'Opal Bubble'],
+  ['碧叶凝露', 'Leaf Dew'],
+  ['镜面水银', 'Quicksilver'],
+  ['蔚蓝气泡', 'Blue Bubbles'],
+  ['珊瑚棱片', 'Coral Prism'],
+  ['翡翠光网', 'Emerald Mesh'],
+  ['雾蓝曲面', 'Blue Veil'],
+  ['青玉琉璃', 'Jade Orb'],
+  ['柔光散景', 'Soft Bokeh'],
+  ['琥珀光环', 'Amber Rings'],
+  ['晶莹星芒', 'Crystal Glint'],
+  ['蜜糖切面', 'Honey Facets'],
+  ['幻彩泡影', 'Iris Bubbles'],
+  ['海蓝薄纱', 'Ocean Silk'],
+  ['薄荷缎纹', 'Mint Silk'],
+  ['水晶丝球', 'Crystal Threads'],
+  ['光谱音波', 'Spectrum Pulse'],
+  ['霓虹弦线', 'Neon Strings'],
+  ['琉彩旋涡', 'Prism Vortex'],
 ]
 
 export const artCount = artNames.length
@@ -165,29 +185,48 @@ function sceneColors(theme: number | string) {
   }
 }
 
-// CC0 originals and provenance in scenes/sources.json. Each URL is emitted as
-// a separate same-origin file. Only selected or nearby scenes are requested.
+// Original illustrations and CC0 sources are listed in scenes/sources.json.
 const landscapes = [
-  [new URL('./scenes/192822.svg', import.meta.url).href, new URL('./scenes/192822.webp', import.meta.url).href, 0.68, 0.61, 0.06, 0.5],
-  [new URL('./scenes/172548.svg', import.meta.url).href, new URL('./scenes/172548.webp', import.meta.url).href, 0.48, 0.54, 0.35, 0.02],
-  [new URL('./scenes/237295.svg', import.meta.url).href, new URL('./scenes/237295.webp', import.meta.url).href, 0.34, 0.6, 0.29, 0.02],
-  [new URL('./scenes/295553.svg', import.meta.url).href, new URL('./scenes/295553.webp', import.meta.url).href, 0.6, 0.62, 0.12, 0.29],
-  [new URL('./scenes/308620.svg', import.meta.url).href, new URL('./scenes/308620.webp', import.meta.url).href, 0.56, 0.43, 0.26, 0.04],
-  [new URL('./scenes/311100.svg', import.meta.url).href, new URL('./scenes/311100.webp', import.meta.url).href, 0.6, 0.53, 0.18, 0.06],
-  [new URL('./scenes/312910.svg', import.meta.url).href, new URL('./scenes/312910.webp', import.meta.url).href, 0.28, 0.65, 0.02, 0.47],
-  [new URL('./scenes/312981.svg', import.meta.url).href, new URL('./scenes/312981.webp', import.meta.url).href, 0.56, 0.5, 0.04, 0.4],
-  [new URL('./scenes/314804.svg', import.meta.url).href, new URL('./scenes/314804.webp', import.meta.url).href, 0.68, 0.55, 0.07, 0.35],
-  [new URL('./scenes/323892.svg', import.meta.url).href, new URL('./scenes/323892.webp', import.meta.url).href, 0.46, 0.53, 0.03, 0.44],
-  [new URL('./scenes/324904.svg', import.meta.url).href, new URL('./scenes/324904.webp', import.meta.url).href, 0.53, 0.48, 0.03, 0.5],
-  [new URL('./scenes/328947.svg', import.meta.url).href, new URL('./scenes/328947.webp', import.meta.url).href, 0.5, 0.57, 0.1, 0.31],
-  [new URL('./scenes/342726.svg', import.meta.url).href, new URL('./scenes/342726.webp', import.meta.url).href, 0.49, 0.53, 0.12, 0.2],
-  [new URL('./scenes/342734.svg', import.meta.url).href, new URL('./scenes/342734.webp', import.meta.url).href, 0.46, 0.59, 0.06, 0.29],
-  [new URL('./scenes/284578.svg', import.meta.url).href, new URL('./scenes/284578.webp', import.meta.url).href, 0.57, 0.56, 0.03, 0.49],
-  [new URL('./scenes/273619.svg', import.meta.url).href, new URL('./scenes/273619.webp', import.meta.url).href, 0.49, 0.5, 0.1, 0.28],
-  [new URL('./scenes/41251.svg', import.meta.url).href, new URL('./scenes/41251.webp', import.meta.url).href, 0.55, 0.51, 0.22, 0.06],
-  [new URL('./scenes/78898.svg', import.meta.url).href, new URL('./scenes/78898.webp', import.meta.url).href, 0.62, 0.53, 0.09, 0.22],
-  [new URL('./scenes/79082.svg', import.meta.url).href, new URL('./scenes/79082.webp', import.meta.url).href, 0.49, 0.57, 0.14, 0.2],
-  [new URL('./scenes/87620.svg', import.meta.url).href, new URL('./scenes/87620.webp', import.meta.url).href, 0.63, 0.62, 0.06, 0.27],
+  [new URL('./scenes/east1.svg', import.meta.url).href, new URL('./scenes/east1.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.48],
+  [new URL('./scenes/east2.svg', import.meta.url).href, new URL('./scenes/east2.webp', import.meta.url).href, 0.49, 0.5, 0.01, 0.36],
+  [new URL('./scenes/east3.svg', import.meta.url).href, new URL('./scenes/east3.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.29],
+  [new URL('./scenes/east4.svg', import.meta.url).href, new URL('./scenes/east4.webp', import.meta.url).href, 0.5, 0.5, 0.15, 0.13],
+  [new URL('./scenes/wild1.svg', import.meta.url).href, new URL('./scenes/wild1.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.31],
+  [new URL('./scenes/wild2.svg', import.meta.url).href, new URL('./scenes/wild2.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.46],
+  [new URL('./scenes/wild3.svg', import.meta.url).href, new URL('./scenes/wild3.webp', import.meta.url).href, 0.5, 0.5, 0.07, 0.18],
+  [new URL('./scenes/wild4.svg', import.meta.url).href, new URL('./scenes/wild4.webp', import.meta.url).href, 0.5, 0.5, 0.05, 0.19],
+  [new URL('./scenes/optic1.svg', import.meta.url).href, new URL('./scenes/optic1.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.35],
+  [new URL('./scenes/optic2.svg', import.meta.url).href, new URL('./scenes/optic2.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.44],
+  [new URL('./scenes/optic3.svg', import.meta.url).href, new URL('./scenes/optic3.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.28],
+  [new URL('./scenes/optic4.svg', import.meta.url).href, new URL('./scenes/optic4.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.43],
+  [new URL('./scenes/optic5.svg', import.meta.url).href, new URL('./scenes/optic5.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.3],
+  [new URL('./scenes/optic6.svg', import.meta.url).href, new URL('./scenes/optic6.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.27],
+  [new URL('./scenes/optic7.svg', import.meta.url).href, new URL('./scenes/optic7.webp', import.meta.url).href, 0.5, 0.5, 0.05, 0.33],
+  [new URL('./scenes/optic8.svg', import.meta.url).href, new URL('./scenes/optic8.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.51],
+  [new URL('./scenes/space1.svg', import.meta.url).href, new URL('./scenes/space1.webp', import.meta.url).href, 0.53, 0.5, 0.16, 0.07],
+  [new URL('./scenes/space2.svg', import.meta.url).href, new URL('./scenes/space2.webp', import.meta.url).href, 0.5, 0.5, 0.14, 0.09],
+  [new URL('./scenes/space3.svg', import.meta.url).href, new URL('./scenes/space3.webp', import.meta.url).href, 0.5, 0.5, 0.16, 0.03],
+  [new URL('./scenes/space4.svg', import.meta.url).href, new URL('./scenes/space4.webp', import.meta.url).href, 0.49, 0.5, 0.12, 0.18],
+  [new URL('./scenes/ice-glass.svg', import.meta.url).href, new URL('./scenes/ice-glass.webp', import.meta.url).href, 0.61, 0.5, 0.21, 0.12],
+  [new URL('./scenes/43831.svg', import.meta.url).href, new URL('./scenes/43831.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.52],
+  [new URL('./scenes/175734.svg', import.meta.url).href, new URL('./scenes/175734.webp', import.meta.url).href, 0.5, 0.5, 0.06, 0.31],
+  [new URL('./scenes/218882.svg', import.meta.url).href, new URL('./scenes/218882.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.38],
+  [new URL('./scenes/91723.svg', import.meta.url).href, new URL('./scenes/91723.webp', import.meta.url).href, 0.5, 0.5, 0.03, 0.45],
+  [new URL('./scenes/coral-prism.svg', import.meta.url).href, new URL('./scenes/coral-prism.webp', import.meta.url).href, 0.5, 0.5, 0.17, 0.12],
+  [new URL('./scenes/189298.svg', import.meta.url).href, new URL('./scenes/189298.webp', import.meta.url).href, 0.5, 0.5, 0.21, 0.13],
+  [new URL('./scenes/41211.svg', import.meta.url).href, new URL('./scenes/41211.webp', import.meta.url).href, 0.5, 0.5, 0.11, 0.34],
+  [new URL('./scenes/35243.svg', import.meta.url).href, new URL('./scenes/35243.webp', import.meta.url).href, 0.5, 0.5, 0.01, 0.39],
+  [new URL('./scenes/179920.svg', import.meta.url).href, new URL('./scenes/179920.webp', import.meta.url).href, 0.5, 0.5, 0.02, 0.52],
+  [new URL('./scenes/amber-rings.svg', import.meta.url).href, new URL('./scenes/amber-rings.webp', import.meta.url).href, 0.77, 0.5, 0.2, 0.11],
+  [new URL('./scenes/122023.svg', import.meta.url).href, new URL('./scenes/122023.webp', import.meta.url).href, 0.5, 0.5, 0.05, 0.38],
+  [new URL('./scenes/318138.svg', import.meta.url).href, new URL('./scenes/318138.webp', import.meta.url).href, 0.5, 0.5, 0.04, 0.35],
+  [new URL('./scenes/15186.svg', import.meta.url).href, new URL('./scenes/15186.webp', import.meta.url).href, 0.5, 0.5, 0.03, 0.4],
+  [new URL('./scenes/173816.svg', import.meta.url).href, new URL('./scenes/173816.webp', import.meta.url).href, 0.5, 0.5, 0.03, 0.33],
+  [new URL('./scenes/mint-silk.svg', import.meta.url).href, new URL('./scenes/mint-silk.webp', import.meta.url).href, 0.68, 0.5, 0.18, 0.14],
+  [new URL('./scenes/263153.svg', import.meta.url).href, new URL('./scenes/263153.webp', import.meta.url).href, 0.5, 0.5, 0.07, 0.5],
+  [new URL('./scenes/306413.svg', import.meta.url).href, new URL('./scenes/306413.webp', import.meta.url).href, 0.5, 0.5, 0.18, 0.1],
+  [new URL('./scenes/323688.svg', import.meta.url).href, new URL('./scenes/323688.webp', import.meta.url).href, 0.5, 0.5, 0.16, 0.09],
+  [new URL('./scenes/244089.svg', import.meta.url).href, new URL('./scenes/244089.webp', import.meta.url).href, 0.5, 0.5, 0.18, 0.49],
 ] as const
 const firstLandscape = artCount - landscapes.length
 const loaded = new Map<string, HTMLImageElement>()
@@ -295,7 +334,7 @@ export function drawArtwork(
   ctx.globalAlpha = 1
   ctx.setTransform(canvas.width / w, 0, 0, canvas.width / w, 0, 0)
   if (style >= palettes.length) {
-    paintScene(ctx, style, dark, w, h, pigment)
+    paintScene(ctx, style, dark, w, h, pigment, preview)
     ctx.restore()
     finishPaper(ctx, dark)
     return
@@ -360,6 +399,18 @@ export function drawArtwork(
       ctx.globalAlpha = dark ? 0.37 : 0.58
       ctx.fillStyle = ribbon
       ctx.fill()
+      if (!preview) {
+        ctx.save()
+        ctx.clip()
+        const silk = ctx.createLinearGradient(100, -100, 830, 120)
+        for (const [at, color] of [[0, deep], [0.18, light], [0.27, sky], [0.51, shadow],
+          [0.57, deep], [0.67, gold], [0.7, light], [0.82, ink], [1, deep]] as const)
+          silk.addColorStop(at, color)
+        ctx.globalAlpha = dark ? 0.27 : 0.44
+        ctx.fillStyle = silk
+        ctx.fill()
+        ctx.restore()
+      }
       // The woven picks follow both Bézier edges, even through a twist.
       if (ctx.canvas.width >= 400) {
         ctx.save()
@@ -451,6 +502,21 @@ export function drawArtwork(
         vein.addColorStop(0.48, light + '38')
         vein.addColorStop(0.91, light)
         vein.addColorStop(1, gold)
+        if (!preview) {
+          // Lateral veins sprout from the curved midrib and fade into the lip.
+          ctx.beginPath()
+          for (let k = 1; k < 17; k++) {
+            const t = k / 20, x = reach * t, y = -61 * t ** 3
+            ctx.moveTo(x, y)
+            ctx.quadraticCurveTo(x + 33, y - 5, x + 86, y - 105 * Math.sin(t * Math.PI))
+            ctx.moveTo(x, y)
+            ctx.quadraticCurveTo(x + 39, y, x + 75, y + 54 * Math.sin(t * Math.PI))
+          }
+          ctx.strokeStyle = gilt
+          ctx.globalAlpha = 0.31
+          ctx.lineWidth = 0.85
+          ctx.stroke()
+        }
         ctx.strokeStyle = vein
         ctx.globalAlpha = dark ? 0.63 : 0.85
         ctx.beginPath()
@@ -593,6 +659,18 @@ export function drawArtwork(
         ctx.globalAlpha = 0.56 + j * 0.12
         ctx.fillStyle = fog
         ctx.fill()
+        if (!preview && j > 0) {
+          ctx.save()
+          ctx.clip()
+          // Broken ink washes drift in from the valleys beneath the tree line.
+          ctx.scale(1, 0.085)
+          for (let k = 0; k < 5; k++) {
+            const x = 100 + 210 * k + 95 * Math.sin(k * 8 + i + j)
+            const y = mid + step * (0.16 + 0.11 * Math.cos(2 * k + j))
+            glow(ctx, x, y / 0.085, 120 + 24 * k, k % 3 ? light : deep, dark ? 0.18 : 0.34)
+          }
+          ctx.restore()
+        }
         ctx.fill(trees)
         ctx.save()
         ctx.translate(sample() * w, mid + 0.13 * step)
@@ -626,6 +704,20 @@ export function drawArtwork(
       ctx.rotate(i % 2 ? 0.39 : -0.27)
       const tilt = Math.min(0.46, step / 1050)
       glow(ctx, 0, 0, radius * 1.8, gold, 0.54)
+      if (!preview) {
+        const x = (i % 2 ? -1 : 1) * radius * 1.67, y = -radius * 0.86
+        const moon = ctx.createRadialGradient(x - radius * 0.07, y - radius * 0.09, 0, x, y, radius * 0.17)
+        moon.addColorStop(0, light)
+        moon.addColorStop(0.36, gold)
+        moon.addColorStop(0.82, shadow)
+        moon.addColorStop(1, deep)
+        glow(ctx, x, y, radius * 0.41, gold, 0.44)
+        ctx.beginPath()
+        ctx.arc(x, y, radius * 0.17, 0, tau)
+        ctx.globalAlpha = 0.95
+        ctx.fillStyle = moon
+        ctx.fill()
+      }
       // Use the same concentric ellipses on both sides of the planet.
       const rings = (front: boolean) => {
         const start = front ? 0 : Math.PI, end = front ? Math.PI : tau
@@ -706,6 +798,7 @@ function paintScene(
   w: number,
   h: number,
   pigment: (hex: string) => string,
+  preview: boolean,
 ) {
   const { cos, sin, PI, min, max } = Math
   const tau = PI * 2
@@ -867,6 +960,16 @@ function paintScene(
         for (let j = 0; j < 16; j++)
           ring(sx, sy, 94 + 9 * j + j * j * 0.4, cream, 0.45 - j * 0.019, j % 4 === 0 ? 2 : 0.8)
         moon(sx, sy, 81, gold)
+        if (!preview) {
+          // Fine gold-leaf rays emerge between the concentric embossings.
+          c.beginPath()
+          for (let j = 0; j < 120; j++) {
+            const a = j * tau / 120, end = j % 5 ? 118 : 178
+            c.moveTo(sx + 85 * cos(a), sy + 85 * sin(a))
+            c.lineTo(sx + end * cos(a), sy + end * sin(a))
+          }
+          stroke(cream, 0.54, 1.1)
+        }
         for (let j = 0; j < 13; j++) {
           const x = between(-60, 920),
             y = between(18, depth * 0.61),
@@ -923,6 +1026,7 @@ function paintScene(
           }
           if (i < 2) continue
           const start = left ? between(-8, 180) : between(610, 806)
+          const highlights = preview ? null : new Path2D()
           c.beginPath()
           for (let j = 0; j < 28; j++) {
             const x = start + j * 8,
@@ -930,6 +1034,10 @@ function paintScene(
               r = between(5, 33) * min(2.1, 1 + 0.2 * i)
             for (let k = 0; k < 3; k++) {
               const foot = y0 - r * k * 0.24, span = r * (0.25 - k * 0.062)
+              if (highlights && r > 29) {
+                highlights.moveTo(x, foot - r * 0.52)
+                highlights.lineTo(x + (x < sx ? span : -span) * 0.68, foot - r * 0.17)
+              }
               c.moveTo(x, foot - r * 0.52)
               c.lineTo(x - span, foot)
               c.lineTo(x, foot - r * 0.064)
@@ -938,7 +1046,12 @@ function paintScene(
             }
           }
           fill(layer, 0.99)
-          if (c.canvas.width >= 400) stroke(cream, 0.07, 0.72)
+          if (highlights) {
+            c.strokeStyle = apricot
+            c.globalAlpha = 0.58
+            c.lineWidth = 1.25
+            c.stroke(highlights)
+          }
         }
         break
       }
@@ -1112,6 +1225,17 @@ function paintScene(
             ring(r * u, r * v, r * size, cream, 0.91, 0.72)
             ellipse(r * (u - size * 0.36), r * (v - size * 0.35), r * size * 0.31, r * size * 0.31, white, 0.95)
           }
+          if (!preview && i % 3 === 1) {
+            c.translate(r * 0.56, 0)
+            mist(0, 5, 45, pine, 0.7)
+            for (let j = 0; j < 16; j++) {
+              const a = j * PI / 8, length = j % 2 ? 19 : 28
+              ellipse(length * 0.57 * cos(a), length * 0.57 * sin(a), length * 0.63, 7,
+                j % 2 ? cream : tone('#ffbad1', '#ce77a2'), 0.96, a)
+            }
+            ellipse(0, 0, 8, 8, gold, 1)
+            ring(0, 0, 5, cream, 0.8, 2)
+          }
           c.restore()
         }
         break
@@ -1155,6 +1279,14 @@ function paintScene(
           c.restore()
         }
         ellipse(x, y, r, r, gradient(y - r, y + r, ink, tone('#402950', '#1d182d')), 1)
+        if (!preview) {
+          // Earthshine just picks out the near limb opposite the diamond ring.
+          const limb = c.createRadialGradient(x + 21, y - 15, r - 45, x, y, r)
+          limb.addColorStop(0, lilac + '00')
+          limb.addColorStop(0.86, lilac + '31')
+          limb.addColorStop(1, coral + 'a0')
+          ellipse(x, y, r, r, limb, 0.8)
+        }
         ring(x, y, r - 2, lilac, 0.45, 1.65)
         ring(x, y, r + 1, cream, 1, 3)
         for (let i = 0; i < 17; i++) {
@@ -1187,6 +1319,7 @@ function paintScene(
           const level = floor + (j * (h - floor)) / peaks
           const relief = 1 + min(1, (h - floor) / 950) * j / peaks
           const gap = 0.5 + 0.24 * sin(j * 1.92)
+          const facets = preview ? null : new Path2D()
           c.beginPath()
           for (let n = 0; n <= profileSteps; n++) {
             const k = 100 * n / profileSteps
@@ -1197,12 +1330,28 @@ function paintScene(
               10 * cos(k / 4 - j) +
               4 * sin(k * 2.3 + j) + 2 * cos(4.9 * k + 2 * j) + sin(8.3 * k)
             c.lineTo(k * 10, d)
+            if (facets && n % 4 === 0) {
+              const u = k * 10, side = u < x ? 1 : -1
+              const length = 9 + 46 * sin(k * 3.7 + j) ** 2
+              facets.moveTo(u, d)
+              facets.lineTo(u + side * 11, d + 5)
+              facets.lineTo(u - side * length * 0.42, d + length)
+              facets.closePath()
+            }
           }
           stroke(cream, 0.54, 2.4)
           c.lineTo(w, h)
           c.lineTo(0, h)
           fill(gradient(level - 110, level + 97, ink, j + 1 === peaks ? ink : lilac), 0.8)
           if (j + 1 < peaks) fill(ink, (j / peaks) * 0.62)
+          if (facets) {
+            c.save()
+            c.clip()
+            c.fillStyle = j % 2 ? lilac : cream
+            c.globalAlpha = j % 2 ? 0.29 : 0.14
+            c.fill(facets)
+            c.restore()
+          }
         }
         break
       }
@@ -1283,6 +1432,12 @@ function paintScene(
           shape(col, 1, 0, 334, 25, 370, 0, 403, -25, 370)
           stroke(lead, 1, 4)
           shape(cream, 0.69, 0, 347, 10, 370, 0, 391, -10, 370)
+          if (!preview) {
+            shape(white, 0.43, -22, 370, 0, 338, -9, 370)
+            shape(lead, 0.35, 22, 370, 0, 399, 9, 370)
+            shape(white, 0.69, -9, 370, 0, 348, 0, 370)
+            shape(col, 0.61, 9, 370, 0, 390, 0, 370)
+          }
           ellipse(0, 421, 12, 12, i % 2 ? ruby : emerald, 1)
           ring(0, 421, 14, gold, 0.94, 2)
           ellipse(-3, 417, 3, 3, white, 0.93)
@@ -1431,7 +1586,17 @@ function paintScene(
         line(x, y - 78, 13, 0, ink, 0.85, 1.7)
         shape(ink, 1, x - 21, y - 42, x + 21, y - 42, x + 21, y, x - 21, y)
         shape(gold, 1, x - 18, y - 38, x + 18, y - 38, x + 18, y - 12, x - 18, y - 12)
-        shape(cream, dark ? 0.33 : 0.26, x, y - 25, w, 20, w, depth * 0.85)
+        const beam = c.createLinearGradient(x, 0, w, 0)
+        beam.addColorStop(0, cream)
+        beam.addColorStop(0.74, cream + '43')
+        beam.addColorStop(1, cream + '00')
+        shape(beam, dark ? 0.64 : 0.48, x, y - 25, w, 20, w, depth * 0.85)
+        if (!preview) {
+          for (const end of [20, depth * 0.85])
+            line(x, y - 25, w - x, end - y + 25, beam, 0.82, 1.5)
+          for (let j = 0; j < 5; j++)
+            line(x - 18, y - 36 + 5 * j, 36, 0, cream, 0.86, 1.5)
+        }
         mist(x, y - 25, 115, cream, 0.72)
         ellipse(x, y - 25, 8, 8, cream, 1)
         for (let k = -1; k <= 1; k++) line(x + 11 * k, y - 40, 0, 29, ink, 0.59, 1.4)
@@ -1594,6 +1759,16 @@ function paintScene(
           c.fillStyle = roundness
           c.globalAlpha = 0.91
           c.fillRect(-1, -1.3, 2, 2.31)
+          if (!preview && r > 25) {
+            // A pierced plum-blossom medallion on the nearest paper lanterns.
+            ring(0, -0.06, 0.32, red, 0.58, 0.024)
+            ring(0, -0.06, 0.28, cream, 0.86, 0.016)
+            for (let j = 0; j < 5; j++) {
+              const a = j * tau / 5 - PI / 2
+              ellipse(0.14 * cos(a), -0.06 + 0.14 * sin(a), 0.101, 0.069, red, 0.52, a)
+            }
+            ellipse(0, -0.06, 0.062, 0.062, cream, 1)
+          }
           for (const f of [-0.52, -0.21, 0.21, 0.52]) {
             c.beginPath()
             c.moveTo(f * 0.43, -1.21)
@@ -1699,6 +1874,17 @@ function paintScene(
           const rim = c.createLinearGradient(-0.9, -0.4, 0.9, 0.4)
           for (const [i, v] of [aqua, white, pink, gold, aqua, lilac, pink, white].entries())
             rim.addColorStop(i / 7, v)
+          if (!preview && r > 60) {
+            // Swirling colour bands in the lower pool of the soap film.
+            for (let j = 0; j < 8; j++) {
+              const v = j * 0.036
+              c.beginPath()
+              c.moveTo(-0.99, -0.18 + v)
+              c.bezierCurveTo(-0.54, 0.81 + v, 0.28, 0.04 + v, 0.92, 0.41 - v)
+              stroke(rim, 0.24 - j * 0.022, j % 3 ? 0.011 : 0.043)
+            }
+            ellipse(-0.62, -0.35, 0.052, 0.118, white, 0.72, 0.55)
+          }
           for (let i = 0; i < 4; i++) {
             c.beginPath()
             c.arc(0, 0, [0.985, 0.955, 0.844, 0.802][i], 0, tau)
@@ -1780,6 +1966,16 @@ function paintScene(
             c.clip()
             if (n % 2 === 0) {
               ellipse(56, -136, 37, 37, cream, 0.92)
+              if (!preview) {
+                for (let b = 0; b < 5; b++) {
+                  const u = -122 + 29 * b, v = -142 - 24 * sin(b * 0.83)
+                  c.beginPath()
+                  c.moveTo(u - 11, v - 3)
+                  c.quadraticCurveTo(u - 4, v - 4, u, v + 3)
+                  c.quadraticCurveTo(u + 2, v - 5, u + 9, v - 7)
+                  stroke(ink, 0.89, 2.4)
+                }
+              }
               for (let k = 0; k < 3; k++) {
                 c.beginPath()
                 for (let v = -222; v <= 226; v += 4)
@@ -1829,6 +2025,10 @@ function paintScene(
               shape(k % 2 ? white : ink, 0.14, 0, 0, 227 * cos(a), 227 * sin(a), 227 * cos(b), 227 * sin(b))
               line(0, 0, 224 * cos(a), 224 * sin(a), gold, 0.62, 1.3)
               ellipse(213 * cos(a), 213 * sin(a), 2, 2, cream, 0.94)
+              if (!preview) {
+                const mid = (a + b) / 2
+                ellipse(213 * cos(mid), 213 * sin(mid), 3, 7, gold, 0.94, mid)
+              }
             }
             for (const r of [60, 68, 206, 220]) {
               c.beginPath()
@@ -1908,6 +2108,21 @@ function paintScene(
         }
         c.save()
         c.clip()
+        if (!preview) {
+          // A translucent shelf follows the beach beneath the first wave.
+          c.beginPath()
+          for (let y = 0; y <= h + 6; y += 6)
+            c.lineTo(coast(y) + 72 + 31 * sin(y / 56) + 9 * cos(y / 14), y)
+          c.lineTo(0, h + 6)
+          c.lineTo(0, 0)
+          fill(shallows, 0.4)
+          for (let j = 0; j < 6; j++) {
+            c.beginPath()
+            for (let y = 0; y <= h + 8; y += 8)
+              c.lineTo(coast(y) + 20 + 13 * j + 22 * sin(y / 56 + j / 7) + 8 * cos(y / 14), y)
+            stroke(cream, 0.26 - j * 0.03, 1.7)
+          }
+        }
         for (let i = 0; i < 290 * area; i++) {
           const x = between(335, 1000),
             y = rand() * h,
@@ -1996,6 +2211,16 @@ function paintScene(
           stroke(light, 0.52, 2)
           mist(x, y, 1.7 * r, cream, 0.65)
           ellipse(x, y, r * 0.16, r * 0.16, gold, 1)
+          if (!preview) {
+            // The fine outer hairs catch the light behind the airy seed crown.
+            c.beginPath()
+            for (let j = 0; j < 96; j++) {
+              const a = j * tau / 96, end = r * (1.11 + 0.08 * cos(j * 4.2))
+              c.moveTo(x + r * 0.79 * cos(a), y + r * 0.79 * sin(a))
+              c.quadraticCurveTo(x + r * cos(a), y + r * sin(a), x + end * cos(a + 0.04), y + end * sin(a + 0.04))
+            }
+            stroke(white, 0.79, 0.94)
+          }
           const seeds = Array.from({ length: 116 }, (_, j) => {
             const a = j * 2.399963,
               s = r * Math.sqrt(1 - ((j + 0.3) / 116) ** 2) * between(0.91, 1.01)
@@ -2008,7 +2233,7 @@ function paintScene(
           }
           stroke(cream, 0.86, 1.25)
           for (const { a, u, v } of seeds) {
-            line(x, y, (u - x) * 0.18, (v - y) * 0.18, ink, 0.49, 1.3)
+            line(x, y, (u - x) * 0.18, (v - y) * 0.18, stalk, 0.58, 1.25)
             const fan = r * (0.109 + 0.027 * cos(a * 3.8))
             seedHead(u, v, fan, a, 0.97)
             if (c.canvas.width >= 400) {
@@ -2056,14 +2281,29 @@ function paintScene(
             }
             c.closePath()
             if (k === 28) {
+              if (!preview) {
+                stroke(ink, 0.13, 62)
+                c.setLineDash([2, 6])
+                stroke(cream, 0.39, 46)
+                c.setLineDash([])
+                stroke(teal, 0.8, 42)
+              }
               stroke(white, 0.22, 29)
               stroke(cream, 0.58, 10)
             }
             // Opaque terraces erase the hills underneath before fine lines are drawn.
             const palette = [cream, moss, jade, teal, pine]
             const band = Math.floor((k - 1) / 6)
-            if (k === 28 || !(k % 6))
+            if (k === 28 || !(k % 6)) {
               fill(gradient(y - 325 * t, y + 280 * t, palette[band], palette[min(4, band + 1)]), 1)
+              if (!preview) {
+                const relief = c.createLinearGradient(x - 320 * t, y - 160 * t, x + 260 * t, y + 260 * t)
+                relief.addColorStop(0, white + '66')
+                relief.addColorStop(0.5, jade + '00')
+                relief.addColorStop(1, ink + '77')
+                fill(relief, 1)
+              }
+            }
             stroke(k % 6 ? cream : gold, k % 6 ? 0.6 : 0.92, k % 6 ? 1 : 2.6)
           }
           shape(ink, 0.87, x, y - 14, x + 11, y + 7, x - 11, y + 7)
@@ -2108,6 +2348,16 @@ function paintScene(
             shape(gradient(-150, 0, white, cool), 0.96, 0, -150, -26, -30, -100, 0, -64, -103)
             shape(gradient(-150, 0, blue, white), 0.95, 0, -150, 73, -100, 100, -16, 52, -48)
             shape(gradient(-150, -30, cool, white), 0.93, 0, -150, 52, -48, -26, -30)
+            if (!preview) {
+              // Split the crown along the same edges as the three lower facets.
+              shape(white, 0.38, -64, -103, -26, -30, -53, -50)
+              shape(lilac, 0.47, 0, -150, -53, -50, -64, -103)
+              shape(aqua, 0.5, 73, -100, 52, -48, 86, -58)
+              shape(blue, 0.32, 0, -150, 73, -100, 52, -48)
+              shape(cream, 0.46, 0, -150, 10, -58, -26, -30)
+              line(-64, -103, 38, 73, white, 0.74, 1)
+              line(73, -100, -21, 52, white, 0.72, 1)
+            }
             shape(gradient(-44, 438, white, blue, cool), 0.86, -100, 0, -26, -30, -26, 530, -100, 530)
             shape(gradient(-48, 413, cool, white, blue), 0.74, -26, -30, 52, -48, 52, 530, -26, 530)
             shape(gradient(-48, 441, blue, lilac, aqua), 0.82, 52, -48, 100, -16, 100, 530, 52, 530)
@@ -2172,6 +2422,19 @@ function paintScene(
           mist(u, 258 - u * 0.31 + between(-36, 36), between(43, 155), i % 2 ? lilac : sky, 0.16)
         }
         stars(y)
+        if (!preview) {
+          // A faint chain of stars following the diagonal haze above the observatory.
+          const chain = [[58, 162], [129, 123], [213, 151], [264, 85], [358, 70], [410, 103], [472, 46]]
+          c.beginPath()
+          for (const [u, v] of chain) c.lineTo(u, v * y / 390)
+          stroke(white, 0.36, 1)
+          for (const [u, v] of chain) {
+            const z = v * y / 390
+            mist(u, z, 25, cream, 0.52)
+            ellipse(u, z, 3, 3, cream, 1)
+            ring(u, z, 7, white, 0.64)
+          }
+        }
         for (let i = 0; i < 8; i++) {
           const u = between(25, 850),
             v = between(33, y * 0.67),
@@ -2327,7 +2590,18 @@ function paintScene(
           fill(roof, 1)
           c.save()
           c.clip()
-          for (let i = -12; i <= 12; i++) line(i * r * 0.035, b - 35, i * r * 0.056, 44, cream, 0.28, 1.6)
+          if (!preview) {
+            fill(gradient(b - 49, b + 7, peach, roof, ink), 0.66)
+            for (let i = -10; i <= 10; i++) {
+              const u = i / 10
+              c.beginPath()
+              c.moveTo(0, b - 49)
+              c.quadraticCurveTo(u * r * 0.48, b - 11, u * r, b + 6.5 - 19.5 * u * u)
+              stroke(peach, 0.44, 1.2)
+            }
+          } else {
+            for (let i = -12; i <= 12; i++) line(i * r * 0.035, b - 35, i * r * 0.056, 44, cream, 0.28, 1.6)
+          }
           c.restore()
           c.beginPath()
           c.moveTo(-r, b - 13)
@@ -2339,6 +2613,12 @@ function paintScene(
             line(side * r * 0.59, b - 1, 0, 12, roof, 0.95, 1.6)
             ellipse(side * r * 0.59, b + 19, 6, 10, coral, 0.98)
             mist(side * r * 0.59, b + 19, 15, gold, 0.57)
+            if (!preview) {
+              const u = side * r * 0.59
+              ellipse(u, b + 19, 2.8, 8, cream, 0.66)
+              line(u - 3, b + 28, 6, 0, roof, 1, 2)
+              line(u, b + 29, 0, 7, coral, 1, 2)
+            }
           }
         }
         c.restore()
@@ -2422,6 +2702,13 @@ function paintScene(
         }
         c.translate(530, center)
         c.rotate(-0.34)
+        if (!preview) {
+          const rim = c.createRadialGradient(0, 0, 164, 0, 0, 217)
+          rim.addColorStop(0, cream)
+          rim.addColorStop(0.22, lilac + '55')
+          rim.addColorStop(1, lilac + '00')
+          ellipse(0, 0, 217, 217, rim, 0.58)
+        }
         const rings = Array.from({ length: 108 }, (_, i) => ({
           r: 187 + i * 2.02,
           a: between(0.35, 0.95),
@@ -2468,6 +2755,16 @@ function paintScene(
           c.beginPath()
           c.ellipse(0, 11, 301, 301 * 0.226, 0, 0, PI)
           stroke(ink, 0.42, 16)
+          if (!preview) {
+            for (const band of [235, 247, 337, 344, 378]) {
+              c.beginPath()
+              c.ellipse(0, 11, band, band * 0.226, 0, 0, PI)
+              stroke(ink, 0.4, 1.6)
+            }
+            c.beginPath()
+            c.arc(0, 0, r - 3, PI, PI * 1.62)
+            stroke(cream, 0.67, 4)
+          }
           const shade = c.createRadialGradient(-97, -94, 5, -75, -105, 280)
           shade.addColorStop(0, white + '44')
           shade.addColorStop(0.51, ink + '00')
@@ -2542,6 +2839,15 @@ function paintScene(
           c.beginPath()
           c.ellipse(0, -14, 218, 94, 0, PI, tau)
           stroke(violet, opacity, 2)
+          if (!preview) {
+            for (const side of [-1, 1]) {
+              const u = side * 218 * cos(PI * 2 / 7), v = -94 * sin(PI * 2 / 7)
+              line(u, v, 0, -34, violet, opacity, 3)
+              mist(u, v - 41, 31, cream, opacity)
+              ellipse(u, v - 41, 6, 9, cream, opacity)
+              shape(violet, opacity, u - 10, v - 48, u, v - 55, u + 10, v - 48)
+            }
+          }
           c.restore()
         }
         for (const side of [-1, 1]) {
@@ -2638,7 +2944,16 @@ function paintScene(
           const x = rand() * w,
             y = rand() * h
           ellipse(x, y, between(2, 6), between(7, 13), i % 3 ? bloom : mauve, 0.78, rand() * PI)
-          if (y > pool + 50) ellipse(x, y + 13, 15, 1, violet, 0.29)
+          if (y > pool + 50) {
+            ellipse(x, y + 13, 15, 1, violet, 0.29)
+            if (!preview && i % 3 === 0) {
+              c.beginPath()
+              c.ellipse(x, y + 11, 24, 4, 0, 0, tau)
+              c.moveTo(x + 37, y + 11)
+              c.ellipse(x, y + 11, 37, 6, 0, 0, PI)
+              stroke(bloom, 0.54, 1.4)
+            }
+          }
         }
         break
       }
@@ -2666,6 +2981,19 @@ function paintScene(
         }
         moon(500, sun, 116, brass)
         for (const r of [128, 136, 166]) ring(500, sun, r, cream, 0.65, r === 136 ? 3 : 1)
+        if (!preview) {
+          c.save()
+          c.translate(500, sun)
+          for (let j = 0; j < 48; j++) {
+            c.rotate(tau / 48)
+            line(0, -136, 0, -30, cream, 0.64, 1.2)
+            if (j % 3 === 0) {
+              shape(brass, 0.95, 0, -193, 6, -166, 0, -142, -6, -166)
+              line(0, -148, 0, -36, cream, 0.93, 2)
+            } else ellipse(0, -166, 2, 2, cream, 0.92)
+          }
+          c.restore()
+        }
         if (dark) stars(sun)
         for (let j = 0; j < 24; j++) {
           const y = between(sun * 0.45, quay * 0.7)
@@ -2828,6 +3156,17 @@ function paintScene(
           fill(g, 0.96)
           c.save()
           c.clip()
+          if (!preview && r > 64) {
+            // Mother-of-pearl crossbands follow the chamber wall rather than a concentric circle.
+            for (const t of [0.11, 0.145, 0.51, 0.54, 0.76]) {
+              c.beginPath()
+              for (let i = 0; i <= 10; i++) {
+                const [x, y] = wall(a + step * i / 10, t + sin(i * 0.6 + j) * 0.007)
+                c.lineTo(x, y)
+              }
+              stroke(t < 0.5 ? white : pearl, 0.48, r * 0.004)
+            }
+          }
           for (let k = 1; k < 7; k++) {
             c.beginPath()
             for (let i = 0; i <= divisions; i++) {
@@ -2951,6 +3290,30 @@ function paintScene(
           c.lineTo(bank(t, side), glade + t * (h - glade))
         }
         fill(gradient(glade, h, fog, teal, ink), 0.72)
+        if (!preview) {
+          c.save()
+          c.clip()
+          for (const side of [-1, 1]) {
+            c.beginPath()
+            for (let i = 0; i <= 100; i++) {
+              const t = i / 100
+              c.lineTo(bank(t, side), glade + t * (h - glade))
+            }
+            stroke(bark, 0.41, 48)
+            stroke(moss, 0.52, 13)
+            stroke(glow, 0.62, 3)
+          }
+          for (const t of [0.23, 0.48, 0.82]) {
+            const x = stream(t) + 95 * t * sin(t * 13), y = glade + t * (h - glade)
+            mist(x, y, 78 * t, glow, 0.44)
+            for (let i = 1; i <= 3; i++) {
+              c.beginPath()
+              c.ellipse(x, y, 33 * t * i, 5 * t * i, 0, 0.23 * i, PI * 1.42)
+              stroke(glow, 0.76 - i * 0.14, 1.5)
+            }
+          }
+          c.restore()
+        }
         for (let j = 0; j < 450 * area; j++) {
           const t = rand(),
             x = stream(t) + between(-1, 1) * (22 + t * 190)
@@ -3121,6 +3484,13 @@ function paintScene(
             c.lineTo(x, t - r)
             c.lineTo(x + 1.15 * r, t + 0.15 * r)
             stroke(snow, 1, r * 0.21)
+            if (!preview) {
+              for (let n = -5; n <= 5; n++) {
+                const u = x + n * r * 0.2, v = t + (Math.abs(n) * 0.2 - 0.8) * r
+                if (n % 2 === 0) mist(u, v, r * 0.15, gold, 0.7)
+                ellipse(u, v, r * 0.035, r * 0.048, n % 2 ? cream : gold, 1)
+              }
+            }
             for (const side of [-1, 1]) {
               windowPane(x + side * r * 0.61, t + r * 0.46, r * 0.31)
             }
@@ -3200,6 +3570,20 @@ function paintScene(
           fill(snow, side > 0 ? 0.68 : 0.27)
         }
         // Broken snow cornices and shadowed scree follow the slope.
+        if (!preview) {
+          const ice = gradient(0, 175, tone('#ffdfa5', '#c9b9ed'), snow, snow + '00')
+          for (const side of [-1, 1]) {
+            c.beginPath()
+            for (let k = 0; k < 12; k++) {
+              const u = k * 13, v = u * 0.94 + sin(k * 1.8) * 7
+              c.moveTo(side * u, v)
+              c.lineTo(side * (u + 17), v + 11)
+              c.lineTo(side * (u + 36), v + 75 + 28 * sin(k * 5))
+              c.lineTo(side * (u + 10), v + 33)
+            }
+            fill(ice, side > 0 ? 0.85 : 0.36)
+          }
+        }
         for (let k = 0; k < 48; k++) {
           const u = between(-176, 176),
             v = Math.abs(u) * 0.87 + between(1, 95)
@@ -3342,6 +3726,18 @@ function paintScene(
       c.save()
       c.clip()
       mist(-47, -88, 113, caustic, 0.52)
+      if (!preview) {
+        const veil = gradient(-142, 14, caustic, neon + '00', caustic)
+        for (let j = -6; j < 6; j++) {
+          c.beginPath()
+          c.moveTo(0, -144)
+          c.bezierCurveTo(j * 19, -120, j * 26, -42, j * 23, 0)
+          c.quadraticCurveTo(j * 23 + 11.5, 30, (j + 1) * 23, 0)
+          c.bezierCurveTo((j + 0.6) * 26, -42, (j + 0.7) * 19, -120, 0, -144)
+          fill(veil, 0.46)
+          mist(j * 23 + 11.5, 8, 14, caustic, 0.6)
+        }
+      }
       for (let k = 0; k < 100; k++) {
         const r = 0.8 + 2.2 * sin(k) ** 4
         ellipse(129 * sin(k * 71), -66 + 69 * cos(k * 8.87), r, r, caustic, 0.61)
@@ -3421,6 +3817,18 @@ function paintScene(
           band % 4 === 0 ? 0.96 : 0.63,
           band === 0 ? 4 : 2.5,
         )
+      }
+      if (!preview) {
+        pen.beginPath()
+        for (let k = 0; k < 24; k++) {
+          const a = PI * (1 + (k + 0.5) / 24)
+          pen.moveTo(x + 98 * cos(a), y + 98 * sin(a))
+          for (const side of [-1, 1]) {
+            pen.quadraticCurveTo(x + 103 * cos(a + side * 0.085), y + 103 * sin(a + side * 0.085),
+              x + (side < 0 ? 108 : 98) * cos(a), y + (side < 0 ? 108 : 98) * sin(a))
+          }
+        }
+        trace(rim, 0.96, 1.6)
       }
       pen.setLineDash([2, 5])
       pen.beginPath()
@@ -3578,6 +3986,18 @@ function paintScene(
       c.globalAlpha = 0.52
       c.fillStyle = shade
       c.fillRect(-130, -120, 260, 240)
+      if (!preview) {
+        // Scalloped braid hangs from the curved upper seam.
+        const seam = (u: number) => -41 - 19 * (u / 123) ** 2
+        for (let k = -5; k < 5; k++) {
+          const x = k * 23
+          c.beginPath()
+          c.moveTo(x, seam(x))
+          c.quadraticCurveTo(x + 11.5, seam(x + 11.5) + 32, x + 23, seam(x + 23))
+          stroke(honey, 0.94, 2)
+          ellipse(x, seam(x), 2.7, 3.6, honey, 1)
+        }
+      }
       for (const y of [-65, -60, 16, 47, 52, 99]) {
         c.beginPath()
         c.moveTo(-123, y)
@@ -3632,6 +4052,18 @@ function paintScene(
       for (let x = -4; x <= w + 4; x += 2) c.lineTo(x, edge(x))
       stroke(hue, 0.57, 3.5)
       stroke(frost, 0.51, 0.85)
+      if (!preview) {
+        // Pleats follow the same magnetic field as the curtain.
+        for (let x = -40; x < w; x += 13) {
+          const rise = depth * (0.36 + 0.14 * sin(x * 0.027 + phase))
+          const y = edge(x)
+          c.beginPath()
+          c.moveTo(x, y)
+          c.lineTo(x + rise * 0.23, y - rise)
+          c.lineTo(x + 8, edge(x + 8))
+          fill(gradient(y - rise, y, hue + '00', hue, frost), 0.12 + 0.08 * cos(x * 0.064))
+        }
+      }
       // Break reflections at ripples instead of mirroring a solid curtain.
       for (let j = 0; j < 360 * area; j++) {
         const x = (j * 137.52) % w
@@ -3819,6 +4251,18 @@ function paintScene(
       c.lineTo(x - r * 0.3, y + r * 0.12)
       fill(rock, 0.94)
       line(x, y, 0, -r, rock, 0.97, 1.4)
+      if (!preview) {
+        line(x - 0.4 * r, y, 0.8 * r, -2, light, 0.95, 1)
+        c.beginPath()
+        c.moveTo(x, y - r)
+        c.lineTo(x - r * 0.32, y - r * 0.94)
+        c.lineTo(x, y - r * 0.87)
+        fill(tone('#e75442', '#ff947c'), 1)
+        for (let j = 1; j <= 8; j++) {
+          const d = r * (0.34 + j * 0.15)
+          line(x - d, y + j * 1.15, -d * 0.5, 1.2, light, 0.64 - j * 0.06, 1.3)
+        }
+      }
       for (const side of [-1, 1]) {
         c.beginPath()
         c.moveTo(x + side * 2, y - r * (side > 0 ? 0.88 : 0.72))
@@ -3856,6 +4300,15 @@ function paintScene(
     const ice = tone('#f9ffff', '#d3f8ff')
     const lavender = tone('#f7dffb', '#9e77f6')
     // A dusty diagonal Milky Way behind the polar arcs.
+    if (!preview) {
+      const dust = tone('#694686', '#120937')
+      for (let j = 0; j < 66; j++) {
+        const cy = j * h / 65
+        const cx = 860 - 730 * j / 65 + 49 * sin(j * 0.28) + 14 * cos(j * 1.6)
+        mist(cx - 72, cy, 78 + 25 * cos(j * 1.7), j % 4 ? lavender : gold, 0.19)
+        mist(cx, cy, 42 + 18 * sin(j * 2.1), dust, dark ? 0.24 : 0.13)
+      }
+    }
     for (let i = 0; i < 80 * area; i++) {
       const cy = rand() * h
       const cx = 860 - (730 * cy) / h + (rand() + rand() - 1) * 410
@@ -4000,6 +4453,13 @@ function paintScene(
         c.bezierCurveTo(len * 1.14, breadth, len * 0.7, breadth, 0, 0)
         fill(colour, 0.47 + layer * 0.45)
         stroke(blush, 0.41, 0.85)
+        if (!preview && r > 18) {
+          c.beginPath()
+          c.moveTo(0, 0)
+          c.bezierCurveTo(len * 0.63, -breadth, len * 1.16, -breadth, len, 0)
+          c.quadraticCurveTo(len * 0.62, -breadth * 0.32, 0, 0)
+          fill(gradient(-breadth, 0, blush, petal, ochre), 0.41)
+        }
         if (r > 18) {
           line(0, 0, len * 0.81, 0, blush, 0.43, 0.86)
           for (const side of [-1, 1]) {
@@ -4068,6 +4528,14 @@ function paintScene(
       c.lineTo(w, y - step)
       c.lineTo(lip, y - step)
       fill(gradient(y - step, y + step, rose, shade, rose), 0.73)
+      if (!preview) {
+        c.beginPath()
+        c.moveTo(lip, crest(lip) - 3)
+        c.bezierCurveTo(lip + bend * 0.6, y, lip - bend * 2, y - 22, lip - bend * 3, y + step * 1.5)
+        const sheen = gradient(crest(lip), y + step, gold, gold + '00')
+        stroke(sheen, 0.22, 10)
+        stroke(sheen, 0.88, 1.8)
+      }
       for (let j = 0; j < 21; j++) {
         const depth = (j / 20) ** 1.36
         const ripple = new Path2D()
@@ -4224,6 +4692,16 @@ function paintScene(
             c.moveTo(u, v)
             c.lineTo(u + dy * 0.13, v - dx * 0.13)
             stroke(pearl, 0.51, 1.15)
+            if (!preview) {
+              // Air trapped under the ice has a shaded lower edge.
+              for (let n = 1; n <= 5; n++) {
+                const bx = p.x + n * 3.8, by = p.y + 14 * sin(n * 2.1 + i)
+                const r = 1.1 + n * 0.58
+                ellipse(bx, by, r, r * 0.74, seam, 0.47)
+                stroke(pearl, 0.58, 0.87)
+                ellipse(bx - r * 0.28, by - r * 0.26, r * 0.4, r * 0.22, pearl, 0.9)
+              }
+            }
             cell(0)
             stroke(pearl, 0.19, 8)
             c.restore()
@@ -4266,6 +4744,14 @@ function paintScene(
           if (rand() < 0.15) {
             cell(0)
             stroke(gilt, 0.61, 1.7)
+            if (!preview) {
+              const metal = gradient(p.y - pitch * 0.5, p.y + pitch * 0.5, gilt, pearl, gilt, pearl, gilt)
+              stroke(metal, 0.86, 2.9)
+              for (const [dx, dy] of pts) {
+                ellipse(p.x + dx, p.y + dy, 2.7, 2.1, gilt, 0.97)
+                ellipse(p.x + dx - 0.6, p.y + dy - 0.6, 1.3, 0.76, pearl, 0.96)
+              }
+            }
             ellipse(p.x + a, p.y + b, 3, 2, gilt, 0.85)
           }
           for (let n = 0; n < 7; n++) {
@@ -4307,6 +4793,12 @@ function paintScene(
       lens.addColorStop(1, hue + '00')
       ellipse(x, y, r, r, lens, dark ? 0.23 : 0.45)
       stroke(hue, 0.32, 1.1)
+      if (!preview && r > 38) {
+        c.beginPath()
+        c.arc(x, y, r * 0.91, PI * 1.04, PI * 1.68)
+        stroke(gleam, 0.21, 1.4)
+        mist(x + 0.4 * r, y + 0.32 * r, 0.64 * r, hue, 0.31)
+      }
     }
     for (let i = 0; i < 240 * area; i++) {
       const x = rand() * w,
@@ -4431,6 +4923,22 @@ function paintScene(
     for (const [x, y, r] of flowers) {
       const petal = tone('#ed7ca6', '#d76e9d')
       const tip = tone('#fffdf3', '#ffebeb')
+      if (!preview) {
+        ellipse(x, y + r * 0.08, r * 0.71, r * 0.16, tone('#473340', '#190f23'), 0.28)
+        for (let n = -2; n <= 2; n++) {
+          c.save()
+          c.translate(x, y)
+          c.rotate(n * 0.51)
+          const len = r * (0.29 + 0.054 * Math.abs(n))
+          c.beginPath()
+          c.moveTo(0, 0)
+          c.quadraticCurveTo(-r * 0.32, len * 0.63, 0, len)
+          c.quadraticCurveTo(r * 0.32, len * 0.5, 0, 0)
+          fill(gradient(0, len, petal, tip), 0.94)
+          stroke(tip, 0.84, 1.2)
+          c.restore()
+        }
+      }
       for (let j = 0; j < 15; j++) {
         const a = j < 9 ? (j - 4) * 0.39 : (j - 11.5) * 0.47
         const len = r * between(0.83, 1.05) * (j < 9 ? 1 : 0.63)
@@ -4534,6 +5042,15 @@ function paintScene(
     }
     line(0, deck, w, 0, truss, 1, 8)
     line(0, deck - 4, w, 0, beacon, 0.93, 2)
+    if (!preview) {
+      for (let x = 16; x < w; x += 64) {
+        const lamp = x % 128 === 16 ? beacon : tone('#ff5878', '#ff6688')
+        line(x, deck - 6, 12, 0, lamp, 0.98, 2.5)
+        mist(x + 12, deck - 6, 16, lamp, 0.78)
+        for (let i = 0; i < 9; i++)
+          line(x + 6 * sin(x + i), deck + 8 + i * 3.3, 7 + i, 0, lamp, 0.52 - i * 0.05, 1.6)
+      }
+    }
     for (const x of [175, 551, 927]) {
       line(x - 12, deck + 15, 24, 0, truss, 1, 5)
       for (let j = 0; j < 14; j++)
@@ -4688,6 +5205,14 @@ function paintScene(
             b,
           )
           fill(j % 3 ? trunk : leaf, between(0.54, 0.94))
+          if (!preview && reach > 61) {
+            c.beginPath()
+            c.moveTo(a, b)
+            c.quadraticCurveTo(a + dx * 0.5 + side * dy * 0.16,
+              b + dy * 0.5 - bend - side * dx * 0.16, a + dx, b + dy)
+            c.quadraticCurveTo(a + dx * 0.5, b + dy * 0.5 - bend, a, b)
+            fill(sun, 0.23)
+          }
           c.beginPath()
           c.moveTo(a, b)
           c.quadraticCurveTo(a + dx * 0.5, b + dy * 0.5 - bend, a + dx, b + dy)
@@ -4732,6 +5257,16 @@ function paintScene(
       ellipse(x, y, between(33, 182), between(1, 6), halo, between(0.07, 0.24), -0.048)
     }
     const rows = max(2, Math.ceil(h / 225))
+    if (!preview) {
+      for (const [x, y, len] of [[366, moonY * 0.44, 138], [167, moonY * 0.81, 67]]) {
+        const tail = c.createLinearGradient(x, y, x - len, y + len * 0.41)
+        tail.addColorStop(0, halo + '00')
+        tail.addColorStop(1, halo)
+        line(x, y, -len, len * 0.41, tail, 0.84, 1.7)
+        mist(x - len, y + len * 0.41, 14, halo, 0.79)
+        ellipse(x - len, y + len * 0.41, 2.4, 2.4, halo, 1)
+      }
+    }
     for (let i = 0; i < rows; i++) {
       const y = max(moonY + moonR * 1.6, (1.41 * h) / rows) + (i * 0.91 * h) / rows
       const phase = i * 2.33
